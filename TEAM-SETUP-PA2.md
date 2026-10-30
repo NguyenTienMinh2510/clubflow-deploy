@@ -18,10 +18,10 @@ Everyone runs checks on their own page, documents their own AI use and commits u
 
 ## Suggested collaboration flow
 
-1. Agree on file names, navigation, CSS choice, breakpoints, spacing scale, consistent sample data and handling of unwired controls. Record real decisions in the Phase 2 group-decision section of `PA2-AI-LOG-phases.md`.
+1. Agree on file names, navigation, CSS choice, breakpoints, spacing scale, consistent sample data and handling of unwired controls. Record real decisions in the Phase 2 group-decision section of `AI-LOG.md`.
 2. Check `git status` and `git log` in the actual team repository; each member configures their own local Git name/email. Use short-lived branches from the same base, each editing their assigned page and personal log. Agree who handles the shared CSS and documentation.
 3. Before merging, inspect changes and manually test direct-file navigation with JavaScript off. Integrate changes one branch at a time; resolve conflicts together. Do not fabricate authorship or commit history. Never force-push.
-4. Each member appends their exact prompts to their own work record and their AI entries in `team-logs/AI-LOG-<ID>.md`. One coordinator combines actual entries into `brief.md` and the final root `AI-LOG.md` in phase order. The PA#1 log is preserved in `docs/pa1/AI-LOG.md`.
+4. Each member appends their exact prompts to `brief.md` and their AI entries directly to the root `AI-LOG.md`, under the relevant phase. The PA#1 log is preserved in `docs/pa1/AI-LOG.md`.
 5. Run all three pages at 360/768/1280 px, JS off. Save nine full-page screenshots in `screenshots/`; upload each page to the W3C checker and save results in `checks/`. Check semantic structure, contrast and keyboard use; record who checked what.
 6. Fill `PROTOTYPE.md` from the finished pages, then complete `PA2-SELF_ASSESSMENT_REPORT.md` against the seven rubric criteria. The PA#1 report is preserved in `docs/pa1/SELF_ASSESSMENT_REPORT.md`; install the finished PA#2 report as root `SELF_ASSESSMENT_REPORT.md`.
 7. Zip the actual repository folder including `.git`, without `node_modules`. Re-open the ZIP and inspect it. Final name: `24127014-24127079-24127233_<team-score>.zip`; replace the placeholder only with the team's actual agreed total. Deadline: 2026-11-09 22:00 local course time.

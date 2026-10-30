@@ -1,6 +1,6 @@
 # brief.md — PA#2, ChốtĐơn
 
-This file records requests actually given to an assistant, in chronological order. The original Vietnamese requests are preserved rather than rewritten as if the team had already issued a coding brief. The related log entries are in `PA2-AI-LOG-phases.md`. Other members should append their real prompts when they give them; identify sender, tool, date/time if known, and context or files supplied.
+This file records requests actually given to an assistant, in chronological order. The original Vietnamese requests are preserved rather than rewritten as if the team had already issued a coding brief. The related log entries are in `AI-LOG.md`. Other members should append their real prompts when they give them; identify sender, tool, date/time if known, and context or files supplied.
 
 ## Prompt 1 — Meeting preparation (Minh)
 

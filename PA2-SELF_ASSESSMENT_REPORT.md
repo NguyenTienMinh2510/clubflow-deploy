@@ -11,7 +11,7 @@ Total claimed: **Not yet assessed / 100**. Score only after the team checks the 
 | 3. Semantic, valid HTML | 20 | Not assessed | Pages, accessibility checks and W3C results in `checks/` pending. |
 | 4. Design you can check | 10 | Not assessed | `CLAUDE.md` proposes a spacing scale; actual CSS, contrast and text-size checks pending. |
 | 5. The brief and rules file | 10 | Not assessed | `brief.md` contains recorded requests; `CLAUDE.md` contains proposed rules. Actual implementation prompts and team confirmation pending. |
-| 6. AI-LOG.md | 10 | Not assessed | `PA2-AI-LOG-phases.md` records Minh's visible interactions; other members' entries, checks and final combined submission file pending. |
+| 6. AI-LOG.md | 10 | Not assessed | `AI-LOG.md` records Minh's visible interactions; other members' entries, checks and final combined submission file pending. |
 | 7. Commit history | 5 | Not assessed | Current folder has no `.git`; team repository and actual commit history need verification. |
 | **Total** | **100** | **Not assessed** | Calculate from the seven verified claims. |
 

@@ -12,9 +12,11 @@ This log follows the supplied example: an index and numbered entries with **Time
 
 ## How to combine without conflicts
 
-1. Each person keeps a separate working log (for example `AI-LOG-24127014.md`, `AI-LOG-24127079.md`, and `AI-LOG-24127233.md`). Add new entries under the relevant phase, using IDs such as `P2-24127079-01`; do not edit another person's log.
-2. Assign one coordinator to collect the entries into this combined document, preserving each person's words, IDs, checks, and evidence. Record group decisions only after the team actually makes them; include date and evidence. Group decisions are not automatically AI decisions.
-3. Before submission, put the verified combined version in the required root `AI-LOG.md`. The PA#1 log is preserved at `docs/pa1/AI-LOG.md`; the completed PA#2 log goes at the repository root. Do not invent dates, checks, commits, rejected suggestions, or decisions. Write “None, because …” when confirmed; use “Not yet recorded” when unknown.
+1. This is the only PA#2 AI log. Everyone writes directly in this file; there are no separate per-member logs.
+2. Add each new entry at the end of the relevant phase, using IDs such as `P3-24127233-01` (phase, student ID, sequence). Do not edit another person's entries.
+3. Commit your entries together with the work they describe. If a merge conflict appears in this file, keep both sides.
+4. Record group decisions only after the team actually makes them; include date and evidence. Group decisions are not automatically AI decisions.
+5. The PA#1 log is preserved at `docs/pa1/AI-LOG.md`. Do not invent dates, checks, commits, rejected suggestions, or decisions. Write “None, because …” when confirmed; use “Not yet recorded” when unknown.
 
 ## Index
 
