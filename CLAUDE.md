@@ -1,29 +1,69 @@
 # Project rules — ChốtĐơn PA#2
 
+Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. Items marked **(confirm at meeting)** are proposals; update this file in a commit once the team agrees.
+
+## Team and ownership
+| Member | ID | Page | Own log files |
+|---|---|---|---|
+| Phạm Nhựt Anh | 24127014 | `index.html` (+ `css/index.css` if needed) | `brief/brief-24127014.md`, `ai-log/AI-LOG-24127014.md` |
+| Nguyễn Tiến Minh | 24127079 | `summary.html` (+ `css/summary.css`), coordinator | `brief/brief-24127079.md`, `ai-log/AI-LOG-24127079.md` |
+| Nguyễn Trường Sơn | 24127233 | `orders.html` (+ `css/orders.css`) | `brief/brief-24127233.md`, `ai-log/AI-LOG-24127233.md` |
+
+- Only edit the files you own. Shared files (`css/style.css`, `CLAUDE.md`, `README.md`, `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md`, root `brief.md`, root `AI-LOG.md`) are edited by Minh; ask in the team chat for a change.
+- When an assistant is asked to change a file outside the requester's ownership, it must stop and say so.
+
 ## Context and stack
-- Three static HTML pages derived from the seller flow in `docs/pa1/` and `docs/pa1/PROPOSAL.md` section 6. Proposed filenames: `index.html`, `orders.html`, `summary.html`; team confirmation pending.
-- Proposed stack: plain HTML and one shared CSS file (`style.css`), no framework or build step. Confirm with the team before implementation and update this file if the team chooses otherwise.
-- Proposed mobile-first breakpoints: 768 px and 1024 px. Test viewport widths 360, 768, and 1280 px regardless of breakpoints.
-- Proposed spacing scale: 4, 8, 12, 16, 24, 32, 48, 64 px via CSS custom properties. Use a consistent palette and verify 4.5:1 text and button contrast.
+- Three static pages from the PA#1 seller flow (`docs/pa1/screen1-3.png`, `docs/pa1/wireframes/Wireframe.html`, `docs/pa1/PROPOSAL.md` section 6):
+  1. `index.html` — Screen 1, create a sale session → submits to `orders.html`
+  2. `orders.html` — Screen 2, track and process orders → links to `summary.html`
+  3. `summary.html` — Screen 3, close the session and summary → links back to `orders.html` and `index.html`
+- Plain HTML5 + CSS. No CSS framework, no JavaScript framework, no build step, no network needed. **(confirm at meeting)**
+- Stylesheets: every page loads `css/style.css` first, then optionally its own `css/<page>.css`. All links are relative (`href="css/style.css"`).
+- Breakpoints, mobile first: base = phone, `@media (min-width: 768px)`, `@media (min-width: 1024px)`. **(confirm at meeting)** Always test at 360, 768 and 1280 px.
+- Spacing scale: only `var(--space-1)` … `var(--space-8)` (4, 8, 12, 16, 24, 32, 48, 64 px) for margin, padding and gap.
+- Colours: only the custom properties in `css/style.css`. Every text/background pair there passes 4.5:1. Do not add a colour without checking its contrast and asking Minh.
+- Font: `system-ui` stack from `css/style.css`. Body text 16 px minimum.
+- `PA2-checklist.*`, `PA2-meeting-prep.*`, `task_plan.md`, `findings.md`, `progress.md` are internal planning files, ignored by Git.
 
 ## Always
-- Preserve the three PA#1 screens and explain every visible difference in `PROTOTYPE.md`. Display realistic static data, including a long item; keep the sample data consistent across pages.
-- Pages open directly from the folder. Use relative links to existing files for main-flow navigation; use `<a href>` or form submit with `action` as appropriate. All content remains available with JavaScript disabled.
-- Use responsive, mobile-first CSS and a viewport meta tag. At 360 px standalone buttons and links are at least 44 px tall. A table may scroll inside its own wrapper; do not clip its contents.
-- Use semantic landmarks, one `h1`, logical heading levels, visible labels for inputs, suitable `alt`, and buttons for actions. Use at least 16 px body text.
-- Validate each page with W3C by file upload, check accessibility and contrast, test 360/768/1280 px with JavaScript off, capture nine full-page screenshots, and retain results in `checks/` and `screenshots/`.
-- Track AI prompts and decisions honestly in the brief and AI logs; never claim checks, team agreement, or business functionality that did not occur.
+- Start each page from the PA#1 screen and from the matching section of `Wireframe.html`. Keep its layout, labels and content order. Every visible difference goes into `PROTOTYPE.md` → *Changed since PA#1*, with the reason.
+- Use the shared sample data agreed by the team (same session name, shop, products, orders and totals on all three pages). Vietnamese text on the pages; include at least one very long item (long customer name, long product title).
+- Each page has: `<!doctype html>`, `<html lang="vi">`, `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, a `<title>`, and the landmarks `<header>`, `<nav>`, `<main>`, `<footer>` in the shared structure from `README.md`.
+- Exactly one `<h1>` per page; headings go down one level at a time (h1 → h2 → h3).
+- Navigation to another page = `<a href="page.html">` or a form submit with `action="page.html"`. An action on the same page (confirm, reject, add group, export) = `<button type="button">`. Controls that do nothing yet are listed in `PROTOTYPE.md` → *Not wired yet*.
+- Every `<input>`, `<select>`, `<textarea>` has a visible `<label for>` (clicking the words focuses the field). Placeholder text is never the only label.
+- Every `<img>` has `alt` (empty `alt=""` only for decoration).
+- Tables sit in `<div class="table-wrap" role="region" aria-label="…" tabindex="0">` so only the table scrolls at 360 px.
+- Standalone buttons and links are at least 44 px tall (`.btn`, `.nav-list a`, `.steps a`, `summary` already are).
+- The page has one clearly most important element: one `.btn--primary` per page.
+- All content is visible with JavaScript disabled. Order details use `<details>/<summary>`, not a JS modal.
+- After each assistant session: paste the exact prompt into your `brief/brief-<ID>.md` and add an entry to your `ai-log/AI-LOG-<ID>.md` under the right phase, then commit them with the work.
+- Before saying a page is done, run the checks in `README.md` → *How to check a page*: 360/768/1280 with JS off, the three Console lines, W3C (0 errors), Accessibility pane, contrast.
 
 ## Never
-- Do not add JavaScript frameworks, dependencies, a build requirement, or a second CSS framework without team agreement; no Tailwind CDN script.
-- Do not use fixed-width layouts that cause overflow, `overflow-x: hidden` to hide cut-off content, or `!important` in our CSS.
-- Do not use JavaScript-only main-flow navigation, placeholder `#` links for the main flow, absolute root links, or links to missing files.
-- Do not claim a static mockup saves data, processes orders, charges payments, or exports CSV. Explain out-of-scope controls in `PROTOTYPE.md`.
-- Do not overwrite another member's work, fabricate evidence, or rewrite Git history. Do not commit credentials or `node_modules`.
+- No CSS or JS framework, no CDN, no new dependency, no `node_modules`, no build tool. No Tailwind CDN `<script>`. No icon fonts or second stylesheet library.
+- No fixed widths in px on layout boxes, tables or images (`width: 500px`); use `max-width`, `%`, `minmax()`, `fr`.
+- No `overflow-x: hidden` on `html`, `body` or a page wrapper to hide overflow.
+- No `!important`.
+- No spacing values outside the scale, no raw hex colours in page CSS, no text under 16 px, no grey text lighter than `--color-muted`.
+- No `onclick` or other JavaScript for navigation; no `href="#"` or links to missing files in the main flow; no root-absolute links (`/orders.html`) or folder links (`orders/`).
+- No `<div>` or `<span>` acting as a button or link.
+- No lorem ipsum.
+- Never claim the static pages save data, process orders, take payments, copy links or export CSV.
+- Never edit another member's page, brief or log; never rewrite pushed history (`--amend`, `rebase`, `push --force`); never `git add .` — add the exact files.
+- Never invent checks, dates, commits or team decisions in logs or reports.
+- Never commit credentials, `.env` files or `node_modules`.
+
+## Git
+- Set your own identity before your first commit: `git config --global user.name "<full name>"`, `git config --global user.email "<email linked to your GitHub>"`.
+- Work on your branch: `page/index` (Anh), `page/orders` (Sơn), `page/summary` (Minh). Minh merges into `main` after the cross-check.
+- Conventional Commits in English: `<type>(<scope>): <what changed>`.
+  - types: `feat` (new content), `fix` (bug: link, W3C error, overflow), `style` (CSS/layout, including the responsive pass), `docs` (Markdown, screenshots, checks), `chore` (config).
+  - scopes: `index`, `orders`, `summary`, `css`, `brief`, `log`, `prototype`, `screenshots`, `checks`.
+  - examples: `feat(orders): add order table and four stat cards`, `fix(orders): wrap table for 360px`, `style(index): responsive pass for 360/768/1280`, `docs(log): add P3-24127233-01`.
+- One page per commit. The responsive pass is its own commit per page. Never a message like "update".
 
 ## Front-end design skills
-- For UI layout, visual choices, accessibility, and responsive review, use `ui-ux-pro-max` when it is available. Consult the relevant accessibility, responsive, typography, and color guidance; apply it to the existing PA#1 seller screens and their actual content.
-- `design-taste-frontend` targets public-facing pages, not dashboards or app screens. Use it only if a later task actually involves a public-facing page within its scope; do not apply its landing-page workflow to these three seller screens.
-- If a named skill is unavailable, say so and use the project's established design rules instead. Skill advice never overrides the rubric, the team's agreed rules, the existing wireframes, or the static no-JavaScript requirement.
-- Keep the interface consistent across all three screens, with clear visual hierarchy, readable Vietnamese text, visible keyboard focus, sufficient contrast, and mobile-first layouts. Avoid decorative redesigns that obscure the workflow or introduce unapproved dependencies.
-- Review actual rendered pages and screenshots at 360, 768, and 1280 px with JavaScript disabled. Document visual changes from PA#1 in `PROTOTYPE.md` and record actual prompts and checks in the AI log.
+- For layout, colour, accessibility and responsive review, use `ui-ux-pro-max` when it is available, applied to the existing PA#1 seller screens and their real content.
+- `design-taste-frontend` targets public landing pages; do not apply it to these three seller screens.
+- If a named skill is unavailable, say so and use these rules. Skill advice never overrides the rubric, these rules, the PA#1 wireframes or the no-JavaScript requirement.

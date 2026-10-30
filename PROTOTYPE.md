@@ -31,4 +31,4 @@ Static prototype: creating sessions, processing orders, payment, copy link, CSV 
 
 ## 6. CSS
 
-Proposed plain CSS in `style.css`; spacing 4/8/12/16/24/32/48/64 px; mobile-first breakpoints 768 and 1024 px. Team confirmation and implementation pending. Update this section to match the actual CSS.
+Plain CSS, no framework, no network: shared `css/style.css` plus optional `css/<page>.css`. Spacing scale 4/8/12/16/24/32/48/64 px (`--space-1` to `--space-8`); mobile-first breakpoints 768 and 1024 px (to be confirmed by the team). Colour tokens and their contrast ratios are listed in `README.md`. Update this section to match the actual CSS.
