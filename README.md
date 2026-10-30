@@ -76,7 +76,7 @@ Mỗi người tách phần màn của mình ra file riêng rồi sửa hết c�
    git config --global user.name "Họ Tên Đầy Đủ"
    git config --global user.email "<email gắn với tài khoản GitHub>"
    ```
-3. Clone repo về và tạo nhánh của mình:
+3. Clone repo về:
    ```
    git clone https://github.com/NguyenTienMinh2510/chotdon.git
    cd chotdon
@@ -473,6 +473,6 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
 | Menu trái PA#1 | Bỏ. Chỉ giữ thanh bước trên header |
 | Chi tiết đơn | `<details>/<summary>` |
 | Khách tra cứu đơn | Giữ nút, ghi *Not wired yet* |
-| Dữ liệu mẫu | `docs/sample-data.md` (Minh soạn từ PA#1) |
+| Dữ liệu mẫu | `docs/sample-data.md` (lấy từ PA#1, thêm 8 đơn mẫu) |
 | Hạn nội bộ | **06/11/2026:** 3 trang, kiểm tra chéo, 9 ảnh, 3 kết quả W3C xong và đã push |
 | Gộp file và nộp | Minh: gộp `brief/` và `ai-log/`, `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md` (07–08/11), nộp trước 22:00 ngày 09/11 |
