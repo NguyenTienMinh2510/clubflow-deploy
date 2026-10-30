@@ -9,13 +9,13 @@ CSC13008 · 24KTPM1 · PA#2 (3% điểm môn, 100 điểm).
 | **File nộp** | `24127014-24127079-24127233_<điểm tự chấm>.zip`, Minh nộp |
 | **Rubric gốc** | `PA2-rubric-responsive-prototype.pdf` (Classroom) |
 
-| Thành viên | MSSV | Trang | Nhánh Git | Kiểm tra chéo trang của |
-|---|---|---|---|---|
-| Phạm Nhựt Anh | 24127014 | `index.html` — Tạo phiên bán | `page/index` | Sơn (`orders.html`) |
-| Nguyễn Tiến Minh | 24127079 | `summary.html` — Chốt phiên & tổng hợp + điều phối, merge | `page/summary` | Anh (`index.html`) |
-| Nguyễn Trường Sơn | 24127233 | `orders.html` — Theo dõi & xử lý đơn | `page/orders` | Minh (`summary.html`) |
+| Thành viên | MSSV | Trang | Kiểm tra chéo trang của |
+|---|---|---|---|
+| Phạm Nhựt Anh | 24127014 | `index.html` — Tạo phiên bán | Sơn (`orders.html`) |
+| Nguyễn Tiến Minh | 24127079 | `summary.html` — Chốt phiên & tổng hợp + điều phối, gộp file, nộp bài | Anh (`index.html`) |
+| Nguyễn Trường Sơn | 24127233 | `orders.html` — Theo dõi & xử lý đơn | Minh (`summary.html`) |
 
-> Những chỗ ghi **(chốt trong họp)** là đề xuất, chưa phải quyết định của nhóm.
+> **Hạn nội bộ: 06/11/2026.** Ba trang, kiểm tra chéo, ảnh chụp và kết quả W3C phải xong và đã push. Các quyết định của buổi họp 30/10 nằm ở [mục 13](#13-quyết-định-đã-chốt-họp-30102026).
 
 ---
 
@@ -33,7 +33,7 @@ CSC13008 · 24KTPM1 · PA#2 (3% điểm môn, 100 điểm).
 10. [Git và commit](#10-git-và-commit)
 11. [Cách kiểm tra một trang](#11-cách-kiểm-tra-một-trang)
 12. [Minh gộp file và nộp bài](#12-minh-gộp-file-và-nộp-bài)
-13. [Còn chờ chốt](#13-còn-chờ-chốt)
+13. [Quyết định đã chốt (họp 30/10/2026)](#13-quyết-định-đã-chốt-họp-30102026)
 
 ---
 
@@ -80,8 +80,8 @@ Mỗi người tách phần màn của mình ra file riêng rồi sửa hết c�
    ```
    git clone https://github.com/NguyenTienMinh2510/chotdon.git
    cd chotdon
-   git checkout -b page/index      # Anh; Sơn: page/orders; Minh: page/summary
    ```
+   Cả nhóm commit thẳng lên `main`, không tạo nhánh. Mỗi người chỉ sửa file của mình nên gần như không bị xung đột.
 4. Đọc `CLAUDE.md`. Công cụ AI (Claude Code, Codex, Cursor…) tự đọc file này, nhưng mình cũng phải biết luật.
 5. Mở file của mình: `brief/brief-<MSSV>.md` và `ai-log/AI-LOG-<MSSV>.md`.
 6. Tập các thao tác ở [mục 11](#11-cách-kiểm-tra-một-trang) trên một trang bất kỳ.
@@ -113,6 +113,7 @@ chotdon/
 ├── PROTOTYPE.md                 ← mô tả prototype, 6 mục bắt buộc
 ├── SELF_ASSESSMENT_REPORT.md    ← tự chấm 7 tiêu chí
 ├── docs/
+│   ├── sample-data.md           ← dữ liệu mẫu chung cho 3 trang
 │   ├── pa2-flow.png             ← sơ đồ luồng 3 trang
 │   └── pa1/                     ← PA#1 như đã nộp: screen1–3.png, wireframes/, PROPOSAL.md, AI-LOG.md, SELF_ASSESSMENT_REPORT.md
 ├── screenshots/                 ← 9 ảnh full trang, JS tắt
@@ -132,6 +133,7 @@ chotdon/
 | `AI-LOG.md` (gốc) | Bản gộp 3 log | Minh, khi nộp | — | Tạo trước khi gộp | **Bắt buộc** (tiêu chí 6) |
 | `PROTOTYPE.md` | Team, cách mở, Screens, Changed since PA#1, Not wired yet, CSS | Minh gộp; mỗi người gửi phần trang mình | Gửi Minh dòng Screens/Changed/Not wired của trang mình | Ghi “Nothing changed” khi có thay đổi | **Bắt buộc** |
 | `SELF_ASSESSMENT_REPORT.md` | 7 tiêu chí, điểm tự chấm, bằng chứng | Minh soạn, cả nhóm duyệt | Góp ý điểm | Khai điểm không có bằng chứng | **Bắt buộc** (thiếu: −10) |
+| `docs/sample-data.md` | Cửa hàng, phiên, sản phẩm, 8 đơn, mọi con số của 3 trang | Minh | Dùng đúng số liệu trong file | Tự bịa số liệu khác trên trang | Có |
 | `docs/pa1/` | PA#1 nguyên bản để so sánh | Không ai | Đọc, copy phần HTML sang trang mới | Sửa | **Bắt buộc** |
 | `screenshots/` | `<trang>-360.png`, `-768.png`, `-1280.png` | Mỗi người 3 ảnh trang mình | Chụp full trang, JS tắt | Chụp khi JS bật; ảnh không khớp trang thật | **Bắt buộc** (9 ảnh) |
 | `checks/` | `validator-<trang>.png` hoặc `.txt` | Mỗi người cho trang mình | W3C bằng *File upload* | Dùng kết quả cũ sau khi đã sửa trang | **Bắt buộc** |
@@ -187,14 +189,8 @@ Tiêu chí nào khai điểm mà không có dòng bằng chứng thì bị coi l
 
 ## 5. Quy trình làm một trang
 
-1. Kéo bản mới nhất của `main` về rồi đổi sang nhánh của mình:
-   ```
-   git checkout main
-   git pull
-   git checkout page/<trang>
-   git merge main
-   ```
-2. Mở `docs/pa1/screenN.png` và tìm phần màn đó trong `docs/pa1/wireframes/Wireframe.html`.
+1. Kéo bản mới nhất về: `git pull --rebase`.
+2. Mở `docs/pa1/screenN.png`, phần màn đó trong `docs/pa1/wireframes/Wireframe.html`, và `docs/sample-data.md`.
 3. Gửi prompt cho AI theo [mục 8](#8-viết-brief), **dán ngay** prompt vào `brief/brief-<MSSV>.md`.
 4. Mở trang bằng double-click, tắt JavaScript, kiểm tra theo [mục 11](#11-cách-kiểm-tra-một-trang).
 5. AI làm sai chỗ nào thì ghi vào mục **Rejected** trong `ai-log/AI-LOG-<MSSV>.md`, rồi bảo AI sửa.
@@ -202,12 +198,15 @@ Tiêu chí nào khai điểm mà không có dòng bằng chứng thì bị coi l
    ```
    git add orders.html css/orders.css brief/brief-24127233.md ai-log/AI-LOG-24127233.md
    git commit -m "feat(orders): add order table and four stat cards"
-   git push -u origin page/orders
+   git pull --rebase
+   git push
    ```
-7. Báo người kiểm tra chéo. Người kiểm tra chạy lại mục 11 và gửi lỗi vào nhóm chat.
+7. Báo người kiểm tra chéo. Người kiểm tra `git pull`, chạy lại mục 11, gửi lỗi vào nhóm chat.
 8. Sửa xong các lỗi thì làm **responsive pass**, commit riêng: `style(orders): responsive pass for 360/768/1280`.
 9. Chụp 3 ảnh vào `screenshots/` và lưu kết quả W3C vào `checks/`, commit riêng: `docs(screenshots): add orders at 360/768/1280`.
-10. Gửi Minh dòng *Screens*, *Changed since PA#1* và *Not wired yet* của trang mình (tiếng Anh).
+10. Gửi Minh dòng *Screens*, *Changed since PA#1* và *Not wired yet* của trang mình (tiếng Anh). **Mọi chỗ trang khác wireframe PA#1** (bố cục, màu, chữ, thêm/bớt khối, đổi cách hiển thị) đều phải có 1 dòng *Changed since PA#1* kèm lý do.
+
+Tất cả xong **trước 06/11/2026**.
 
 ---
 
@@ -268,13 +267,13 @@ Thanh bước ở từng trang:
 | `orders.html` | link `index.html` | `<span aria-current="page">` | `<span>` |
 | `summary.html` | link `index.html` | link `orders.html` | `<span aria-current="page">` |
 
-**Menu bên trái của PA#1** (chốt trong họp): trên 360 px, menu không được ẩn sau nút bấm cần JavaScript. Hoặc để menu luôn hiện (thanh bước là đủ), hoặc đưa các mục ngoài luồng chính vào *Not wired yet*.
+**Menu bên trái của PA#1: bỏ** (đã chốt). Thanh bước trên header là điều hướng duy nhất. Ghi vào *Changed since PA#1*.
 
 ---
 
 ## 7. CSS chung và bảng màu
 
-**Stack** (chốt trong họp): CSS thuần, không framework, không build, không cần mạng.
+**Stack:** CSS thuần, không framework, không build, không cần mạng.
 
 **Breakpoints:** mobile first, `min-width: 768px` và `min-width: 1024px`. Vẫn phải kiểm tra đủ 360 / 768 / 1280.
 
@@ -346,7 +345,7 @@ Badge luôn có chữ trạng thái. Màu chỉ là gợi ý thêm, không đư�
 - [ ] **Responsive:** mobile first, breakpoint 768 / 1024, không `width` cố định, không `overflow-x: hidden`; mục dài phải xuống dòng; nút/link ≥ 44 px.
 - [ ] **Ngữ nghĩa:** `header/nav/main/footer`, 1 `h1`, không nhảy cấp heading; `<button>` cho hành động, `<a href>` cho chuyển trang; `<label for>` cho mọi ô nhập; `alt` cho ảnh; bảng trong `.table-wrap`.
 - [ ] **Link:** link tương đối tới đúng file (`orders.html`), không dùng `#`, không dùng `onclick`.
-- [ ] **Dữ liệu:** dùng bộ dữ liệu mẫu chung của nhóm, viết tiếng Việt, có 1 mục rất dài.
+- [ ] **Dữ liệu:** dùng đúng `docs/sample-data.md` (tiếng Việt, đã có mục rất dài).
 - [ ] **Tắt JS:** mọi nội dung phải hiện khi tắt JavaScript.
 - [ ] **Thế nào là xong:** kiểm tra 360 / 768 / 1280 với JS tắt, 3 lệnh Console ở mục 11 cho kết quả đúng, W3C 0 errors, Accessibility pane đúng.
 
@@ -381,7 +380,7 @@ Mỗi entry gồm các trường: **Date / Time, Tool, Asked for** (kèm số pr
 
 ## 10. Git và commit
 
-- **Nhánh:** mỗi người 1 nhánh (`page/index`, `page/orders`, `page/summary`). Chỉ Minh merge vào `main`, sau khi trang đã được kiểm tra chéo.
+- **Nhánh:** cả nhóm commit thẳng lên `main`. Trước khi push luôn chạy `git pull --rebase`. Lệnh này chỉ sắp lại các commit **chưa push** của mình lên trên, không đụng lịch sử đã push. Nếu rebase dừng vì xung đột thì không làm gì thêm, báo Minh.
 - **Message theo Conventional Commits, viết tiếng Anh:** `<type>(<scope>): <đã đổi gì>`
 
 | type | Khi nào | Ví dụ |
@@ -397,7 +396,7 @@ Scope: `index`, `orders`, `summary`, `css`, `brief`, `log`, `prototype`, `screen
 **Quy tắc:**
 1. Mỗi commit chỉ chứa 1 trang. Responsive pass của mỗi trang là 1 commit riêng.
 2. Không `git add .`. Chỉ add đúng file mình sửa.
-3. Không `--amend`, `rebase` hay `push --force` với commit đã push. Không sửa lịch sử.
+3. Không `--amend`, không `rebase` commit đã push, không `push --force`. Không sửa lịch sử.
 4. Commit bằng tên thật trên máy mình. Không commit hộ người khác.
 5. Message không được chỉ ghi “update” hay “fix”.
 
@@ -445,7 +444,7 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
 
 ## 12. Minh gộp file và nộp bài
 
-1. Merge 3 nhánh vào `main`, lần lượt từng nhánh. Kiểm tra lại luồng 1 → 2 → 3 → 2 → 1 với JS tắt.
+1. `git pull`, kiểm tra lại luồng 1 → 2 → 3 → 2 → 1 với JS tắt.
 2. Gộp `brief/` thành `brief.md`: sắp prompt của 3 người theo thời gian, mỗi prompt ghi rõ tên người gửi.
 3. Gộp `ai-log/` thành `AI-LOG.md`:
    - gộp theo từng phase; trong mỗi phase, xếp entry của Anh → Minh → Sơn, rồi tới *Group decisions*;
@@ -461,15 +460,19 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
 
 ---
 
-## 13. Còn chờ chốt
+## 13. Quyết định đã chốt (họp 30/10/2026)
 
-Các mục này chốt trong họp. Sau đó Minh sửa `CLAUDE.md` và README này trong 1 commit.
-
-- [ ] CSS thuần (không framework) và đường dẫn `css/style.css`.
-- [ ] Breakpoints 768 / 1024.
-- [ ] Bảng màu ở mục 7.
-- [ ] Phân công trang và kiểm tra chéo.
-- [ ] Bộ dữ liệu mẫu chung (Sơn soạn): tên phiên, cửa hàng, sản phẩm, 6–8 đơn, có 1 tên khách rất dài.
-- [ ] Cách xử lý menu trái của PA#1 ở 360 px, chi tiết đơn (`<details>`), nút *Khách tra cứu đơn*.
-- [ ] Danh sách *Changed since PA#1* và *Not wired yet*.
-- [ ] Ngày họp review (đề xuất 04/11) và ngày chốt nộp (08/11).
+| Chủ đề | Quyết định |
+|---|---|
+| CSS | CSS thuần, `css/style.css` chung + `css/<trang>.css` riêng nếu cần. Không framework |
+| Breakpoints | 768 px và 1024 px (vẫn kiểm tra ở 360 / 768 / 1280) |
+| Bảng màu | Giữ bảng ở mục 7 |
+| Phân công | Anh `index.html`, Sơn `orders.html`, Minh `summary.html` |
+| Kiểm tra chéo | Anh → `orders.html`, Sơn → `summary.html`, Minh → `index.html` |
+| Git | Commit thẳng lên `main`, `git pull --rebase` trước khi push, không tạo nhánh |
+| Menu trái PA#1 | Bỏ. Chỉ giữ thanh bước trên header |
+| Chi tiết đơn | `<details>/<summary>` |
+| Khách tra cứu đơn | Giữ nút, ghi *Not wired yet* |
+| Dữ liệu mẫu | `docs/sample-data.md` (Minh soạn từ PA#1) |
+| Hạn nội bộ | **06/11/2026:** 3 trang, kiểm tra chéo, 9 ảnh, 3 kết quả W3C xong và đã push |
+| Gộp file và nộp | Minh: gộp `brief/` và `ai-log/`, `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md` (07–08/11), nộp trước 22:00 ngày 09/11 |

@@ -1,6 +1,6 @@
 # Project rules — ChốtĐơn PA#2
 
-Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. Items marked **(confirm at meeting)** are proposals; update this file in a commit once the team agrees.
+Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. Decisions below were agreed at the team meeting on 2026-10-30.
 
 ## Team and ownership
 | Member | ID | Page | Own log files |
@@ -17,17 +17,20 @@ Rules for every assistant and every team member working in this repository. Read
   1. `index.html` — Screen 1, create a sale session → submits to `orders.html`
   2. `orders.html` — Screen 2, track and process orders → links to `summary.html`
   3. `summary.html` — Screen 3, close the session and summary → links back to `orders.html` and `index.html`
-- Plain HTML5 + CSS. No CSS framework, no JavaScript framework, no build step, no network needed. **(confirm at meeting)**
+- Plain HTML5 + CSS. No CSS framework, no JavaScript framework, no build step, no network needed.
 - Stylesheets: every page loads `css/style.css` first, then optionally its own `css/<page>.css`. All links are relative (`href="css/style.css"`).
-- Breakpoints, mobile first: base = phone, `@media (min-width: 768px)`, `@media (min-width: 1024px)`. **(confirm at meeting)** Always test at 360, 768 and 1280 px.
+- Breakpoints, mobile first: base = phone, `@media (min-width: 768px)`, `@media (min-width: 1024px)`. Always test at 360, 768 and 1280 px.
 - Spacing scale: only `var(--space-1)` … `var(--space-8)` (4, 8, 12, 16, 24, 32, 48, 64 px) for margin, padding and gap.
+- Sample data: only `docs/sample-data.md` (Bếp Nhà An, “Chân gà cuối tuần”, 8 orders). Numbers must match that file on every page.
+- Navigation: the step bar in the header is the only navigation. The PA#1 left sidebar is dropped.
+- Order details on `orders.html` use `<details>/<summary>`. “Khách tra cứu đơn” stays as a `<button type="button">` listed under *Not wired yet*.
 - Colours: only the custom properties in `css/style.css`. Every text/background pair there passes 4.5:1. Do not add a colour without checking its contrast and asking Minh.
 - Font: `system-ui` stack from `css/style.css`. Body text 16 px minimum.
 - `PA2-checklist.*`, `PA2-meeting-prep.*`, `task_plan.md`, `findings.md`, `progress.md` are internal planning files, ignored by Git.
 
 ## Always
 - Start each page from the PA#1 screen and from the matching section of `Wireframe.html`. Keep its layout, labels and content order. Every visible difference goes into `PROTOTYPE.md` → *Changed since PA#1*, with the reason.
-- Use the shared sample data agreed by the team (same session name, shop, products, orders and totals on all three pages). Vietnamese text on the pages; include at least one very long item (long customer name, long product title).
+- Use the shared sample data in `docs/sample-data.md` (same shop, session, product, orders and totals on all three pages). Vietnamese text on the pages; the long items are listed in that file.
 - Each page has: `<!doctype html>`, `<html lang="vi">`, `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, a `<title>`, and the landmarks `<header>`, `<nav>`, `<main>`, `<footer>` in the shared structure from `README.md`.
 - Exactly one `<h1>` per page; headings go down one level at a time (h1 → h2 → h3).
 - Navigation to another page = `<a href="page.html">` or a form submit with `action="page.html"`. An action on the same page (confirm, reject, add group, export) = `<button type="button">`. Controls that do nothing yet are listed in `PROTOTYPE.md` → *Not wired yet*.
@@ -50,13 +53,14 @@ Rules for every assistant and every team member working in this repository. Read
 - No `<div>` or `<span>` acting as a button or link.
 - No lorem ipsum.
 - Never claim the static pages save data, process orders, take payments, copy links or export CSV.
-- Never edit another member's page, brief or log; never rewrite pushed history (`--amend`, `rebase`, `push --force`); never `git add .` — add the exact files.
+- Never edit another member's page, brief or log; never rewrite pushed history (`--amend` or `rebase` of pushed commits, `push --force`); never `git add .` — add the exact files.
 - Never invent checks, dates, commits or team decisions in logs or reports.
 - Never commit credentials, `.env` files or `node_modules`.
 
 ## Git
 - Set your own identity before your first commit: `git config --global user.name "<full name>"`, `git config --global user.email "<email linked to your GitHub>"`.
-- Work on your branch: `page/index` (Anh), `page/orders` (Sơn), `page/summary` (Minh). Minh merges into `main` after the cross-check.
+- Everyone commits directly on `main`. Before pushing: `git pull --rebase` (this only reorders your own unpushed commits), then `git push`. If a rebase stops on a conflict, do not force anything; ask Minh.
+- Cross-check: Anh checks `orders.html`, Sơn checks `summary.html`, Minh checks `index.html`, after the page is pushed and before 2026-11-06.
 - Conventional Commits in English: `<type>(<scope>): <what changed>`.
   - types: `feat` (new content), `fix` (bug: link, W3C error, overflow), `style` (CSS/layout, including the responsive pass), `docs` (Markdown, screenshots, checks), `chore` (config).
   - scopes: `index`, `orders`, `summary`, `css`, `brief`, `log`, `prototype`, `screenshots`, `checks`.
