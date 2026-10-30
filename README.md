@@ -71,11 +71,14 @@ Mỗi người tách phần màn của mình ra file riêng rồi sửa hết c�
 ## 2. Bắt đầu: việc mỗi người làm một lần
 
 1. Nhận lời mời vào repo (email từ GitHub, hoặc https://github.com/notifications).
-2. Cấu hình Git bằng **tên thật**, trước commit đầu tiên:
+2. Cấu hình Git bằng **tên thật** và **email sinh viên**, trước commit đầu tiên:
    ```
    git config --global user.name "Họ Tên Đầy Đủ"
-   git config --global user.email "<email gắn với tài khoản GitHub>"
+   git config --global user.email "<MSSV>@student.hcmus.edu.vn"
    ```
+   - Giảng viên đọc tên và email này trong `.git` của file zip (không xem tài khoản GitHub). Email có MSSV giúp nhận ra ai làm commit nào.
+   - Thêm email sinh viên vào GitHub để commit vẫn hiện đúng tài khoản: **GitHub → Settings → Emails → Add email address**, rồi bấm link xác nhận trong hộp thư sinh viên.
+   - Kiểm tra: `git config user.email` phải in ra email sinh viên.
 3. Clone repo về:
    ```
    git clone https://github.com/NguyenTienMinh2510/chotdon.git

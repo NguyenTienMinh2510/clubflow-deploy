@@ -58,7 +58,7 @@ Rules for every assistant and every team member working in this repository. Read
 - Never commit credentials, `.env` files or `node_modules`.
 
 ## Git
-- Set your own identity before your first commit: `git config --global user.name "<full name>"`, `git config --global user.email "<email linked to your GitHub>"`.
+- Set your own identity before your first commit: `git config --global user.name "<full name>"`, `git config --global user.email "<student ID>@student.hcmus.edu.vn"`. Add that student email to your GitHub account (Settings → Emails) so commits stay linked to you.
 - Everyone commits directly on `main`. Before pushing: `git pull --rebase` (this only reorders your own unpushed commits), then `git push`. If a rebase stops on a conflict, do not force anything; ask Minh.
 - Cross-check: Anh checks `orders.html`, Sơn checks `summary.html`, Minh checks `index.html`, after the page is pushed and before 2026-11-06.
 - Conventional Commits in English: `<type>(<scope>): <what changed>`.
