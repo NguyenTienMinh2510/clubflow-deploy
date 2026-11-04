@@ -1,21 +1,24 @@
-# ChốtĐơn — PA#2 Responsive Prototype
+# ClubFlow — PA#2 Responsive Prototype
 
 CSC13008 · 24KTPM1 · PA#2 (3% điểm môn, 100 điểm).
 
 | | |
 |---|---|
 | **Hạn nộp** | **Thứ Hai 09/11/2026, 22:00.** Trễ dưới 2 giờ: −20% · trễ 2–24 giờ: −50% · trễ hơn 24 giờ: không nhận |
-| **Repo** | https://github.com/NguyenTienMinh2510/chotdon (private) |
+| **Repo** | https://github.com/NguyenTienMinh2510/clubflow (private; đổi tên từ `chotdon` ngày 05/11, link cũ tự chuyển hướng) |
 | **File nộp** | `24127014-24127079-24127233_<điểm tự chấm>.zip`, Minh nộp |
-| **Rubric gốc** | `PA2-rubric-responsive-prototype.pdf` (Classroom) |
+| **Rubric gốc** | `PA2-rubric-responsive-prototype.pdf` (Classroom, bản cập nhật 03/11/2026 cho ClubFlow) |
+| **Brief ClubFlow** | `docs/clubflow/ClubFlow-final-project-brief.pdf` |
 
 | Thành viên | MSSV | Trang | Kiểm tra chéo trang của |
 |---|---|---|---|
-| Phạm Nhựt Anh | 24127014 | `index.html` — Tạo phiên bán | Sơn (`orders.html`) |
-| Nguyễn Tiến Minh | 24127079 | `summary.html` — Chốt phiên & tổng hợp + điều phối, gộp file, nộp bài | Anh (`index.html`) |
-| Nguyễn Trường Sơn | 24127233 | `orders.html` — Theo dõi & xử lý đơn | Minh (`summary.html`) |
+| Phạm Nhựt Anh | 24127014 | `index.html` — Create Recruitment Campaign | Sơn (`review.html`) |
+| Nguyễn Trường Sơn | 24127233 | `review.html` — Application Review | Minh (`schedule.html`) |
+| Nguyễn Tiến Minh | 24127079 | `schedule.html` — Interview Scheduling + điều phối, gộp file, nộp bài | Anh (`index.html`) |
 
-> **Hạn nội bộ: 06/11/2026.** Ba trang, kiểm tra chéo, ảnh chụp và kết quả W3C phải xong và đã push. Các quyết định của buổi họp 30/10 nằm ở [mục 13](#13-quyết-định-đã-chốt-họp-30102026).
+> **Đổi đề ngày 05/11/2026:** PA#2 không còn làm ChốtĐơn. Cả lớp làm **ClubFlow**, theo brief của giảng viên. Tài liệu ChốtĐơn cũ được chuyển vào `docs/chotdon-pa1/` để lưu, không dùng nữa.
+>
+> **Không họp lại:** Minh chốt các quyết định ClubFlow ngày 05/11, theo brief và rubric (xem [mục 13](#13-quyết-định)). Việc của từng người và hạn nội bộ nằm trong **GitHub issues**, project **ClubFlow PA#2**, milestone **PA#2**. Làm xong việc nào thì tick checklist trong issue đó.
 
 ---
 
@@ -33,38 +36,43 @@ CSC13008 · 24KTPM1 · PA#2 (3% điểm môn, 100 điểm).
 10. [Git và commit](#10-git-và-commit)
 11. [Cách kiểm tra một trang](#11-cách-kiểm-tra-một-trang)
 12. [Minh gộp file và nộp bài](#12-minh-gộp-file-và-nộp-bài)
-13. [Quyết định đã chốt (họp 30/10/2026)](#13-quyết-định-đã-chốt-họp-30102026)
+13. [Quyết định](#13-quyết-định)
 
 ---
 
 ## 1. PA#2 là gì
 
-Biến **3 màn hình PA#1** thành **3 trang HTML + CSS tĩnh**. Ba trang phải:
+Biến **3 màn hình ClubFlow trong brief** thành **3 trang HTML + CSS tĩnh**, đồng thời **sửa hết danh sách *Fix these*** trong brief. Ba trang phải:
 
 - bấm qua lại được bằng link tương đối;
 - dùng tốt ở **360, 768 và 1280 px**, không có thanh cuộn ngang;
 - viết đúng chuẩn HTML (0 lỗi W3C);
 - **chạy được khi tắt JavaScript**, vì giảng viên chấm với JavaScript tắt.
 
-Không cần backend, database hay JavaScript.
+Không cần backend, database hay JavaScript. Người dùng của prototype là **Executive** (trưởng ban tuyển thành viên CLB), quản lý một chiến dịch tuyển.
 
-![Luồng 3 trang](docs/pa2-flow.png)
-
-| # | Trang | Màn PA#1 | Người bán làm gì | Link đi tiếp |
+| # | Trang | Màn trong brief | Executive làm gì | Link đi tiếp |
 |---|---|---|---|---|
-| 1 | `index.html` | `docs/pa1/screen1.png` | Nhập thông tin phiên bán, sản phẩm, giá, giới hạn, nhóm tùy chọn | **Tạo & mở phiên bán** → `orders.html` (submit form) |
-| 2 | `orders.html` | `docs/pa1/screen2.png` | Xem số liệu, bảng đơn, chi tiết đơn, xác nhận/từ chối | **Chốt phiên & xem tổng hợp** → `summary.html` |
-| 3 | `summary.html` | `docs/pa1/screen3.png` | Xem tổng cần chuẩn bị, phân bổ theo tùy chọn, danh sách người nhận | **Xem lại đơn** → `orders.html`, **Bắt đầu phiên mới** → `index.html` |
+| 1 | `index.html` | `docs/pa1/screen1.png` | Nhập thông tin chiến dịch, ngày mở/đóng đơn, hướng dẫn, các vị trí kèm quota, mô tả, yêu cầu. Save as Draft, Preview, **Publish Campaign** | **Applications** → `review.html` |
+| 2 | `review.html` | `docs/pa1/screen2.png` | Xem thống kê, tìm/lọc, bảng đơn, xem chi tiết một đơn (CV, statement, ghi chú nội bộ), Shortlist hoặc Reject | **Continue to Interview Scheduling** → `schedule.html` |
+| 3 | `schedule.html` | `docs/pa1/screen3.png` | Xem tham số tạo lịch, bảng lịch nháp (Proposed / Conflict / Unassigned), Edit, Resolve, + Assign Slot, Export, **Approve & Confirm Schedule** (đang bị chặn) | Quay lại `review.html` và `index.html` |
 
-**Điểm xuất phát:** `docs/pa1/wireframes/Wireframe.html` (HTML của PA#1). File này chưa dùng nộp được, vì nó:
+**Điểm xuất phát:** ảnh `docs/pa1/screen1-3.png`, tạo bằng Google Stitch. Brief nói rõ đây là *thiết kế cần cải thiện, không phải ảnh để chép*. Các lỗi bắt buộc sửa:
 
-- gộp cả 3 màn trong 1 file và chuyển màn bằng `<script>`;
-- không có thẻ viewport;
-- đặt `width` cố định (`1120px`, `1530px`…);
-- có 7 chỗ `!important`, 3 thẻ `<h1>`, không có `<footer>`;
-- chỉ dùng màu xám.
+| Lỗi trong ảnh | Cách sửa |
+|---|---|
+| Ngày lệch: đóng đơn Oct 30 (màn 1) và Nov 5 (màn 2), phỏng vấn Oct 27 (màn 3) | Một mốc thời gian chung trong `docs/sample-data.md` |
+| Màn 2 có tiêu đề "Create Recruitment Campaign · DRAFT MODE" | Tiêu đề là "Application Review" |
+| Khung chi tiết che gần hết danh sách | Chi tiết đặt dưới danh sách ở 360/768, bên cạnh từ 1024. Không phủ lên, đọc được khi tắt JS |
+| Số đếm màn 3 không khớp (6 + 1 + 2 = 9, bảng 8 dòng) | 5 Proposed + 2 Conflict + 1 Unassigned = 8 dòng |
+| Conflict 09:20 không trùng với dòng nào | Conflict thật: A01 và A02 của cùng một ứng viên, cùng giờ |
+| Trần Gia Huy, Hoàng Thảo Vy vừa là ứng viên vừa là người phỏng vấn | Người phỏng vấn là 3 người khác |
+| Chữ "Verified" (xác minh tài khoản trường thuộc *Not Building*) | Bỏ hết |
+| Footer "© 2025 ClubFlow", Privacy Policy, Terms of Service, Support Center | Footer mới, xem mục 6 |
 
-Mỗi người tách phần màn của mình ra file riêng rồi sửa hết các lỗi trên.
+Ngoài ra, sidebar trái trong ảnh bị bỏ, vì các link của nó (Dashboard, Help & Support…) dẫn tới trang không làm. Mọi khác biệt so với ảnh đều ghi vào `PROTOTYPE.md` → *Changed since the brief*.
+
+**Câu hỏi về phạm vi** hỏi product owner, trong bài "ClubFlow — questions for the product owners" ở nhóm Facebook môn học, mở đầu bằng `#WAD24KTPM1`. Không hỏi tin nhắn riêng. Dùng câu trả lời nào thì ghi nguồn trong `PROTOTYPE.md`.
 
 ---
 
@@ -79,13 +87,13 @@ Mỗi người tách phần màn của mình ra file riêng rồi sửa hết c�
    - Giảng viên đọc tên và email này trong `.git` của file zip (không xem tài khoản GitHub). Email có MSSV giúp nhận ra ai làm commit nào.
    - Thêm email sinh viên vào GitHub để commit vẫn hiện đúng tài khoản: **GitHub → Settings → Emails → Add email address**, rồi bấm link xác nhận trong hộp thư sinh viên.
    - Kiểm tra: `git config user.email` phải in ra email sinh viên.
-3. Clone repo về:
+3. Clone repo về. Đã clone từ trước thì chỉ cần `git pull`; nếu muốn đổi link remote: `git remote set-url origin https://github.com/NguyenTienMinh2510/clubflow.git`.
    ```
-   git clone https://github.com/NguyenTienMinh2510/chotdon.git
-   cd chotdon
+   git clone https://github.com/NguyenTienMinh2510/clubflow.git
+   cd clubflow
    ```
    Cả nhóm commit thẳng lên `main`, không tạo nhánh. Mỗi người chỉ sửa file của mình nên gần như không bị xung đột.
-4. Đọc `CLAUDE.md`. Công cụ AI (Claude Code, Codex, Cursor…) tự đọc file này, nhưng mình cũng phải biết luật.
+4. Đọc `CLAUDE.md` và **mục 1–3 của brief ClubFlow**. Công cụ AI (Claude Code, Codex, Cursor…) tự đọc `CLAUDE.md`, nhưng mình cũng phải biết luật.
 5. Mở file của mình: `brief/brief-<MSSV>.md` và `ai-log/AI-LOG-<MSSV>.md`.
 6. Tập các thao tác ở [mục 11](#11-cách-kiểm-tra-một-trang) trên một trang bất kỳ.
 
@@ -94,15 +102,15 @@ Mỗi người tách phần màn của mình ra file riêng rồi sửa hết c�
 ## 3. Cấu trúc repo: file nào để làm gì, ai được sửa
 
 ```
-chotdon/
+clubflow/
 ├── README.md                    ← file này
 ├── CLAUDE.md                    ← luật cho AI và cả nhóm (rules file)
 ├── index.html                   ← Anh        (chưa có)
-├── orders.html                  ← Sơn        (chưa có)
-├── summary.html                 ← Minh       (chưa có)
+├── review.html                  ← Sơn        (chưa có)
+├── schedule.html                ← Minh       (chưa có)
 ├── css/
 │   ├── style.css                ← CSS chung, chỉ Minh sửa
-│   └── index.css / orders.css / summary.css   ← CSS riêng từng trang (nếu cần)
+│   └── index.css / review.css / schedule.css   ← CSS riêng từng trang (nếu cần)
 ├── brief/
 │   ├── brief-24127014.md        ← prompt của Anh
 │   ├── brief-24127079.md        ← prompt của Minh
@@ -117,8 +125,9 @@ chotdon/
 ├── SELF_ASSESSMENT_REPORT.md    ← tự chấm 7 tiêu chí
 ├── docs/
 │   ├── sample-data.md           ← dữ liệu mẫu chung cho 3 trang
-│   ├── pa2-flow.png             ← sơ đồ luồng 3 trang
-│   └── pa1/                     ← PA#1 như đã nộp: screen1–3.png, wireframes/, PROPOSAL.md, AI-LOG.md, SELF_ASSESSMENT_REPORT.md
+│   ├── pa1/                     ← 3 màn ClubFlow của brief, giữ nguyên (rubric yêu cầu)
+│   ├── clubflow/                ← brief ClubFlow (PDF)
+│   └── chotdon-pa1/             ← lưu trữ đề cũ ChốtĐơn, không dùng cho PA#2
 ├── screenshots/                 ← 9 ảnh full trang, JS tắt
 └── checks/                      ← kết quả W3C của 3 trang
 ```
@@ -126,25 +135,27 @@ chotdon/
 | File / thư mục | Để làm gì | Ai sửa | Được làm | Không được làm | Nộp? |
 |---|---|---|---|---|---|
 | `README.md` | Hướng dẫn chung | Minh | Hỏi khi chưa rõ | Tự sửa | Có (không bắt buộc) |
-| `CLAUDE.md` | Luật cho AI: stack, Always/Never, Git | Minh, sau khi nhóm đồng ý | Đề xuất sửa trong nhóm chat | Tự sửa; xóa luật để AI “dễ làm” | **Bắt buộc** (tiêu chí 5) |
-| `index.html` / `orders.html` / `summary.html` | 3 trang | Người phụ trách trang | Sửa trang của mình | Sửa trang người khác | **Bắt buộc** |
+| `CLAUDE.md` | Luật cho AI: stack, *Fix these*, Always/Never, Git | Minh, sau khi nhóm đồng ý | Đề xuất sửa trong nhóm chat | Tự sửa; xóa luật để AI “dễ làm” | **Bắt buộc** (tiêu chí 5) |
+| `index.html` / `review.html` / `schedule.html` | 3 trang | Người phụ trách trang | Sửa trang của mình | Sửa trang người khác | **Bắt buộc** |
 | `css/style.css` | Biến màu, spacing, cỡ chữ, header, nút, form, bảng, badge | Chỉ Minh | Dùng class và biến có sẵn | Sửa trực tiếp; thêm `!important` | **Bắt buộc** |
 | `css/<trang>.css` | Style riêng của 1 trang | Người phụ trách trang | Dùng `var(--space-*)`, `var(--color-*)` | Số khoảng cách tùy ý, mã màu hex mới, `!important`, `width` cố định | Có |
 | `brief/brief-<MSSV>.md` | Nguyên văn prompt mình gửi AI | Chính người đó | Dán prompt ngay khi gửi | Tóm tắt lại, viết bù, sửa của người khác | Có (nguồn của `brief.md`) |
 | `ai-log/AI-LOG-<MSSV>.md` | Nhật ký làm việc với AI, theo phase | Chính người đó | Thêm entry sau mỗi lần dùng AI | Bịa check/commit; sửa log người khác | Có (nguồn của `AI-LOG.md`) |
 | `brief.md` (gốc) | Bản gộp 3 brief | Minh, khi nộp | — | Tạo trước khi gộp | **Bắt buộc** (tiêu chí 5) |
 | `AI-LOG.md` (gốc) | Bản gộp 3 log | Minh, khi nộp | — | Tạo trước khi gộp | **Bắt buộc** (tiêu chí 6) |
-| `PROTOTYPE.md` | Team, cách mở, Screens, Changed since PA#1, Not wired yet, CSS | Minh gộp; mỗi người gửi phần trang mình | Gửi Minh dòng Screens/Changed/Not wired của trang mình | Ghi “Nothing changed” khi có thay đổi | **Bắt buộc** |
+| `PROTOTYPE.md` | Team, cách mở, Screens, Changed since the brief, Not wired yet, CSS | Minh gộp; mỗi người gửi phần trang mình | Gửi Minh dòng Screens/Changed/Not wired của trang mình | Ghi “Nothing changed” khi có thay đổi | **Bắt buộc** |
 | `SELF_ASSESSMENT_REPORT.md` | 7 tiêu chí, điểm tự chấm, bằng chứng | Minh soạn, cả nhóm duyệt | Góp ý điểm | Khai điểm không có bằng chứng | **Bắt buộc** (thiếu: −10) |
-| `docs/sample-data.md` | Cửa hàng, phiên, sản phẩm, 8 đơn, mọi con số của 3 trang | Minh | Dùng đúng số liệu trong file | Tự bịa số liệu khác trên trang | Có |
-| `docs/pa1/` | PA#1 nguyên bản để so sánh | Không ai | Đọc, copy phần HTML sang trang mới | Sửa | **Bắt buộc** |
+| `docs/sample-data.md` | Mốc thời gian, chiến dịch, vị trí, 12 đơn, người phỏng vấn, phòng, lịch nháp, mọi con số của 3 trang | Minh | Dùng đúng số liệu trong file | Tự bịa số liệu khác trên trang | Có |
+| `docs/pa1/` | 3 màn ClubFlow của brief để so sánh | Không ai | Đọc | Sửa | **Bắt buộc** |
+| `docs/clubflow/` | Brief ClubFlow | Không ai | Đọc | Sửa | Có |
+| `docs/chotdon-pa1/` | Lưu trữ đề cũ ChốtĐơn | Không ai | — | Dùng làm nguồn cho trang | Có (không ảnh hưởng điểm) |
 | `screenshots/` | `<trang>-360.png`, `-768.png`, `-1280.png` | Mỗi người 3 ảnh trang mình | Chụp full trang, JS tắt | Chụp khi JS bật; ảnh không khớp trang thật | **Bắt buộc** (9 ảnh) |
 | `checks/` | `validator-<trang>.png` hoặc `.txt` | Mỗi người cho trang mình | W3C bằng *File upload* | Dùng kết quả cũ sau khi đã sửa trang | **Bắt buộc** |
 | `PA2-checklist.*`, `PA2-meeting-prep.*`, `task_plan.md`, `findings.md`, `progress.md` | Tài liệu nội bộ của Minh | Minh | — | Commit lên repo (đã có trong `.gitignore`) | Không |
 
 **Viết bằng tiếng Anh:** `PROTOTYPE.md`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, cùng các file trong `brief/` và `ai-log/`. Riêng prompt tiếng Việt thì dán nguyên văn tiếng Việt.
 
-**Chữ trên trang web:** tiếng Việt.
+**Chữ trên trang web:** tiếng Anh, giữ đúng nhãn của brief và ảnh (`Publish Campaign`, `Shortlist Candidate`, `Proposed`…). Tên người là tên tiếng Việt. Rubric cho phép trang tiếng Việt, nhưng giữ tiếng Anh giúp khớp nhãn với brief khi giảng viên so sánh.
 
 ---
 
@@ -152,21 +163,21 @@ chotdon/
 
 **Cách chấm:** giảng viên chạy một script mở từng trang **từ thư mục** (double-click, không chạy server), **tắt JavaScript**, ở **360, 768, 1280 px**. Script kiểm tra:
 
-- link có mở đúng file không;
+- link và `action` của form có mở đúng file không;
 - có cuộn ngang không, có nội dung bị cắt ở mép phải không;
 - có thẻ viewport không;
 - chiều cao nút và link ở 360 px;
 - cỡ chữ, độ tương phản, landmark, heading, label, `alt`.
 
-Giảng viên tự chạy W3C cho từng trang. Ảnh trong `screenshots/` và `checks/` chỉ để chứng minh nhóm đã tự kiểm tra; **nếu khác với kết quả giảng viên chạy, kết quả của giảng viên được tính**.
+Giảng viên tự chạy W3C cho từng trang, và so trang với `docs/pa1/` cùng mục *Changed since the brief*. Ảnh trong `screenshots/` và `checks/` chỉ để chứng minh nhóm đã tự kiểm tra; **nếu khác với kết quả giảng viên chạy, kết quả của giảng viên được tính**.
 
 | # | Tiêu chí | Điểm | Mức cao nhất trông như thế nào | Mất điểm khi | Bằng chứng |
 |---|---|---|---|---|---|
-| 1 | Ba trang liên kết, truy về PA#1 | 20 | 3 trang đúng thứ tự, bắt đầu từ `index.html`. Mọi nút/link trên luồng chính mở đúng trang khi mở trực tiếp từ thư mục. Không link nào trỏ tới `#` hay file không tồn tại. *Changed since PA#1* liệt kê mọi khác biệt kèm lý do, và trang đúng như đã ghi | Một link chính hỏng hoặc trỏ tới `#`, hoặc có khác biệt không giải thích (11–16). Link dạng `/page.html` (5–10). Dùng template có sẵn (0–4) | 3 trang, `PROTOTYPE.md`, `docs/pa1/` |
+| 1 | Ba trang liên kết, truy về brief ClubFlow | 20 | 3 trang, mỗi trang một màn ClubFlow, đúng thứ tự, bắt đầu từ `index.html`. Mọi nút/link trên luồng chính mở đúng trang khi mở trực tiếp từ thư mục. Không link nào trỏ tới `#` hay file không tồn tại. *Changed since the brief* liệt kê mọi khác biệt kèm lý do, và trang đúng như đã ghi. **Sửa hết danh sách *Fix these*** | Một link chính hỏng hoặc trỏ tới `#`, có khác biệt không giải thích, **hoặc còn sót một lỗi *Fix these*** (11–16). Link dạng `/page.html` (5–10). Dùng template có sẵn (0–4) | 3 trang, `PROTOTYPE.md`, `docs/pa1/` |
 | 2 | Responsive 360 / 768 / 1280 | **25** | Không cuộn ngang, không bị cắt hay đè. Chữ đọc được không cần zoom. Nút/link đứng riêng ≥ 44 px ở 360. Mục dài tự xuống dòng. **Bố cục đổi theo màn hình** (1 cột ở 360, nhiều cột ở 1280). 9 ảnh khớp trang thật | Có 1–2 lỗi nhỏ: cuộn ngang nhẹ, nút < 44 px, ảnh tràn (15–21). Một độ rộng hỏng trên nhiều trang (7–14) | `screenshots/` |
 | 3 | HTML ngữ nghĩa, hợp lệ | 20 | 0 lỗi W3C (warning thì được). Có `header`, `nav`, `main`, `footer`. Đúng 1 `h1`, heading không nhảy cấp. Hành động dùng `<button>`, chuyển trang dùng `<a href>` (hoặc submit form có `action`). Mọi input có `<label>` hiện trên màn hình. Mọi ảnh có `alt` | 0 lỗi nhưng có 1–2 lỗi ngữ nghĩa: nhảy cấp heading, `<div>` làm nút, chỉ có placeholder, thiếu `alt` (11–16). Có lỗi W3C hoặc toàn `<div>` (5–10) | `checks/` |
 | 4 | Thiết kế kiểm tra được | 10 | Một thang spacing dùng xuyên suốt, chỉ vài giá trị ngoài thang. Chữ nội dung ≥ 16 px. Chữ và nút có tương phản ≥ 4.5:1. Tối đa 1 framework. Không `!important` trong CSS của nhóm. Mỗi trang có **một thứ quan trọng nhất** rõ ràng | Hai điều trên bị vi phạm: số tùy tiện, chữ xám không đủ tương phản, framework thứ hai chỉ để lấy icon (5–8) | `css/`, [mục 7](#7-css-chung-và-bảng-màu) |
-| 5 | Brief và rules file | 10 | `brief.md` là **nguyên văn** prompt đã gửi. Brief đưa ảnh PA#1 cho AI và nêu đủ ràng buộc: CSS và spacing, mobile first và breakpoint, không width cố định, không thêm dependency hay JS framework, quy tắc ngữ nghĩa, link tương đối. Brief nói rõ thế nào là xong (3 độ rộng, W3C, Accessibility pane). Rules file ghi stack và danh sách “never” | Thiếu 2–3 ràng buộc, hoặc không có rules file (5–8). Brief chỉ một dòng (1–4) | `brief.md`, `CLAUDE.md` |
+| 5 | Brief và rules file | 10 | `brief.md` là **nguyên văn** prompt đã gửi. Brief đưa màn ClubFlow cho AI và nêu đủ ràng buộc: CSS và spacing, mobile first và breakpoint, không width cố định, không thêm dependency hay JS framework, quy tắc ngữ nghĩa, link tương đối. Brief nói rõ thế nào là xong (3 độ rộng, W3C, Accessibility pane). Rules file ghi stack và danh sách “never” | Thiếu 2–3 ràng buộc, hoặc không có rules file (5–8). Brief chỉ một dòng (1–4) | `brief.md`, `CLAUDE.md` |
 | 6 | `AI-LOG.md` | 10 | Mỗi trang hoặc việc có 1 entry, ghi công cụ và yêu cầu. **Có ít nhất 1 entry** ghi AI sai gì, **check nào phát hiện**, và đã bảo AI sửa ra sao. Đủ cụ thể để tìm được commit | Changed/Rejected ghi “none” hết hoặc chung chung (5–8). Chỉ 1 entry cho cả bài, hoặc viết bù (1–4) | `AI-LOG.md` |
 | 7 | Lịch sử commit | 5 | Commit đầu tiên là rules file (✅ `8563eed`). Ít nhất 1 commit cho mỗi trang, 1 commit cho responsive pass. Message nói rõ đã đổi gì | Một commit gộp nhiều trang, hoặc message chỉ ghi “update” (2–4). Zip không có `.git` (0–1) | `git log` |
 
@@ -186,30 +197,31 @@ Tiêu chí nào khai điểm mà không có dòng bằng chứng thì bị coi l
 **Lưu ý thêm:**
 - Làm thêm trang không được thêm điểm.
 - Giảng viên có thể hỏi bất kỳ dòng code nào, kể cả dòng do AI viết. Chỉ cần giải thích được dòng đó làm gì và mình đã kiểm tra nó thế nào.
-- PA#3 sẽ làm lại 3 trang này bằng React.
+- PA#3 sẽ làm lại 3 trang này bằng React. PA#2 đến PA#6 đều chấm theo brief ClubFlow.
 
 ---
 
 ## 5. Quy trình làm một trang
 
 1. Kéo bản mới nhất về: `git pull --rebase`.
-2. Mở `docs/pa1/screenN.png`, phần màn đó trong `docs/pa1/wireframes/Wireframe.html`, và `docs/sample-data.md`.
+2. Mở `docs/pa1/screenN.png`, mục 3 và mục 5 của brief ClubFlow, và `docs/sample-data.md`.
 3. Gửi prompt cho AI theo [mục 8](#8-viết-brief), **dán ngay** prompt vào `brief/brief-<MSSV>.md`.
 4. Mở trang bằng double-click, tắt JavaScript, kiểm tra theo [mục 11](#11-cách-kiểm-tra-một-trang).
-5. AI làm sai chỗ nào thì ghi vào mục **Rejected** trong `ai-log/AI-LOG-<MSSV>.md`, rồi bảo AI sửa.
-6. Commit **chỉ file của mình**:
+5. Đối chiếu trang với danh sách *Fix these* trong `CLAUDE.md`.
+6. AI làm sai chỗ nào thì ghi vào mục **Rejected** trong `ai-log/AI-LOG-<MSSV>.md`, rồi bảo AI sửa.
+7. Commit **chỉ file của mình**:
    ```
-   git add orders.html css/orders.css brief/brief-24127233.md ai-log/AI-LOG-24127233.md
-   git commit -m "feat(orders): add order table and four stat cards"
+   git add review.html css/review.css brief/brief-24127233.md ai-log/AI-LOG-24127233.md
+   git commit -m "feat(review): add application table and stat cards"
    git pull --rebase
    git push
    ```
-7. Báo người kiểm tra chéo. Người kiểm tra `git pull`, chạy lại mục 11, gửi lỗi vào nhóm chat.
-8. Sửa xong các lỗi thì làm **responsive pass**, commit riêng: `style(orders): responsive pass for 360/768/1280`.
-9. Chụp 3 ảnh vào `screenshots/` và lưu kết quả W3C vào `checks/`, commit riêng: `docs(screenshots): add orders at 360/768/1280`.
-10. Gửi Minh dòng *Screens*, *Changed since PA#1* và *Not wired yet* của trang mình (tiếng Anh). **Mọi chỗ trang khác wireframe PA#1** (bố cục, màu, chữ, thêm/bớt khối, đổi cách hiển thị) đều phải có 1 dòng *Changed since PA#1* kèm lý do.
+8. Báo người kiểm tra chéo. Người kiểm tra `git pull`, chạy lại mục 11, gửi lỗi vào nhóm chat.
+9. Sửa xong các lỗi thì làm **responsive pass**, commit riêng: `style(review): responsive pass for 360/768/1280`.
+10. Chụp 3 ảnh vào `screenshots/` và lưu kết quả W3C vào `checks/`, commit riêng: `docs(screenshots): add review at 360/768/1280`.
+11. Gửi Minh dòng *Screens*, *Changed since the brief* và *Not wired yet* của trang mình (tiếng Anh). **Mọi chỗ trang khác ảnh trong `docs/pa1/`** (bố cục, màu, chữ, thêm/bớt khối, đổi cách hiển thị, các lỗi *Fix these* đã sửa) đều phải có 1 dòng *Changed since the brief* kèm lý do.
 
-Tất cả xong **trước 06/11/2026**.
+Hạn của từng bước ghi trong issue của mình và ở [mục 13](#13-quyết-định).
 
 ---
 
@@ -222,40 +234,40 @@ Thanh bước:
 - bước **hiện tại** là `<span aria-current="page">`;
 - bước **chưa tới** là `<span>`.
 
-Ví dụ dưới đây là `orders.html` (bước 2):
+Ví dụ dưới đây là `review.html` (bước 2):
 
 ```html
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Theo dõi đơn hàng — ChốtĐơn</title>
+  <title>Application Review — ClubFlow</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/orders.css">   <!-- chỉ khi trang có CSS riêng -->
+  <link rel="stylesheet" href="css/review.css">   <!-- chỉ khi trang có CSS riêng -->
 </head>
 <body>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html">ChốtĐơn</a>
-      <nav aria-label="Các bước của phiên bán">
+      <a class="brand" href="index.html">ClubFlow</a>
+      <nav aria-label="Recruitment steps">
         <ol class="steps">
-          <li><a href="index.html">Tạo phiên</a></li>
-          <li><span aria-current="page">Theo dõi đơn</span></li>
-          <li><span>Chốt phiên</span></li>
+          <li><a href="index.html">Campaign</a></li>
+          <li><span aria-current="page">Applications</span></li>
+          <li><span>Scheduling</span></li>
         </ol>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <h1>Theo dõi và xử lý đơn hàng</h1>
+    <h1>Application Review</h1>
     <!-- nội dung trang: h2 cho từng khối, h3 bên trong h2 -->
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>ChốtĐơn · Prototype tĩnh PA#2 — dữ liệu minh họa.</p>
+      <p>ClubFlow · Static prototype for PA#2 · sample data only.</p>
     </div>
   </footer>
 </body>
@@ -264,19 +276,21 @@ Ví dụ dưới đây là `orders.html` (bước 2):
 
 Thanh bước ở từng trang:
 
-| Trang | Bước 1 | Bước 2 | Bước 3 |
+| Trang | Campaign | Applications | Scheduling |
 |---|---|---|---|
 | `index.html` | `<span aria-current="page">` | `<span>` | `<span>` |
-| `orders.html` | link `index.html` | `<span aria-current="page">` | `<span>` |
-| `summary.html` | link `index.html` | link `orders.html` | `<span aria-current="page">` |
+| `review.html` | link `index.html` | `<span aria-current="page">` | `<span>` |
+| `schedule.html` | link `index.html` | link `review.html` | `<span aria-current="page">` |
 
-**Menu bên trái của PA#1: bỏ** (đã chốt). Thanh bước trên header là điều hướng duy nhất. Ghi vào *Changed since PA#1*.
+**Sidebar trái trong ảnh Stitch: bỏ.** Thanh bước trên header là điều hướng duy nhất. Ghi vào *Changed since the brief*.
+
+**Footer:** đúng một dòng `ClubFlow · Static prototype for PA#2 · sample data only.` Không có "©", Privacy Policy, Terms of Service, Support Center.
 
 ---
 
 ## 7. CSS chung và bảng màu
 
-**Stack:** CSS thuần, không framework, không build, không cần mạng.
+**Stack:** CSS thuần, không framework, không build, không cần mạng. Rubric cho phép Tailwind hoặc Bootstrap (nạp dưới dạng file CSS), nhưng nhóm đã có sẵn `css/style.css` nên dùng tiếp. Rubric yêu cầu chọn một lần và giữ cho cả học kỳ.
 
 **Breakpoints:** mobile first, `min-width: 768px` và `min-width: 1024px`. Vẫn phải kiểm tra đủ 360 / 768 / 1280.
 
@@ -295,7 +309,7 @@ Thanh bước ở từng trang:
 
 ### Bảng màu
 
-Thang xám của PA#1 cộng thêm 1 màu xanh chính và 4 màu trạng thái. Tỷ lệ tương phản tính bằng công thức WCAG, tất cả đều ≥ 4.5:1.
+Một màu xanh chính, thang xám và 4 màu trạng thái. Tỷ lệ tương phản tính bằng công thức WCAG, tất cả đều ≥ 4.5:1.
 
 | Biến | Màu | Dùng cho | Tương phản |
 |---|---|---|---|
@@ -303,15 +317,15 @@ Thang xám của PA#1 cộng thêm 1 màu xanh chính và 4 màu trạng thái. 
 | `--color-muted` | `#475569` | Chữ phụ, footer | 7.58 trên trắng · 6.92 trên `--color-subtle` |
 | `--color-primary` | `#1d4ed8` | Link, nút chính, bước hiện tại | 6.70 trên trắng; chữ trắng trên nền này 6.70 |
 | `--color-primary-hover` | `#1e40af` | Hover | chữ trắng 8.72 |
-| `--color-danger` | `#b91c1c` | Nút nguy hiểm (Từ chối) | chữ trắng 6.47 |
+| `--color-danger` | `#b91c1c` | Nút nguy hiểm (Reject) | chữ trắng 6.47 |
 | `--color-bg` / `--color-surface` / `--color-subtle` | `#f8fafc` / `#ffffff` / `#f1f5f9` | Nền trang / thẻ, bảng / footer, đầu bảng | — |
 | `--color-border` | `#cbd5e1` | Đường kẻ trang trí, **không dùng cho chữ** | — |
 | `--color-border-strong` | `#64748b` | Viền ô nhập | 4.76 trên trắng |
-| `.badge--success` | `#166534` trên `#dcfce7` | Đã xác nhận, Đã thanh toán | 6.49 |
-| `.badge--warning` | `#92400e` trên `#fef3c7` | Chờ xác nhận, Chờ duyệt giá | 6.37 |
-| `.badge--danger` | `#991b1b` trên `#fee2e2` | Từ chối | 6.80 |
-| `.badge--info` | `#1e40af` trên `#dbeafe` | Đang mở, thông tin | 7.15 |
-| `.badge` (mặc định) | `#334155` trên `#f1f5f9` | Chưa thanh toán | 9.45 |
+| `.badge--success` | `#166534` trên `#dcfce7` | Shortlisted | 6.49 |
+| `.badge--warning` | `#92400e` trên `#fef3c7` | Pending Review, Draft | 6.37 |
+| `.badge--danger` | `#991b1b` trên `#fee2e2` | Rejected, Conflict | 6.80 |
+| `.badge--info` | `#1e40af` trên `#dbeafe` | Proposed | 7.15 |
+| `.badge` (mặc định) | `#334155` trên `#f1f5f9` | Unassigned | 9.45 |
 
 Badge luôn có chữ trạng thái. Màu chỉ là gợi ý thêm, không được để màu tự nói nghĩa.
 
@@ -323,15 +337,15 @@ Badge luôn có chữ trạng thái. Màu chỉ là gợi ý thêm, không đư�
 | `.site-header`, `.site-header__inner`, `.brand`, `.steps`, `.nav-list` | Header, thanh bước, menu (đã cao 44 px) |
 | `.site-footer` | Footer |
 | `.grid` + `.grid--2` / `.grid--3` / `.grid--4` | 1 cột ở 360 → 2 cột từ 768 → 3–4 cột từ 1024 (ví dụ 4 ô số liệu) |
-| `.layout-split` | 1 cột ở 360 → 2 cột (3:2) từ 1024 (ví dụ form + xem trước) |
+| `.layout-split` | 1 cột ở 360 → 2 cột (3:2) từ 1024 (ví dụ bảng đơn + chi tiết đơn ở `review.html`) |
 | `.stack` | Khoảng cách đều giữa các khối con |
 | `.card`, `.stat__label`, `.stat__value` | Thẻ, ô số liệu |
 | `.btn`, `.btn--primary`, `.btn--danger`, `.btn--block`, `.actions` | Nút và link trông như nút (cao ≥ 44 px). **Mỗi trang chỉ 1 `.btn--primary`** |
 | `.field`, `.field__hint`, `.choice`, `fieldset`, `legend` | Form: label + ô nhập, gợi ý, radio/checkbox |
 | `.table-wrap` (+ `role="region" aria-label="…" tabindex="0"`) | Bọc bảng để chỉ bảng cuộn ở 360 px |
 | `.num` | Cột số, căn phải |
-| `.badge`, `.badge--success/warning/danger/info` | Trạng thái đơn và thanh toán |
-| `details` / `summary` | Chi tiết đơn, mở/đóng được không cần JavaScript |
+| `.badge`, `.badge--success/warning/danger/info` | Trạng thái đơn và trạng thái lịch |
+| `details` / `summary` | Mở/đóng được không cần JavaScript |
 | `.visually-hidden` | Chữ chỉ dành cho trình đọc màn hình |
 
 **Cần thêm biến hoặc class chung?** Nhắn Minh. Không tự sửa `css/style.css`.
@@ -342,14 +356,15 @@ Badge luôn có chữ trạng thái. Màu chỉ là gợi ý thêm, không đư�
 
 `brief.md` phải là **nguyên văn** những gì đã gửi cho AI, không phải bản tóm tắt viết sau. Prompt làm trang nên có đủ các ý dưới đây; thiếu ý nào thì AI thường làm sai ý đó, và rubric tiêu chí 5 cũng kiểm tra đúng các ý này:
 
-- [ ] **Đưa tài liệu cho AI:** ảnh `docs/pa1/screenN.png`, phần màn tương ứng trong `Wireframe.html`, `CLAUDE.md`, `css/style.css`, khung HTML ở mục 6.
+- [ ] **Đưa tài liệu cho AI:** ảnh `docs/pa1/screenN.png`, mục 3 và 5 của brief ClubFlow, `CLAUDE.md`, `css/style.css`, `docs/sample-data.md`, khung HTML ở mục 6.
 - [ ] **Phạm vi:** chỉ làm `<trang>.html` (và `css/<trang>.css`), không sửa file khác.
+- [ ] **Fix these:** liệt kê các lỗi trong ảnh mà trang của mình phải sửa (xem `CLAUDE.md`).
 - [ ] **CSS:** CSS thuần, dùng class và biến có sẵn, spacing chỉ dùng `--space-*`, không `!important`, không thêm framework hay dependency, không JavaScript framework.
 - [ ] **Responsive:** mobile first, breakpoint 768 / 1024, không `width` cố định, không `overflow-x: hidden`; mục dài phải xuống dòng; nút/link ≥ 44 px.
 - [ ] **Ngữ nghĩa:** `header/nav/main/footer`, 1 `h1`, không nhảy cấp heading; `<button>` cho hành động, `<a href>` cho chuyển trang; `<label for>` cho mọi ô nhập; `alt` cho ảnh; bảng trong `.table-wrap`.
-- [ ] **Link:** link tương đối tới đúng file (`orders.html`), không dùng `#`, không dùng `onclick`.
-- [ ] **Dữ liệu:** dùng đúng `docs/sample-data.md` (tiếng Việt, đã có mục rất dài).
-- [ ] **Tắt JS:** mọi nội dung phải hiện khi tắt JavaScript.
+- [ ] **Link:** link tương đối tới đúng file (`review.html`), không dùng `#`, không dùng `onclick`.
+- [ ] **Dữ liệu:** dùng đúng `docs/sample-data.md` (đã có mục rất dài).
+- [ ] **Tắt JS:** mọi nội dung phải hiện khi tắt JavaScript. Không làm drawer phủ lên trang.
 - [ ] **Thế nào là xong:** kiểm tra 360 / 768 / 1280 với JS tắt, 3 lệnh Console ở mục 11 cho kết quả đúng, W3C 0 errors, Accessibility pane đúng.
 
 Mỗi prompt ghi kèm: ngày, công cụ, file đã đưa cho AI.
@@ -362,8 +377,8 @@ Mỗi người ghi vào `ai-log/AI-LOG-<MSSV>.md`, dưới **đúng phase**:
 
 | Phase | Nội dung |
 |---|---|
-| 1 | Đọc đề, xem lại PA#1, chuẩn bị họp |
-| 2 | Rules, brief, repo, thiết kế chung |
+| 1 | Đọc đề, xem lại PA#1, chuẩn bị họp (đã làm cho ChốtĐơn) |
+| 2 | Rules, brief, repo, thiết kế chung (gồm việc đổi sang ClubFlow ngày 05/11) |
 | 3 | Làm 3 trang và link |
 | 4 | Responsive, HTML ngữ nghĩa, W3C |
 | 5 | Ghép trang, kiểm tra chéo, thu bằng chứng |
@@ -374,10 +389,11 @@ Mã entry: `P<phase>-<MSSV>-<số>`, ví dụ `P3-24127233-01`.
 Mỗi entry gồm các trường: **Date / Time, Tool, Asked for** (kèm số prompt trong brief), **Kept, Changed, Rejected, By hand, Checks, Commit**.
 
 - Giảng viên đọc **Changed** và **Rejected** trước tiên.
-- Cả bài phải có ít nhất 1 entry ghi: AI sai gì, **check nào phát hiện**, đã bảo AI sửa thế nào. Ví dụ: *"At 360 px the order table made the page scroll sideways (Console line printed `true`); asked to wrap only the table in `.table-wrap`."*
+- Cả bài phải có ít nhất 1 entry ghi: AI sai gì, **check nào phát hiện**, đã bảo AI sửa thế nào. Ví dụ: *"At 360 px the application table made the page scroll sideways (Console line printed `true`); asked to wrap only the table in `.table-wrap`."*
 - Ghi **ngay sau khi làm**. Log viết bù cuối kỳ bị chấm 1–4 điểm.
 - Việc tự làm không dùng AI thì ghi `Tool: none`.
 - Quyết định của nhóm do Minh ghi trong log của Minh, ở mục *Group decisions* của từng phase.
+- Các entry ChốtĐơn đã ghi thì **giữ nguyên**, không xóa. Đó là lịch sử thật. Việc đổi đề được ghi thành entry mới.
 
 ---
 
@@ -388,13 +404,13 @@ Mỗi entry gồm các trường: **Date / Time, Tool, Asked for** (kèm số pr
 
 | type | Khi nào | Ví dụ |
 |---|---|---|
-| `feat` | Thêm nội dung hoặc tính năng cho trang | `feat(index): add create-session form with labelled inputs` |
-| `fix` | Sửa lỗi: link, W3C, cuộn ngang | `fix(orders): wrap order table for 360px` |
-| `style` | CSS, bố cục, responsive pass | `style(summary): responsive pass for 360/768/1280` |
+| `feat` | Thêm nội dung hoặc tính năng cho trang | `feat(index): add campaign form with labelled inputs` |
+| `fix` | Sửa lỗi: link, W3C, cuộn ngang | `fix(review): wrap application table for 360px` |
+| `style` | CSS, bố cục, responsive pass | `style(schedule): responsive pass for 360/768/1280` |
 | `docs` | File `.md`, ảnh chụp, kết quả check | `docs(log): add P3-24127014-01` |
 | `chore` | Cấu hình | `chore: ignore editor files` |
 
-Scope: `index`, `orders`, `summary`, `css`, `brief`, `log`, `prototype`, `screenshots`, `checks`.
+Scope: `index`, `review`, `schedule`, `css`, `data`, `brief`, `log`, `prototype`, `screenshots`, `checks`.
 
 **Quy tắc:**
 1. Mỗi commit chỉ chứa 1 trang. Responsive pass của mỗi trang là 1 commit riêng.
@@ -428,20 +444,21 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
    → phải ra `[]`. Phần tử nằm trong `.table-wrap` thì được phép.
 4. **Kiểm tra bằng mắt ở 360 px:**
    - nút/link đứng riêng cao ≥ 44 px (Inspect → Computed → `height`);
-   - tên dài tự xuống dòng;
-   - không có gì bị đè hay bị cắt.
+   - tên dài (A10) tự xuống dòng;
+   - không có gì bị đè hay bị cắt; ở `review.html`, danh sách và chi tiết đơn đều đọc được.
 5. **So 360 với 1280:** bố cục phải khác nhau.
 6. **Bấm mọi link trên luồng chính:** phải mở đúng trang.
-7. **W3C:**
+7. **Fix these:** ngày, tiêu đề, số đếm, conflict, tên người, chữ "Verified", footer đúng như `CLAUDE.md`.
+8. **W3C:**
    - vào https://validator.w3.org/nu/ → *File upload* → chọn file trang;
    - phải ra **0 errors**;
    - lưu kết quả thành `checks/validator-<trang>.png`.
-8. **Accessibility:** DevTools → Elements → tab Accessibility.
+9. **Accessibility:** DevTools → Elements → tab Accessibility.
    - nút có role `button`, link có role `link`;
    - ô nhập có tên lấy từ label; bấm vào chữ label thì con trỏ nhảy vào ô;
    - đúng 1 `h1`.
-9. **Tương phản:** Inspect phần chữ → bấm ô màu cạnh `color` → *Contrast ratio* phải ≥ 4.5.
-10. **Chụp ảnh nộp:** vẫn tắt JS, đặt độ rộng → `⋮` trên thanh device toolbar → *Capture full size screenshot* → lưu `screenshots/<trang>-<độ rộng>.png`.
+10. **Tương phản:** Inspect phần chữ → bấm ô màu cạnh `color` → *Contrast ratio* phải ≥ 4.5.
+11. **Chụp ảnh nộp:** vẫn tắt JS, đặt độ rộng → `⋮` trên thanh device toolbar → *Capture full size screenshot* → lưu `screenshots/<trang>-<độ rộng>.png`.
 
 ---
 
@@ -452,30 +469,40 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
 3. Gộp `ai-log/` thành `AI-LOG.md`:
    - gộp theo từng phase; trong mỗi phase, xếp entry của Anh → Minh → Sơn, rồi tới *Group decisions*;
    - giữ nguyên chữ và mã entry của từng người.
-4. Điền đủ 6 mục `PROTOTYPE.md` từ phần các bạn gửi. Xóa hết chữ “proposed”/“planned”.
+4. Điền đủ 6 mục `PROTOTYPE.md` từ phần các bạn gửi: Team, How to open it, Screens, **Changed since the brief**, Not wired yet, CSS. Xóa hết chữ “proposed”/“planned”.
 5. Soạn `SELF_ASSESSMENT_REPORT.md`: 7 dòng có bằng chứng và mục *what we did not manage*. Họp chốt điểm với cả nhóm.
 6. Kiểm tra `git log`: commit đầu là `CLAUDE.md`, mỗi trang có commit riêng, có commit responsive pass, tên người commit đúng.
 7. Clone repo ra một thư mục mới đặt tên `24127014-24127079-24127233_<điểm>`, rồi zip **cả thư mục đó**.
    - Thư mục clone có `.git` và không có các file nội bộ.
-   - **Không** dùng *Download ZIP* của GitHub (file tải về không có `.git`).
-8. Giải nén thử ra chỗ khác: mở `index.html` chạy được, có `.git`, đủ 9 ảnh, đủ 3 kết quả W3C.
+   - **Không** dùng *Download ZIP* của GitHub hay `git archive` (file tải về không có `.git`).
+8. Giải nén thử ra chỗ khác: mở `index.html` chạy được, có `.git`, có `docs/pa1/` với 3 màn của brief, đủ 9 ảnh, đủ 3 kết quả W3C.
 9. Nộp từ tài khoản `24127079@student.hcmus.edu.vn`. Nộp thử ngày 08/11, bản cuối **trước 22:00 ngày 09/11**.
 
 ---
 
-## 13. Quyết định đã chốt (họp 30/10/2026)
+## 13. Quyết định
+
+### Họp 30/10/2026 — vẫn giữ
 
 | Chủ đề | Quyết định |
 |---|---|
 | CSS | CSS thuần, `css/style.css` chung + `css/<trang>.css` riêng nếu cần. Không framework |
 | Breakpoints | 768 px và 1024 px (vẫn kiểm tra ở 360 / 768 / 1280) |
-| Bảng màu | Giữ bảng ở mục 7 |
-| Phân công | Anh `index.html`, Sơn `orders.html`, Minh `summary.html` |
-| Kiểm tra chéo | Anh → `orders.html`, Sơn → `summary.html`, Minh → `index.html` |
+| Bảng màu | Giữ bảng ở mục 7 (đổi nghĩa badge theo trạng thái ClubFlow) |
 | Git | Commit thẳng lên `main`, `git pull --rebase` trước khi push, không tạo nhánh |
-| Menu trái PA#1 | Bỏ. Chỉ giữ thanh bước trên header |
-| Chi tiết đơn | `<details>/<summary>` |
-| Khách tra cứu đơn | Giữ nút, ghi *Not wired yet* |
-| Dữ liệu mẫu | `docs/sample-data.md` (lấy từ PA#1, thêm 8 đơn mẫu) |
-| Hạn nội bộ | **06/11/2026:** 3 trang, kiểm tra chéo, 9 ảnh, 3 kết quả W3C xong và đã push |
-| Gộp file và nộp | Minh: gộp `brief/` và `ai-log/`, `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md` (07–08/11), nộp trước 22:00 ngày 09/11 |
+| Menu trái | Bỏ. Chỉ giữ thanh bước trên header |
+| Gộp file và nộp | Minh: gộp `brief/` và `ai-log/`, `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md`, nộp trước 22:00 ngày 09/11 |
+
+### Đổi đề sang ClubFlow 05/11/2026 — Minh chốt theo brief, không họp lại
+
+| Chủ đề | Quyết định |
+|---|---|
+| Phân công | Anh `index.html`, Sơn `review.html`, Minh `schedule.html` (giữ thứ tự màn như trước) |
+| Kiểm tra chéo | Anh → `review.html`, Sơn → `schedule.html`, Minh → `index.html` |
+| Tên file | `review.html`, `schedule.html` (tên `review.html` cũng là ví dụ trong rubric) |
+| Chữ trên trang | Tiếng Anh, giữ nhãn của brief; tên người tiếng Việt |
+| Chi tiết đơn | Đặt dưới bảng ở 360/768, bên cạnh bảng từ 1024 (`.layout-split`), không phủ lên |
+| Dữ liệu mẫu | `docs/sample-data.md` mới cho ClubFlow |
+| Repo | Giữ repo hiện tại (rubric: "your team repository"; lịch sử commit tính điểm), đổi tên thành `clubflow` |
+| Hạn nội bộ | Bản đầu của trang push trước **12:00 07/11**. Kiểm tra chéo trước **21:00 07/11**. Responsive pass, 3 ảnh, W3C trước **12:00 08/11**. Minh gộp file và nộp thử tối 08/11, nộp bản cuối trước **22:00 09/11** |
+| Giao việc | GitHub issues, project **ClubFlow PA#2**, milestone **PA#2** (hạn 09/11) |
