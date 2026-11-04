@@ -1,5 +1,6 @@
 /* schedule.html — Interview Scheduling. Owner: Nguyễn Tiến Minh.
-   Loaded after css/style.css. Only tokens from style.css: spacing --space-*, colours --color-* / --status-*. */
+   Loaded after css/style.css. Only tokens from style.css: spacing --space-*, colours --color-* / --status-*.
+   Mobile first: under 1024 px the schedule table is shown as one card per interview, so nothing scrolls sideways. */
 
 .muted {
   color: var(--color-muted);
@@ -33,6 +34,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 per row on phones */
+  gap: var(--space-3);
 }
 
 .stat {
@@ -43,6 +46,7 @@
 
 .stat .stat__value {
   color: var(--stat-accent, var(--color-text));
+  line-height: 1.1;
 }
 
 .stat__note {
@@ -117,7 +121,47 @@
   border-bottom: 0;
 }
 
-/* ---------- Parameters form ---------- */
+/* ---------- Parameters: collapsed panel, the summary line shows the current values ---------- */
+.params-panel {
+  padding: 0;
+}
+
+.params-panel > summary {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  color: var(--color-text);
+  list-style-position: inside;
+}
+
+.params-panel > summary h2 {
+  display: inline;
+  margin: 0;
+}
+
+.params-panel__values {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+/* The grid summary loses the default triangle, so say that it opens */
+.params-panel > summary::after {
+  content: "Show and edit parameters";
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.params-panel[open] > summary::after {
+  content: "Hide parameters";
+}
+
+.params-panel > .params {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
 .params .grid {
   margin-bottom: var(--space-4);
 }
@@ -133,76 +177,170 @@
   background: var(--color-surface);
 }
 
-/* ---------- Table toolbar and table ---------- */
+/* ---------- Toolbar: search on its own row, filter + Save side by side ---------- */
 .toolbar {
   display: grid;
-  gap: 0 var(--space-4);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
   margin-bottom: var(--space-4);
 }
 
-.toolbar__save {
-  justify-self: start;
+.toolbar .field {
+  margin-bottom: 0;
 }
 
+.toolbar__search {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Schedule: one card per interview under 1024 px ---------- */
 .sub {
   display: block;
   color: var(--color-muted);
   font-weight: 400;
 }
 
-tbody th {
+.sched-wrap {
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.sched thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Block rows and cells take the 1 px width of the hidden thead, so nothing sticks out past the edge */
+.sched thead tr,
+.sched thead th {
+  display: block;
+  padding: 0;
+}
+
+.sched,
+.sched tbody,
+.sched tfoot,
+.sched tfoot tr,
+.sched tfoot td {
+  display: block;
+}
+
+.sched tbody {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Card: name + action on the first line, status line, then position · time · interviewer · room */
+.sched tbody tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.sched tbody tr > * {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.sched tbody tr:hover > * {
+  background: none;
+}
+
+.sched tbody th {
+  flex: 1 1 0;
+  min-width: 0;
   color: var(--color-text);
   font-weight: 600;
 }
 
-.time {
-  color: var(--color-text);
-  font-variant-numeric: tabular-nums;
+.sched .act {
+  order: 1;
+  margin-left: auto;
+}
+
+.sched .status {
+  order: 2;
+  flex-basis: 100%;
+}
+
+.sched .status .sub {
+  display: inline;
+  margin-left: var(--space-1);
+}
+
+.sched .pos,
+.sched .time,
+.sched .who,
+.sched .room {
+  order: 3;
+  color: var(--color-text-soft);
+}
+
+.sched .time,
+.sched .who,
+.sched .room {
   white-space: nowrap;
 }
 
-/* Conflict rows: tinted, with a red line on the left edge */
-.row--conflict > * {
+.sched .time::before,
+.sched .who::before,
+.sched .room::before {
+  content: "·";
+  margin-right: var(--space-2);
+  color: var(--color-muted);
+}
+
+.sched .empty {
+  display: none;
+}
+
+.sched .time {
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sched td .btn {
+  white-space: nowrap;
+}
+
+.sched tbody .row--conflict {
+  border-color: var(--status-danger-text);
+  border-left-width: var(--space-1);
   background: var(--status-danger-bg);
 }
 
-.row--conflict > :first-child {
-  box-shadow: inset var(--space-1) 0 0 var(--status-danger-text);
-}
-
-tbody tr.row--conflict:hover > * {
-  background: var(--status-danger-bg);
-}
-
-/* The badge would vanish on the tinted row; white keeps it visible (8.31:1) */
+/* The badge would vanish on the tinted card; white keeps it visible (8.31:1) */
 .row--conflict .badge {
   background: var(--color-surface);
 }
 
-tfoot td {
-  border-bottom: 0;
-  background: var(--color-bg);
+.sched tfoot td {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-subtle);
   color: var(--color-text);
   font-weight: 600;
 }
 
-/* ---------- Responsive pass (360 / 768 / 1280) ---------- */
-
-/* 360: two stat cards per row instead of four stacked cards */
-.stat-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-/* Table: keep IDs, times and action labels on one line; give the reason text room to read */
-tbody th .sub,
-td .btn {
-  white-space: nowrap;
-}
-
-.status {
-  min-width: 14rem;
-}
-
+/* ---------- Tablet: 768 px and up ---------- */
 @media (min-width: 768px) {
   /* Title on the left, page actions on the right */
   .page-head {
@@ -221,17 +359,34 @@ td .btn {
     margin-top: 0;
   }
 
+  .stat-list {
+    gap: var(--space-4);
+  }
+
+  .params-panel > summary {
+    padding: var(--space-5);
+  }
+
+  .params-panel > .params {
+    padding: 0 var(--space-5) var(--space-5);
+  }
+
   /* Search, filter and Save on one row */
   .toolbar {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
-    align-items: end;
   }
 
-  .toolbar .field {
-    margin-bottom: 0;
+  .toolbar__search {
+    grid-column: auto;
+  }
+
+  /* Two interview cards per row */
+  .sched tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* ---------- Laptop: 1024 px and up — back to a real table ---------- */
 @media (min-width: 1024px) {
   /* .stat-list is loaded after .grid--4, so restate its four columns */
   .stat-list {
@@ -241,5 +396,90 @@ td .btn {
   /* Conflict card and the blockers list side by side (grid from .layout-split) */
   .layout-split > * {
     height: 100%;
+  }
+
+  .sched-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sched thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .sched,
+  .sched thead tr,
+  .sched thead th,
+  .sched tbody,
+  .sched tfoot,
+  .sched tbody tr,
+  .sched tbody tr > *,
+  .sched tfoot tr,
+  .sched tfoot td {
+    display: revert;
+  }
+
+  .sched tbody tr {
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .sched thead th,
+  .sched tbody tr > * {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  /* The "—" placeholders are hidden in cards; the table needs them to keep its columns */
+  .sched .empty {
+    display: table-cell;
+  }
+
+  .sched tbody tr:hover > * {
+    background: var(--color-bg);
+  }
+
+  .sched .time::before,
+  .sched .who::before,
+  .sched .room::before {
+    content: none;
+  }
+
+  .sched .who,
+  .sched .room {
+    white-space: normal;
+  }
+
+  .sched .status .sub {
+    display: block;
+    margin-left: 0;
+  }
+
+  .sched tbody th .sub {
+    white-space: nowrap;
+  }
+
+  /* Conflict rows: tinted, with a red line on the left edge */
+  .sched tbody .row--conflict > *,
+  .sched tbody .row--conflict:hover > * {
+    background: var(--status-danger-bg);
+  }
+
+  .sched tbody .row--conflict > :first-child {
+    box-shadow: inset var(--space-1) 0 0 var(--status-danger-text);
+  }
+
+  .sched tfoot td {
+    margin: 0;
+    border-radius: 0;
+    background: var(--color-bg);
   }
 }

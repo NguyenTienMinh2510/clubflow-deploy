@@ -41,22 +41,22 @@
         <li class="card stat stat--success">
           <p class="stat__label">Shortlisted Applications</p>
           <p class="stat__value">8</p>
-          <p class="stat__note">Passed CV screening, ready for scheduling</p>
+          <p class="stat__note">Passed CV screening</p>
         </li>
         <li class="card stat stat--info">
           <p class="stat__label">Proposed Interviews</p>
           <p class="stat__value">5</p>
-          <p class="stat__note">Slot, interviewer and room proposed</p>
+          <p class="stat__note">Slot, interviewer, room set</p>
         </li>
         <li class="card stat stat--warning">
           <p class="stat__label">Unassigned Applications</p>
           <p class="stat__value">1</p>
-          <p class="stat__note">No shared time with a qualified interviewer</p>
+          <p class="stat__note">No shared free time</p>
         </li>
         <li class="card stat stat--danger">
           <p class="stat__label">Scheduling Conflicts</p>
           <p class="stat__value">1</p>
-          <p class="stat__note">One overlap affecting 2 interviews</p>
+          <p class="stat__note">2 interviews overlap</p>
         </li>
       </ul>
     </section>
@@ -85,8 +85,11 @@
       </section>
     </div>
 
-    <section class="card" aria-labelledby="params-title">
-      <h2 id="params-title">Automated Scheduling Parameters</h2>
+    <details class="card params-panel">
+      <summary>
+        <h2 id="params-title">Automated Scheduling Parameters</h2>
+        <span class="params-panel__values">Nov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers</span>
+      </summary>
       <form class="params" aria-labelledby="params-title">
         <div class="grid grid--4">
           <div class="field">
@@ -126,7 +129,7 @@
         </div>
         <button type="button" class="btn">Regenerate Schedule</button>
       </form>
-    </section>
+    </details>
 
     <section aria-labelledby="draft-title">
       <h2 id="draft-title">Draft schedule · <time datetime="2026-11-07">Sat, Nov 7, 2026</time></h2>
@@ -147,8 +150,8 @@
         <button type="button" class="btn toolbar__save">Save Changes</button>
       </div>
 
-      <div class="table-wrap" role="region" aria-label="Draft interview schedule" tabindex="0">
-        <table>
+      <div class="table-wrap sched-wrap" role="region" aria-label="Draft interview schedule" tabindex="0">
+        <table class="sched">
           <thead>
             <tr>
               <th scope="col">Application</th>
@@ -163,75 +166,75 @@
           <tbody>
             <tr>
               <th scope="row">Lê Thu Hà <span class="sub">A03 · 24127118</span></th>
-              <td>Content Team</td>
+              <td class="pos">Content Team</td>
               <td class="time"><time datetime="2026-11-07T09:00">09:00</time>–<time datetime="2026-11-07T09:20">09:20</time></td>
-              <td>Ngô Thanh Tâm</td>
-              <td>Room A (Media Lab)</td>
+              <td class="who">Ngô Thanh Tâm</td>
+              <td class="room">Room A (Media Lab)</td>
               <td class="status"><span class="badge badge--info">Proposed</span></td>
-              <td><button type="button" class="btn">Edit<span class="visually-hidden"> A03</span></button></td>
+              <td class="act"><button type="button" class="btn">Edit<span class="visually-hidden"> A03</span></button></td>
             </tr>
             <tr>
               <th scope="row">Trần Gia Huy <span class="sub">A04 · 23127045</span></th>
-              <td>Event Operations</td>
+              <td class="pos">Event Operations</td>
               <td class="time"><time datetime="2026-11-07T09:00">09:00</time>–<time datetime="2026-11-07T09:20">09:20</time></td>
-              <td>Phạm Minh Đức</td>
-              <td>Room B (Conference Room)</td>
+              <td class="who">Phạm Minh Đức</td>
+              <td class="room">Room B (Conference Room)</td>
               <td class="status"><span class="badge badge--info">Proposed</span></td>
-              <td><button type="button" class="btn">Edit<span class="visually-hidden"> A04</span></button></td>
+              <td class="act"><button type="button" class="btn">Edit<span class="visually-hidden"> A04</span></button></td>
             </tr>
             <tr>
               <th scope="row">Phạm Quốc Bảo <span class="sub">A05 · 24127260</span></th>
-              <td>Design &amp; Media</td>
+              <td class="pos">Design &amp; Media</td>
               <td class="time"><time datetime="2026-11-07T09:00">09:00</time>–<time datetime="2026-11-07T09:20">09:20</time></td>
-              <td>Lương Bảo Châu</td>
-              <td>Room C (Studio)</td>
+              <td class="who">Lương Bảo Châu</td>
+              <td class="room">Room C (Studio)</td>
               <td class="status"><span class="badge badge--info">Proposed</span></td>
-              <td><button type="button" class="btn">Edit<span class="visually-hidden"> A05</span></button></td>
+              <td class="act"><button type="button" class="btn">Edit<span class="visually-hidden"> A05</span></button></td>
             </tr>
             <tr class="row--conflict">
               <th scope="row">Nguyễn Hoài An <span class="sub">A01 · 24127301</span></th>
-              <td>Content Team</td>
+              <td class="pos">Content Team</td>
               <td class="time"><time datetime="2026-11-07T09:20">09:20</time>–<time datetime="2026-11-07T09:40">09:40</time></td>
-              <td>Ngô Thanh Tâm</td>
-              <td>Room A (Media Lab)</td>
+              <td class="who">Ngô Thanh Tâm</td>
+              <td class="room">Room A (Media Lab)</td>
               <td class="status"><span class="badge badge--danger">Conflict</span> <span class="sub">Same applicant as A02</span></td>
-              <td><button type="button" class="btn">Resolve<span class="visually-hidden"> A01</span></button></td>
+              <td class="act"><button type="button" class="btn">Resolve<span class="visually-hidden"> A01</span></button></td>
             </tr>
             <tr class="row--conflict">
               <th scope="row">Nguyễn Hoài An <span class="sub">A02 · 24127301</span></th>
-              <td>Design &amp; Media</td>
+              <td class="pos">Design &amp; Media</td>
               <td class="time"><time datetime="2026-11-07T09:20">09:20</time>–<time datetime="2026-11-07T09:40">09:40</time></td>
-              <td>Lương Bảo Châu</td>
-              <td>Room C (Studio)</td>
+              <td class="who">Lương Bảo Châu</td>
+              <td class="room">Room C (Studio)</td>
               <td class="status"><span class="badge badge--danger">Conflict</span> <span class="sub">Same applicant as A01</span></td>
-              <td><button type="button" class="btn">Resolve<span class="visually-hidden"> A02</span></button></td>
+              <td class="act"><button type="button" class="btn">Resolve<span class="visually-hidden"> A02</span></button></td>
             </tr>
             <tr>
               <th scope="row">Đỗ Đức Thắng <span class="sub">A06 · 23127412</span></th>
-              <td>Event Operations</td>
+              <td class="pos">Event Operations</td>
               <td class="time"><time datetime="2026-11-07T09:20">09:20</time>–<time datetime="2026-11-07T09:40">09:40</time></td>
-              <td>Phạm Minh Đức</td>
-              <td>Room B (Conference Room)</td>
+              <td class="who">Phạm Minh Đức</td>
+              <td class="room">Room B (Conference Room)</td>
               <td class="status"><span class="badge badge--info">Proposed</span></td>
-              <td><button type="button" class="btn">Edit<span class="visually-hidden"> A06</span></button></td>
+              <td class="act"><button type="button" class="btn">Edit<span class="visually-hidden"> A06</span></button></td>
             </tr>
             <tr>
               <th scope="row">Vũ Mai Linh <span class="sub">A07 · 25127033</span></th>
-              <td>Content Team</td>
+              <td class="pos">Content Team</td>
               <td class="time"><time datetime="2026-11-07T09:40">09:40</time>–<time datetime="2026-11-07T10:00">10:00</time></td>
-              <td>Ngô Thanh Tâm</td>
-              <td>Room A (Media Lab)</td>
+              <td class="who">Ngô Thanh Tâm</td>
+              <td class="room">Room A (Media Lab)</td>
               <td class="status"><span class="badge badge--info">Proposed</span></td>
-              <td><button type="button" class="btn">Edit<span class="visually-hidden"> A07</span></button></td>
+              <td class="act"><button type="button" class="btn">Edit<span class="visually-hidden"> A07</span></button></td>
             </tr>
             <tr>
               <th scope="row">Hoàng Thảo Vy <span class="sub">A08 · 25127187</span></th>
-              <td>Event Operations</td>
-              <td>—</td>
-              <td>—</td>
-              <td>—</td>
+              <td class="pos">Event Operations</td>
+              <td class="time empty">—</td>
+              <td class="who empty">—</td>
+              <td class="room empty">—</td>
               <td class="status"><span class="badge badge--warning">Unassigned</span> <span class="sub">No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00</span></td>
-              <td><button type="button" class="btn">+ Assign Slot<span class="visually-hidden"> A08</span></button></td>
+              <td class="act"><button type="button" class="btn">+ Assign Slot<span class="visually-hidden"> A08</span></button></td>
             </tr>
           </tbody>
           <tfoot>
