@@ -100,3 +100,65 @@ tfoot td {
   background: var(--color-subtle);
   font-weight: 600;
 }
+
+/* ---------- Responsive pass (360 / 768 / 1280) ---------- */
+
+/* 360: two stat cards per row instead of four stacked cards */
+.stat-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Table: keep IDs, times and action labels on one line; give the reason text room to read */
+tbody th .sub,
+td .btn {
+  white-space: nowrap;
+}
+
+.status {
+  min-width: 14rem;
+}
+
+@media (min-width: 768px) {
+  /* Title on the left, page actions on the right */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .page-head__text {
+    flex: 1 1 28rem;
+  }
+
+  .page-head__actions {
+    margin-top: 0;
+  }
+
+  /* Search, filter and Save on one row */
+  .toolbar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .toolbar .field {
+    margin-bottom: 0;
+  }
+
+  .alert {
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* .stat-list is loaded after .grid--4, so restate its four columns */
+  .stat-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Conflict banner and the blockers list side by side (grid from .layout-split) */
+  .layout-split > * {
+    height: 100%;
+  }
+}
