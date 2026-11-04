@@ -48,7 +48,10 @@ The prototype follows the Executive's main flow from the ClubFlow brief: Create 
 | Time window is two time inputs (start, end) instead of one field | Two labelled inputs, no custom picker |
 | The Date column is removed from the table; the date is in the table heading | All interviews are on the same day (one interview date per campaign, brief section 4) |
 | Stat cards have a coloured top line and value per status (Shortlisted green, Proposed blue, Unassigned amber, Conflict red); the conflict card lists the two clashing interviews as tinted rows; the blockers list uses status badges | The boxes looked alike and their text had one colour; colour now points to what needs attention |
-| At 360 px the stat cards are 2 per row, the banner and the blockers stack, and the table scrolls inside its own box; from 1024 px the banner and the blockers sit side by side | Layout changes with the screen width instead of stretching one column |
+| Under 1024 px each interview is a card (name and action, status, then position · time · interviewer · room), 1 per row at 360 px and 2 per row at 768 px; from 1024 px it is a table | Nothing scrolls sideways, not even inside the table; a 7-column table at 360 px was long and hard to read |
+| Automated Scheduling Parameters is a collapsed `<details>` panel whose summary shows the current values (Nov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers) | The open form was about 600 px tall on a phone; it opens without JavaScript |
+| Stat card notes shortened (for example "No shared free time"); 2 cards per row at 360 and 768 px, 4 at 1280 px; the conflict card and the blockers sit side by side from 1024 px | Shorter cards on phones; layout changes with the screen width |
+| Step bar: on phones the three steps share one row without step numbers; numbers come back from 768 px | It wrapped onto two rows at 360 px |
 
 ### `index.html`, `review.html`
 
