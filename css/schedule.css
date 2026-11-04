@@ -1,0 +1,102 @@
+/* schedule.html — Interview Scheduling. Owner: Nguyễn Tiến Minh.
+   Loaded after css/style.css. Only tokens from style.css: spacing --space-*, colours --color-* / --status-*. */
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* ---------- Page head: title, status, the two page actions ---------- */
+.page-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.page-head__text > :last-child {
+  margin-bottom: 0;
+}
+
+.page-head__actions {
+  margin-top: var(--space-4);
+}
+
+/* Disabled button: no opacity change, so the label keeps >= 4.5:1 contrast (6.92 muted on subtle) */
+.btn:disabled,
+.btn:disabled:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-subtle);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Stat cards ---------- */
+.stat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-list .muted {
+  margin: 0;
+}
+
+/* ---------- Conflict banner ---------- */
+.alert {
+  padding: var(--space-4);
+  border: 1px solid var(--status-warning-text);
+  border-left-width: var(--space-1);
+  border-radius: var(--radius);
+  background: var(--status-warning-bg);
+}
+
+.alert ul {
+  padding-left: var(--space-5);
+}
+
+/* ---------- Parameters form ---------- */
+.params .grid {
+  margin-bottom: var(--space-4);
+}
+
+.params fieldset {
+  margin: 0;
+}
+
+/* ---------- Table toolbar and table ---------- */
+.toolbar {
+  display: grid;
+  gap: 0 var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.toolbar__save {
+  justify-self: start;
+}
+
+.sub {
+  display: block;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+.time {
+  white-space: nowrap;
+}
+
+.row--conflict > * {
+  background: var(--status-danger-bg);
+}
+
+tfoot td {
+  border-bottom: 0;
+  background: var(--color-subtle);
+  font-weight: 600;
+}
