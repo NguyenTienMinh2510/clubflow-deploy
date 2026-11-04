@@ -384,6 +384,7 @@ fieldset {
 /* Wrap every table: <div class="table-wrap" role="region" aria-label="..." tabindex="0"><table>...
    The table scrolls inside this box at 360 px; the page itself never scrolls sideways. */
 .table-wrap {
+  position: relative; /* keeps absolutely positioned children (.visually-hidden labels) inside the scroll box */
   max-width: 100%;
   overflow-x: auto;
   background: var(--color-surface);
