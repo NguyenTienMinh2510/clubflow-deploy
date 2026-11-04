@@ -18,7 +18,7 @@ CSC13008 · 24KTPM1 · PA#2 (3% điểm môn, 100 điểm).
 
 > **Đổi đề ngày 05/11/2026:** PA#2 không còn làm ChốtĐơn. Cả lớp làm **ClubFlow**, theo brief của giảng viên. Tài liệu ChốtĐơn cũ được chuyển vào `docs/chotdon-pa1/` để lưu, không dùng nữa.
 >
-> **Không họp lại:** Minh chốt các quyết định ClubFlow ngày 05/11, theo brief và rubric (xem [mục 13](#13-quyết-định)). Việc của từng người và hạn nội bộ nằm trong **GitHub issues**, project **ClubFlow PA#2**, milestone **PA#2**. Làm xong việc nào thì tick checklist trong issue đó.
+> **Không họp lại:** Minh chốt các quyết định ClubFlow ngày 05/11, theo brief và rubric (xem [mục 13](#13-quyết-định)). Việc của từng người và hạn nội bộ nằm trong **GitHub issues** và project [**ClubFlow · PA#2 Responsive Prototype**](https://github.com/users/NguyenTienMinh2510/projects/5): view **Tiến độ** (board), **Roadmap** (timeline), **Danh sách** (bảng). Mỗi trang là một issue cha với 4 bước B1–B4 (sub-issue), có bảng tài liệu cần đọc và prompt mẫu. Xong bước nào thì đóng sub-issue đó và kéo thẻ: Todo → In Progress → In review → Done.
 
 ---
 
@@ -505,4 +505,4 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
 | Dữ liệu mẫu | `docs/sample-data.md` mới cho ClubFlow |
 | Repo | Giữ repo hiện tại (rubric: "your team repository"; lịch sử commit tính điểm), đổi tên thành `clubflow` |
 | Hạn nội bộ | Bản đầu của trang push trước **12:00 07/11**. Kiểm tra chéo trước **21:00 07/11**. Responsive pass, 3 ảnh, W3C trước **12:00 08/11**. Minh gộp file và nộp thử tối 08/11, nộp bản cuối trước **22:00 09/11** |
-| Giao việc | GitHub issues, project **ClubFlow PA#2**, milestone **PA#2** (hạn 09/11) |
+| Giao việc | GitHub issues #1–#22, project [ClubFlow · PA#2 Responsive Prototype](https://github.com/users/NguyenTienMinh2510/projects/5), milestone **PA#2** (hạn 09/11) |

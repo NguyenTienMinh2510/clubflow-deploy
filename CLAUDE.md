@@ -1,6 +1,6 @@
 # Project rules — ClubFlow PA#2
 
-Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. The team agreed the workflow rules at the meeting on 2026-10-30. On 2026-11-05 the topic changed from ChốtĐơn to ClubFlow (lecturer's final project brief). There was no time for another meeting, so Minh (coordinator) set the ClubFlow decisions that day, following the brief and the rubric wherever they decide something; they are listed in `README.md` section 13. Tasks and deadlines are GitHub issues in the project "ClubFlow PA#2".
+Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. The team agreed the workflow rules at the meeting on 2026-10-30. On 2026-11-05 the topic changed from ChốtĐơn to ClubFlow (lecturer's final project brief). There was no time for another meeting, so Minh (coordinator) set the ClubFlow decisions that day, following the brief and the rubric wherever they decide something; they are listed in `README.md` section 13. Tasks and deadlines are GitHub issues in the project "ClubFlow · PA#2 Responsive Prototype" (https://github.com/users/NguyenTienMinh2510/projects/5).
 
 ## Team and ownership
 | Member | ID | Page | Own log files |
