@@ -38,50 +38,51 @@
     <section aria-labelledby="summary-title">
       <h2 id="summary-title" class="visually-hidden">Schedule summary</h2>
       <ul class="grid grid--4 stat-list">
-        <li class="card">
+        <li class="card stat stat--success">
           <p class="stat__label">Shortlisted Applications</p>
           <p class="stat__value">8</p>
-          <p class="muted">Passed CV screening, ready for scheduling</p>
+          <p class="stat__note">Passed CV screening, ready for scheduling</p>
         </li>
-        <li class="card">
+        <li class="card stat stat--info">
           <p class="stat__label">Proposed Interviews</p>
           <p class="stat__value">5</p>
-          <p class="muted">Slot, interviewer and room proposed</p>
+          <p class="stat__note">Slot, interviewer and room proposed</p>
         </li>
-        <li class="card">
+        <li class="card stat stat--warning">
           <p class="stat__label">Unassigned Applications</p>
           <p class="stat__value">1</p>
-          <p class="muted">No shared time with a qualified interviewer</p>
+          <p class="stat__note">No shared time with a qualified interviewer</p>
         </li>
-        <li class="card">
+        <li class="card stat stat--danger">
           <p class="stat__label">Scheduling Conflicts</p>
           <p class="stat__value">1</p>
-          <p class="muted">One overlap affecting 2 interviews</p>
+          <p class="stat__note">One overlap affecting 2 interviews</p>
         </li>
       </ul>
     </section>
 
     <div class="layout-split">
-    <section class="alert" aria-labelledby="conflict-title">
-      <h2 id="conflict-title">Scheduling conflict detected</h2>
-      <p>Applicant <strong>Nguyễn Hoài An</strong> has two interviews at the same time, <time datetime="2026-11-07T09:20">09:20</time>–<time datetime="2026-11-07T09:40">09:40</time>:</p>
-      <ul>
-        <li>A01 · Content Team · Ngô Thanh Tâm · Room A (Media Lab)</li>
-        <li>A02 · Design &amp; Media · Lương Bảo Châu · Room C (Studio)</li>
-      </ul>
-      <p>Suggested fix: move A02 to <time datetime="2026-11-07T09:40">09:40</time>–<time datetime="2026-11-07T10:00">10:00</time>. Lương Bảo Châu and Room C are both free then.</p>
-      <button type="button" class="btn">Resolve Conflict</button>
-    </section>
+      <section class="card alert" aria-labelledby="conflict-title">
+        <p class="alert__tag"><span class="badge badge--danger">Action needed</span></p>
+        <h2 id="conflict-title">Scheduling conflict detected</h2>
+        <p>Applicant <strong>Nguyễn Hoài An</strong> has two interviews at the same time, <time datetime="2026-11-07T09:20">09:20</time>–<time datetime="2026-11-07T09:40">09:40</time>:</p>
+        <ul class="clash">
+          <li><strong>A01</strong> Content Team · Ngô Thanh Tâm · Room A (Media Lab)</li>
+          <li><strong>A02</strong> Design &amp; Media · Lương Bảo Châu · Room C (Studio)</li>
+        </ul>
+        <p class="alert__fix"><strong>Suggested fix:</strong> move A02 to <time datetime="2026-11-07T09:40">09:40</time>–<time datetime="2026-11-07T10:00">10:00</time>. Lương Bảo Châu and Room C are both free then.</p>
+        <button type="button" class="btn">Resolve Conflict</button>
+      </section>
 
-    <section class="card" aria-labelledby="blockers-title">
-      <h2 id="blockers-title">Before you can confirm the schedule</h2>
-      <p>Approve &amp; Confirm Schedule stays disabled until every shortlisted application has a valid interview:</p>
-      <ol>
-        <li>2 interviews are in <strong>Conflict</strong>: A01 and A02.</li>
-        <li>1 application is <strong>Unassigned</strong>: A08 Hoàng Thảo Vy.</li>
-        <li>1 application is still <strong>Pending Review</strong>: A12 Mai Phương Thảo. <a href="review.html">Review it in Application Review</a>.</li>
-      </ol>
-    </section>
+      <section class="card" aria-labelledby="blockers-title">
+        <h2 id="blockers-title">Before you can confirm the schedule</h2>
+        <p>Approve &amp; Confirm Schedule stays disabled until every shortlisted application has a valid interview.</p>
+        <ul class="blockers">
+          <li><span class="badge badge--danger">Conflict</span> <span>2 interviews: A01 and A02</span></li>
+          <li><span class="badge badge--warning">Unassigned</span> <span>1 application: A08 Hoàng Thảo Vy</span></li>
+          <li><span class="badge badge--warning">Pending Review</span> <span>1 application: A12 Mai Phương Thảo. <a href="review.html">Review it in Application Review</a></span></li>
+        </ul>
+      </section>
     </div>
 
     <section class="card" aria-labelledby="params-title">
@@ -229,7 +230,7 @@
               <td>—</td>
               <td>—</td>
               <td>—</td>
-              <td class="status"><span class="badge">Unassigned</span> <span class="sub">No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00</span></td>
+              <td class="status"><span class="badge badge--warning">Unassigned</span> <span class="sub">No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00</span></td>
               <td><button type="button" class="btn">+ Assign Slot<span class="visually-hidden"> A08</span></button></td>
             </tr>
           </tbody>

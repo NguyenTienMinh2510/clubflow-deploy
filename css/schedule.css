@@ -12,8 +12,12 @@
   align-items: center;
   gap: var(--space-2);
   margin-bottom: var(--space-2);
-  color: var(--color-muted);
+  color: var(--color-primary);
   font-weight: 600;
+}
+
+.page-head h1 {
+  margin-bottom: var(--space-2);
 }
 
 .page-head__text > :last-child {
@@ -24,37 +28,93 @@
   margin-top: var(--space-4);
 }
 
-/* Disabled button: no opacity change, so the label keeps >= 4.5:1 contrast (6.92 muted on subtle) */
-.btn:disabled,
-.btn:disabled:hover {
-  border-color: var(--color-border-strong);
-  background: var(--color-subtle);
-  color: var(--color-muted);
-  cursor: not-allowed;
-}
-
-/* ---------- Stat cards ---------- */
+/* ---------- Stat cards: a coloured top line and value per status ---------- */
 .stat-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.stat-list .muted {
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  border-top: var(--space-1) solid var(--stat-accent, var(--color-border));
+}
+
+.stat .stat__value {
+  color: var(--stat-accent, var(--color-text));
+}
+
+.stat__note {
   margin: 0;
+  color: var(--color-muted);
 }
 
-/* ---------- Conflict banner ---------- */
+.stat--success { --stat-accent: var(--status-success-text); }
+.stat--info    { --stat-accent: var(--status-info-text); }
+.stat--warning { --stat-accent: var(--status-warning-text); }
+.stat--danger  { --stat-accent: var(--status-danger-text); }
+
+/* ---------- Conflict card ---------- */
 .alert {
-  padding: var(--space-4);
-  border: 1px solid var(--status-warning-text);
-  border-left-width: var(--space-1);
-  border-radius: var(--radius);
-  background: var(--status-warning-bg);
+  border-left: var(--space-1) solid var(--status-danger-text);
 }
 
-.alert ul {
-  padding-left: var(--space-5);
+.alert__tag {
+  margin-bottom: var(--space-2);
+}
+
+.alert h2 {
+  color: var(--status-danger-text);
+}
+
+.clash {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.clash li {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--status-danger-bg);
+  color: var(--color-text);
+}
+
+.clash strong {
+  margin-right: var(--space-2);
+  color: var(--status-danger-text);
+}
+
+.alert__fix {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+/* ---------- Blockers list ---------- */
+.blockers {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blockers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.blockers li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 /* ---------- Parameters form ---------- */
@@ -64,6 +124,13 @@
 
 .params fieldset {
   margin: 0;
+  background: var(--color-bg);
+}
+
+.params legend {
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
 }
 
 /* ---------- Table toolbar and table ---------- */
@@ -84,20 +151,38 @@
 }
 
 tbody th {
+  color: var(--color-text);
   font-weight: 600;
 }
 
 .time {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+/* Conflict rows: tinted, with a red line on the left edge */
 .row--conflict > * {
   background: var(--status-danger-bg);
 }
 
+.row--conflict > :first-child {
+  box-shadow: inset var(--space-1) 0 0 var(--status-danger-text);
+}
+
+tbody tr.row--conflict:hover > * {
+  background: var(--status-danger-bg);
+}
+
+/* The badge would vanish on the tinted row; white keeps it visible (8.31:1) */
+.row--conflict .badge {
+  background: var(--color-surface);
+}
+
 tfoot td {
   border-bottom: 0;
-  background: var(--color-subtle);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-weight: 600;
 }
 
@@ -145,10 +230,6 @@ td .btn {
   .toolbar .field {
     margin-bottom: 0;
   }
-
-  .alert {
-    padding: var(--space-5);
-  }
 }
 
 @media (min-width: 1024px) {
@@ -157,7 +238,7 @@ td .btn {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  /* Conflict banner and the blockers list side by side (grid from .layout-split) */
+  /* Conflict card and the blockers list side by side (grid from .layout-split) */
   .layout-split > * {
     height: 100%;
   }
