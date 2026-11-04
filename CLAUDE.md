@@ -28,7 +28,8 @@ Rules for every assistant and every team member working in this repository. Read
 - Application details on `review.html` use `<details>/<summary>` per row, or a details panel placed beside the list at 1024 px and below it at smaller widths. The details never cover the list. Both stay readable at every width with JavaScript off.
 - Scope questions go to the product owners, in the post "ClubFlow — questions for the product owners" in the course Facebook group, starting with `#WAD24KTPM1`. When a page relies on an answer, cite it in `PROTOTYPE.md`.
 - Colours: only the custom properties in `css/style.css`. Every text/background pair there passes 4.5:1. Do not add a colour without checking its contrast and asking Minh.
-- Font: `system-ui` stack from `css/style.css`. Body text 16 px minimum.
+- Font: Inter, self-hosted in `fonts/` (SIL OFL, `fonts/OFL.txt`) and declared in `css/style.css`; `system-ui` is the fallback. Never load a font from Google Fonts or another CDN. Body text 16 px minimum.
+- Visual style: modern minimalism. White cards with a soft border and shadow on a light grey page; blue only for the one primary button, links and the current step; secondary buttons are neutral; status colour only where it carries meaning (badges, stat values, the conflict card).
 - `PA2-checklist.*`, `PA2-meeting-prep.*`, `task_plan.md`, `findings.md`, `progress.md` are internal planning files, ignored by Git.
 
 ## Fix these (from the brief, must hold on every page)

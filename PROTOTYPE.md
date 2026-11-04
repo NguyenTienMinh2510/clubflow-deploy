@@ -32,7 +32,8 @@ The prototype follows the Executive's main flow from the ClubFlow brief: Create 
 | No "Verified" wording or badges | *Fix these*: university account verification is under *Not Building* |
 | Footer reads "ClubFlow · Static prototype for PA#2 · sample data only." | *Fix these*: the template footer (© 2025, Privacy Policy, Terms of Service, Support Center) is removed |
 | Left sidebar, notification bell, help icon, avatar menu and breadcrumbs removed; the header step bar (Campaign → Applications → Scheduling) is the only navigation | Their links (Dashboard, Help & Support, profile) lead to pages outside the three screens; on a phone the sidebar would need JavaScript or push the content down |
-| Shared palette from `css/style.css` (blue primary, status badges with text) | Every text pair passes 4.5:1; status is never shown by colour alone |
+| Modern minimal style: light grey page, white cards with a soft border and shadow, neutral secondary buttons, blue only for the primary button, links and the current step | Clearer hierarchy than the screens' uniform outlined boxes; every text pair passes 4.5:1 and status is never shown by colour alone |
+| Font Inter, self-hosted in `fonts/` | Readable Vietnamese diacritics and aligned numbers without a network connection |
 
 ### `schedule.html`
 
@@ -46,6 +47,7 @@ The prototype follows the Executive's main flow from the ClubFlow brief: Create 
 | Rooms and interviewers in the parameters are checkbox lists, interviewers with their availability, instead of "3 Rooms: A, B, C" and "3 Panelists Active" | Each control needs a visible label; availability explains the Unassigned row |
 | Time window is two time inputs (start, end) instead of one field | Two labelled inputs, no custom picker |
 | The Date column is removed from the table; the date is in the table heading | All interviews are on the same day (one interview date per campaign, brief section 4) |
+| Stat cards have a coloured top line and value per status (Shortlisted green, Proposed blue, Unassigned amber, Conflict red); the conflict card lists the two clashing interviews as tinted rows; the blockers list uses status badges | The boxes looked alike and their text had one colour; colour now points to what needs attention |
 | At 360 px the stat cards are 2 per row, the banner and the blockers stack, and the table scrolls inside its own box; from 1024 px the banner and the blockers sit side by side | Layout changes with the screen width instead of stretching one column |
 
 ### `index.html`, `review.html`
@@ -64,4 +66,4 @@ The prototype follows the Executive's main flow from the ClubFlow brief: Create 
 
 ## 6. CSS
 
-Plain CSS, no framework, no network: shared `css/style.css` plus one file per page (`css/schedule.css`, …). Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px as `--space-1` to `--space-8`; page CSS uses only these and the colour tokens. Mobile first, breakpoints `min-width: 768px` and `min-width: 1024px`. Body text 16 px; no `!important`.
+Plain CSS, no framework, no network: shared `css/style.css` plus one file per page (`css/schedule.css`, …). Font Inter (variable) self-hosted in `fonts/` under the SIL Open Font License; `system-ui` fallback. Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px as `--space-1` to `--space-8`; page CSS uses only these and the colour tokens. Mobile first, breakpoints `min-width: 768px` and `min-width: 1024px`. Body text 16 px; no `!important`.

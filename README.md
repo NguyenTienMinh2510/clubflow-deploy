@@ -305,27 +305,31 @@ Thanh bước ở từng trang:
 - Chữ nội dung 16 px (`--text-base`), line-height 1.5.
 - Heading ở 360 px: `h1` 24, `h2` 20, `h3` 18 px.
 - Heading từ 768 px: `h1` 32, `h2` 24, `h3` 20 px.
-- Font hệ thống (`system-ui`), hiện đủ dấu tiếng Việt và không cần tải gì.
+- Font **Inter** (bản variable, đủ dấu tiếng Việt), đặt sẵn trong `fonts/` và khai báo `@font-face` trong `css/style.css`. Không cần mạng; không dùng Google Fonts hay CDN. Máy nào lỗi font thì tự lùi về `system-ui`.
+- Số liệu và giờ dùng `font-variant-numeric: tabular-nums` để các cột số thẳng hàng.
 
 ### Bảng màu
 
-Một màu xanh chính, thang xám và 4 màu trạng thái. Tỷ lệ tương phản tính bằng công thức WCAG, tất cả đều ≥ 4.5:1.
+Phong cách **minimalism hiện đại**: nền xám rất nhạt, thẻ trắng có viền mảnh và bóng nhẹ. Màu xanh chỉ dành cho nút chính, link và bước hiện tại; nút phụ màu trung tính. Màu trạng thái chỉ dùng ở chỗ có nghĩa (badge, số liệu, khối cảnh báo). Tỷ lệ tương phản tính bằng công thức WCAG, tất cả đều ≥ 4.5:1.
 
 | Biến | Màu | Dùng cho | Tương phản |
 |---|---|---|---|
-| `--color-text` | `#0f172a` | Chữ chính | 17.85 trên trắng |
+| `--color-text` | `#0f172a` | Tiêu đề, label, số liệu chính | 17.85 trên trắng |
+| `--color-text-soft` | `#334155` | Chữ nội dung (màu mặc định của `body`) | 10.35 trên trắng · 9.90 trên `--color-bg` |
 | `--color-muted` | `#475569` | Chữ phụ, footer | 7.58 trên trắng · 6.92 trên `--color-subtle` |
 | `--color-primary` | `#1d4ed8` | Link, nút chính, bước hiện tại | 6.70 trên trắng; chữ trắng trên nền này 6.70 |
 | `--color-primary-hover` | `#1e40af` | Hover | chữ trắng 8.72 |
 | `--color-danger` | `#b91c1c` | Nút nguy hiểm (Reject) | chữ trắng 6.47 |
 | `--color-bg` / `--color-surface` / `--color-subtle` | `#f8fafc` / `#ffffff` / `#f1f5f9` | Nền trang / thẻ, bảng / footer, đầu bảng | — |
-| `--color-border` | `#cbd5e1` | Đường kẻ trang trí, **không dùng cho chữ** | — |
+| `--color-border` | `#cbd5e1` | Viền nút phụ, **không dùng cho chữ** | — |
+| `--color-border-soft` | `#e2e8f0` | Viền thẻ, dòng bảng, **không dùng cho chữ** | — |
+| `--shadow-sm`, `--radius-lg` | bóng nhẹ, bo 12 px | Thẻ, bảng, nút | — |
 | `--color-border-strong` | `#64748b` | Viền ô nhập | 4.76 trên trắng |
 | `.badge--success` | `#166534` trên `#dcfce7` | Shortlisted | 6.49 |
-| `.badge--warning` | `#92400e` trên `#fef3c7` | Pending Review, Draft | 6.37 |
+| `.badge--warning` | `#92400e` trên `#fef3c7` | Pending Review, Unassigned, Draft | 6.37 |
 | `.badge--danger` | `#991b1b` trên `#fee2e2` | Rejected, Conflict | 6.80 |
 | `.badge--info` | `#1e40af` trên `#dbeafe` | Proposed | 7.15 |
-| `.badge` (mặc định) | `#334155` trên `#f1f5f9` | Unassigned | 9.45 |
+| `.badge` (mặc định) | `#334155` trên `#f1f5f9` | Trạng thái trung tính khác | 9.45 |
 
 Badge luôn có chữ trạng thái. Màu chỉ là gợi ý thêm, không được để màu tự nói nghĩa.
 
@@ -340,7 +344,7 @@ Badge luôn có chữ trạng thái. Màu chỉ là gợi ý thêm, không đư�
 | `.layout-split` | 1 cột ở 360 → 2 cột (3:2) từ 1024 (ví dụ bảng đơn + chi tiết đơn ở `review.html`) |
 | `.stack` | Khoảng cách đều giữa các khối con |
 | `.card`, `.stat__label`, `.stat__value` | Thẻ, ô số liệu |
-| `.btn`, `.btn--primary`, `.btn--danger`, `.btn--block`, `.actions` | Nút và link trông như nút (cao ≥ 44 px). **Mỗi trang chỉ 1 `.btn--primary`** |
+| `.btn`, `.btn--primary`, `.btn--danger`, `.btn--block`, `.actions` | Nút và link trông như nút (cao ≥ 44 px). `.btn` là nút phụ màu trung tính; **mỗi trang chỉ 1 `.btn--primary`** (nút xanh). `.btn:disabled` đã có style, không giảm opacity |
 | `.field`, `.field__hint`, `.choice`, `fieldset`, `legend` | Form: label + ô nhập, gợi ý, radio/checkbox |
 | `.table-wrap` (+ `role="region" aria-label="…" tabindex="0"`) | Bọc bảng để chỉ bảng cuộn ở 360 px |
 | `.num` | Cột số, căn phải |
