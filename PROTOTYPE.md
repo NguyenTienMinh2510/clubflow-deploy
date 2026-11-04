@@ -1,51 +1,67 @@
-# PROTOTYPE.md — ChốtĐơn PA#2
+# PROTOTYPE.md — ClubFlow PA#2
 
-Status: decisions agreed at the team meeting on 2026-10-30; the pages are not built yet, so no test results are claimed.
+Status (2026-11-05): `schedule.html` is built; `index.html` and `review.html` are in progress (issues #1 and #2). Rows marked *pending* are filled in when those pages are pushed.
 
 ## 1. Team
 - Phạm Nhựt Anh — 24127014
 - Nguyễn Tiến Minh — 24127079
 - Nguyễn Trường Sơn — 24127233
 
-## 2. How to open
+## 2. How to open it
 
-Planned: open `index.html` directly from the repository folder. Proposed plain CSS requires no network connection. Confirm this after the pages exist.
+Open `index.html` directly from the repository folder (double-click). No network connection is needed: plain CSS, no framework, no CDN, no JavaScript.
 
 ## 3. Screens
 
-| Proposed file | PA#1 screen | User task | Planned main-flow links |
+The prototype follows the Executive's main flow from the ClubFlow brief: Create Recruitment Campaign → Application Review → Interview Scheduling. The step bar in the header links back to earlier steps on every page.
+
+| File | ClubFlow screen | What the user does there | Links it opens |
 |---|---|---|---|
-| `index.html` | `docs/pa1/screen1.png` — create a sale session | Configure a session and review its sample details | `orders.html` |
-| `orders.html` | `docs/pa1/screen2.png` — track orders | Review example orders and payment status | `summary.html` |
-| `summary.html` | `docs/pa1/screen3.png` — summary | Review totals, options and recipients | `orders.html`, `index.html` |
+| `index.html` | Screen 1 — Create Recruitment Campaign (`docs/pa1/screen1.png`) | *pending (Anh)* | `review.html` |
+| `review.html` | Screen 2 — Application Review (`docs/pa1/screen2.png`) | *pending (Sơn)* | `index.html`, `schedule.html` |
+| `schedule.html` | Screen 3 — Interview Scheduling (`docs/pa1/screen3.png`) | Reviews the draft interview schedule for the 8 shortlisted applications: stat cards, the conflict between A01 and A02, the reasons confirmation is blocked, scheduling parameters, and the 8-row schedule table | `index.html` (step bar), `review.html` (step bar, "Review it in Application Review", "Back to Application Review") |
 
-Confirm filenames and additional links against the final pages; these links do not exist yet.
+## 4. Changed since the brief
 
-## 4. Changed since PA#1
+### All pages
 
-Decided before implementation (each member adds the differences of their own page after building it):
+| Difference from the brief's screens | Why |
+|---|---|
+| One timeline on all pages: applications open Sep 15, 2026, close Oct 30, 2026; interviews on Nov 7, 2026 | *Fix these*: the screens had Oct 30, Nov 5 and Oct 27 (`docs/sample-data.md` section 1) |
+| Applicants, interviewers and the Executive are different people; the Executive is Đặng Hải Yến instead of "Minh Anh" | *Fix these*: Trần Gia Huy and Hoàng Thảo Vy were both applicants and interviewers; "Minh Anh" also resembled the applicant Nguyễn Minh Anh |
+| No "Verified" wording or badges | *Fix these*: university account verification is under *Not Building* |
+| Footer reads "ClubFlow · Static prototype for PA#2 · sample data only." | *Fix these*: the template footer (© 2025, Privacy Policy, Terms of Service, Support Center) is removed |
+| Left sidebar, notification bell, help icon, avatar menu and breadcrumbs removed; the header step bar (Campaign → Applications → Scheduling) is the only navigation | Their links (Dashboard, Help & Support, profile) lead to pages outside the three screens; on a phone the sidebar would need JavaScript or push the content down |
+| Shared palette from `css/style.css` (blue primary, status badges with text) | Every text pair passes 4.5:1; status is never shown by colour alone |
 
-| Difference from PA#1 | Pages | Why |
-|---|---|---|
-| The left sidebar (“Không gian Người bán”, “Luồng bán hàng”, “Định hướng sản phẩm”) is removed; the step bar in the header is the only navigation | all | At 360 px a sidebar would need JavaScript to open or would push the content down; the step bar already covers the three-step flow (team decision 2026-10-30) |
-| A colour palette replaces the PA#1 greyscale (blue primary `#1d4ed8`, green/amber/red/blue status badges) | all | PA#1 wireframes were greyscale by design; colours show the main action and order status, every text pair is ≥ 4.5:1 |
-| The single PA#1 file with a script that switches screens is split into three files linked with relative links | all | PA#2 requires three pages that work with JavaScript turned off |
-| The order table, stat cards, option breakdown and recipient list are filled with 8 sample orders (`docs/sample-data.md`) instead of PA#1's empty state (“Chưa có đơn”, all counters 0) | `orders.html`, `summary.html` | Static data must show the layout with real content, including long items |
-| “Chi tiết” opens an inline `<details>` disclosure instead of a dialog | `orders.html` | Works without JavaScript |
+### `schedule.html`
+
+| Difference from `docs/pa1/screen3.png` | Why |
+|---|---|
+| Interview date Nov 7, 2026 instead of Oct 27, 2026 | *Fix these*: the interviews were before the application deadline |
+| Counts: 8 shortlisted, 5 Proposed, 2 Conflict (one overlap), 1 Unassigned; the table footer adds up to the 8 rows | *Fix these*: the footer said 6 + 1 + 2 = 9 for an 8-row table with 5 Proposed rows |
+| The conflict is a real overlap: Nguyễn Hoài An's A01 and A02 are both at 09:20–09:40; the banner names both and suggests moving A02 to 09:40–10:00 | *Fix these*: the 09:20 conflict overlapped no other row; this follows the brief's example in section 3.4 |
+| The Unassigned row shows its reason (no shared time between the interviewer and the applicant) | Brief section 3.5: show why an application is Unassigned |
+| New "Before you can confirm the schedule" box; Approve & Confirm Schedule is shown disabled | Brief step 5: confirmation is allowed only with no Conflict, no Unassigned and every application reviewed (A12 is still Pending Review) |
+| Rooms and interviewers in the parameters are checkbox lists, interviewers with their availability, instead of "3 Rooms: A, B, C" and "3 Panelists Active" | Each control needs a visible label; availability explains the Unassigned row |
+| Time window is two time inputs (start, end) instead of one field | Two labelled inputs, no custom picker |
+| The Date column is removed from the table; the date is in the table heading | All interviews are on the same day (one interview date per campaign, brief section 4) |
+| At 360 px the stat cards are 2 per row, the banner and the blockers stack, and the table scrolls inside its own box; from 1024 px the banner and the blockers sit side by side | Layout changes with the screen width instead of stretching one column |
+
+### `index.html`, `review.html`
+
+*Pending (Anh, Sơn).*
 
 ## 5. Not wired yet
 
-Known so far (each member completes the list for their page):
-
 | Control | Page | Treatment |
 |---|---|---|
-| + Thêm nhóm / Xóa nhóm | `index.html` | `<button type="button">`, no effect |
-| Sao chép link đặt hàng | `orders.html` | `<button type="button">`, no effect |
-| Xác nhận đơn / Từ chối (trả lại suất) / Gửi nội dung & giá để khách xác nhận | `orders.html` | `<button type="button">`, no effect; statuses are fixed sample data |
-| Khách tra cứu đơn | `orders.html` | `<button type="button">`, no effect; the buyer's lookup screen is outside the three seller screens |
-| Blocking “Chốt phiên” while orders are still pending | `orders.html` | Not checked; the link always opens `summary.html` |
-| Xuất CSV / Xuất danh sách CSV / In phiếu | `summary.html` | `<button type="button">`, no effect |
+| Export Timetable, Save Changes, Regenerate Schedule | `schedule.html` | `<button type="button">`, no effect |
+| Resolve Conflict, Resolve, Edit, + Assign Slot | `schedule.html` | `<button type="button">`, no effect; the schedule is fixed sample data |
+| Approve & Confirm Schedule | `schedule.html` | `<button type="button" disabled>`; the blockers are listed next to it. The confirmed (read-only) state is not built |
+| Search applicant, interviewer or room; Slot status filter; parameter inputs | `schedule.html` | Labelled inputs that do not filter or recalculate anything |
+| *pending* | `index.html`, `review.html` | |
 
 ## 6. CSS
 
-Plain CSS, no framework, no network: shared `css/style.css` plus optional `css/<page>.css`. Spacing scale 4/8/12/16/24/32/48/64 px (`--space-1` to `--space-8`); mobile-first breakpoints 768 and 1024 px. Colour tokens and their contrast ratios are listed in `README.md`. Update this section to match the actual CSS.
+Plain CSS, no framework, no network: shared `css/style.css` plus one file per page (`css/schedule.css`, …). Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px as `--space-1` to `--space-8`; page CSS uses only these and the colour tokens. Mobile first, breakpoints `min-width: 768px` and `min-width: 1024px`. Body text 16 px; no `!important`.
