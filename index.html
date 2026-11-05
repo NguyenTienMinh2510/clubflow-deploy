@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Recruitment Campaign — ClubFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">ClubFlow</a>
+      <nav aria-label="Recruitment steps">
+        <ol class="steps">
+          <li><span aria-current="page">Campaign</span></li>
+          <li><span>Applications</span></li>
+          <li><span>Scheduling</span></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <section class="card campaign-head" aria-labelledby="page-title">
+      <div class="campaign-head__text">
+        <p class="campaign-meta"><span class="badge badge--warning">Draft</span> Student Activities Board (SAB)</p>
+        <h1 id="page-title">Create Recruitment Campaign</h1>
+        <p>Configure campaign details, departments, position requirements, and the application timeline for your club.</p>
+      </div>
+      <div class="actions campaign-head__actions">
+        <button class="btn" type="button">Save as Draft</button>
+        <button class="btn" type="button">Preview Campaign</button>
+        <button class="btn btn--primary" type="button">Publish Campaign</button>
+      </div>
+    </section>
+
+    <form class="stack campaign-form" action="index.html" method="get" aria-label="Campaign configuration" aria-describedby="prototype-note">
+      <section class="card" aria-labelledby="overview-title">
+        <div class="section-head">
+          <div>
+            <h2 id="overview-title">1. Campaign Overview &amp; Timeline</h2>
+            <p>General information, host club identifier, and the application schedule.</p>
+          </div>
+          <p class="required-note">Fields marked with an asterisk (*) are required.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="field">
+            <label for="campaign-name">Campaign Name <span aria-hidden="true">*</span></label>
+            <input id="campaign-name" name="campaign-name" type="text" value="SAB Recruitment 2026" required>
+          </div>
+          <div class="field">
+            <label for="host-club">Host Club / Organization <span aria-hidden="true">*</span></label>
+            <input id="host-club" name="host-club" type="text" value="Student Activities Board (SAB)" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="campaign-description">Campaign Description &amp; Pitch <span aria-hidden="true">*</span></label>
+          <textarea id="campaign-description" name="campaign-description" rows="5" required>Join our student community and help organize creative campus events, lead multimedia storytelling, and foster campus life across university cohorts.</textarea>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="field">
+            <label for="opening-date">Application Opening Date <span aria-hidden="true">*</span></label>
+            <input id="opening-date" name="opening-date" type="date" value="2026-09-15" required aria-describedby="opening-hint">
+            <p id="opening-hint" class="field__hint">Applications open at 00:00.</p>
+          </div>
+          <div class="field">
+            <label for="closing-date">Application Closing Date <span aria-hidden="true">*</span></label>
+            <input id="closing-date" name="closing-date" type="date" value="2026-10-30" required aria-describedby="closing-hint">
+            <p id="closing-hint" class="field__hint">Applications close at 23:59. Sample duration: 45 days.</p>
+          </div>
+        </div>
+
+        <div class="field field--last">
+          <label for="submission-instructions">Application Submission Instructions for Candidates <span aria-hidden="true">*</span></label>
+          <p id="instructions-hint" class="field__hint">These instructions will be displayed at the top of candidate submission forms.</p>
+          <textarea id="submission-instructions" name="submission-instructions" rows="8" required aria-describedby="instructions-hint">Fill in your student information, attach your CV as a PDF (max 5 MB), write a motivation statement (max 300 words), and choose the interview time slots you can attend. Submit one application for each position you apply for.</textarea>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="positions-title">
+        <div class="section-head">
+          <div>
+            <h2 id="positions-title">2. Recruitment Departments &amp; Positions</h2>
+            <p>Specify target departments, quota capacity, and custom qualification requirements.</p>
+          </div>
+          <button class="btn" type="button">+ Add Position</button>
+        </div>
+
+        <fieldset class="position">
+          <legend>Content Team</legend>
+          <div class="position__head">
+            <p>Department: Media &amp; Communications</p>
+            <button class="btn position__remove" type="button" aria-label="Remove Content Team Specialist">Remove</button>
+          </div>
+          <div class="grid position__fields">
+            <div class="field">
+              <label for="content-title">Role Title</label>
+              <input id="content-title" name="content-title" type="text" value="Content Team Specialist">
+            </div>
+            <div class="field">
+              <label for="content-department">Department / Team</label>
+              <input id="content-department" name="content-department" type="text" value="Media &amp; Communications">
+            </div>
+            <div class="field">
+              <label for="content-quota">Vacancies Quota</label>
+              <input id="content-quota" name="content-quota" type="number" min="1" step="1" value="3">
+            </div>
+          </div>
+          <div class="field">
+            <label for="content-description">Role Description</label>
+            <textarea id="content-description" name="content-description" rows="4">Write engaging social media posts, press copy, and campaign narratives.</textarea>
+          </div>
+          <div class="field field--last">
+            <label for="content-requirements">Requirements &amp; Skills</label>
+            <textarea id="content-requirements" name="content-requirements" rows="5">Strong copywriting skills, familiarity with university channels, creative storytelling</textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="position">
+          <legend>Event Operations</legend>
+          <div class="position__head">
+            <p>Department: Logistics &amp; Planning</p>
+            <button class="btn position__remove" type="button" aria-label="Remove Event Operations Coordinator">Remove</button>
+          </div>
+          <div class="grid position__fields">
+            <div class="field">
+              <label for="event-title">Role Title</label>
+              <input id="event-title" name="event-title" type="text" value="Event Operations Coordinator">
+            </div>
+            <div class="field">
+              <label for="event-department">Department / Team</label>
+              <input id="event-department" name="event-department" type="text" value="Logistics &amp; Planning">
+            </div>
+            <div class="field">
+              <label for="event-quota">Vacancies Quota</label>
+              <input id="event-quota" name="event-quota" type="number" min="1" step="1" value="5">
+            </div>
+          </div>
+          <div class="field">
+            <label for="event-description">Role Description</label>
+            <textarea id="event-description" name="event-description" rows="4">Support on-ground logistics, venue booking coordination, and stage management during events.</textarea>
+          </div>
+          <div class="field field--last">
+            <label for="event-requirements">Requirements &amp; Skills</label>
+            <textarea id="event-requirements" name="event-requirements" rows="5">Teamwork, problem-solving under pressure, on-site event coordination experience</textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="position">
+          <legend>Design &amp; Media</legend>
+          <div class="position__head">
+            <p>Department: Creative Arts</p>
+            <button class="btn position__remove" type="button" aria-label="Remove Media &amp; Visual Designer">Remove</button>
+          </div>
+          <div class="grid position__fields">
+            <div class="field">
+              <label for="design-title">Role Title</label>
+              <input id="design-title" name="design-title" type="text" value="Media &amp; Visual Designer">
+            </div>
+            <div class="field">
+              <label for="design-department">Department / Team</label>
+              <input id="design-department" name="design-department" type="text" value="Creative Arts">
+            </div>
+            <div class="field">
+              <label for="design-quota">Vacancies Quota</label>
+              <input id="design-quota" name="design-quota" type="number" min="1" step="1" value="2">
+            </div>
+          </div>
+          <div class="field">
+            <label for="design-description">Role Description</label>
+            <textarea id="design-description" name="design-description" rows="4">Produce poster designs, stage visuals, digital flyers, and help with club event photography.</textarea>
+          </div>
+          <div class="field field--last">
+            <label for="design-requirements">Requirements &amp; Skills</label>
+            <textarea id="design-requirements" name="design-requirements" rows="5">Proficiency in Canva or Adobe Creative Suite, basic photography, a visual design portfolio</textarea>
+          </div>
+        </fieldset>
+      </section>
+    </form>
+
+    <div class="card campaign-next">
+      <p id="prototype-note">Static prototype: edits are not saved. Campaign actions and position controls are not connected yet.</p>
+      <a class="btn" href="review.html">Applications</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>ClubFlow · Static prototype for PA#2 · sample data only.</p>
+    </div>
+  </footer>
+</body>
+</html>
