@@ -5360,10 +5360,45 @@
   "completedAt": "2026-11-08T00:53:03.602468+07:00",
   "specifiedW3cEndpoint": {
     "endpoint": "https://validator.w3.org/nu/",
-    "status": 403,
-    "checked": false,
-    "note": "Access denied/challenge; no bypass and no W3C-site pass claimed.",
-    "requiredManualFollowUp": true
+    "lastAutomatedAttempt": {
+      "endpoint": "https://validator.w3.org/nu/",
+      "status": 403,
+      "checked": false,
+      "note": "Access denied/challenge; no bypass and no W3C-site pass claimed.",
+      "requiredManualFollowUp": true
+    },
+    "manualEvidence": {
+      "status": "verified-user-confirmed-current-file-upload",
+      "endpoint": "https://validator.w3.org/nu/",
+      "method": "User-performed File upload; original user-supplied JPEG inspected visually by assistant",
+      "sourceImage": {
+        "path": "checks/son-24127233/validator-schedule-w3c.jpg",
+        "sha256": "c5a561ee814a624a48d38432f8d51a0d674e8bfaf82090d349cdda224f721a0a",
+        "size": [
+          1535,
+          713
+        ],
+        "format": "JPEG",
+        "mode": "RGB"
+      },
+      "visibleFileName": "schedule.html",
+      "visibleCheckBy": "file upload",
+      "visibleCheckerVersion": "26.11.4",
+      "visibleResult": "Document checking completed. No errors or warnings to show.",
+      "errors": 0,
+      "warnings": 0,
+      "associatedCurrentHtmlSha256": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
+      "textHashConvention": "UTF-8/LF, matching Git blob content",
+      "inputAssociation": "Prompt 27 explicitly confirms this current repository schedule.html was uploaded to the specified W3C site; current source/dependencies remain identical to the 23-check snapshot.",
+      "endpointAttribution": "User confirmation in Prompt 27; address bar is outside the image, not independently visible in the image",
+      "userConfirmation": "Đúng, tôi kiểm tra file hiện tại trên W3C",
+      "recordedAt": "2026-11-08T01:17:03.004490+07:00",
+      "exactManualTestTime": null,
+      "manualBrowserVersion": null,
+      "formatHandling": "Original JPEG preserved byte-for-byte; no conversion, cropping, annotation, resizing or generated screenshot"
+    },
+    "specifiedEndpointRequirementSatisfied": true,
+    "requiredManualFollowUp": false
   },
   "nativePickerFocus": [
     {
@@ -5636,14 +5671,34 @@
     {
       "path": "checks/son-24127233/validator-schedule-independent-nu.png",
       "sha256": "3cbb7ecf360d5a0081216d19a9de3e05871c212caf7f50442a02c3eca9ca70de"
+    },
+    {
+      "path": "checks/son-24127233/validator-schedule-w3c.jpg",
+      "sha256": "c5a561ee814a624a48d38432f8d51a0d674e8bfaf82090d349cdda224f721a0a",
+      "format": "JPEG",
+      "provenance": "User-supplied manual W3C result, explicitly confirmed in Prompt 27"
     }
   ],
   "conclusion": {
     "performedChecksPassed": 23,
     "performedChecksTotal": 23,
     "productDefectsFound": 0,
-    "requiredW3cSiteFileUpload": "pending HTTP 403; do not close #5 until the actual endpoint result is confirmed",
-    "nativeFocusReassessment": "Host-outline-only assertion was rejected after focused AX nodes and visible native picker rectangles were checked."
+    "requiredW3cSiteFileUpload": "verified-user-confirmed-current-file-upload; original result image recorded",
+    "nativeFocusReassessment": "Host-outline-only assertion was rejected after focused AX nodes and visible native picker rectangles were checked.",
+    "crossCheckRequirementsComplete": true,
+    "issueClosureRecorded": false
   },
-  "ownership": "Independent Son cross-check evidence only; Minh schedule source/submission captures/checker screenshot are unchanged."
+  "ownership": "Independent Son cross-check evidence only; Minh schedule source/submission captures/checker screenshot are unchanged.",
+  "completionFollowUp": {
+    "recordedAt": "2026-11-08T01:17:03.004490+07:00",
+    "prompts": [
+      26,
+      27
+    ],
+    "previous23ChecksRetainedAfterCurrentInputHashVerification": true,
+    "manualRequirementCompleted": true,
+    "noNewAutomaticW3cPassClaimed": true,
+    "issue": 5,
+    "status": "ready-for-delivery-and-closure"
+  }
 }

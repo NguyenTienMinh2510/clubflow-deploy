@@ -227,7 +227,7 @@
     "scheduleCrossCheck": {
       "issue": 5,
       "reviewer": "TruongSn",
-      "status": "checks-passed-awaiting-specified-w3c-result",
+      "status": "requirements-complete-awaiting-issue-close",
       "sourceRevision": "3d8cd1bebc97a2b1ba2a042661d9774f7b7563a1",
       "sourceHashes": {
         "schedule.html": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
@@ -238,7 +238,7 @@
       "performedChecksPassed": 23,
       "performedChecksTotal": 23,
       "productDefectsFound": 0,
-      "requiredW3cSiteFileUpload": "pending HTTP 403",
+      "requiredW3cSiteFileUpload": "verified-user-confirmed-current-file-upload",
       "evidenceFiles": [
         "checks/son-24127233/schedule-360-collapsed.png",
         "checks/son-24127233/schedule-768-collapsed.png",
@@ -248,7 +248,8 @@
         "checks/son-24127233/focus-native-window-start.png",
         "checks/son-24127233/focus-native-window-end.png",
         "checks/son-24127233/validator-schedule-independent-nu.png",
-        "checks/son-24127233/schedule-crosscheck.json"
+        "checks/son-24127233/schedule-crosscheck.json",
+        "checks/son-24127233/validator-schedule-w3c.jpg"
       ],
       "evidenceManifest": "checks/son-24127233/schedule-crosscheck.json",
       "resultPayloadStatus": "posted",
@@ -259,7 +260,39 @@
       "postedAtUtc": "2026-11-07T17:57:57Z",
       "preparedEvidenceCommit": "6a30e3e237d8395b3aa7887490b97ebe14e9d513",
       "readbackVerified": true,
-      "uniqueMarkerVerified": true
+      "uniqueMarkerVerified": true,
+      "manualSpecifiedW3c": {
+        "status": "verified-user-confirmed-current-file-upload",
+        "endpoint": "https://validator.w3.org/nu/",
+        "method": "User-performed File upload; original user-supplied JPEG inspected visually by assistant",
+        "sourceImage": {
+          "path": "checks/son-24127233/validator-schedule-w3c.jpg",
+          "sha256": "c5a561ee814a624a48d38432f8d51a0d674e8bfaf82090d349cdda224f721a0a",
+          "size": [
+            1535,
+            713
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        "visibleFileName": "schedule.html",
+        "visibleCheckBy": "file upload",
+        "visibleCheckerVersion": "26.11.4",
+        "visibleResult": "Document checking completed. No errors or warnings to show.",
+        "errors": 0,
+        "warnings": 0,
+        "associatedCurrentHtmlSha256": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
+        "textHashConvention": "UTF-8/LF, matching Git blob content",
+        "inputAssociation": "Prompt 27 explicitly confirms this current repository schedule.html was uploaded to the specified W3C site; current source/dependencies remain identical to the 23-check snapshot.",
+        "endpointAttribution": "User confirmation in Prompt 27; address bar is outside the image, not independently visible in the image",
+        "userConfirmation": "Đúng, tôi kiểm tra file hiện tại trên W3C",
+        "recordedAt": "2026-11-08T01:17:03.004490+07:00",
+        "exactManualTestTime": null,
+        "manualBrowserVersion": null,
+        "formatHandling": "Original JPEG preserved byte-for-byte; no conversion, cropping, annotation, resizing or generated screenshot"
+      },
+      "completionPayloadStatus": "prepared",
+      "completionCommentUrl": null
     },
     "sharedDocumentsMergeConfirmed": false,
     "projectStatusVerified": false,
@@ -269,11 +302,12 @@
       "verifiedArtifactFiles": 13,
       "protectedFilesUnchanged": 53,
       "configsUnchanged": true,
-      "priorChecksRetainedAfterHashVerification": true
+      "priorChecksRetainedAfterHashVerification": true,
+      "lastReverifiedAt": "2026-11-08T01:17:03.004490+07:00",
+      "sourceAndOldEvidenceUnchanged": true
     },
     "remaining": [
       "Anh independent #4 result; handle any review.html findings before #14/#15/#2 closure",
-      "Specified W3C-site file upload for schedule.html: automated 403; #5 remains open",
       "Minh shared-document integration/merged logs and brief, group self-assessment; no Son takeover",
       "Project board status remains unverified with existing access"
     ],
@@ -288,6 +322,23 @@
       "15": "open",
       "18": "open"
     },
-    "ownAuditAndRequestedReportsDelivered": true
+    "ownAuditAndRequestedReportsDelivered": true,
+    "remainingNonCrossCheckWork": [
+      {
+        "task": "Review Son content after Minh integrates PROTOTYPE and root brief/AI-LOG",
+        "status": "awaiting-Minh-integration; Son to check fidelity",
+        "owner": "Minh edits shared files; Son reviews own content"
+      },
+      {
+        "task": "Participate in final group self-assessment with current evidence and known limits",
+        "status": "not-yet-finalized; SELF_ASSESSMENT_REPORT remains not assessed",
+        "owner": "whole team; Minh edits shared report"
+      },
+      {
+        "task": "Verify/update Son issue #2 Project status to In review while awaiting #4",
+        "status": "unverified; existing token lacks read:project",
+        "owner": "Son or coordinator using Project UI"
+      }
+    ]
   }
 }
