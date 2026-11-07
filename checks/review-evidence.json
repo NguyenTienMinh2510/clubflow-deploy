@@ -179,7 +179,9 @@
     "step8CurrentVersionEvidenceComplete": true,
     "step9HandoffComplete": true,
     "finalWorkflowAuditPending": true,
-    "issue15CompletionNote": "Current-version evidence and handoff delivered; after-B3 and final workflow audit remain pending before issue closure."
+    "issue15CompletionNote": "Current-version evidence and handoff delivered; after-B3 and final workflow audit remain pending before issue closure.",
+    "step10Complete": false,
+    "finalSelfAuditComplete": true
   },
   "sha256Conventions": {
     "text": "UTF-8 bytes normalized to LF, matching Git blob content; normalize CRLF before verifying on Windows",
@@ -249,8 +251,15 @@
         "checks/son-24127233/schedule-crosscheck.json"
       ],
       "evidenceManifest": "checks/son-24127233/schedule-crosscheck.json",
-      "resultPayloadStatus": "prepared",
-      "resultCommentUrl": null
+      "resultPayloadStatus": "posted",
+      "resultCommentUrl": "https://github.com/NguyenTienMinh2510/clubflow/issues/5#issuecomment-6710998202",
+      "resultPayloadSha256": "d0dc669cdb0e12768fd469988342b099452249d0155bb1d0fc374602d79783cb",
+      "resultCommentId": 6710998202,
+      "postedBy": "TruongSn",
+      "postedAtUtc": "2026-11-07T17:57:57Z",
+      "preparedEvidenceCommit": "6a30e3e237d8395b3aa7887490b97ebe14e9d513",
+      "readbackVerified": true,
+      "uniqueMarkerVerified": true
     },
     "sharedDocumentsMergeConfirmed": false,
     "projectStatusVerified": false,
@@ -267,6 +276,18 @@
       "Specified W3C-site file upload for schedule.html: automated 403; #5 remains open",
       "Minh shared-document integration/merged logs and brief, group self-assessment; no Son takeover",
       "Project board status remains unverified with existing access"
-    ]
+    ],
+    "lastIssueStateVerifiedAt": "2026-11-08T00:58:55.691381+07:00",
+    "issueStates": {
+      "2": "open",
+      "4": "open",
+      "5": "open",
+      "12": "closed",
+      "13": "closed",
+      "14": "open",
+      "15": "open",
+      "18": "open"
+    },
+    "ownAuditAndRequestedReportsDelivered": true
   }
 }
