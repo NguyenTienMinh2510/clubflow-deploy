@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Review — ClubFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">ClubFlow</a>
+      <nav aria-label="Recruitment steps">
+        <ol class="steps">
+          <li><a href="index.html">Campaign</a></li>
+          <li><span aria-current="page">Applications</span></li>
+          <li><a href="schedule.html">Scheduling</a></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <section class="card review-head" aria-labelledby="page-title">
+      <div>
+        <p class="review-eyebrow">SAB Recruitment 2026</p>
+        <h1 id="page-title">Application Review</h1>
+        <p>Review each application, read the candidate’s statement and CV, and select applications for interview scheduling.</p>
+        <p class="muted">Applications closed <time datetime="2026-10-30">Oct 30, 2026</time> · Signed in as Đặng Hải Yến, Recruitment Lead</p>
+      </div>
+      <p class="prototype-note"><strong>Static prototype.</strong> Applications are sample data. Search, filters, review and decision controls do not change or save data.</p>
+    </section>
+
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title" class="visually-hidden">Application summary</h2>
+      <ul class="grid grid--4 stat-list">
+        <li class="card stat">
+          <p class="stat__label">Total Applications</p>
+          <p class="stat__value">12</p>
+          <p class="stat__note">From 11 students</p>
+        </li>
+        <li class="card stat stat--warning">
+          <p class="stat__label">Pending Review</p>
+          <p class="stat__value">1</p>
+          <p class="stat__note">A12 needs a decision</p>
+        </li>
+        <li class="card stat stat--success">
+          <p class="stat__label">Shortlisted</p>
+          <p class="stat__value">8</p>
+          <p class="stat__note">Passed CV screening</p>
+        </li>
+        <li class="card stat stat--danger">
+          <p class="stat__label">Rejected</p>
+          <p class="stat__value">3</p>
+          <p class="stat__note">Not proceeding to interviews</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="layout-split review-layout">
+      <section class="application-list" aria-labelledby="applications-title">
+        <div class="section-heading">
+          <h2 id="applications-title">Applications</h2>
+          <p class="muted">Review decisions apply to each position separately.</p>
+        </div>
+        <div class="card review-filters">
+          <div class="field">
+            <label for="applicant-search">Search applicant or student ID</label>
+            <input id="applicant-search" name="applicant-search" type="search" aria-describedby="filter-hint">
+          </div>
+          <div class="filter-selects">
+            <div class="field">
+              <label for="position-filter">Position</label>
+              <select id="position-filter" name="position-filter" aria-describedby="filter-hint">
+                <option value="all">All positions</option>
+                <option value="content">Content Team</option>
+                <option value="event">Event Operations</option>
+                <option value="design">Design &amp; Media</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="status-filter">Application status</label>
+              <select id="status-filter" name="status-filter" aria-describedby="filter-hint">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending Review</option>
+                <option value="shortlisted">Shortlisted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <p id="filter-hint" class="field__hint">Sample controls only; the list always shows all 12 applications.</p>
+        </div>
+
+        <div class="table-wrap application-table-wrap" role="region" aria-label="Recruitment applications" tabindex="0">
+          <table class="application-table">
+            <caption>Applications for SAB Recruitment 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Applicant</th>
+                <th scope="col">Student ID</th>
+                <th scope="col">Position</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-application="A01">
+                <th scope="row"><span class="application-name">Nguyễn Hoài An</span><span class="sub">A01 · an.nguyenhoai@univ.edu.vn</span></th>
+                <td class="student-id">24127301</td>
+                <td>Content Team</td>
+                <td><time datetime="2026-10-02T14:05">Oct 2, 2026 · 14:05</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A01 Nguyễn Hoài An" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A02">
+                <th scope="row"><span class="application-name">Nguyễn Hoài An</span><span class="sub">A02 · an.nguyenhoai@univ.edu.vn</span></th>
+                <td class="student-id">24127301</td>
+                <td>Design &amp; Media</td>
+                <td><time datetime="2026-10-02T14:22">Oct 2, 2026 · 14:22</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A02 Nguyễn Hoài An" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A03">
+                <th scope="row"><span class="application-name">Lê Thu Hà</span><span class="sub">A03 · ha.lethu@univ.edu.vn</span></th>
+                <td class="student-id">24127118</td>
+                <td>Content Team</td>
+                <td><time datetime="2026-09-18T09:41">Sep 18, 2026 · 09:41</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A03 Lê Thu Hà" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A04">
+                <th scope="row"><span class="application-name">Trần Gia Huy</span><span class="sub">A04 · huy.trangia@univ.edu.vn</span></th>
+                <td class="student-id">23127045</td>
+                <td>Event Operations</td>
+                <td><time datetime="2026-09-21T20:10">Sep 21, 2026 · 20:10</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A04 Trần Gia Huy" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A05">
+                <th scope="row"><span class="application-name">Phạm Quốc Bảo</span><span class="sub">A05 · bao.phamquoc@univ.edu.vn</span></th>
+                <td class="student-id">24127260</td>
+                <td>Design &amp; Media</td>
+                <td><time datetime="2026-09-25T11:30">Sep 25, 2026 · 11:30</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A05 Phạm Quốc Bảo" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A06">
+                <th scope="row"><span class="application-name">Đỗ Đức Thắng</span><span class="sub">A06 · thang.doduc@univ.edu.vn</span></th>
+                <td class="student-id">23127412</td>
+                <td>Event Operations</td>
+                <td><time datetime="2026-09-29T16:48">Sep 29, 2026 · 16:48</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A06 Đỗ Đức Thắng" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A07">
+                <th scope="row"><span class="application-name">Vũ Mai Linh</span><span class="sub">A07 · linh.vumai@univ.edu.vn</span></th>
+                <td class="student-id">25127033</td>
+                <td>Content Team</td>
+                <td><time datetime="2026-10-06T08:15">Oct 6, 2026 · 08:15</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A07 Vũ Mai Linh" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A08">
+                <th scope="row"><span class="application-name">Hoàng Thảo Vy</span><span class="sub">A08 · vy.hoangthao@univ.edu.vn</span></th>
+                <td class="student-id">25127187</td>
+                <td>Event Operations</td>
+                <td><time datetime="2026-10-11T22:03">Oct 11, 2026 · 22:03</time></td>
+                <td><span class="badge badge--success">Shortlisted</span></td>
+                <td><button type="button" class="btn" aria-label="Review A08 Hoàng Thảo Vy" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A09">
+                <th scope="row"><span class="application-name">Bùi Quang Huy</span><span class="sub">A09 · huy.buiquang@univ.edu.vn</span></th>
+                <td class="student-id">24127095</td>
+                <td>Design &amp; Media</td>
+                <td><time datetime="2026-10-14T13:27">Oct 14, 2026 · 13:27</time></td>
+                <td><span class="badge badge--danger">Rejected</span></td>
+                <td><button type="button" class="btn" aria-label="Review A09 Bùi Quang Huy" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A10">
+                <th scope="row"><span class="application-name">Tôn Nữ Hoàng Phương Khánh Ngọc</span><span class="sub">A10 · ngoc.tonnuhoangphuongkhanh@univ.edu.vn</span></th>
+                <td class="student-id">25127240</td>
+                <td>Event Operations</td>
+                <td><time datetime="2026-10-19T19:56">Oct 19, 2026 · 19:56</time></td>
+                <td><span class="badge badge--danger">Rejected</span></td>
+                <td><button type="button" class="btn" aria-label="Review A10 Tôn Nữ Hoàng Phương Khánh Ngọc" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr data-application="A11">
+                <th scope="row"><span class="application-name">Trương Minh Khoa</span><span class="sub">A11 · khoa.truongminh@univ.edu.vn</span></th>
+                <td class="student-id">23127356</td>
+                <td>Content Team</td>
+                <td><time datetime="2026-10-23T10:02">Oct 23, 2026 · 10:02</time></td>
+                <td><span class="badge badge--danger">Rejected</span></td>
+                <td><button type="button" class="btn" aria-label="Review A11 Trương Minh Khoa" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+              <tr class="application-row--selected" data-application="A12">
+                <th scope="row"><span class="application-name">Mai Phương Thảo</span><span class="sub">A12 · thao.maiphuong@univ.edu.vn</span><span class="current-application">Current application</span></th>
+                <td class="student-id">25127402</td>
+                <td>Event Operations</td>
+                <td><time datetime="2026-10-28T21:14">Oct 28, 2026 · 21:14</time></td>
+                <td><span class="badge badge--warning">Pending Review</span></td>
+                <td><button type="button" class="btn" aria-label="Review A12 Mai Phương Thảo" aria-describedby="review-control-hint">Review</button></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="6">Showing 1–12 of 12 · Content Team 4 · Event Operations 5 · Design &amp; Media 3</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p id="review-control-hint" class="field__hint list-hint">Review buttons are sample controls. A12’s details are already shown below or alongside the list.</p>
+      </section>
+
+      <section class="card application-detail" aria-labelledby="detail-title">
+        <div class="detail-heading">
+          <div>
+            <p class="review-eyebrow">A12 · Applicant Profile &amp; Submission</p>
+            <h2 id="detail-title">Mai Phương Thảo</h2>
+          </div>
+          <span class="badge badge--warning">Pending Review</span>
+        </div>
+        <dl class="profile-facts">
+          <div><dt>Student ID</dt><dd>25127402</dd></div>
+          <div><dt>Email</dt><dd>thao.maiphuong@univ.edu.vn</dd></div>
+          <div><dt>Phone</dt><dd>0912 345 678</dd></div>
+          <div><dt>Education</dt><dd>Year 2 · Business Administration</dd></div>
+        </dl>
+
+        <section class="detail-section" aria-labelledby="position-title">
+          <h3 id="position-title">Position applied for</h3>
+          <p class="position-name">Event Operations Coordinator</p>
+          <p class="muted">Logistics &amp; Planning</p>
+        </section>
+
+        <section class="detail-section" aria-labelledby="statement-title">
+          <h3 id="statement-title">Statement of purpose</h3>
+          <p class="muted">74 / 300 words</p>
+          <p class="statement">I coordinated logistics for two faculty events this year: the Freshman Welcome Day for about 400 students and a charity book fair. I booked rooms, prepared check-in lists and kept a shared timeline so every volunteer knew their shift. I want to join Event Operations because I enjoy turning a plan into a day that runs on time, and I want to learn how SAB handles larger campus events with several teams working together.</p>
+        </section>
+
+        <section class="detail-section" aria-labelledby="cv-title">
+          <h3 id="cv-title">Attached CV</h3>
+          <div class="cv-card">
+            <p class="cv-name">MaiPhuongThao_CV.pdf</p>
+            <p class="muted">PDF · 1.2 MB · uploaded <time datetime="2026-10-28">Oct 28, 2026</time></p>
+            <div class="actions">
+              <button type="button" class="btn" aria-describedby="cv-hint">View CV</button>
+              <button type="button" class="btn" aria-describedby="cv-hint">Download CV</button>
+            </div>
+            <p id="cv-hint" class="field__hint">Sample attachment metadata; viewing and downloading are not connected.</p>
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="availability-title">
+          <h3 id="availability-title">Interview availability</h3>
+          <p><time datetime="2026-11-07">Nov 7, 2026</time> · <time datetime="2026-11-07T09:00">09:00</time>–<time datetime="2026-11-07T11:00">11:00</time></p>
+        </section>
+
+        <div class="field detail-section">
+          <label for="internal-note">Internal note</label>
+          <p id="note-hint" class="field__hint">Visible only to the Executive. Edits are not saved in this prototype.</p>
+          <textarea id="internal-note" name="internal-note" rows="5" aria-describedby="note-hint">Ran logistics for two faculty events. Check whether she can also help on weekends.</textarea>
+        </div>
+
+        <section class="detail-section" aria-labelledby="timeline-title">
+          <h3 id="timeline-title">Application timeline</h3>
+          <p>Submitted <time datetime="2026-10-28T21:14">Oct 28, 2026 · 21:14</time></p>
+          <p class="muted">Pending Review</p>
+        </section>
+
+        <div class="detail-section decision-section">
+          <p id="decision-hint" class="field__hint">Sample decision controls; this application remains Pending Review.</p>
+          <div class="actions decision-actions">
+            <button type="button" class="btn btn--danger" aria-describedby="decision-hint">Reject</button>
+            <button type="button" class="btn btn--primary" aria-describedby="decision-hint">Shortlist Candidate</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card review-next" aria-labelledby="next-title">
+      <div>
+        <h2 id="next-title">Continue with shortlisted applications</h2>
+        <p>8 applications have passed CV screening. Only these applications appear in the sample interview schedule.</p>
+        <p class="muted">Shortlisted does not mean accepted or assigned a confirmed interview. A12 still needs review.</p>
+      </div>
+      <a class="btn" href="schedule.html">Continue to Interview Scheduling</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>ClubFlow · Static prototype for PA#2 · sample data only.</p>
+    </div>
+  </footer>
+</body>
+</html>
