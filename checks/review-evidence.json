@@ -173,23 +173,35 @@
     "currentVersionScreenshotsReady": true,
     "specifiedW3cScreenshotReady": true,
     "peerReviewDeferred": true,
-    "handoffNotYetSent": true,
+    "handoffNotYetSent": false,
     "issue15Complete": false,
     "refreshPolicy": "After any product/dependency change, rerun affected checks and replace affected captures, then update this manifest.",
-    "step8CurrentVersionEvidenceComplete": true
+    "step8CurrentVersionEvidenceComplete": true,
+    "step9HandoffComplete": true,
+    "finalWorkflowAuditPending": true,
+    "issue15CompletionNote": "Current-version evidence and handoff delivered; after-B3 and final workflow audit remain pending before issue closure."
   },
   "sha256Conventions": {
     "text": "UTF-8 bytes normalized to LF, matching Git blob content; normalize CRLF before verifying on Windows",
     "binary": "Raw file bytes (PNG and WOFF2)"
   },
   "handoff": {
-    "status": "prepared",
+    "status": "posted",
     "recipient": "NguyenTienMinh2510",
     "targetIssue": "https://github.com/NguyenTienMinh2510/clubflow/issues/2",
     "evidenceRevision": "518c8b862932cb07b281c7e59e603c19262c0aed",
     "payloadSha256": "4af3b694e583c3c859c5bf1cdaaec20245ed5cd41aa58c92488f8ca073a96e69",
     "payloadHashConvention": "UTF-8/LF, one final newline",
     "authorization": "Prompt 22 authorizes the step-nine issue comment; payload authored by assistant",
-    "commentUrl": null
+    "commentUrl": "https://github.com/NguyenTienMinh2510/clubflow/issues/2#issuecomment-6710648469",
+    "commentId": 6710648469,
+    "postedBy": "TruongSn",
+    "postedAtUtc": "2026-11-07T17:26:41Z",
+    "postedAtAsiaHoChiMinh": "2026-11-08T00:26:41+07:00",
+    "preparedCommit": "46767139e74c88a12159ebb333def75f831f8bf8",
+    "readbackVerified": true,
+    "uniqueMarkerVerified": true,
+    "recipientAcknowledgementObserved": false,
+    "sharedFileMergeConfirmed": false
   }
 }
