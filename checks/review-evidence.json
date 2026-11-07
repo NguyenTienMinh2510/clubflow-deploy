@@ -99,10 +99,50 @@
         "outcome": "Challenge page; no validation result obtained and no challenge bypass attempted"
       },
       "expectedArtifact": "checks/validator-review.png",
-      "artifactStatus": "pending-user-manual-result-image",
+      "artifactStatus": "verified-user-supplied-manual-result-image",
       "userEarlierReportedResult": "Document checking completed. No errors or warnings to show.",
-      "userResultFileAvailable": false,
-      "manualCheckerVersionAndExactTestTime": "not provided"
+      "userResultFileAvailable": true,
+      "manualCheckerVersionAndExactTestTime": "26.11.4 visible in screenshot; exact manual test time not provided",
+      "manualEvidence": {
+        "sourceImage": {
+          "path": "checks/validator-review.jpg",
+          "sha256": "a2511e405b3db015584b7ee8ab9875d44027a3264839af5b5f249b573e729a58",
+          "size": [
+            1535,
+            708
+          ],
+          "mode": "RGB",
+          "format": "JPEG"
+        },
+        "artifact": {
+          "path": "checks/validator-review.png",
+          "sha256": "085ea5c0f2ccbb47ed6ee2d9d7a482510cb89015a2d551ee85b36b88ba0a130d",
+          "size": [
+            1535,
+            708
+          ],
+          "format": "PNG"
+        },
+        "method": "User-performed file upload; user-supplied screenshot inspected visually",
+        "endpointAttribution": "User-reported W3C session following the supplied W3C instructions; address bar is outside the screenshot",
+        "visibleFileName": "review.html",
+        "visibleCheckBy": "file upload",
+        "visibleCheckerVersion": "26.11.4",
+        "visibleResult": "Document checking completed. No errors or warnings to show.",
+        "errors": 0,
+        "warnings": 0,
+        "associatedCurrentHtmlSha256": "1126df0a17f5f2ee2d89b15607a2ebe41eb6e3247d6e886c8a778fb9ebf8d556",
+        "inputAssociation": "Filename is visible in the supplied screenshot; current review.html remains identical to the version supplied for the requested manual validation",
+        "exactManualTestTime": null,
+        "manualBrowserVersion": null,
+        "formatConversion": {
+          "method": "JPEG decoded to RGB and encoded as PNG; no cropping, resizing, annotations or content edits",
+          "decodedRGBPixelsIdentical": true,
+          "decodedRGBSha256": "02d0a919ff176d61deaa3179afe8f48463e08a0259dc6eb79c46ec21f6a4bb68",
+          "sourceJpgBytesUnchanged": true
+        },
+        "userReport": "Prompt 21: user confirmed saving the image"
+      }
     },
     "alternativeBrowserFileUpload": {
       "endpoint": "https://validator.nu/",
@@ -131,11 +171,12 @@
   },
   "completion": {
     "currentVersionScreenshotsReady": true,
-    "specifiedW3cScreenshotReady": false,
+    "specifiedW3cScreenshotReady": true,
     "peerReviewDeferred": true,
     "handoffNotYetSent": true,
     "issue15Complete": false,
-    "refreshPolicy": "After any product/dependency change, rerun affected checks and replace affected captures, then update this manifest."
+    "refreshPolicy": "After any product/dependency change, rerun affected checks and replace affected captures, then update this manifest.",
+    "step8CurrentVersionEvidenceComplete": true
   },
   "sha256Conventions": {
     "text": "UTF-8 bytes normalized to LF, matching Git blob content; normalize CRLF before verifying on Windows",
