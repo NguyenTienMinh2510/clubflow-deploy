@@ -164,6 +164,13 @@
   margin-bottom: 0;
 }
 
+/* Keep the status inside its badge when the desktop detail column is narrow. */
+.detail-heading > .badge {
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
 .profile-facts {
   margin-top: var(--space-4);
 }
@@ -238,8 +245,13 @@
 
   .detail-heading {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
+  }
+
+  .detail-heading > div {
+    flex: 1 1 12rem;
   }
 }
 
