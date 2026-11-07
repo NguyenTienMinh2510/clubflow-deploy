@@ -1,0 +1,5649 @@
+{
+  "startedAt": "2026-11-08T00:52:54.861307+07:00",
+  "revision": "3d8cd1bebc97a2b1ba2a042661d9774f7b7563a1",
+  "sourceHashes": {
+    "schedule.html": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
+    "css/schedule.css": "21a0ea8a32484738336c30d1195b1a301bde5f21ca766ca99aca20f950805502",
+    "css/style.css": "1a3f76c90b2c68e9747a2dda1c0722f91852925f06e4ef4cfa15d100a693310f",
+    "docs/sample-data.md": "6cd986f5ee7414b41b67e70d55d607bc1f3ea81deff1dbaaa965930b10fc20ef"
+  },
+  "checks": {
+    "shared-data-all-8-rows": {
+      "pass": true,
+      "detail": {
+        "expected": [
+          [
+            "A03",
+            "Lê Thu Hà",
+            "Content Team",
+            "09:00–09:20",
+            "Ngô Thanh Tâm",
+            "Room A (Media Lab)",
+            "Proposed"
+          ],
+          [
+            "A04",
+            "Trần Gia Huy",
+            "Event Operations",
+            "09:00–09:20",
+            "Phạm Minh Đức",
+            "Room B (Conference Room)",
+            "Proposed"
+          ],
+          [
+            "A05",
+            "Phạm Quốc Bảo",
+            "Design & Media",
+            "09:00–09:20",
+            "Lương Bảo Châu",
+            "Room C (Studio)",
+            "Proposed"
+          ],
+          [
+            "A01",
+            "Nguyễn Hoài An",
+            "Content Team",
+            "09:20–09:40",
+            "Ngô Thanh Tâm",
+            "Room A (Media Lab)",
+            "Conflict"
+          ],
+          [
+            "A02",
+            "Nguyễn Hoài An",
+            "Design & Media",
+            "09:20–09:40",
+            "Lương Bảo Châu",
+            "Room C (Studio)",
+            "Conflict"
+          ],
+          [
+            "A06",
+            "Đỗ Đức Thắng",
+            "Event Operations",
+            "09:20–09:40",
+            "Phạm Minh Đức",
+            "Room B (Conference Room)",
+            "Proposed"
+          ],
+          [
+            "A07",
+            "Vũ Mai Linh",
+            "Content Team",
+            "09:40–10:00",
+            "Ngô Thanh Tâm",
+            "Room A (Media Lab)",
+            "Proposed"
+          ],
+          [
+            "A08",
+            "Hoàng Thảo Vy",
+            "Event Operations",
+            "—",
+            "—",
+            "—",
+            "Unassigned"
+          ]
+        ],
+        "actual": [
+          {
+            "id": "A03",
+            "student": "24127118",
+            "name": "Lê Thu Hà",
+            "position": "Content Team",
+            "time": "09:00–09:20",
+            "interviewer": "Ngô Thanh Tâm",
+            "room": "Room A (Media Lab)",
+            "status": "Proposed"
+          },
+          {
+            "id": "A04",
+            "student": "23127045",
+            "name": "Trần Gia Huy",
+            "position": "Event Operations",
+            "time": "09:00–09:20",
+            "interviewer": "Phạm Minh Đức",
+            "room": "Room B (Conference Room)",
+            "status": "Proposed"
+          },
+          {
+            "id": "A05",
+            "student": "24127260",
+            "name": "Phạm Quốc Bảo",
+            "position": "Design & Media",
+            "time": "09:00–09:20",
+            "interviewer": "Lương Bảo Châu",
+            "room": "Room C (Studio)",
+            "status": "Proposed"
+          },
+          {
+            "id": "A01",
+            "student": "24127301",
+            "name": "Nguyễn Hoài An",
+            "position": "Content Team",
+            "time": "09:20–09:40",
+            "interviewer": "Ngô Thanh Tâm",
+            "room": "Room A (Media Lab)",
+            "status": "Conflict"
+          },
+          {
+            "id": "A02",
+            "student": "24127301",
+            "name": "Nguyễn Hoài An",
+            "position": "Design & Media",
+            "time": "09:20–09:40",
+            "interviewer": "Lương Bảo Châu",
+            "room": "Room C (Studio)",
+            "status": "Conflict"
+          },
+          {
+            "id": "A06",
+            "student": "23127412",
+            "name": "Đỗ Đức Thắng",
+            "position": "Event Operations",
+            "time": "09:20–09:40",
+            "interviewer": "Phạm Minh Đức",
+            "room": "Room B (Conference Room)",
+            "status": "Proposed"
+          },
+          {
+            "id": "A07",
+            "student": "25127033",
+            "name": "Vũ Mai Linh",
+            "position": "Content Team",
+            "time": "09:40–10:00",
+            "interviewer": "Ngô Thanh Tâm",
+            "room": "Room A (Media Lab)",
+            "status": "Proposed"
+          },
+          {
+            "id": "A08",
+            "student": "25127187",
+            "name": "Hoàng Thảo Vy",
+            "position": "Event Operations",
+            "time": "—",
+            "interviewer": "—",
+            "room": "—",
+            "status": "Unassigned"
+          }
+        ],
+        "comparedFields": 64
+      }
+    },
+    "semantics-static-fix-these": {
+      "pass": true,
+      "detail": {
+        "title": "Interview Scheduling — ClubFlow",
+        "lang": "en",
+        "h1": [
+          "Interview Scheduling"
+        ],
+        "landmarks": [
+          [
+            "header",
+            1
+          ],
+          [
+            "nav",
+            2
+          ],
+          [
+            "main",
+            1
+          ],
+          [
+            "footer",
+            1
+          ]
+        ],
+        "headings": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ids": [
+          "page-title",
+          "summary-title",
+          "conflict-title",
+          "blockers-title",
+          "params-title",
+          "target-date",
+          "window-start",
+          "window-end",
+          "slot-duration",
+          "draft-title",
+          "schedule-search",
+          "status-filter"
+        ],
+        "scripts": 0,
+        "handlers": [],
+        "buttons": [
+          {
+            "type": "button",
+            "text": "Export Timetable",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Approve & Confirm Schedule",
+            "disabled": true
+          },
+          {
+            "type": "button",
+            "text": "Resolve Conflict",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Regenerate Schedule",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Save Changes",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Edit A03",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Edit A04",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Edit A05",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Resolve A01",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Resolve A02",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Edit A06",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "Edit A07",
+            "disabled": false
+          },
+          {
+            "type": "button",
+            "text": "+ Assign Slot A08",
+            "disabled": false
+          }
+        ],
+        "primary": true,
+        "description": "blockers-title",
+        "blockers": "Conflict\n2 interviews: A01 and A02\nUnassigned\n1 application: A08 Hoàng Thảo Vy\nPending Review\n1 application: A12 Mai Phương Thảo. Review it in Application Review",
+        "footer": "ClubFlow · Static prototype for PA#2 · sample data only.",
+        "stats": [
+          [
+            "Shortlisted Applications",
+            "8",
+            "Passed CV screening"
+          ],
+          [
+            "Proposed Interviews",
+            "5",
+            "Slot, interviewer, room set"
+          ],
+          [
+            "Unassigned Applications",
+            "1",
+            "No shared free time"
+          ],
+          [
+            "Scheduling Conflicts",
+            "1",
+            "2 interviews overlap"
+          ]
+        ],
+        "conflict": "Action needed\n\nScheduling conflict detected\n\nApplicant Nguyễn Hoài An has two interviews at the same time, 09:20–09:40:\n\nA01 Content Team · Ngô Thanh Tâm · Room A (Media Lab)\nA02 Design & Media · Lương Bảo Châu · Room C (Studio)\n\nSuggested fix: move A02 to 09:40–10:00. Lương Bảo Châu and Room C are both free then.\n\nResolve Conflict",
+        "tbodyRows": 8,
+        "thScope": [
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "row",
+          "row",
+          "row",
+          "row",
+          "row",
+          "row",
+          "row",
+          "row"
+        ],
+        "params": [
+          [
+            "target-date",
+            "2026-11-07"
+          ],
+          [
+            "window-start",
+            "09:00"
+          ],
+          [
+            "window-end",
+            "12:00"
+          ],
+          [
+            "slot-duration",
+            "20"
+          ]
+        ],
+        "durations": [
+          "15",
+          "20",
+          "30"
+        ],
+        "checkboxes": [
+          [
+            "room",
+            "A",
+            true,
+            "Room A (Media Lab)"
+          ],
+          [
+            "room",
+            "B",
+            true,
+            "Room B (Conference Room)"
+          ],
+          [
+            "room",
+            "C",
+            true,
+            "Room C (Studio)"
+          ],
+          [
+            "interviewer",
+            "tam",
+            true,
+            "Ngô Thanh Tâm · Content Team · 09:00–10:40"
+          ],
+          [
+            "interviewer",
+            "chau",
+            true,
+            "Lương Bảo Châu · Design & Media · 09:00–10:00"
+          ],
+          [
+            "interviewer",
+            "duc",
+            true,
+            "Phạm Minh Đức · Event Operations · 09:00–11:00"
+          ]
+        ],
+        "tableWrapper": {
+          "role": "region",
+          "tabindex": 0,
+          "label": "Draft interview schedule"
+        },
+        "body": "ClubFlow\nCampaign\nApplications\nScheduling\n\nSAB Recruitment 2026\nDraft schedule\n\nInterview Scheduling\n\nGenerate a proposed schedule for shortlisted applicants, review assignments, resolve conflicts, and confirm the final schedule.\n\nApplications closed Fri, Oct 30, 2026 · Interviews on Sat, Nov 7, 2026 · Signed in as Đặng Hải Yến, Recruitment Lead\n\nExport Timetable\nApprove & Confirm Schedule\nSchedule summary\n\nShortlisted Applications\n\n8\n\nPassed CV screening\n\nProposed Interviews\n\n5\n\nSlot, interviewer, room set\n\nUnassigned Applications\n\n1\n\nNo shared free time\n\nScheduling Conflicts\n\n1\n\n2 interviews overlap\n\nAction needed\n\nScheduling conflict detected\n\nApplicant Nguyễn Hoài An has two interviews at the same time, 09:20–09:40:\n\nA01 Content Team · Ngô Thanh Tâm · Room A (Media Lab)\nA02 Design & Media · Lương Bảo Châu · Room C (Studio)\n\nSuggested fix: move A02 to 09:40–10:00. Lương Bảo Châu and Room C are both free then.\n\nResolve Conflict\nBefore you can confirm the schedule\n\nApprove & Confirm Schedule stays disabled until every shortlisted application has a valid interview.\n\nConflict\n2 interviews: A01 and A02\nUnassigned\n1 application: A08 Hoàng Thảo Vy\nPending Review\n1 application: A12 Mai Phương Thảo. Review it in Application Review\nAutomated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers\nDraft schedule · Sat, Nov 7, 2026\nSearch applicant, interviewer or room\nSlot status\nAll slot statuses\nProposed\nConflict\nUnassigned\nSave Changes\nApplication\nPosition\nTime\nInterviewer\nRoom\nStatus\nAction\nLê Thu Hà\nA03 · 24127118\nContent Team\n09:00–09:20\nNgô Thanh Tâm\nRoom A (Media Lab)\nProposed\nEdit\nA03\nTrần Gia Huy\nA04 · 23127045\nEvent Operations\n09:00–09:20\nPhạm Minh Đức\nRoom B (Conference Room)\nProposed\nEdit\nA04\nPhạm Quốc Bảo\nA05 · 24127260\nDesign & Media\n09:00–09:20\nLương Bảo Châu\nRoom C (Studio)\nProposed\nEdit\nA05\nNguyễn Hoài An\nA01 · 24127301\nContent Team\n09:20–09:40\nNgô Thanh Tâm\nRoom A (Media Lab)\nConflict Same applicant as A02\nResolve\nA01\nNguyễn Hoài An\nA02 · 24127301\nDesign & Media\n09:20–09:40\nLương Bảo Châu\nRoom C (Studio)\nConflict Same applicant as A01\nResolve\nA02\nĐỗ Đức Thắng\nA06 · 23127412\nEvent Operations\n09:20–09:40\nPhạm Minh Đức\nRoom B (Conference Room)\nProposed\nEdit\nA06\nVũ Mai Linh\nA07 · 25127033\nContent Team\n09:40–10:00\nNgô Thanh Tâm\nRoom A (Media Lab)\nProposed\nEdit\nA07\nHoàng Thảo Vy\nA08 · 25127187\nEvent Operations\nUnassigned No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00\n+ Assign Slot\nA08\nShowing all 8 shortlisted applications · 5 Proposed · 2 Conflict · 1 Unassigned\nBack to Application Review\n\nClubFlow · Static prototype for PA#2 · sample data only.",
+        "links": [
+          [
+            "ClubFlow",
+            "index.html"
+          ],
+          [
+            "Campaign",
+            "index.html"
+          ],
+          [
+            "Applications",
+            "review.html"
+          ],
+          [
+            "Review it in Application Review",
+            "review.html"
+          ],
+          [
+            "Back to Application Review",
+            "review.html"
+          ]
+        ]
+      }
+    },
+    "counts-conflict-and-blockers": {
+      "pass": true,
+      "detail": {
+        "Proposed": 5,
+        "Conflict": 2,
+        "Unassigned": 1
+      }
+    },
+    "scheduling-constraints": {
+      "pass": true,
+      "detail": {
+        "overlaps": [
+          [
+            "A01",
+            "A02",
+            [
+              "name"
+            ]
+          ]
+        ],
+        "A08SharedMinutes": 0,
+        "A02SuggestedSlot": "09:40–10:00; Room C and Lương Bảo Châu free; applicant free until 11:00"
+      }
+    },
+    "layout-360-collapsed": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-360-expanded": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-768-collapsed": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-768-expanded": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-1024-collapsed": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-1024-expanded": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-1280-collapsed": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "layout-1280-expanded": {
+      "pass": true,
+      "detail": "Detailed measurements are in widths for the same width/state."
+    },
+    "native-parameters-keyboard": {
+      "pass": true,
+      "detail": "Summary opens with Space while product JS disabled"
+    },
+    "labels-click-association": {
+      "pass": true,
+      "detail": [
+        {
+          "text": "Target date",
+          "index": 0,
+          "type": "date",
+          "checked": false,
+          "focusedIndex": 0
+        },
+        {
+          "text": "Time window starts",
+          "index": 1,
+          "type": "time",
+          "checked": false,
+          "focusedIndex": 1
+        },
+        {
+          "text": "Time window ends",
+          "index": 2,
+          "type": "time",
+          "checked": false,
+          "focusedIndex": 2
+        },
+        {
+          "text": "Slot duration",
+          "index": 3,
+          "type": "select-one",
+          "checked": null,
+          "focusedIndex": 3
+        },
+        {
+          "text": "Room A (Media Lab)",
+          "index": 4,
+          "type": "checkbox",
+          "checked": true,
+          "focusedIndex": 4
+        },
+        {
+          "text": "Room B (Conference Room)",
+          "index": 5,
+          "type": "checkbox",
+          "checked": true,
+          "focusedIndex": 5
+        },
+        {
+          "text": "Room C (Studio)",
+          "index": 6,
+          "type": "checkbox",
+          "checked": true,
+          "focusedIndex": 6
+        },
+        {
+          "text": "Ngô Thanh Tâm · Content Team · 09:00–10:40",
+          "index": 7,
+          "type": "checkbox",
+          "checked": true,
+          "focusedIndex": 7
+        },
+        {
+          "text": "Lương Bảo Châu · Design & Media · 09:00–10:00",
+          "index": 8,
+          "type": "checkbox",
+          "checked": true,
+          "focusedIndex": 8
+        },
+        {
+          "text": "Phạm Minh Đức · Event Operations · 09:00–11:00",
+          "index": 9,
+          "type": "checkbox",
+          "checked": true,
+          "focusedIndex": 9
+        },
+        {
+          "text": "Search applicant, interviewer or room",
+          "index": 10,
+          "type": "search",
+          "checked": false,
+          "focusedIndex": 10
+        },
+        {
+          "text": "Slot status",
+          "index": 11,
+          "type": "select-one",
+          "checked": null,
+          "focusedIndex": 11
+        }
+      ]
+    },
+    "keyboard-tab-focus": {
+      "pass": true,
+      "detail": {
+        "stops": [
+          {
+            "tag": "A",
+            "index": 1,
+            "text": "Campaign",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "A",
+            "index": 2,
+            "text": "Applications",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 3,
+            "text": "Export Timetable",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 5,
+            "text": "Resolve Conflict",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "A",
+            "index": 6,
+            "text": "Review it in Application Review",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "SUMMARY",
+            "index": 7,
+            "text": "Automated Scheduling Parameters\n        Nov 7 · 09:00–12:00 · 20 min ·",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 8,
+            "text": "target-date",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 8,
+            "text": "target-date",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 8,
+            "text": "target-date",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 8,
+            "text": "target-date",
+            "outline": "none",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 9,
+            "text": "window-start",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 9,
+            "text": "window-start",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 9,
+            "text": "window-start",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 9,
+            "text": "window-start",
+            "outline": "none",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 10,
+            "text": "window-end",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 10,
+            "text": "window-end",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 10,
+            "text": "window-end",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 10,
+            "text": "window-end",
+            "outline": "none",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "SELECT",
+            "index": 11,
+            "text": "slot-duration",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 12,
+            "text": "room",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 13,
+            "text": "room",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 14,
+            "text": "room",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 15,
+            "text": "interviewer",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 16,
+            "text": "interviewer",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 17,
+            "text": "interviewer",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 18,
+            "text": "Regenerate Schedule",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "INPUT",
+            "index": 19,
+            "text": "schedule-search",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "SELECT",
+            "index": 20,
+            "text": "status-filter",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 21,
+            "text": "Save Changes",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "DIV",
+            "index": 22,
+            "text": "Application\n              Position\n              Time\n              In",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 23,
+            "text": "Edit A03",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 24,
+            "text": "Edit A04",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 25,
+            "text": "Edit A05",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 26,
+            "text": "Resolve A01",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 27,
+            "text": "Resolve A02",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 28,
+            "text": "Edit A06",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 29,
+            "text": "Edit A07",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BUTTON",
+            "index": 30,
+            "text": "+ Assign Slot A08",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "A",
+            "index": 31,
+            "text": "Back to Application Review",
+            "outline": "solid",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "BODY",
+            "index": -1,
+            "text": "ClubFlow\n      \n        \n          Campaign\n          Applications\n   ",
+            "outline": "none",
+            "outlineWidth": 3
+          },
+          {
+            "tag": "A",
+            "index": 0,
+            "text": "ClubFlow",
+            "outline": "solid",
+            "outlineWidth": 3
+          }
+        ],
+        "expectedIndices": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "missing": [],
+        "note": "Native segmented inputs and internal picker buttons are distinct focus stops. Their actual focused control/visible ring was checked before dismissing the host-only assertion.",
+        "nativePickerReassessment": "The three host-outline=none stops focus Chrome internal picker buttons. CDP confirms a focused named date/time picker button and host :focus-within; direct screenshot inspection confirms a visible black focus rectangle on each icon. All other control stops have a 3px outline. Host-only assertion was a QA false positive, not a product defect."
+      },
+      "initialHostOnlyAssertionFailed": true
+    },
+    "computed-contrast-normal-hover-focus": {
+      "pass": true,
+      "detail": {
+        "minimum": 6.203186135724958,
+        "failed": [],
+        "samples": 61
+      }
+    },
+    "accessibility-roles-names": {
+      "pass": true,
+      "detail": [
+        {
+          "role": "link",
+          "name": "ClubFlow"
+        },
+        {
+          "role": "button",
+          "name": "Export Timetable"
+        },
+        {
+          "role": "button",
+          "name": "Approve & Confirm Schedule"
+        },
+        {
+          "role": "button",
+          "name": "Resolve Conflict"
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Automated Scheduling Parameters Nov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers Hide parameters"
+        },
+        {
+          "role": "searchbox",
+          "name": "Search applicant, interviewer or room"
+        },
+        {
+          "role": "combobox",
+          "name": "Slot status"
+        },
+        {
+          "role": "button",
+          "name": "Save Changes"
+        },
+        {
+          "role": "link",
+          "name": "Back to Application Review"
+        },
+        {
+          "role": "Date",
+          "name": "Target date"
+        },
+        {
+          "role": "InputTime",
+          "name": "Time window starts"
+        },
+        {
+          "role": "InputTime",
+          "name": "Time window ends"
+        },
+        {
+          "role": "combobox",
+          "name": "Slot duration"
+        },
+        {
+          "role": "button",
+          "name": "Regenerate Schedule"
+        },
+        {
+          "role": "link",
+          "name": "Campaign"
+        },
+        {
+          "role": "link",
+          "name": "Applications"
+        },
+        {
+          "role": "link",
+          "name": "Review it in Application Review"
+        },
+        {
+          "role": "button",
+          "name": "Show date picker Show date picker"
+        },
+        {
+          "role": "button",
+          "name": "Show time picker Show time picker"
+        },
+        {
+          "role": "button",
+          "name": "Show time picker Show time picker"
+        },
+        {
+          "role": "checkbox",
+          "name": "Room A (Media Lab)"
+        },
+        {
+          "role": "checkbox",
+          "name": "Room B (Conference Room)"
+        },
+        {
+          "role": "checkbox",
+          "name": "Room C (Studio)"
+        },
+        {
+          "role": "checkbox",
+          "name": "Ngô Thanh Tâm · Content Team · 09:00–10:40"
+        },
+        {
+          "role": "checkbox",
+          "name": "Lương Bảo Châu · Design & Media · 09:00–10:00"
+        },
+        {
+          "role": "checkbox",
+          "name": "Phạm Minh Đức · Event Operations · 09:00–11:00"
+        },
+        {
+          "role": "button",
+          "name": "Edit A03"
+        },
+        {
+          "role": "button",
+          "name": "Edit A04"
+        },
+        {
+          "role": "button",
+          "name": "Edit A05"
+        },
+        {
+          "role": "button",
+          "name": "Resolve A01"
+        },
+        {
+          "role": "button",
+          "name": "Resolve A02"
+        },
+        {
+          "role": "button",
+          "name": "Edit A06"
+        },
+        {
+          "role": "button",
+          "name": "Edit A07"
+        },
+        {
+          "role": "button",
+          "name": "+ Assign Slot A08"
+        }
+      ]
+    },
+    "all-schedule-navigation-links": {
+      "pass": true,
+      "detail": [
+        {
+          "href": "index.html",
+          "opened": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "opened": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/index.html",
+          "pass": true
+        },
+        {
+          "href": "review.html",
+          "opened": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/review.html",
+          "pass": true
+        },
+        {
+          "href": "review.html",
+          "opened": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/review.html",
+          "pass": true
+        },
+        {
+          "href": "review.html",
+          "opened": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/review.html",
+          "pass": true
+        }
+      ]
+    },
+    "integrated-main-flow": {
+      "pass": true,
+      "detail": [
+        "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/review.html",
+        "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/schedule.html",
+        "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/review.html",
+        "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/index.html"
+      ]
+    },
+    "runtime-offline": {
+      "pass": true,
+      "detail": {
+        "pageErrors": [],
+        "requestFailures": [],
+        "offline": true,
+        "productJavaScriptEnabled": false
+      }
+    },
+    "fresh-nu-cli": {
+      "pass": true,
+      "detail": {
+        "exitCode": 0,
+        "stdout": {
+          "version": "26.11.4 (26b30ab)",
+          "messages": []
+        },
+        "stderr": "",
+        "htmlSha256": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
+        "method": "Fresh official Nu standalone CLI (not a W3C-site file upload)"
+      }
+    },
+    "visual-capture-review": {
+      "pass": true,
+      "detail": "Inspected fresh full-page 768 collapsed and 1280 expanded, all eight 360 interview cards, 360 expanded parameter panel and all three native picker-focus screenshots; text, actions, status and reason visible without overlap/clipping."
+    },
+    "fresh-alternative-file-upload": {
+      "pass": true,
+      "detail": {
+        "endpoint": "https://validator.nu/#file",
+        "method": "Actual browser File upload of current schedule.html, separate from blocked specified W3C host",
+        "title": "Showing results for schedule.html - Nu Html Checker",
+        "result": "Document checking completed. No errors or warnings to show.",
+        "errors": 0,
+        "warnings": 0,
+        "version": "22.3.8",
+        "htmlSha256": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
+        "screenshot": "validator-schedule-independent-nu.png",
+        "capturedAt": "2026-11-08T00:54:07.271320+07:00"
+      }
+    }
+  },
+  "widths": {
+    "360": {
+      "collapsed": {
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 162
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "20",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 48
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 2,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "grid",
+        "bodyColumns": "328px",
+        "primary": 1,
+        "paramsOpen": false
+      },
+      "expanded": {
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 162
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "15 min per session\n20 min per session\n30 min per session",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room A (Media Lab)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room B (Conference Room)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room C (Studio)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Ngô Thanh Tâm · Content Team · 09:00–10:40",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Lương Bảo Châu · Design & Media · 09:00–10:00",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Phạm Minh Đức · Event Operations · 09:00–11:00",
+            "height": 48
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Regenerate Schedule",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 2,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "grid",
+        "bodyColumns": "328px",
+        "primary": 1,
+        "paramsOpen": true
+      }
+    },
+    "768": {
+      "collapsed": {
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 134
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "20",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 48
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 2,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "grid",
+        "bodyColumns": "354px 354px",
+        "primary": 1,
+        "paramsOpen": false
+      },
+      "expanded": {
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 134
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "15 min per session\n20 min per session\n30 min per session",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room A (Media Lab)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room B (Conference Room)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room C (Studio)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Ngô Thanh Tâm · Content Team · 09:00–10:40",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Lương Bảo Châu · Design & Media · 09:00–10:00",
+            "height": 48
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Phạm Minh Đức · Event Operations · 09:00–11:00",
+            "height": 48
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Regenerate Schedule",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 2,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict Same applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": false
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned No shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "grid",
+        "bodyColumns": "354px 354px",
+        "primary": 1,
+        "paramsOpen": true
+      }
+    },
+    "1024": {
+      "collapsed": {
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 134
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "20",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 4,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned\nNo shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "table-row-group",
+        "bodyColumns": "repeat(2, minmax(0px, 1fr))",
+        "primary": 1,
+        "paramsOpen": false
+      },
+      "expanded": {
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 134
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "15 min per session\n20 min per session\n30 min per session",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room A (Media Lab)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room B (Conference Room)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room C (Studio)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Ngô Thanh Tâm · Content Team · 09:00–10:40",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Lương Bảo Châu · Design & Media · 09:00–10:00",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Phạm Minh Đức · Event Operations · 09:00–11:00",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Regenerate Schedule",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 4,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned\nNo shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "table-row-group",
+        "bodyColumns": "repeat(2, minmax(0px, 1fr))",
+        "primary": 1,
+        "paramsOpen": true
+      }
+    },
+    "1280": {
+      "collapsed": {
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 134
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "20",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 4,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned\nNo shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "table-row-group",
+        "bodyColumns": "repeat(2, minmax(0px, 1fr))",
+        "primary": 1,
+        "paramsOpen": false
+      },
+      "expanded": {
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "pageOverflow": false,
+        "outside": [],
+        "smallText": [],
+        "clipping": [],
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "brand",
+            "text": "ClubFlow",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Campaign",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "text": "Applications",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Export Timetable",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn btn--primary",
+            "text": "Approve & Confirm Schedule",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve Conflict",
+            "height": 44
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "cls": "",
+            "text": "Automated Scheduling Parameters\nNov 7 · 09:00–12:00 · 20 min · 3 rooms · 3 interviewers",
+            "height": 134
+          },
+          {
+            "tag": "INPUT",
+            "id": "target-date",
+            "cls": "",
+            "text": "2026-11-07",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-start",
+            "cls": "",
+            "text": "09:00",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "window-end",
+            "cls": "",
+            "text": "12:00",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "slot-duration",
+            "cls": "",
+            "text": "15 min per session\n20 min per session\n30 min per session",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room A (Media Lab)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room B (Conference Room)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Room C (Studio)",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Ngô Thanh Tâm · Content Team · 09:00–10:40",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Lương Bảo Châu · Design & Media · 09:00–10:00",
+            "height": 44
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "choice",
+            "text": "Phạm Minh Đức · Event Operations · 09:00–11:00",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Regenerate Schedule",
+            "height": 44
+          },
+          {
+            "tag": "INPUT",
+            "id": "schedule-search",
+            "cls": "",
+            "text": "",
+            "height": 44
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "cls": "",
+            "text": "All slot statuses\nProposed\nConflict\nUnassigned",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn toolbar__save",
+            "text": "Save Changes",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA03",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA04",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA05",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA01",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Resolve\nA02",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA06",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "Edit\nA07",
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "btn",
+            "text": "+ Assign Slot\nA08",
+            "height": 44
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "btn",
+            "text": "Back to Application Review",
+            "height": 44
+          }
+        ],
+        "tooSmall": [],
+        "statsColumns": 4,
+        "rows": [
+          [
+            {
+              "cls": "",
+              "text": "Lê Thu Hà\nA03 · 24127118",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA03",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Trần Gia Huy\nA04 · 23127045",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA04",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Phạm Quốc Bảo\nA05 · 24127260",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:00–09:20",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA05",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA01 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A02",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA01",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Nguyễn Hoài An\nA02 · 24127301",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Design & Media",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Lương Bảo Châu",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room C (Studio)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Conflict\nSame applicant as A01",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Resolve\nA02",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Đỗ Đức Thắng\nA06 · 23127412",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:20–09:40",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Phạm Minh Đức",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room B (Conference Room)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA06",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Vũ Mai Linh\nA07 · 25127033",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Content Team",
+              "visible": true
+            },
+            {
+              "cls": "time",
+              "text": "09:40–10:00",
+              "visible": true
+            },
+            {
+              "cls": "who",
+              "text": "Ngô Thanh Tâm",
+              "visible": true
+            },
+            {
+              "cls": "room",
+              "text": "Room A (Media Lab)",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Proposed",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "Edit\nA07",
+              "visible": true
+            }
+          ],
+          [
+            {
+              "cls": "",
+              "text": "Hoàng Thảo Vy\nA08 · 25127187",
+              "visible": true
+            },
+            {
+              "cls": "pos",
+              "text": "Event Operations",
+              "visible": true
+            },
+            {
+              "cls": "time empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "who empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "room empty",
+              "text": "—",
+              "visible": true
+            },
+            {
+              "cls": "status",
+              "text": "Unassigned\nNo shared time: Phạm Minh Đức is available until 11:00, the applicant only 11:00–12:00",
+              "visible": true
+            },
+            {
+              "cls": "act",
+              "text": "+ Assign Slot\nA08",
+              "visible": true
+            }
+          ]
+        ],
+        "rowCount": 8,
+        "bodyDisplay": "table-row-group",
+        "bodyColumns": "repeat(2, minmax(0px, 1fr))",
+        "primary": 1,
+        "paramsOpen": true
+      }
+    }
+  },
+  "findings": [],
+  "method": "Isolated Chrome headless via Playwright; direct file://, product JavaScript disabled and offline. CDP accessibility tree and computed styles, not a manual DevTools pane/device-toolbar session.",
+  "briefSource": {
+    "sha256": "eda2123d64a16e4345c2cb99d5d444884ef300fff07b9026bab73a70decbe469",
+    "pages": 10,
+    "relevantTextRead": [
+      "Step 4",
+      "Step 5",
+      "3.4",
+      "3.5"
+    ],
+    "constraints": "Fixed static draft; interviewer/room/applicant conflicts; Unassigned reasons; confirm only when reviewed/valid. Implementation scope and shared sample data remain authoritative."
+  },
+  "browser": "157.0.8103.38",
+  "completedAt": "2026-11-08T00:53:03.602468+07:00",
+  "specifiedW3cEndpoint": {
+    "endpoint": "https://validator.w3.org/nu/",
+    "status": 403,
+    "checked": false,
+    "note": "Access denied/challenge; no bypass and no W3C-site pass claimed.",
+    "requiredManualFollowUp": true
+  },
+  "nativePickerFocus": [
+    {
+      "input": "target-date",
+      "host": {
+        "id": "target-date",
+        "outline": "none",
+        "focus": false,
+        "focusVisible": false,
+        "focusWithin": true
+      },
+      "focusedAxNodes": [
+        {
+          "role": "RootWebArea",
+          "name": "Interview Scheduling — ClubFlow",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "url",
+              "value": {
+                "type": "string",
+                "value": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/schedule.html"
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "Show date picker Show date picker",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "hasPopup",
+              "value": {
+                "type": "token",
+                "value": "menu"
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 127,
+                    "text": "Target date"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "screenshot": "focus-native-target-date.png"
+    },
+    {
+      "input": "window-start",
+      "host": {
+        "id": "window-start",
+        "outline": "none",
+        "focus": false,
+        "focusVisible": false,
+        "focusWithin": true
+      },
+      "focusedAxNodes": [
+        {
+          "role": "RootWebArea",
+          "name": "Interview Scheduling — ClubFlow",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "url",
+              "value": {
+                "type": "string",
+                "value": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/schedule.html"
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "Show time picker Show time picker",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "hasPopup",
+              "value": {
+                "type": "token",
+                "value": "menu"
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 137,
+                    "text": "Time window starts"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "screenshot": "focus-native-window-start.png"
+    },
+    {
+      "input": "window-end",
+      "host": {
+        "id": "window-end",
+        "outline": "none",
+        "focus": false,
+        "focusVisible": false,
+        "focusWithin": true
+      },
+      "focusedAxNodes": [
+        {
+          "role": "RootWebArea",
+          "name": "Interview Scheduling — ClubFlow",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "url",
+              "value": {
+                "type": "string",
+                "value": "file:///D:/HCMUS/HK7/PTUDW/PA2/clubflow/schedule.html"
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "Show time picker Show time picker",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "hasPopup",
+              "value": {
+                "type": "token",
+                "value": "menu"
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 146,
+                    "text": "Time window ends"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "screenshot": "focus-native-window-end.png"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "checks/son-24127233/schedule-360-collapsed.png",
+      "sha256": "89bf5e2708b609b3dfbdacd36e9993f482e086852718350c04f55dddd2d58021"
+    },
+    {
+      "path": "checks/son-24127233/schedule-768-collapsed.png",
+      "sha256": "5d3e4fd8795f4a19362178635eac834b45a82800f3e9fd5fc067f8cd2316cd61"
+    },
+    {
+      "path": "checks/son-24127233/schedule-1280-collapsed.png",
+      "sha256": "07aa8c9d48d3362c505910fee93959c523468c6a5602f72e917fc1c57f18459d"
+    },
+    {
+      "path": "checks/son-24127233/schedule-360-expanded.png",
+      "sha256": "76e3969935f950d9002f138ecb62b6a7231e63ea563cb0fafb3d6d7cafbeb398"
+    },
+    {
+      "path": "checks/son-24127233/focus-native-target-date.png",
+      "sha256": "8d48a7570e0bd4e94ac75c4073b8fcce48b9977b9194dce1a5835fd22f689a06"
+    },
+    {
+      "path": "checks/son-24127233/focus-native-window-start.png",
+      "sha256": "9f974aca1f1f271e243cd05d4dccf289f75520c2f74b1e8c9961a33adf9e28e3"
+    },
+    {
+      "path": "checks/son-24127233/focus-native-window-end.png",
+      "sha256": "4f435bd5621cd59852d3e1517ea3490b2a845960a6c6d965c3f3a74f79eadc15"
+    },
+    {
+      "path": "checks/son-24127233/validator-schedule-independent-nu.png",
+      "sha256": "3cbb7ecf360d5a0081216d19a9de3e05871c212caf7f50442a02c3eca9ca70de"
+    }
+  ],
+  "conclusion": {
+    "performedChecksPassed": 23,
+    "performedChecksTotal": 23,
+    "productDefectsFound": 0,
+    "requiredW3cSiteFileUpload": "pending HTTP 403; do not close #5 until the actual endpoint result is confirmed",
+    "nativeFocusReassessment": "Host-outline-only assertion was rejected after focused AX nodes and visible native picker rectangles were checked."
+  },
+  "ownership": "Independent Son cross-check evidence only; Minh schedule source/submission captures/checker screenshot are unchanged."
+}
