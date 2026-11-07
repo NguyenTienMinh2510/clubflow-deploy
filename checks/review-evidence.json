@@ -181,5 +181,15 @@
   "sha256Conventions": {
     "text": "UTF-8 bytes normalized to LF, matching Git blob content; normalize CRLF before verifying on Windows",
     "binary": "Raw file bytes (PNG and WOFF2)"
+  },
+  "handoff": {
+    "status": "prepared",
+    "recipient": "NguyenTienMinh2510",
+    "targetIssue": "https://github.com/NguyenTienMinh2510/clubflow/issues/2",
+    "evidenceRevision": "518c8b862932cb07b281c7e59e603c19262c0aed",
+    "payloadSha256": "4af3b694e583c3c859c5bf1cdaaec20245ed5cd41aa58c92488f8ca073a96e69",
+    "payloadHashConvention": "UTF-8/LF, one final newline",
+    "authorization": "Prompt 22 authorizes the step-nine issue comment; payload authored by assistant",
+    "commentUrl": null
   }
 }
