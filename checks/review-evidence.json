@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "page": "review.html",
+    "revision": "8d810acbabbffebe8aac5f6b71957b87aa91bb78",
+    "sha256": {
+      "review.html": "1126df0a17f5f2ee2d89b15607a2ebe41eb6e3247d6e886c8a778fb9ebf8d556",
+      "css/review.css": "1a3c85acfdfabdfbcc54a49f3d92f0a982139feac41df3c970e4039511ed2ff3"
+    },
+    "sharedAssetsSha256": {
+      "css/style.css": "1a3f76c90b2c68e9747a2dda1c0722f91852925f06e4ef4cfa15d100a693310f",
+      "fonts/inter-latin-wght-normal.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "fonts/inter-latin-ext-wght-normal.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "fonts/inter-vietnamese-wght-normal.woff2": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+    }
+  },
+  "browser": {
+    "name": "Chrome",
+    "version": "157.0.8103.38",
+    "mode": "Headless direct-file capture; no manual DevTools toolbar action claimed"
+  },
+  "screenshots": [
+    {
+      "path": "screenshots/review-360.png",
+      "capturedAt": "2026-11-07T23:32:33.318142+07:00",
+      "width": 360,
+      "height": 5913,
+      "fullPage": true,
+      "productJavaScriptEnabled": false,
+      "offline": true,
+      "deviceScaleFactor": 1,
+      "sha256": "6c020560c2de913142bd95f14a5928bd39c6b95c3b30979f8ad44611900e3b16",
+      "checks": {
+        "viewport": 360,
+        "pageOverflow": false,
+        "outsideTableException": [],
+        "localOverflow": [],
+        "tableClientWidth": 326,
+        "tableScrollWidth": 672,
+        "controlsBelow44px": [],
+        "textBelow16px": [],
+        "statsColumns": 1,
+        "detailPlacement": "below"
+      }
+    },
+    {
+      "path": "screenshots/review-768.png",
+      "capturedAt": "2026-11-07T23:32:33.812557+07:00",
+      "width": 768,
+      "height": 4863,
+      "fullPage": true,
+      "productJavaScriptEnabled": false,
+      "offline": true,
+      "deviceScaleFactor": 1,
+      "sha256": "eace64f0e7c25ec034f590911588f8d22042612898936ea18718366b204958c1",
+      "checks": {
+        "viewport": 768,
+        "pageOverflow": false,
+        "outsideTableException": [],
+        "localOverflow": [],
+        "tableClientWidth": 718,
+        "tableScrollWidth": 718,
+        "controlsBelow44px": [],
+        "textBelow16px": [],
+        "statsColumns": 2,
+        "detailPlacement": "below"
+      }
+    },
+    {
+      "path": "screenshots/review-1280.png",
+      "capturedAt": "2026-11-07T23:32:34.312919+07:00",
+      "width": 1280,
+      "height": 2949,
+      "fullPage": true,
+      "productJavaScriptEnabled": false,
+      "offline": true,
+      "deviceScaleFactor": 1,
+      "sha256": "06159b832d510dc1fa9f7101efc43a626666fc3b6535a2d25ef57b5fa4c5ea07",
+      "checks": {
+        "viewport": 1280,
+        "pageOverflow": false,
+        "outsideTableException": [],
+        "localOverflow": [],
+        "tableClientWidth": 675,
+        "tableScrollWidth": 675,
+        "controlsBelow44px": [],
+        "textBelow16px": [],
+        "statsColumns": 4,
+        "detailPlacement": "alongside"
+      }
+    }
+  ],
+  "validation": {
+    "specifiedW3c": {
+      "endpoint": "https://validator.w3.org/nu/",
+      "lastAutomatedAttempt": {
+        "at": "2026-11-07T23:30:25.950103+07:00",
+        "status": 403,
+        "outcome": "Challenge page; no validation result obtained and no challenge bypass attempted"
+      },
+      "expectedArtifact": "checks/validator-review.png",
+      "artifactStatus": "pending-user-manual-result-image",
+      "userEarlierReportedResult": "Document checking completed. No errors or warnings to show.",
+      "userResultFileAvailable": false,
+      "manualCheckerVersionAndExactTestTime": "not provided"
+    },
+    "alternativeBrowserFileUpload": {
+      "endpoint": "https://validator.nu/",
+      "method": "Actual browser file upload of review.html",
+      "version": "22.3.8",
+      "capturedAt": "2026-11-07T23:32:37.559632+07:00",
+      "htmlSha256": "1126df0a17f5f2ee2d89b15607a2ebe41eb6e3247d6e886c8a778fb9ebf8d556",
+      "title": "Showing results for review.html - Nu Html Checker",
+      "result": "Document checking completed. No errors or warnings to show.",
+      "errors": 0,
+      "warnings": 0,
+      "screenshot": "checks/validator-review-nu.png",
+      "screenshotSha256": "0725a08ca3d5567d1ac8978ed91f8d70cdd7c3349e1474c756a3a81c08a98966",
+      "specifiedW3cEndpointSatisfied": false
+    },
+    "officialStandaloneNu": {
+      "path": "checks/validator-review.txt",
+      "sha256": "a0895f32caa63fd79542394f6be6636d9694fc44af79f8762d8fe5d55506a30b",
+      "version": "26.11.4 (26b30ab)",
+      "htmlSha256": "1126df0a17f5f2ee2d89b15607a2ebe41eb6e3247d6e886c8a778fb9ebf8d556",
+      "method": "Existing fresh step-seven official Nu CLI result reused after current-input hash verification",
+      "errors": 0,
+      "warnings": 0,
+      "sourceEvidenceRunStartedAt": "2026-11-07T23:15:31.717349+07:00"
+    }
+  },
+  "completion": {
+    "currentVersionScreenshotsReady": true,
+    "specifiedW3cScreenshotReady": false,
+    "peerReviewDeferred": true,
+    "handoffNotYetSent": true,
+    "issue15Complete": false,
+    "refreshPolicy": "After any product/dependency change, rerun affected checks and replace affected captures, then update this manifest."
+  },
+  "sha256Conventions": {
+    "text": "UTF-8 bytes normalized to LF, matching Git blob content; normalize CRLF before verifying on Windows",
+    "binary": "Raw file bytes (PNG and WOFF2)"
+  }
+}
