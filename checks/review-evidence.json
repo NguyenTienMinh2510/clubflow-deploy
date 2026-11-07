@@ -203,5 +203,25 @@
     "uniqueMarkerVerified": true,
     "recipientAcknowledgementObserved": false,
     "sharedFileMergeConfirmed": false
+  },
+  "finalAudit": {
+    "status": "in-progress",
+    "sourceSnapshot": "a569b1e06c23a64f6c2b4a0bc08461db434e4905",
+    "authorization": "Prompt 23 resumes the previously deferred cross-checks",
+    "reviewPageCrossCheck": {
+      "issue": 4,
+      "reviewer": "AnhPham2710apg",
+      "status": "request-prepared",
+      "requestPayloadSha256": "5e13c8c07cf194f12f402df6a8b42bb12b309fb4d4efa89ea5e4bc9188ca6b11",
+      "requestCommentUrl": null,
+      "independentApprovalObserved": false
+    },
+    "scheduleCrossCheck": {
+      "issue": 5,
+      "reviewer": "TruongSn",
+      "status": "not-yet-checked"
+    },
+    "sharedDocumentsMergeConfirmed": false,
+    "projectStatusVerified": false
   }
 }
