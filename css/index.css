@@ -57,6 +57,12 @@
   margin-bottom: 0;
 }
 
+/* Native date segments can take focus without matching :focus-visible on the input. */
+.campaign-form input[type="date"]:focus-within {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .position {
   min-width: 0;
   background: var(--color-bg);
