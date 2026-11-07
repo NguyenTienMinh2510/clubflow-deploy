@@ -181,7 +181,8 @@
     "finalWorkflowAuditPending": true,
     "issue15CompletionNote": "Current-version evidence and handoff delivered; after-B3 and final workflow audit remain pending before issue closure.",
     "step10Complete": false,
-    "finalSelfAuditComplete": true
+    "finalSelfAuditComplete": true,
+    "scheduleCrossCheckComplete": true
   },
   "sha256Conventions": {
     "text": "UTF-8 bytes normalized to LF, matching Git blob content; normalize CRLF before verifying on Windows",
@@ -207,7 +208,7 @@
     "sharedFileMergeConfirmed": false
   },
   "finalAudit": {
-    "status": "awaiting-external-review-and-validation",
+    "status": "awaiting-independent-review-and-shared-integration",
     "sourceSnapshot": "a569b1e06c23a64f6c2b4a0bc08461db434e4905",
     "authorization": "Prompt 23 resumes the previously deferred cross-checks",
     "reviewPageCrossCheck": {
@@ -227,7 +228,7 @@
     "scheduleCrossCheck": {
       "issue": 5,
       "reviewer": "TruongSn",
-      "status": "requirements-complete-awaiting-issue-close",
+      "status": "complete",
       "sourceRevision": "3d8cd1bebc97a2b1ba2a042661d9774f7b7563a1",
       "sourceHashes": {
         "schedule.html": "0b6c02e457e1b0512b1566f5619e9e60d5f9a36117411fdc4505039c860725cc",
@@ -291,8 +292,17 @@
         "manualBrowserVersion": null,
         "formatHandling": "Original JPEG preserved byte-for-byte; no conversion, cropping, annotation, resizing or generated screenshot"
       },
-      "completionPayloadStatus": "prepared",
-      "completionCommentUrl": null
+      "completionPayloadStatus": "posted",
+      "completionCommentUrl": "https://github.com/NguyenTienMinh2510/clubflow/issues/5#issuecomment-6711232106",
+      "completionCommentId": 6711232106,
+      "completionPayloadSha256": "7e9ce43143306ad2166df413257ff6e7c41864e465566bc2ee10d068aec56910",
+      "manualEvidenceCommit": "b0ce9dde8d0e282b7c8646ee9b294e6c8f45f645",
+      "completionReadbackVerified": true,
+      "completionUniqueMarkerVerified": true,
+      "issueState": "closed",
+      "issueClosedBy": "TruongSn",
+      "issueClosedAtUtc": "2026-11-07T18:19:04Z",
+      "issueStateReason": "completed"
     },
     "sharedDocumentsMergeConfirmed": false,
     "projectStatusVerified": false,
@@ -311,11 +321,11 @@
       "Minh shared-document integration/merged logs and brief, group self-assessment; no Son takeover",
       "Project board status remains unverified with existing access"
     ],
-    "lastIssueStateVerifiedAt": "2026-11-08T00:58:55.691381+07:00",
+    "lastIssueStateVerifiedAt": "2026-11-08T01:20:08.168485+07:00",
     "issueStates": {
       "2": "open",
       "4": "open",
-      "5": "open",
+      "5": "closed",
       "12": "closed",
       "13": "closed",
       "14": "open",

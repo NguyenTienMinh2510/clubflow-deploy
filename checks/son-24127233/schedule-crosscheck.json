@@ -5686,7 +5686,7 @@
     "requiredW3cSiteFileUpload": "verified-user-confirmed-current-file-upload; original result image recorded",
     "nativeFocusReassessment": "Host-outline-only assertion was rejected after focused AX nodes and visible native picker rectangles were checked.",
     "crossCheckRequirementsComplete": true,
-    "issueClosureRecorded": false
+    "issueClosureRecorded": true
   },
   "ownership": "Independent Son cross-check evidence only; Minh schedule source/submission captures/checker screenshot are unchanged.",
   "completionFollowUp": {
@@ -5699,6 +5699,12 @@
     "manualRequirementCompleted": true,
     "noNewAutomaticW3cPassClaimed": true,
     "issue": 5,
-    "status": "ready-for-delivery-and-closure"
+    "status": "completed-and-issue-closed",
+    "completionCommentUrl": "https://github.com/NguyenTienMinh2510/clubflow/issues/5#issuecomment-6711232106",
+    "manualEvidenceCommit": "b0ce9dde8d0e282b7c8646ee9b294e6c8f45f645",
+    "closedAtUtc": "2026-11-07T18:19:04Z",
+    "closedBy": "TruongSn",
+    "stateReason": "completed",
+    "readbackVerified": true
   }
 }
