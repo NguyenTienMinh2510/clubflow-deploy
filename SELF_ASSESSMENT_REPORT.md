@@ -1,20 +1,25 @@
-# PA#2 self-assessment — draft (not yet scored)
+# PA#2 self-assessment — ClubFlow responsive prototype
 
 Team: Phạm Nhựt Anh (24127014), Nguyễn Tiến Minh (24127079), Nguyễn Trường Sơn (24127233).
 
-Total claimed: **Not yet assessed / 100**. Score only after the team checks the final pages and evidence. The PA#1 report is preserved at `docs/pa1/SELF_ASSESSMENT_REPORT.md`; this file is the PA#2 report.
+Total claimed: **90 / 100**. Submission file: `24127014-24127079-24127233_90.zip`.
 
-| Criterion | Max | Claim | Evidence / remaining work |
+Final check on 2026-11-09 (commit after `ae8c130`): all three pages loaded at 360, 768 and 1280 px with JavaScript disabled (`AI-LOG.md` → P5-24127079-04).
+
+| Criterion | Max | Claim | Evidence |
 |---|---:|---:|---|
-| 1. Three linked screens that trace back to PA#1 | 20 | Not assessed | `docs/pa1/screen1.png`–`screen3.png` copied for comparison; pages and final links not yet checked. Compare with `PROTOTYPE.md`. |
-| 2. Responsive at 360, 768 and 1280 px | 25 | Not assessed | Pages and nine JS-off screenshots pending; check overflow, clipped content and tap targets. |
-| 3. Semantic, valid HTML | 20 | Not assessed | Pages, accessibility checks and W3C results in `checks/` pending. |
-| 4. Design you can check | 10 | Not assessed | `css/style.css` defines the spacing scale and a palette whose pairs were computed at >= 4.5:1; page CSS, contrast and text-size checks pending. |
-| 5. The brief and rules file | 10 | Not assessed | Prompts are recorded per member in `brief/` and merged into root `brief.md` before submission; `CLAUDE.md` contains proposed rules. Actual implementation prompts and team confirmation pending. |
-| 6. AI-LOG.md | 10 | Not assessed | Per-member logs in `ai-log/` (Minh's entries recorded); other members' entries and the merged root `AI-LOG.md` pending. |
-| 7. Commit history | 5 | Not assessed | Repository `NguyenTienMinh2510/chotdon`: first commit `8563eed` holds `CLAUDE.md`; page and responsive-pass commits pending. |
-| **Total** | **100** | **Not assessed** | Calculate from the seven verified claims. |
+| 1. Three linked screens that trace back to the brief | 20 | 18 | `index.html` → `review.html` → `schedule.html`, the three ClubFlow screens in `docs/pa1/` in flow order. Every `href` is relative and points to an existing file; the step bar links the three pages; no `#` links. Every *Fix these* item is fixed and listed in `PROTOTYPE.md` section 4, with one table per page. Cross-checks: #6 (`index.html`), #4 (`review.html`), #5 (`schedule.html`). |
+| 2. Responsive at 360, 768 and 1280 px | 25 | 23 | JavaScript off, all pages, all three widths: `scrollWidth > clientWidth` prints `false`, the right-edge line prints `[]`, no standalone control under 44 px. Layout changes with width: 1/2/3 columns on `index.html`, the details panel beside the list from 1024 px on `review.html`, cards below 1024 px and a table from 1024 px on `schedule.html`. Nine screenshots: `screenshots/<page>-360/768/1280.png`. |
+| 3. Semantic, valid HTML | 20 | 18 | W3C File upload, 0 errors on each page: `checks/validator-index.png`, `checks/validator-review.png`, `checks/validator-schedule.png`. `header`/`nav`/`main`/`footer` on every page, one `h1`, no skipped heading level, actions are `<button type="button">`, page changes are `<a href>`, every input has a visible label, no image without `alt`. |
+| 4. Design you can check | 10 | 9 | `css/style.css`: spacing scale `--space-1`…`--space-8` (4–64 px), colour tokens, self-hosted Inter, no framework, no `!important`. Smallest text 16 px; lowest computed text contrast 6.2:1 (`schedule.html`) and 6.37:1 (the other two). One `.btn--primary` per page: Publish Campaign, Shortlist Candidate, Approve & Confirm Schedule. |
+| 5. The brief and the rules file | 10 | 9 | `brief.md`: the exact prompts of all three members in order, including the page prompts with the screen, constraints (plain CSS and spacing scale, mobile first and breakpoints, no fixed widths, no dependency or JS framework, semantic rules, relative links) and the done checks (three widths, W3C, Accessibility pane). Rules file `CLAUDE.md` with stack, *Always* and *Never* lists. |
+| 6. AI-LOG.md | 10 | 8 | `AI-LOG.md`, merged phase by phase: 56 entries, each with tool, request, Kept, Changed, Rejected, Checks and commit. Entries that record an assistant error and the check that caught it include P4-24127079-03 (the right-edge Console line at 360 px found 5 elements reaching 633 px) and the members' B3 entries. Some early entries say "Rejected: None". |
+| 7. Commit history | 5 | 5 | First commit `8563eed` adds `CLAUDE.md`. One page per commit: `feat(index)` `657a9bd`, `feat(review)` `4faea99`, `feat(schedule)` `1f31717`; responsive pass per page: `3216e7c`, `7295113`, `dd34fb7`. Every member commits under their own name (Sơn's commits use his GitHub no-reply email). |
+| **Total** | **100** | **90** | |
 
 ## What we did not manage
 
-Not yet determined. Before submission, list real gaps and incomplete checks with evidence. Do not claim marks for planned work.
+- Controls that would change data (Publish Campaign, Shortlist, Reject, filters, Resolve, Approve & Confirm Schedule, etc.) are static buttons; they are listed in `PROTOTYPE.md` → *Not wired yet*.
+- The team did not use React, which the lecturer allowed on 2026-11-07; it kept the static pages it had already built (`README.md` section 13).
+- The W3C results come from each member's manual File upload. The coordinator's automated run could not reach validator.w3.org (HTTP 403), so it did not repeat the W3C check.
+- Several early log entries record no rejected output; the assistant errors are concentrated in the Phase 4 entries.
