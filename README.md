@@ -510,3 +510,14 @@ Dùng Chrome hoặc Edge, mở file bằng **double-click** (không chạy serve
 | Repo | Giữ repo hiện tại (rubric: "your team repository"; lịch sử commit tính điểm), đổi tên thành `clubflow` |
 | Hạn nội bộ | Bản đầu của trang push trước **12:00 07/11**. Kiểm tra chéo trước **21:00 07/11**. Responsive pass, 3 ảnh, W3C trước **12:00 08/11**. Minh gộp file và nộp thử tối 08/11, nộp bản cuối trước **22:00 09/11** |
 | Giao việc | GitHub issues #1–#22, project [ClubFlow · PA#2 Responsive Prototype](https://github.com/users/NguyenTienMinh2510/projects/5), milestone **PA#2** (hạn 09/11) |
+
+### Thông báo của thầy 07/11/2026 — nhóm giữ hướng đã chốt
+
+Thầy cho mỗi nhóm tự chọn bố cục, nội dung và màu (khác ảnh brief không bị trừ điểm) và cho dùng React. Hạn không đổi.
+
+| Chủ đề | Quyết định |
+|---|---|
+| Stack | Giữ HTML + CSS tĩnh, không React. Ba trang đã gần xong, đổi sang React là làm lại cả 3 trang mà không được thêm điểm |
+| Thiết kế | Giữ hướng hiện tại: bắt đầu từ ảnh Stitch, giữ thứ tự khối, phong cách ở mục 7. Đây giờ là quyết định của nhóm, không còn là yêu cầu của rubric |
+| *Changed since the brief* | Vẫn ghi trong `PROTOTYPE.md`, để giảng viên thấy nhóm đã sửa những gì và vì sao |
+| Bắt buộc vẫn giữ | Đủ tính năng của 3 màn trong brief, không còn lỗi nào trong *Fix these* |

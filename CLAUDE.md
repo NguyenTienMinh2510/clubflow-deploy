@@ -1,6 +1,6 @@
 # Project rules — ClubFlow PA#2
 
-Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. The team agreed the workflow rules at the meeting on 2026-10-30. On 2026-11-05 the topic changed from ChốtĐơn to ClubFlow (lecturer's final project brief). There was no time for another meeting, so Minh (coordinator) set the ClubFlow decisions that day, following the brief and the rubric wherever they decide something; they are listed in `README.md` section 13. Tasks and deadlines are GitHub issues in the project "ClubFlow · PA#2 Responsive Prototype" (https://github.com/users/NguyenTienMinh2510/projects/5).
+Rules for every assistant and every team member working in this repository. Read `README.md` for the rubric and the workflow. The team agreed the workflow rules at the meeting on 2026-10-30. On 2026-11-05 the topic changed from ChốtĐơn to ClubFlow (lecturer's final project brief). There was no time for another meeting, so Minh (coordinator) set the ClubFlow decisions that day, following the brief and the rubric wherever they decide something; they are listed in `README.md` section 13. On 2026-11-07 the lecturer announced that each team decides its own layout, content and colours (a difference from the brief's screens no longer costs marks) and may build with React. The team keeps its static HTML/CSS pages and the design already in place; the rules below about the Stitch screens and the stack are now team decisions, not rubric requirements. Tasks and deadlines are GitHub issues in the project "ClubFlow · PA#2 Responsive Prototype" (https://github.com/users/NguyenTienMinh2510/projects/5).
 
 ## Team and ownership
 | Member | ID | Page | Own log files |
@@ -18,7 +18,7 @@ Rules for every assistant and every team member working in this repository. Read
   1. `index.html` — Create Recruitment Campaign. **Publish Campaign** is the primary action. An **Applications** link opens `review.html`.
   2. `review.html` — Application Review. **Continue to Interview Scheduling** links to `schedule.html`.
   3. `schedule.html` — Interview Scheduling. Links back to `review.html` and `index.html`. **Approve & Confirm Schedule** is the primary action, shown as blocked (sample data section 6).
-- Plain HTML5 + CSS, no build step, no network needed. The assignment allows a CSS framework loaded as a CSS file; this team uses only `css/style.css`. Data is written into the HTML. Pages are marked with JavaScript turned off.
+- Plain HTML5 + CSS, no build step, no network needed. The assignment allows a CSS framework loaded as a CSS file, or React (with a built `dist/`); this team uses only `css/style.css` and no React. Data is written into the HTML. Pages are marked with JavaScript turned off.
 - Stylesheets: every page loads `css/style.css` first, then optionally its own `css/<page>.css`. All links are relative (`href="css/style.css"`).
 - Breakpoints, mobile first: base = phone, `@media (min-width: 768px)`, `@media (min-width: 1024px)`. Always test at 360, 768 and 1280 px, with no sideways page scroll.
 - Spacing scale: only `var(--space-1)` … `var(--space-8)` (4, 8, 12, 16, 24, 32, 48, 64 px) for margin, padding and gap.
