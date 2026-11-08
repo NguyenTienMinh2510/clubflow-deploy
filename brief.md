@@ -630,6 +630,70 @@ Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5). Context: GitHub issues an
 Kiểm tra task của tất cả các member xem đã hoàn thành chưa và tiếp tục task của tôi
 ```
 
+### Prompt 30 — Push and build the zip
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+push đi rồi tạo file zip luôn
+```
+
+### Prompt 31 — Can every criterion reach full marks
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+Đánh giá tất cả phần đều có thể đạt 100 điểm không (dù tự đánh giá 90 điểm cho chắc ăn nhất)
+```
+
+### Prompt 32 — Audit against the rubric
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+nhưng mà có lỗi gì có thể bắt so với rubric không
+```
+
+### Prompt 33 — Tell the team and update every task
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+báo nhóm trong issue là đã nộp xong, cập nhật tất cả các task của các thành viên
+```
+
+### Prompt 34 — Compare with the lecturer's self-assessment template
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+so với template self assessment của thầy thì của tôi có đang thiếu cái gì không
+```
+
+### Prompt 35 — Why the gap was missed
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+sao lại thiếu vậy, bảo đủ rồi mà, tại sao
+```
+
+### Prompt 36 — Check every file against its template
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+xét trong tất cả file thì có file nào lệch template nữa không
+```
+
+### Prompt 37 — Finish the remaining work
+
+Date: 2026-11-09. Tool: Claude Code (Claude Opus 5.5).
+
+```text
+làm hết việc đi
+```
+
 ## Nguyễn Trường Sơn (24127233) — review.html
 
 Exact prompts Nguyễn Trường Sơn gives an assistant, in order. Paste each prompt here right after you send it; do not rewrite or summarise. Minh merges the three files in `brief/` into the root `brief.md` before submission.
