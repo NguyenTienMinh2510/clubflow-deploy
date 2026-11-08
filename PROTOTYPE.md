@@ -63,6 +63,9 @@ The lecturer's update of 2026-11-07 lets each team decide layout, content and co
 | Each position is a `fieldset` with its short name as `legend`; Remove buttons have the position's name for screen readers ("Remove Content Team Specialist") | Clear form structure; several "Remove" buttons would otherwise sound the same |
 | Fields stack in one column at 360 px, two columns from 768 px, role title, department and quota in three columns from 1024 px | Layout changes with the screen width |
 | "Fields marked with an asterisk (*) are required", time hints under the dates, and a short static-prototype note above the Applications link | The page does not save anything; the note says so instead of pretending |
+| The "Workflow State: Draft Configuration Mode" strip (1. Campaign Builder / 2. Published Campaign) and the "DRAFT MODE" tag in the top bar are removed; one Draft badge stays next to the club name | The header step bar already shows where the Executive is; the Published Campaign view is not built |
+| The "3 / 5 / 2 Openings" badges and the decorative icons on each position card are removed; the trash icon is a text "Remove" button | The quota is already in the Vacancies Quota field; a text button needs no icon font and says what it does |
+| Description, role descriptions and requirements use the wording in `docs/sample-data.md` (for example "lead multimedia storytelling", "help with club event photography", "Canva or Adobe Creative Suite") | One source of sample text for all pages |
 
 ### `review.html`
 
@@ -75,6 +78,9 @@ The lecturer's update of 2026-11-07 lets each team decide layout, content and co
 | Avatars and selection checkboxes removed; each row has a text "Review" button and A12 is marked "Current application" | No bulk actions are built; status is shown in words, not colour alone |
 | Summary cards in 1 / 2 / 4 columns; position and status filters stack on phones and share a row from 768 px | Layout changes with the screen width |
 | The six-column table scrolls inside its own labelled region at 360 px; the long name in A10 wraps | Only the table scrolls, never the page |
+| "Deadline: Nov 05, 2026" under the title is removed; the summary says applications closed on Oct 30, 2026 | *Fix these*: one timeline on all pages |
+| All 12 applications are shown in one list; "Page 1 of 4 · 24 items" is removed | The campaign has 12 applications in the sample data, so one page holds them all |
+| A12 Mai Phương Thảo is shown in the details panel instead of Nguyễn Minh Anh; "Verified Attachments" becomes "Attached CV" and "Executive Reviewer Notes" becomes "Internal note" | A12 is the one application still Pending Review; verification is under *Not Building* |
 | Shortlist Candidate is the only primary button; Reject uses the danger style; a secondary "Continue to Interview Scheduling" card explains that only the 8 shortlisted applications appear in the sample schedule | One most important action; shortlisted does not mean accepted |
 
 ## 5. Not wired yet
