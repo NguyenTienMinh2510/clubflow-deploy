@@ -1,7 +1,5 @@
 # PROTOTYPE.md — ClubFlow PA#2
 
-Status (2026-11-05): `schedule.html` is built; `index.html` and `review.html` are in progress (issues #1 and #2). Rows marked *pending* are filled in when those pages are pushed.
-
 ## 1. Team
 - Phạm Nhựt Anh — 24127014
 - Nguyễn Tiến Minh — 24127079
@@ -9,19 +7,21 @@ Status (2026-11-05): `schedule.html` is built; `index.html` and `review.html` ar
 
 ## 2. How to open it
 
-Open `index.html` directly from the repository folder (double-click). No network connection is needed: plain CSS, no framework, no CDN, no JavaScript.
+Open `index.html` directly from the repository folder (double-click). No network connection is needed: plain CSS, no framework, no CDN, no JavaScript. The lecturer's update of 2026-11-07 also allows React; the team kept static HTML and CSS, so there is no build step and no `dist/` folder.
 
 ## 3. Screens
 
-The prototype follows the Executive's main flow from the ClubFlow brief: Create Recruitment Campaign → Application Review → Interview Scheduling. The step bar in the header links back to earlier steps on every page.
+The prototype follows the Executive's main flow from the ClubFlow brief: Create Recruitment Campaign → Application Review → Interview Scheduling. The step bar in the header links to the other two steps on every page.
 
 | File | ClubFlow screen | What the user does there | Links it opens |
 |---|---|---|---|
-| `index.html` | Screen 1 — Create Recruitment Campaign (`docs/pa1/screen1.png`) | *pending (Anh)* | `review.html` |
-| `review.html` | Screen 2 — Application Review (`docs/pa1/screen2.png`) | *pending (Sơn)* | `index.html`, `schedule.html` |
+| `index.html` | Screen 1 — Create Recruitment Campaign (`docs/pa1/screen1.png`) | Enters the campaign name, host club, description, opening and closing dates and the submission instructions, then three positions with department, quota, description and requirements; sees Save as Draft, Preview Campaign and Publish Campaign | `review.html` (step bar "Applications", bottom "Applications"), `schedule.html` (step bar) |
+| `review.html` | Screen 2 — Application Review (`docs/pa1/screen2.png`) | Reads the campaign summary (12 applications from 11 students: 1 Pending Review, 8 Shortlisted, 3 Rejected), the list of all 12 applications, and A12 Mai Phương Thảo's details (profile, statement, CV, availability, internal note, timeline); sees Shortlist Candidate and Reject | `index.html` (step bar "Campaign"), `schedule.html` (step bar, "Continue to Interview Scheduling") |
 | `schedule.html` | Screen 3 — Interview Scheduling (`docs/pa1/screen3.png`) | Reviews the draft interview schedule for the 8 shortlisted applications: stat cards, the conflict between A01 and A02, the reasons confirmation is blocked, scheduling parameters, and the 8-row schedule table | `index.html` (step bar), `review.html` (step bar, "Review it in Application Review", "Back to Application Review") |
 
-## 4. Changed since the brief
+## 4. Your design choices (changed since the brief)
+
+The lecturer's update of 2026-11-07 lets each team decide layout, content and colours. The team kept the design it had already set: each page starts from its screen in `docs/pa1/`, keeps the screen's features, and fixes every item on the brief's *Fix these* list. The tables below list each difference and why.
 
 ### All pages
 
@@ -53,9 +53,29 @@ The prototype follows the Executive's main flow from the ClubFlow brief: Create 
 | Stat card notes shortened (for example "No shared free time"); 2 cards per row at 360 and 768 px, 4 at 1280 px; the conflict card and the blockers sit side by side from 1024 px | Shorter cards on phones; layout changes with the screen width |
 | Step bar: on phones the three steps share one row without step numbers; numbers come back from 768 px | It wrapped onto two rows at 360 px |
 
-### `index.html`, `review.html`
+### `index.html`
 
-*Pending (Anh, Sơn).*
+| Difference from `docs/pa1/screen1.png` | Why |
+|---|---|
+| Opening date Sep 15, 2026 and closing date Oct 30, 2026; the 45-day duration is shown as a hint under the closing date | *Fix these*: one timeline on all pages |
+| Submission instructions say nothing about verified student credentials | *Fix these*: university verification is under *Not Building* |
+| "Back to Campaigns", breadcrumb and the repeated Save/Publish group at the bottom removed; one Publish Campaign primary button at the top, Save as Draft and Preview Campaign neutral | The campaign list is not built; one clear most important action per page |
+| Each position is a `fieldset` with its short name as `legend`; Remove buttons have the position's name for screen readers ("Remove Content Team Specialist") | Clear form structure; several "Remove" buttons would otherwise sound the same |
+| Fields stack in one column at 360 px, two columns from 768 px, role title, department and quota in three columns from 1024 px | Layout changes with the screen width |
+| "Fields marked with an asterisk (*) are required", time hints under the dates, and a short static-prototype note above the Applications link | The page does not save anything; the note says so instead of pretending |
+
+### `review.html`
+
+| Difference from `docs/pa1/screen2.png` | Why |
+|---|---|
+| Title and step say "Application Review", not "Create Recruitment Campaign · DRAFT MODE" | *Fix these* |
+| Counts, all 12 applications (A01–A12) and A12's details follow `docs/sample-data.md`; A01 and A02 are two applications from the same student | *Fix these*: the screen's values disagreed with each other |
+| A12's details sit below the list at 360 and 768 px and beside it from 1024 px; overlay, backdrop and Close button removed | *Fix these*: the details covered the list; the panel stays readable with JavaScript off |
+| No Verified badge, GPA, "First Choice" or average triage time | *Fix these* and *Not Building*; the sample data does not provide these values |
+| Avatars and selection checkboxes removed; each row has a text "Review" button and A12 is marked "Current application" | No bulk actions are built; status is shown in words, not colour alone |
+| Summary cards in 1 / 2 / 4 columns; position and status filters stack on phones and share a row from 768 px | Layout changes with the screen width |
+| The six-column table scrolls inside its own labelled region at 360 px; the long name in A10 wraps | Only the table scrolls, never the page |
+| Shortlist Candidate is the only primary button; Reject uses the danger style; a secondary "Continue to Interview Scheduling" card explains that only the 8 shortlisted applications appear in the sample schedule | One most important action; shortlisted does not mean accepted |
 
 ## 5. Not wired yet
 
@@ -65,8 +85,13 @@ The prototype follows the Executive's main flow from the ClubFlow brief: Create 
 | Resolve Conflict, Resolve, Edit, + Assign Slot | `schedule.html` | `<button type="button">`, no effect; the schedule is fixed sample data |
 | Approve & Confirm Schedule | `schedule.html` | `<button type="button" disabled>`; the blockers are listed next to it. The confirmed (read-only) state is not built |
 | Search applicant, interviewer or room; Slot status filter; parameter inputs | `schedule.html` | Labelled inputs that do not filter or recalculate anything |
-| *pending* | `index.html`, `review.html` | |
+| Save as Draft, Preview Campaign, Publish Campaign, + Add Position, Remove | `index.html` | `<button type="button">`, no effect; edits are not saved and the 45-day duration is fixed text |
+| Search applicant or student ID; position and status filters | `review.html` | Labelled inputs that do not filter the 12 rows |
+| Review (per row) | `review.html` | `<button type="button">`; the details panel always shows A12 |
+| View CV, Download CV | `review.html` | `<button type="button">`; no file is opened or downloaded |
+| Internal note | `review.html` | Can be typed in, but is not saved |
+| Shortlist Candidate, Reject | `review.html` | `<button type="button">`; status, counts and the schedule do not change, no notification is sent |
 
 ## 6. CSS
 
-Plain CSS, no framework, no network: shared `css/style.css` plus one file per page (`css/schedule.css`, …). Font Inter (variable) self-hosted in `fonts/` under the SIL Open Font License; `system-ui` fallback. Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px as `--space-1` to `--space-8`; page CSS uses only these and the colour tokens. Mobile first, breakpoints `min-width: 768px` and `min-width: 1024px`. Body text 16 px; no `!important`.
+Plain CSS, no framework, no network: shared `css/style.css` plus one file per page (`css/index.css`, `css/review.css`, `css/schedule.css`). Font Inter (variable) self-hosted in `fonts/` under the SIL Open Font License; `system-ui` fallback. Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px as `--space-1` to `--space-8`; page CSS uses only these and the colour tokens. Mobile first, breakpoints `min-width: 768px` and `min-width: 1024px`. Body text 16 px; no `!important`.
