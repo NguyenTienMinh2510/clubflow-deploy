@@ -1,6 +1,6 @@
 # AI-LOG.md — ClubFlow PA#2
 
-Merged from `ai-log/AI-LOG-<ID>.md`, phase by phase. Entry IDs are `P<phase>-<student ID>-<n>`; the prompts they cite are in `brief.md` under the same member.
+Merged from `ai-log/pa2/AI-LOG-<ID>.md`, phase by phase. Entry IDs are `P<phase>-<student ID>-<n>`; the prompts they cite are in `brief.md` under the same member.
 
 ## Members and tools
 
@@ -9,17 +9,17 @@ Merged from `ai-log/AI-LOG-<ID>.md`, phase by phase. Entry IDs are `P<phase>-<st
 Personal phase-based log. Page: `index.html` (Screen 1). Minh merges the three files in `ai-log/` phase by phase into the root `AI-LOG.md` before submission.
 
 - **Tools used:** Codex desktop; PowerShell and Git/GitHub CLI for repository inspection; bundled Python/pypdf and Poppler for source-document reading. Exact assistant model identifier was not recorded.
-- **Prompts:** exact text in `brief/brief-24127014.md`; each entry names its prompt number.
+- **Prompts:** exact text in `brief/pa2/brief-24127014.md`; each entry names its prompt number.
 - **Rules:** write an entry right after each session. Do not invent dates, checks, commits or decisions; write “None, because …” when confirmed and “Not yet recorded” when unknown. At least one entry in the project must say what the assistant got wrong, which check caught it and what you told it.
 
 ---
 
 ### Nguyễn Tiến Minh (24127079) — schedule.html, coordinator
 
-Personal phase-based log. Each member keeps the same phase headings in `ai-log/AI-LOG-<ID>.md`; Minh merges the three files phase by phase into the root `AI-LOG.md` before submission. As coordinator, Minh also records the **group decisions** of each phase in this file.
+Personal phase-based log. Each member keeps the same phase headings in `ai-log/pa2/AI-LOG-<ID>.md`; Minh merges the three files phase by phase into the root `AI-LOG.md` before submission. As coordinator, Minh also records the **group decisions** of each phase in this file.
 
-- **Tools used:** Claude Code (Claude Opus 5.5); Codex (Prompts 5–7 in `brief/brief-24127079.md`).
-- **Prompts:** exact text in `brief/brief-24127079.md`; each entry names its prompt number.
+- **Tools used:** Claude Code (Claude Opus 5.5); Codex (Prompts 5–7 in `brief/pa2/brief-24127079.md`).
+- **Prompts:** exact text in `brief/pa2/brief-24127079.md`; each entry names its prompt number.
 - **Rules:** write an entry right after each session. Do not invent dates, checks, commits or decisions; write “None, because …” when confirmed and “Not yet recorded” when unknown.
 
 ### Index
@@ -40,7 +40,7 @@ Personal phase-based log. Each member keeps the same phase headings in `ai-log/A
 Personal phase-based log. Page: `review.html` (Screen 2 - Application Review). Minh merges the three files in `ai-log/` phase by phase into the root `AI-LOG.md` before submission.
 
 - **Tools used:** Codex (model identifier not recorded).
-- **Prompts:** exact text in `brief/brief-24127233.md`; each entry names its prompt number.
+- **Prompts:** exact text in `brief/pa2/brief-24127233.md`; each entry names its prompt number.
 - **Rules:** write an entry right after each session. Do not invent dates, checks, commits or decisions; write “None, because …” when confirmed and “Not yet recorded” when unknown. At least one entry in the project must say what the assistant got wrong, which check caught it and what you told it.
 
 ---
@@ -145,7 +145,7 @@ Entries 01–04 are retrospective records transcribed from the existing chat on 
 
 **Date / Time:** Work occurred in the 2026-11-05 chat; exact time not recorded. Recorded retrospectively at 10:53 UTC+7 on 2026-11-05.
 **Tool:** Codex desktop, PowerShell, Git, GitHub CLI; web fetch attempted first.
-**Asked for:** Prompt 1 in brief/brief-24127014.md; clone the repository, read README and list common tasks and AnhPham assignments.
+**Asked for:** Prompt 1 in brief/pa2/brief-24127014.md; clone the repository, read README and list common tasks and AnhPham assignments.
 **Kept:** The repository clone at `C:\Users\admin\Downloads\PTUDW\clubflow`, and the inventory identifying `AnhPham2710apg` as Phạm Nhựt Anh (24127014), assigned issues #1, #4 and #8–#11.
 **Changed:** Used authenticated GitHub CLI after the web fetch returned 404/restricted-URL errors for the private repository. Read all 22 issue bodies and the repository issue comments to check task ownership and completion requirements.
 **Rejected:** The web-fetch failure was not treated as evidence that the repository did not exist; the successful clone and GitHub CLI responses provided the task data. No generated page code existed to reject.
@@ -194,11 +194,11 @@ Entries 01–04 are retrospective records transcribed from the existing chat on 
 **Date / Time:** 2026-11-05; recording started at 10:53 UTC+7 (tool clock: 03:53 UTC). Exact user-message send time not recorded.
 **Tool:** Codex desktop, PowerShell, Git.
 **Asked for:** Prompt 6; take the next step by recording preparation prompts and the AI log, then making a separate documentation commit.
-**Kept:** Original Vietnamese request text and English documentation; the six requests are numbered chronologically in brief/brief-24127014.md with their supplied source references.
+**Kept:** Original Vietnamese request text and English documentation; the six requests are numbered chronologically in brief/pa2/brief-24127014.md with their supplied source references.
 **Changed:** Replaced the unused first-prompt placeholder and Phase 2 “No entry yet” with actual prompts, an explicit late-recording note, and separate entries for the preparation tasks. Phase 1 and Phases 3–6 remain without completed-work entries.
 **Rejected:** No invented earlier timestamps, model identifier, UI checks, commit hashes, page implementation or issue completion. The preparation records are explicitly retrospective rather than presented as contemporaneous logs.
 **By hand:** No manual edits by the user were reported for this batch.
-**Checks:** Before editing, `git status --short --branch` showed clean main at origin/main. `git diff --check` and `git diff --cached --check` produced no errors. Staged file listing contained only brief/brief-24127014.md and ai-log/AI-LOG-24127014.md; reviewed the documentation diff and confirmed six numbered prompts and five Phase 2 entries with prompt references. `git config --show-origin` confirmed the local student author identity. Browser, responsive, W3C, Accessibility and contrast checks are not applicable to this Markdown-only batch and have not been run.
+**Checks:** Before editing, `git status --short --branch` showed clean main at origin/main. `git diff --check` and `git diff --cached --check` produced no errors. Staged file listing contained only brief/pa2/brief-24127014.md and ai-log/pa2/AI-LOG-24127014.md; reviewed the documentation diff and confirmed six numbered prompts and five Phase 2 entries with prompt references. `git config --show-origin` confirmed the local student author identity. Browser, responsive, W3C, Accessibility and contrast checks are not applicable to this Markdown-only batch and have not been run.
 **Commit:** Intended documentation commit subject: `docs(brief): record planning prompts and source review`. This subject and entry IDs identify the containing commit without an invented self-referencing hash. Commit/push status is reported after execution; this entry does not claim a push.
 
 #### P2-24127014-06 · B1 source mapping and prepared implementation brief
@@ -271,7 +271,7 @@ Entries 01–04 are retrospective records transcribed from the existing chat on 
 **Kept:**
 - `README.md`: the whole rubric criterion by criterion, every file and folder with owner and do/don't, workflow, Git rules, how to check a page, how to merge.
 - `CLAUDE.md`: ownership, stack, Always/Never lists, Git and commit convention.
-- `brief/brief-<ID>.md` and `ai-log/AI-LOG-<ID>.md` for the three members.
+- `brief/pa2/brief-<ID>.md` and `ai-log/pa2/AI-LOG-<ID>.md` for the three members.
 - `css/style.css`: spacing tokens, type scale, colour tokens, header/step bar/footer, buttons (44 px), forms, table wrapper, status badges, `<details>`, grids for 768/1024 px.
 - Renamed `PA2-SELF_ASSESSMENT_REPORT.md` to `SELF_ASSESSMENT_REPORT.md`.
 **Changed:** The palette search first returned dark finance/IoT dashboards (off-topic). A narrower query returned a “Classifieds / Buy-Sell” palette (blue `#2563EB`) and a bakery palette (brown). The bakery primary was not used because the amber/brown would clash with the amber “pending” status. The blue was darkened to `#1d4ed8` for a larger contrast margin, and the blue-tinted background was replaced by a neutral `#f8fafc`.
@@ -368,7 +368,7 @@ A browser check of the CSS at 360 px was then run on a scratch test page (header
 
 **Date / Time:** 2026-11-07; evidence snapshot around 19:43-19:45 UTC+7 (Asia/Ho_Chi_Minh).
 **Tool:** Codex (model identifier not recorded).
-**Asked for:** Prompt 1 in `brief/brief-24127233.md`; inspect only Son's responsibilities and save a report with before/during/after checklists before implementing anything.
+**Asked for:** Prompt 1 in `brief/pa2/brief-24127233.md`; inspect only Son's responsibilities and save a report with before/during/after checklists before implementing anything.
 **Kept:** Ownership of `review.html` and its optional CSS, personal prompt/log files, review evidence, and cross-checking Minh's `schedule.html`. Live GitHub data assigns six open issues to `TruongSn`: parent #2, steps #12-#15, and cross-check #5.
 **Changed:** Created `reports/SON_TASK_REPORT.md` with deadlines, acceptance criteria, required data, verification steps, ownership limits, handoff requirements, and source links. Recorded the exact request as Prompt 1. Distinguished the newer rubric announcement retained in Anh's brief and #6/#1 comments from older shared instructions. The original newer rubric PDF was not available in this repository for independent verification.
 **Rejected:** Did not use the stale `orders.html` template metadata as the current page assignment, or treat the report prompt as the B1 implementation prompt. Did not equate an open GitHub issue with a verified Todo board status. These differences were identified by comparing the template and README with live issue assignments and current files, rather than by UI testing.
@@ -463,7 +463,7 @@ A browser check of the CSS at 360 px was then run on a scratch test page (header
 **By hand:** No manual changes by the user were reported. The user will still review the page and must be able to explain it; these automated checks do not claim a human DevTools Accessibility-pane inspection.
 **Checks:** Opened file:///C:/Users/admin/Downloads/PTUDW/clubflow/index.html in Edge with JavaScript disabled; reloaded offline. At 360/768/1280, overflow=false, clientWidth equals the requested width, outside-elements=[], no standalone link/button/input/textarea under 44px, no textarea needing internal vertical scroll for the initial sample text. Form columns change from 1 to 2 to 3. Compared all 21 initial control values with sample-data: no mismatches (reloaded after a keyboard test changed the test-page input value; source was unchanged). All 21 label clicks focused their associated controls. Accessibility snapshot has banner/nav/main/form/contentinfo, one h1 and two h2 headings, three named fieldset groups and correctly named buttons/inputs. Keyboard Tab tested brand, Save, Preview, Publish and campaign-name with solid focus outlines; Space/Enter on Publish did not navigate or mutate the static fields. Computed normal-state text contrast minimum 6.37:1 with no text below 16px; hover states and a full keyboard pass remain for B3. Visually inspected draft full-page screenshots at all three widths. W3C Nu File upload on the corrected file: 0 errors, 0 warnings. Static source scan found no script, onclick, placeholder links, new hex colours, !important or hidden overflow in the page files; whitespace diff check passed.
 **Remaining checks:** review.html is absent in the current repository, so Applications has the required relative href but end-to-end navigation is pending Sơn's page. No dummy review page was created. Cross-check #6, the separate B3 responsive pass and B4 final submission evidence remain pending. Preliminary screenshots, JSON check results and W3C text/image were saved outside the repository under the chat's visualization directory, not submitted as final B4 evidence.
-**Commit:** First-version commit subject: `feat(index): add create recruitment campaign page`; stage only index.html, css/index.css, brief/brief-24127014.md and ai-log/AI-LOG-24127014.md. Push/issue/project/comment outcomes are checked after committing rather than presumed complete here.
+**Commit:** First-version commit subject: `feat(index): add create recruitment campaign page`; stage only index.html, css/index.css, brief/pa2/brief-24127014.md and ai-log/pa2/AI-LOG-24127014.md. Push/issue/project/comment outcomes are checked after committing rather than presumed complete here.
 
 ##### Draft handoff for PROTOTYPE.md — final wording to be confirmed at B4
 
@@ -708,7 +708,7 @@ Not yet recorded.
 - Fresh specified-site validation: uploaded the current review.html through https://validator.w3.org/nu/ File upload. Result for review.html, vnu 26.11.5: 0 errors, 0 warnings. Saved and opened the result image; did not substitute the existing evidence or another endpoint for this performed check.
 - Canonical UTF-8/LF SHA256: review.html `1126df0a17f5f2ee2d89b15607a2ebe41eb6e3247d6e886c8a778fb9ebf8d556`; css/review.css `1a3c85acfdfabdfbcc54a49f3d92f0a982139feac41df3c970e4039511ed2ff3`; shared css/style.css `1a3f76c90b2c68e9747a2dda1c0722f91852925f06e4ef4cfa15d100a693310f`. Page hash was checked again after browser tests and remained unchanged. Existing source hashes in Sơn's manifest match these inputs.
 **Evidence location:** Local temporary directory `C:\Users\admin\.codex\visualizations\2026\11\05\01a1a9b3-fdc9-72e1-94dd-ed70648a0a36\anh-crosscheck-review-2026-11-08` contains responsive/data/keyboard/contrast/navigation/static-control JSON, CDP AX output, fresh captures, W3C result and source hashes. These supporting files are not added to Git or the submission evidence folder. Existing Sơn-owned final evidence is untouched.
-**Commit:** `docs(log): record independent review cross-check and linked flow` includes only brief/brief-24127014.md and ai-log/AI-LOG-24127014.md. Completion comment/closure of Anh's #4 and the integration reply in #6 happen only after push; #6/#1 and Sơn's #14/#15 remain their owners' responsibility. Shared merge/self-assessment/submission have not been performed by this task.
+**Commit:** `docs(log): record independent review cross-check and linked flow` includes only brief/pa2/brief-24127014.md and ai-log/pa2/AI-LOG-24127014.md. Completion comment/closure of Anh's #4 and the integration reply in #6 happen only after push; #6/#1 and Sơn's #14/#15 remain their owners' responsibility. Shared merge/self-assessment/submission have not been performed by this task.
 
 ### Nguyễn Tiến Minh (24127079)
 
