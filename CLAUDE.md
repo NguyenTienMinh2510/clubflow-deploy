@@ -1,6 +1,6 @@
 # Project rules — ClubFlow
 
-Rules for every assistant and every team member working in this repository. The current milestone is **PA#3 — Front end in React** (due 2026-11-30, 22:00). Its rubric is the brief: `docs/pa3/PA3-rubric-react-front-end.pdf`. Product source: `docs/clubflow/ClubFlow-final-project-brief.pdf` (the copy attached to PA#3). Tasks and deadlines are GitHub issues in the project board of https://github.com/NguyenTienMinh2510/clubflow.
+Rules for every assistant and every team member working in this repository. The current milestone is **PA#3 — Front end in React** (due 2026-11-30, 22:00). Its rubric is the brief: `docs/pa3/PA3-rubric-react-front-end.pdf`. Product source: `docs/clubflow/ClubFlow-final-project-brief.pdf` (the copy attached to PA#3). Tasks and deadlines are GitHub issues in the project board of https://github.com/NguyenTienMinh2510/clubflow; the team plan, timeline and task list are in `docs/pa3/PA3-meeting-prep.md`.
 
 PA#2 (static HTML/CSS) is finished and handed in. Its pages (`index.html`, `review.html`, `schedule.html`, `css/`, `fonts/`), `PROTOTYPE.md`, `docs/pa1/` and `docs/sample-data.md` stay at the repository root as they were submitted. Do not edit them.
 
@@ -73,7 +73,7 @@ PA#2 (static HTML/CSS) is finished and handed in. Its pages (`index.html`, `revi
 - No `<div>` or `<span>` acting as a button or link; no `onClick` navigation where a `<Link>` belongs; no `href="#"`.
 - No lorem ipsum. Nothing from *Not Building*: multiple clubs, account registration or recovery, university verification, SSO, AI ranking, analytics dashboards, chat.
 - No `node_modules/` or `.env` in Git. `client/dist/` is built, not committed; it goes into the hand-in zip.
-- Never edit the PA#2 files listed at the top, `docs/pa1/` or `docs/chotdon-pa1/`.
+- Never edit the PA#2 files listed at the top or `docs/pa1/`.
 - Never edit another member's files, brief or log; never rewrite pushed history (`--amend`/`rebase` of pushed commits, `push --force`); never `git add .` — add the exact files.
 - Never invent checks, dates, commits, team decisions or product-owner answers in logs or reports.
 
@@ -110,4 +110,4 @@ Questions go under the post "ClubFlow — questions for the product owners" in t
 
 ## Internal files
 
-`PA2-checklist.*`, `PA2-meeting-prep.*`, `PA3-meeting-prep.*`, `task_plan.md`, `findings.md`, `progress.md` are internal planning files, ignored by Git.
+`PA2-checklist.*`, `PA2-meeting-prep.*`, `task_plan.md`, `findings.md`, `progress.md` are internal planning files, ignored by Git.
