@@ -1,0 +1,57 @@
+/* ClubFlow PA#3 — base element styles, carried over from PA#2. Mobile first: 768 px and 1024 px breakpoints. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  color: var(--color-text-soft);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere; /* long Vietnamese names and product titles wrap instead of widening the page */
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4 { font-size: var(--text-base); }
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 var(--space-4);
+}
