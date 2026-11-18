@@ -30,7 +30,7 @@ Mỗi mốc có rubric, kế hoạch và danh sách task trong `docs/pa<N>/`. Ru
 | Mốc | Nội dung | Hạn | Trạng thái | Ở đâu trong repo |
 |---|---|---|---|---|
 | PA#1 | Đề xuất sản phẩm (đề ClubFlow do nhóm khác thắng bình chọn) | — | Xong | `docs/pa1/` (3 màn hình gốc của brief) |
-| PA#2 | Prototype tĩnh responsive: 3 màn của Executive | 09/11/2026 | Đã nộp (`bc789d6`) | `index.html`, `review.html`, `schedule.html`, `css/`, `fonts/`, `PROTOTYPE.md` |
+| PA#2 | Prototype tĩnh responsive: 3 màn của Executive | 09/11/2026 | Đã nộp (`bc789d6`) | Đã xoá khỏi `main`; xem lại bằng `git show bc789d6:<file>` |
 | **PA#3** | **Front end React cho cả luồng C1–C11, 3 vai; contract API + mock** | **30/11/2026, 22:00** | **Đang làm** | `client/`, `docs/api/`, `mock/`, `FRONTEND.md`, `docs/pa3/` |
 | PA#4 | Server Express thay mock, cùng contract | — | Chưa giao | |
 | PA#5–6 | Theo đề sau | — | Chưa giao | |
@@ -63,8 +63,7 @@ Kế hoạch, timeline và task của PA#3: **`docs/pa3/PA3-meeting-prep.md`**.
 ├── brief.md, AI-LOG.md     bản gộp để nộp
 ├── FRONTEND.md             cách chạy, tài khoản demo, routes, thư viện (nộp PA#3)
 ├── SELF_ASSESSMENT_REPORT.md
-├── CLAUDE.md, AGENTS.md    rules
-└── index.html, review.html, schedule.html, css/, fonts/, PROTOTYPE.md   prototype PA#2
+└── CLAUDE.md, AGENTS.md    rules
 ```
 
 ## 3. Cài đặt một lần
