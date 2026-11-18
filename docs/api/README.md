@@ -1,0 +1,73 @@
+# ClubFlow API contract
+
+This folder is the contract between the React app in `client/` and the API. The mock (`mock/server.mjs`) answers exactly as written here, and in PA#4 the Express server takes its place without the front end changing. Front-end code calls only the endpoints in the table below.
+
+## Base path
+
+Every endpoint starts with `/api`. The front end calls relative paths (`/api/campaigns`); Vite forwards `/api` to `http://localhost:3001`.
+
+## Who is calling
+
+Sign in with `POST /api/auth/login` (`01-auth.md`). The answer carries a `token`. Every other request that needs a signed-in user sends it:
+
+```text
+Authorization: Bearer <token>
+```
+
+The role (`executive`, `applicant`, `interviewer`) comes from the token, never from the URL or the body. Requests without a valid token get `401`; a valid token with the wrong role gets `403`.
+
+## Error shape
+
+Every error answer, for every endpoint, has this body:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are not valid.",
+    "fields": {
+      "email": "Enter your e-mail."
+    }
+  }
+}
+```
+
+- `code`: one of the codes in the table below.
+- `message`: one sentence a person can read.
+- `fields`: only on `400 VALIDATION_ERROR`, one message per invalid field. A field inside a list is named with its index, for example `positions[1].quota`.
+
+## Status codes
+
+| Status | `code` | When |
+|---|---|---|
+| `200 OK` | — | Read or change succeeded |
+| `201 Created` | — | Something was created |
+| `400 Bad Request` | `VALIDATION_ERROR` | A field is missing, has the wrong type or breaks a limit; `fields` says which |
+| `401 Unauthorized` | `UNAUTHENTICATED` | No token, an unknown token, or a wrong e-mail/password at sign-in |
+| `403 Forbidden` | `FORBIDDEN` | Signed in, but this role (or this user) may not do it |
+| `404 Not Found` | `NOT_FOUND` | No such resource, or an unknown path under `/api` |
+| `409 Conflict` | `CONFLICT` | The request clashes with the current state (for example a duplicate application, or a change to a confirmed schedule) |
+| `500 Internal Server Error` | `SERVER_ERROR` | The server failed (the mock's `error` mode answers this to every request except sign-in) |
+
+## Endpoints
+
+| Method | Path | Roles | File |
+|---|---|---|---|
+| `POST` | `/api/auth/login` | anyone | `01-auth.md` |
+| `GET` | `/api/auth/me` | executive, applicant, interviewer | `01-auth.md` |
+
+Each resource gets its own numbered file (`02-…`, `03-…`), in the order its examples must run on a freshly started mock. Every endpoint added to a file is added to this table in the same commit.
+
+## How examples are written
+
+Each endpoint has at least one example: a request block followed by its answer block, both fenced as `http`. `tools/contract-check.mjs` sends them to a freshly started mock: this file first, then the other files in alphabetical order, each from top to bottom.
+
+- `Authorization: Bearer {{token:<name>}}` uses a name from the *Demo accounts* table of `FRONTEND.md` (`exec`, `studentA`, `int-content`, `int-comms`).
+- `…` in an answer stands for anything: a value (`"token": "…"`), an object (`{…}`), a list (`[…]`), or more items or fields at the end (`, …`). Never in a request body.
+- An upload may be a `sh` block with one `curl` command instead of a request block.
+
+## Changes
+
+Each file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why.
+
+- 2026-11-18: first version (base path, auth header, error shape, status codes, auth endpoints).
