@@ -244,6 +244,9 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 - Đơn bị Reject có được nộp lại vị trí đó không?
 - Interviewer có thấy statement và đơn khác của cùng sinh viên không?
 - Thông báo trong app: chỉ khi công bố kết quả, hay cả khi lịch được chốt?
+- **(Minh đăng ngay, không đợi họp)** Bản nháp:
+
+  > #WAD24KTPM1 Brief section 3.2 step 5 says the schedule can be confirmed only after applications close, but applicants must still be able to apply (C5) in the same campaign. May the Executive close applications early with a "Close Applications" action, so one campaign can go from open (apply) to closed (confirm the schedule) in one session? Or should the closing date alone decide it?
 
 Đăng dưới bài *ClubFlow — questions for the product owners* trên group FB, bắt đầu bằng `#WAD24KTPM1`. Mọi quyết định dùng tới phải dẫn link trong `FRONTEND.md`.
 
@@ -264,8 +267,8 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 | Quyết định | Đề xuất | Lý do |
 |---|---|---|
 | Phân công | Như 5.2 | Mỗi người giữ resource riêng → contract không đụng nhau |
-| Dữ liệu mẫu | Giữ dữ liệu PA#2 (SAB Recruitment 2026, Sep 15 → Oct 30 → Nov 7), nhưng đổi vị trí *Design & Media* thành **Communications**; Student A = Nguyễn Hoài An (A01 Content, A02 Communications) | Rubric bắt buộc tài khoản `int-content`, `int-comms` và Student A nộp Content + Communications |
-| "Hôm nay" của mock | Chốt trong họp: chiến dịch đang mở (để C5 nộp được) hay đã đóng (để C9 chốt được) → có thể cần 2 chiến dịch hoặc một ngày giả lập trong `mock/data/` | C5 và C9 cần trạng thái thời gian ngược nhau |
+| Dữ liệu mẫu | **Đã chốt (Minh, 18/11):** giữ SAB Recruitment 2026 (Sep 15 → Oct 30 → Nov 7); vị trí *Design & Media* đổi thành **Communications Officer**; Student A = Nguyễn Hoài An (A01 Content, A02 Communications); `mock/data/` đã theo | Rubric bắt buộc `int-content`, `int-comms` và Student A nộp Content + Communications |
+| Chiến dịch mở hay đóng | **Đã chốt tạm (Minh, 18/11), chờ PO:** một chiến dịch; mock coi hôm nay là trong thời gian nhận đơn; Executive có thao tác **Close Applications** để đóng sớm → sau đó C5 báo lỗi chiến dịch đã đóng, C9 được chốt lịch. Anh đưa vào contract `02-campaigns.md` (A1) | C5 cần chiến dịch mở, C9 cần đã đóng; rubric bắt buộc một chiến dịch nên không dùng 2 chiến dịch |
 | Trạng thái đơn | `submitted`, `shortlisted`, `rejected` (+ kết quả `pass`/`fail` riêng) | Theo cách gọi trong rubric C6 |
 | Dạng lỗi | `{"error": {"code", "message", "fields"}}` | Một dạng cho cả API, `fields` để hiện lỗi từng ô |
 | Router | `BrowserRouter` | Đường dẫn đẹp; server của thầy đã hỗ trợ |
@@ -327,7 +330,7 @@ File contract đánh số theo thứ tự luồng (để `contract-check` chạy
 
 | ID | Task | Hạn | Xong khi |
 |---|---|---|---|
-| A1 | Contract `02-campaigns.md`: xem chiến dịch đã publish (khách), đọc/lưu nháp, Preview, Publish (lỗi 400 từng trường kể cả `positions[i].…`, ngày vô lý), thêm/xoá vị trí | 21/11 | Commit; ví dụ cho mọi endpoint và mọi lỗi |
+| A1 | Contract `02-campaigns.md`: xem chiến dịch đã publish (khách), đọc/lưu nháp, Preview, Publish, **Close Applications** (đóng nhận đơn sớm) (lỗi 400 từng trường kể cả `positions[i].…`, ngày vô lý), thêm/xoá vị trí | 21/11 | Commit; ví dụ cho mọi endpoint và mọi lỗi |
 | A2 | Contract `03-interview-setup.md`: interviewer ↔ vị trí, giờ rảnh, chọn phòng từ danh sách, độ dài slot 15/20/30 | 21/11 | Commit |
 | A3 | Mock cho A1, A2 trong `mock/server.mjs` (+ dữ liệu `mock/data/`) | 22/11 | `contract-check` PASS 02, 03 |
 | A4 | Màn C1: trang chiến dịch công khai, Apply → đăng nhập (được dùng `design-taste-frontend` + Motion mở đầu) | 24/11 | Mở `/` hoặc `/campaign` khi chưa đăng nhập |
