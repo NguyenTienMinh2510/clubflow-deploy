@@ -33,6 +33,8 @@
     "email": "studenta@clubflow.test",
     "role": "applicant",
     "studentId": "24127301",
+    "faculty": "Information Technology",
+    "phone": "0901 234 501",
     "password": "studenta-demo"
   },
   {
@@ -40,69 +42,89 @@
     "name": "Lê Thu Hà",
     "email": "ha.lethu@univ.edu.vn",
     "role": "applicant",
-    "studentId": "24127118"
+    "studentId": "24127118",
+    "faculty": "Information Technology",
+    "phone": "0901 234 502"
   },
   {
     "id": "u-s-huy",
     "name": "Trần Gia Huy",
     "email": "huy.trangia@univ.edu.vn",
     "role": "applicant",
-    "studentId": "23127045"
+    "studentId": "23127045",
+    "faculty": "Mathematics and Computer Science",
+    "phone": "0901 234 503"
   },
   {
     "id": "u-s-bao",
     "name": "Phạm Quốc Bảo",
     "email": "bao.phamquoc@univ.edu.vn",
     "role": "applicant",
-    "studentId": "24127260"
+    "studentId": "24127260",
+    "faculty": "Electronics and Telecommunications",
+    "phone": "0901 234 504"
   },
   {
     "id": "u-s-thang",
     "name": "Đỗ Đức Thắng",
     "email": "thang.doduc@univ.edu.vn",
     "role": "applicant",
-    "studentId": "23127412"
+    "studentId": "23127412",
+    "faculty": "Physics and Engineering Physics",
+    "phone": "0901 234 505"
   },
   {
     "id": "u-s-linh",
     "name": "Vũ Mai Linh",
     "email": "linh.vumai@univ.edu.vn",
     "role": "applicant",
-    "studentId": "25127033"
+    "studentId": "25127033",
+    "faculty": "Information Technology",
+    "phone": "0901 234 506"
   },
   {
     "id": "u-s-vy",
     "name": "Hoàng Thảo Vy",
     "email": "vy.hoangthao@univ.edu.vn",
     "role": "applicant",
-    "studentId": "25127187"
+    "studentId": "25127187",
+    "faculty": "Biology and Biotechnology",
+    "phone": "0901 234 507"
   },
   {
     "id": "u-s-quanghuy",
     "name": "Bùi Quang Huy",
     "email": "huy.buiquang@univ.edu.vn",
     "role": "applicant",
-    "studentId": "24127095"
+    "studentId": "24127095",
+    "faculty": "Chemistry",
+    "phone": "0901 234 508"
   },
   {
     "id": "u-s-ngoc",
     "name": "Tôn Nữ Hoàng Phương Khánh Ngọc",
     "email": "ngoc.tonnuhoangphuongkhanh@univ.edu.vn",
     "role": "applicant",
-    "studentId": "25127240"
+    "studentId": "25127240",
+    "faculty": "Environment",
+    "phone": "0901 234 509"
   },
   {
     "id": "u-s-khoa",
     "name": "Trương Minh Khoa",
     "email": "khoa.truongminh@univ.edu.vn",
     "role": "applicant",
-    "studentId": "23127356"
+    "studentId": "23127356",
+    "faculty": "Materials Science and Technology",
+    "phone": "0901 234 510"
   },
   {
     "id": "u-s-thao",
     "name": "Mai Phương Thảo",
     "email": "thao.maiphuong@univ.edu.vn",
     "role": "applicant",
-    "studentId": "25127402"
+    "studentId": "25127402",
+    "faculty": "Mathematics and Computer Science",
+    "phone": "0912 345 678"
   }
 ]

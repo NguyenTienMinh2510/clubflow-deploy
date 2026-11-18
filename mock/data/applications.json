@@ -11,11 +11,15 @@
       "fileName": "NguyễnHoàiAn_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "studenta@clubflow.test",
+    "phone": "0901 234 501",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -31,11 +35,15 @@
       "fileName": "NguyễnHoàiAn_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "studenta@clubflow.test",
+    "phone": "0901 234 501",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -51,11 +59,15 @@
       "fileName": "LêThuHà_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "ha.lethu@univ.edu.vn",
+    "phone": "0901 234 502",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -71,11 +83,15 @@
       "fileName": "TrầnGiaHuy_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "huy.trangia@univ.edu.vn",
+    "phone": "0901 234 503",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -91,11 +107,15 @@
       "fileName": "PhạmQuốcBảo_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "bao.phamquoc@univ.edu.vn",
+    "phone": "0901 234 504",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -111,11 +131,15 @@
       "fileName": "ĐỗĐứcThắng_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "thang.doduc@univ.edu.vn",
+    "phone": "0901 234 505",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -131,11 +155,15 @@
       "fileName": "VũMaiLinh_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "linh.vumai@univ.edu.vn",
+    "phone": "0901 234 506",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -151,11 +179,12 @@
       "fileName": "HoàngThảoVy_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T11:00:00+07:00",
-        "end": "2026-11-07T12:00:00+07:00"
-      }
+    "email": "vy.hoangthao@univ.edu.vn",
+    "phone": "0901 234 507",
+    "windowIds": [
+      "w-1100",
+      "w-1120",
+      "w-1140"
     ],
     "note": ""
   },
@@ -171,11 +200,15 @@
       "fileName": "BùiQuangHuy_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "huy.buiquang@univ.edu.vn",
+    "phone": "0901 234 508",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -191,11 +224,15 @@
       "fileName": "TônNữHoàngPhươngKhánhNgọc_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "ngoc.tonnuhoangphuongkhanh@univ.edu.vn",
+    "phone": "0901 234 509",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -211,11 +248,15 @@
       "fileName": "TrươngMinhKhoa_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "khoa.truongminh@univ.edu.vn",
+    "phone": "0901 234 510",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": ""
   },
@@ -231,11 +272,15 @@
       "fileName": "MaiPhươngThảo_CV.pdf",
       "sizeBytes": 1258291
     },
-    "availability": [
-      {
-        "start": "2026-11-07T09:00:00+07:00",
-        "end": "2026-11-07T11:00:00+07:00"
-      }
+    "email": "thao.maiphuong@univ.edu.vn",
+    "phone": "0912 345 678",
+    "windowIds": [
+      "w-0900",
+      "w-0920",
+      "w-0940",
+      "w-1000",
+      "w-1020",
+      "w-1040"
     ],
     "note": "Ran logistics for two faculty events. Check whether she can also help on weekends."
   }

@@ -248,7 +248,7 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
   - Anh (A1, A2): Executive được sửa chiến dịch đã Published, thêm vị trí, đổi quota, gia hạn hoặc **đóng nhận đơn sớm**; ngày phỏng vấn và các khung giờ khoá khi có đơn hợp lệ đầu tiên; giờ Việt Nam, đóng đúng mốc giờ.
   - Sơn (S1, S2): form nộp đơn có 5 trường bắt buộc (họ tên, MSSV, khoa, email, SĐT; điền sẵn từ tài khoản, chỉ sửa được email và SĐT); ứng viên chọn **ít nhất 3 khung giờ** trong danh sách CLB đưa ra; bị loại vòng CV thì thấy "Rejected at CV screening" kèm lý do nếu có; đánh giá chỉ cần nhận xét, điểm 1–5 và đề xuất Pass/Fail là tuỳ chọn.
   - Minh (M1, M2): xếp lịch First-Fit theo thứ tự nộp, khung sớm nhất trước, interviewer và phòng theo thứ tự cố định; Pass/Fail được ghi dù thiếu đánh giá (hiện cảnh báo); công bố kết quả **một lần cho cả chiến dịch** khi mọi đơn Shortlisted đã có Pass/Fail; thông báo chỉ trong app.
-- Dữ liệu `mock/data/` hiện lưu giờ rảnh của ứng viên dạng khoảng giờ tự do; phải đổi thành **các khung giờ do CLB đưa ra** (ít nhất 3 khung mỗi đơn). Anh định nghĩa khung giờ trong A2, Sơn đổi dữ liệu đơn trong S1/S3.
+- **Dữ liệu `mock/data/` đã sửa theo trả lời (18/11):** chiến dịch có 9 khung giờ CLB đưa ra (`interviewWindows`, 20 phút, 09:00–12:00 ngày 07/11); mỗi đơn lưu `windowIds` (ít nhất 3 khung; A08 chỉ 11:00–12:00 nên vẫn Unassigned) và email/SĐT riêng của đơn; tài khoản ứng viên có `faculty`, `phone`; `mock/data/clock.json` đặt "hôm nay" của mock là `2026-10-20T10:00:00+07:00` (đang nhận đơn). Anh dùng `clock.json` trong A1 khi kiểm tra mở/đóng đơn.
 - Câu hỏi mới chỉ đăng khi đặc tả và các trả lời trên chưa nói tới; đọc hết trước khi hỏi.
 
 Đăng dưới bài *ClubFlow — questions for the product owners* trên group FB, bắt đầu bằng `#WAD24KTPM1`. Mọi quyết định dùng tới phải dẫn link trong `FRONTEND.md`.
@@ -272,7 +272,7 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 | Phân công | Như 5.2 | Mỗi người giữ resource riêng → contract không đụng nhau |
 | Dữ liệu mẫu | **Đã chốt (Minh, 18/11):** giữ SAB Recruitment 2026 (Sep 15 → Oct 30 → Nov 7); vị trí *Design & Media* đổi thành **Communications Officer**; Student A = Nguyễn Hoài An (A01 Content, A02 Communications); `mock/data/` đã theo | Rubric bắt buộc `int-content`, `int-comms` và Student A nộp Content + Communications |
 | Chiến dịch mở hay đóng | **Đã chốt theo product owner (Q-03, 18/11):** một chiến dịch; mock coi hôm nay là trong thời gian nhận đơn; Executive được **đóng nhận đơn sớm** → sau đó C5 báo lỗi chiến dịch đã đóng, C9 được chốt lịch. Anh đưa vào contract `02-campaigns.md` (A1) | C5 cần chiến dịch mở, C9 cần đã đóng; rubric bắt buộc một chiến dịch nên không dùng 2 chiến dịch |
-| Trạng thái đơn | `submitted`, `shortlisted`, `rejected` (+ kết quả `pass`/`fail` riêng) | Theo cách gọi trong rubric C6 |
+| Trạng thái đơn | **Đã chốt (18/11):** giá trị trong API `submitted`, `shortlisted`, `rejected` (kết quả cuối `pass`/`fail` riêng); chữ hiển thị theo đặc tả: **Pending Review**, Shortlisted, Rejected; đơn bị loại vòng CV hiện "Rejected at CV screening" ở phía ứng viên | Rubric C6 dùng các từ này; chữ hiển thị theo đặc tả v1.1 và trả lời Q6 của product owner |
 | Dạng lỗi | `{"error": {"code", "message", "fields"}}` | Một dạng cho cả API, `fields` để hiện lỗi từng ô |
 | Router | `BrowserRouter` | Đường dẫn đẹp; server của thầy đã hỗ trợ |
 | CSS | CSS thường, dùng lại token màu/spacing/font Inter từ PA#2 | Không cần học framework mới; đã đạt tương phản |
