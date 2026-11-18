@@ -12,7 +12,7 @@
 **Cách đọc:**
 
 - **Phần 1–3:** ai cũng đọc trước buổi họp. PA#3 là gì, chấm thế nào, nộp gì.
-- **Phần 4:** kiến thức mỗi người **phải tự học trước**. Mỗi mục có câu tự kiểm tra; trả lời được hết thì sẵn sàng.
+- **Phần 4:** kiến thức PA#3 sẽ dùng, chỉ để biết trước. **Không bắt buộc học trước buổi họp**; gặp tới phần nào thì đọc phần đó.
 - **Phần 5:** việc mỗi người mang tới họp.
 - **Phần 6:** chương trình họp và các quyết định phải chốt.
 - **Phần 7:** timeline theo ngày.
@@ -121,9 +121,9 @@ Zip **chính thư mục** (không dùng Download ZIP của GitHub, `git archive`
 
 ---
 
-## Phần 4. Kiến thức mỗi người phải tự học trước buổi họp
+## Phần 4. Kiến thức sẽ dùng (không bắt buộc học trước)
 
-Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra được** những gì assistant viết, và có thể bị hỏi giải thích bất kỳ dòng nào trên lớp. Mỗi mục: học gì → câu tự kiểm tra.
+Danh sách dưới đây cho biết PA#3 dùng những gì, để mọi người biết trước và đọc dần khi làm tới. Không ai phải tự gõ code; assistant viết, mình đọc và kiểm tra. Thầy có thể hỏi giải thích một dòng bất kỳ trên lớp, nên khi làm tới phần nào thì hiểu phần đó là đủ.
 
 ### 4.1. React cơ bản
 
@@ -133,7 +133,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - Danh sách: `.map()` + `key` ổn định (dùng `id`, không dùng index).
 - Ở chế độ dev, React StrictMode chạy effect **2 lần** → thấy 2 request trong log mock khi `npm run dev` là bình thường; bản build thì không.
 
-**Tự kiểm tra:** Vì sao `useEffect(() => { load() })` (không có mảng phụ thuộc) làm mock bị gọi liên tục? `key` sai gây lỗi gì?
 
 ### 4.2. Vite và npm
 
@@ -141,7 +140,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - `vite.config.js`: `server.proxy` và `preview.proxy` chuyển `/api` sang `http://localhost:3001`. Thiếu `preview.proxy` thì bản build không gọi được mock.
 - Front end chỉ gọi đường dẫn **tương đối** `/api/...`, không bao giờ `http://localhost:3001/...`.
 
-**Tự kiểm tra:** Chạy được app từ `dist/` với mock không? Vì sao cấm ghi `http://localhost:3001` trong code?
 
 ### 4.3. React Router
 
@@ -151,7 +149,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - Sai vai → màn "không có quyền". Path lạ → trang Not found (`path="*"`).
 - Mỗi route phải **mở trực tiếp được** (gõ URL, reload) và tự tải dữ liệu, không phụ thuộc màn trước.
 
-**Tự kiểm tra:** Mở thẳng `/applications/A01` khi chưa đăng nhập thì đi đâu, và sau khi đăng nhập về đâu? Nút Back của trình duyệt có hoạt động không?
 
 ### 4.4. Đăng nhập bằng Context + hook
 
@@ -160,7 +157,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - Vai (`role`) lấy từ **câu trả lời đăng nhập/token**, không lấy từ URL hay checkbox.
 - Giữ token qua reload: lưu `localStorage` khi đăng nhập. Token của mock dạng `token-<userId>` vẫn dùng được sau khi mock restart.
 
-**Tự kiểm tra:** Đăng xuất xong bấm Back có còn xem được trang Executive không?
 
 ### 4.5. Lấy dữ liệu: 3 trạng thái bắt buộc
 
@@ -169,7 +165,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - Một màn gửi **một request cho mỗi thứ nó tải**; ô search phải **debounce** (chờ ~300 ms sau phím cuối) hoặc huỷ request cũ bằng `AbortController`.
 - Sau một hành động (Shortlist, Save draft) màn cập nhật từ **câu trả lời của API**, không reload trang.
 
-**Tự kiểm tra:** Ở chế độ `empty`, màn của mình còn chỗ nào hiện số khác 0 không? Gõ "Nguyen" vào ô tìm thì mock nhận mấy request?
 
 ### 4.6. Form
 
@@ -180,7 +175,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - Form nộp đơn chặn trước khi gửi: file không phải PDF, file > 5 MB, statement > 300 từ.
 - Upload file: `FormData` + `multipart/form-data`.
 
-**Tự kiểm tra:** Đếm số từ của statement thế nào cho đúng (nhiều dấu cách, xuống dòng)? Lỗi `400` từ API ánh xạ vào ô nào?
 
 ### 4.7. REST API và contract (dùng chung với IA#5)
 
@@ -191,7 +185,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - `contract-check.mjs` gửi ví dụ theo thứ tự: `README.md` trước, rồi các file theo bảng chữ cái, từ trên xuống, **vào một mock vừa khởi động** → ví dụ phải chạy đúng theo thứ tự đó (đánh số file `01-auth.md`, `02-...`). Nó so **status** và **tên trường** (thừa hay thiếu trường đều FAIL).
 - Mỗi file có `## Changes` ở cuối: khi front end đã gọi endpoint, mọi thay đổi sau đó ghi ngày, đổi gì, vì sao.
 
-**Tự kiểm tra:** Đọc `tools/contract-check-README.md` và giải thích vì sao chạy `contract-check` hai lần liên tiếp trên cùng một mock thường FAIL.
 
 ### 4.8. Mock server bằng Node thuần
 
@@ -201,7 +194,6 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 - Mock in một dòng cho mỗi request: method, path, status. Đọc log này để bắt request lặp hoặc request không có trong contract.
 - Mock phải tạo được mọi trạng thái các bước cần: publish thất bại, nộp trùng, nháp có Proposed + Unassigned + Conflict, chốt lịch bị từ chối, lịch đã chốt.
 
-**Tự kiểm tra:** Chạy mock 4 chế độ và gọi `curl -i http://localhost:3001/api/...` thấy khác nhau thế nào?
 
 ### 4.9. Git cho PA#3 (rất quan trọng, chấm bằng `git log`)
 
@@ -224,7 +216,7 @@ Không ai phải tự gõ code, nhưng **phải đọc hiểu và kiểm tra đ�
 1. Đọc Phần 1–4 tài liệu này, rubric PA#3 và brief mới (mục 3 và 4).
 2. Cài **Node 18 trở lên** (`node --version`), pull repo, chạy thử `node mock/server.mjs` và `npm ci` + `npm run dev` trong `client/` khi Minh đã đẩy khung.
 3. Đặt `git config --global user.email "<MSSV>@student.hcmus.edu.vn"`. **Sơn** đổi từ email noreply sang email sinh viên (zip mang theo email trong commit, không mang tài khoản GitHub).
-4. Trả lời được các câu **Tự kiểm tra** ở Phần 4.
+4. Lướt Phần 4 để biết PA#3 dùng những gì (không cần học trước).
 
 ### 5.2. Phân công đề xuất (chốt trong họp)
 
@@ -260,7 +252,7 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 ### 6.1. Chương trình (~60 phút)
 
 1. (5') Minh tóm tắt rubric và khung repo đã dựng.
-2. (10') Mỗi người trả lời 2–3 câu tự kiểm tra ở Phần 4 (để biết ai cần hỗ trợ phần nào).
+2. (10') Hỏi đáp nhanh: ai chưa rõ phần nào ở Phần 4 thì nêu, để chia người hỗ trợ.
 3. (20') Chốt các quyết định ở 6.2.
 4. (15') Đi qua Phần 8: mỗi người xác nhận task, hạn, và danh sách endpoint của mình; thống nhất dạng lỗi và tên trường dùng chung.
 5. (10') Chốt timeline (Phần 7) và phụ thuộc giữa task (8.5); câu hỏi PO, ai đăng.
@@ -326,7 +318,7 @@ File contract đánh số theo thứ tự luồng (để `contract-check` chạy
 
 | ID | Task | Hạn | Xong khi |
 |---|---|---|---|
-| T0 | Đọc tài liệu này + rubric; cài Node ≥ 18; `git config` email sinh viên (Sơn đổi từ noreply); chạy thử `node mock/server.mjs`, `npm ci` + `npm run dev` | 19/11, trước họp | Trả lời được câu tự kiểm tra Phần 4 |
+| T0 | Đọc tài liệu này + rubric; cài Node ≥ 18; `git config` email sinh viên (Sơn đổi từ noreply); chạy thử `node mock/server.mjs`, `npm ci` + `npm run dev` | 19/11, trước họp | Chạy được mock và app trên máy mình |
 | T1 | Gom câu hỏi PO phần mình, đưa Minh đăng | 19/11 | Câu hỏi đã đăng trên group |
 
 ### 8.2. Phạm Nhựt Anh — C1, C3, C4
