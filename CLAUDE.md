@@ -29,7 +29,7 @@ Mốc hiện tại: **PA#3 — Front end in React**, hạn 30/11/2026, 22:00 (`d
 - `mock/server.mjs`: chỉ module có sẵn của Node (`node:http`, `node:fs`, `node:path`, `node:url`), không `npm install`. Chạy ở cổng `PORT` (mặc định 3001), chế độ theo `MOCK_MODE` (`normal`, `slow`, `error`, `empty`), dữ liệu từ `mock/data/`, mọi thay đổi giữ trong bộ nhớ, mỗi request in một dòng log (method, path, status).
 - `docs/api/`: contract. `README.md` (base path `/api`, `Authorization: Bearer <token>`, một dạng lỗi chung, các status code, bảng endpoint) và mỗi resource một file có số thứ tự (`01-auth.md`, `02-…`). Ví dụ là các khối `http` mà `tools/contract-check.mjs` gửi theo thứ tự file vào một mock vừa khởi động.
 - Node 18 trở lên. Lệnh: `node mock/server.mjs`; trong `client/`: `npm ci`, `npm run dev`, `npm run build`, `npx vite preview`; contract: `node tools/contract-check.mjs --base http://localhost:3001` (restart mock trước).
-- Dữ liệu mẫu: chỉ trong `mock/data/`. Theo ví dụ của brief (mục 3.4): Student A nộp Content và Communications, tạo thành A01 và A02. Một chiến dịch và một mốc thời gian trên mọi màn hình. Nghiệp vụ chi tiết theo đặc tả của product owner (khi có trong `docs/clubflow/`).
+- Dữ liệu mẫu: chỉ trong `mock/data/`. Theo ví dụ của brief (mục 3.4): Student A nộp Content và Communications, tạo thành A01 và A02. Một chiến dịch và một mốc thời gian trên mọi màn hình. Nghiệp vụ chi tiết theo đặc tả của product owner (`docs/clubflow/ClubFlow_Business_Description-v1.1.docx`) và các câu trả lời trong `FRONTEND.md` → *Product owner decisions*.
 
 ## Contract đi trước
 

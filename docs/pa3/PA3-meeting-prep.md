@@ -6,7 +6,7 @@
 | **Hạn nộp** | **Thứ Hai 30/11/2026, 22:00**. Trễ dưới 2 giờ: −20% · 2–24 giờ: −50% · hơn 24 giờ: không nhận |
 | **Thành viên** | Phạm Nhựt Anh — 24127014 · Nguyễn Tiến Minh — 24127079 (điều phối) · Nguyễn Trường Sơn — 24127233 |
 | **Tên file nộp** | `24127014-24127079-24127233_<điểm tự chấm>.zip` |
-| **Tài liệu gốc** | `docs/pa3/PA3-rubric-react-front-end.pdf` (rubric = đề), `docs/clubflow/ClubFlow-final-project-brief.pdf` (bản mới), `tools/contract-check-README.md` |
+| **Tài liệu gốc** | `docs/pa3/PA3-rubric-react-front-end.pdf` (rubric = đề), `docs/clubflow/ClubFlow-final-project-brief.pdf` (bản mới), `docs/clubflow/ClubFlow_Business_Description-v1.1.docx` (đặc tả nghiệp vụ của product owner), `tools/contract-check-README.md` |
 | **Lưu ý lịch** | IA#5 (REST API) hạn **Thứ Hai 23/11, 22:00**: kiến thức REST ở mục 4.7 dùng chung cho cả hai bài |
 
 **Cách đọc:**
@@ -244,9 +244,12 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 - Đơn bị Reject có được nộp lại vị trí đó không?
 - Interviewer có thấy statement và đơn khác của cùng sinh viên không?
 - Thông báo trong app: chỉ khi công bố kết quả, hay cả khi lịch được chốt?
-- **Chiến dịch mở hay đóng (Minh hỏi, chờ đọc reply trước):** đặc tả nghiệp vụ v1.1 của product owner (BR-02, BR-13) chỉ nhận đơn trước giờ đóng và chỉ xác nhận lịch sau khi đã đóng đơn, không có thao tác đóng sớm. Bản nháp câu hỏi (sửa lại sau khi đọc reply câu Q-03 của nhóm Anh Minh Phan):
-
-  > #WAD24KTPM1 Theo đặc tả BR-02 và BR-13, chiến dịch chỉ nhận đơn trước giờ đóng và chỉ được xác nhận lịch sau khi đã đóng đơn. Khi chấm, script đi hết luồng C1–C11 trên một chiến dịch: ứng viên nộp đơn (cần đang mở) rồi Executive xác nhận lịch (cần đã đóng). Executive có được sửa giờ đóng đơn sau khi đã Published (trước khi xác nhận lịch) để đóng nhận đơn sớm không? Nếu không, nhóm nên thể hiện hai trạng thái này thế nào với một chiến dịch?
+- **Đã có trả lời (18/11), không cần hỏi lại:** product owner đã trả lời hai lượt hỏi của nhóm khác dưới bài đăng; tóm tắt và link ở `FRONTEND.md` → *Product owner decisions*. Mỗi người **đọc kỹ phần liên quan tới task của mình trước khi viết contract**:
+  - Anh (A1, A2): Executive được sửa chiến dịch đã Published, thêm vị trí, đổi quota, gia hạn hoặc **đóng nhận đơn sớm**; ngày phỏng vấn và các khung giờ khoá khi có đơn hợp lệ đầu tiên; giờ Việt Nam, đóng đúng mốc giờ.
+  - Sơn (S1, S2): form nộp đơn có 5 trường bắt buộc (họ tên, MSSV, khoa, email, SĐT; điền sẵn từ tài khoản, chỉ sửa được email và SĐT); ứng viên chọn **ít nhất 3 khung giờ** trong danh sách CLB đưa ra; bị loại vòng CV thì thấy "Rejected at CV screening" kèm lý do nếu có; đánh giá chỉ cần nhận xét, điểm 1–5 và đề xuất Pass/Fail là tuỳ chọn.
+  - Minh (M1, M2): xếp lịch First-Fit theo thứ tự nộp, khung sớm nhất trước, interviewer và phòng theo thứ tự cố định; Pass/Fail được ghi dù thiếu đánh giá (hiện cảnh báo); công bố kết quả **một lần cho cả chiến dịch** khi mọi đơn Shortlisted đã có Pass/Fail; thông báo chỉ trong app.
+- Dữ liệu `mock/data/` hiện lưu giờ rảnh của ứng viên dạng khoảng giờ tự do; phải đổi thành **các khung giờ do CLB đưa ra** (ít nhất 3 khung mỗi đơn). Anh định nghĩa khung giờ trong A2, Sơn đổi dữ liệu đơn trong S1/S3.
+- Câu hỏi mới chỉ đăng khi đặc tả và các trả lời trên chưa nói tới; đọc hết trước khi hỏi.
 
 Đăng dưới bài *ClubFlow — questions for the product owners* trên group FB, bắt đầu bằng `#WAD24KTPM1`. Mọi quyết định dùng tới phải dẫn link trong `FRONTEND.md`.
 
@@ -268,7 +271,7 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 |---|---|---|
 | Phân công | Như 5.2 | Mỗi người giữ resource riêng → contract không đụng nhau |
 | Dữ liệu mẫu | **Đã chốt (Minh, 18/11):** giữ SAB Recruitment 2026 (Sep 15 → Oct 30 → Nov 7); vị trí *Design & Media* đổi thành **Communications Officer**; Student A = Nguyễn Hoài An (A01 Content, A02 Communications); `mock/data/` đã theo | Rubric bắt buộc `int-content`, `int-comms` và Student A nộp Content + Communications |
-| Chiến dịch mở hay đóng | **Đã chốt tạm (Minh, 18/11), chờ PO:** một chiến dịch; mock coi hôm nay là trong thời gian nhận đơn; Executive có thao tác **Close Applications** để đóng sớm → sau đó C5 báo lỗi chiến dịch đã đóng, C9 được chốt lịch. Anh đưa vào contract `02-campaigns.md` (A1) | C5 cần chiến dịch mở, C9 cần đã đóng; rubric bắt buộc một chiến dịch nên không dùng 2 chiến dịch |
+| Chiến dịch mở hay đóng | **Đã chốt theo product owner (Q-03, 18/11):** một chiến dịch; mock coi hôm nay là trong thời gian nhận đơn; Executive được **đóng nhận đơn sớm** → sau đó C5 báo lỗi chiến dịch đã đóng, C9 được chốt lịch. Anh đưa vào contract `02-campaigns.md` (A1) | C5 cần chiến dịch mở, C9 cần đã đóng; rubric bắt buộc một chiến dịch nên không dùng 2 chiến dịch |
 | Trạng thái đơn | `submitted`, `shortlisted`, `rejected` (+ kết quả `pass`/`fail` riêng) | Theo cách gọi trong rubric C6 |
 | Dạng lỗi | `{"error": {"code", "message", "fields"}}` | Một dạng cho cả API, `fields` để hiện lỗi từng ô |
 | Router | `BrowserRouter` | Đường dẫn đẹp; server của thầy đã hỗ trợ |
