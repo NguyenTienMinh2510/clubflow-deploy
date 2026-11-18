@@ -244,9 +244,9 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 - Đơn bị Reject có được nộp lại vị trí đó không?
 - Interviewer có thấy statement và đơn khác của cùng sinh viên không?
 - Thông báo trong app: chỉ khi công bố kết quả, hay cả khi lịch được chốt?
-- **(Minh đăng ngay, không đợi họp)** Bản nháp:
+- **Chiến dịch mở hay đóng (Minh hỏi, chờ đọc reply trước):** đặc tả nghiệp vụ v1.1 của product owner (BR-02, BR-13) chỉ nhận đơn trước giờ đóng và chỉ xác nhận lịch sau khi đã đóng đơn, không có thao tác đóng sớm. Bản nháp câu hỏi (sửa lại sau khi đọc reply câu Q-03 của nhóm Anh Minh Phan):
 
-  > #WAD24KTPM1 Brief section 3.2 step 5 says the schedule can be confirmed only after applications close, but applicants must still be able to apply (C5) in the same campaign. May the Executive close applications early with a "Close Applications" action, so one campaign can go from open (apply) to closed (confirm the schedule) in one session? Or should the closing date alone decide it?
+  > #WAD24KTPM1 Theo đặc tả BR-02 và BR-13, chiến dịch chỉ nhận đơn trước giờ đóng và chỉ được xác nhận lịch sau khi đã đóng đơn. Khi chấm, script đi hết luồng C1–C11 trên một chiến dịch: ứng viên nộp đơn (cần đang mở) rồi Executive xác nhận lịch (cần đã đóng). Executive có được sửa giờ đóng đơn sau khi đã Published (trước khi xác nhận lịch) để đóng nhận đơn sớm không? Nếu không, nhóm nên thể hiện hai trạng thái này thế nào với một chiến dịch?
 
 Đăng dưới bài *ClubFlow — questions for the product owners* trên group FB, bắt đầu bằng `#WAD24KTPM1`. Mọi quyết định dùng tới phải dẫn link trong `FRONTEND.md`.
 

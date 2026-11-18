@@ -1,3 +1,3 @@
-# Project rules — ClubFlow
+# Quy tắc dự án — ClubFlow
 
-The rules for every assistant (Codex, Claude Code, Copilot…) and every team member are in `CLAUDE.md`. Read it before any change and follow it exactly.
+Quy tắc cho mọi assistant (Codex, Claude Code, Copilot…) và mọi thành viên nằm trong `CLAUDE.md`. Đọc trước khi sửa bất cứ thứ gì và làm đúng theo đó.

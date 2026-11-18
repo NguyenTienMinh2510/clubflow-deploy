@@ -1,112 +1,118 @@
-# Project rules — ClubFlow
+# Quy tắc dự án — ClubFlow
 
-Rules for every assistant and every team member working on ClubFlow, the class final project, in this repository. Product source: `docs/clubflow/ClubFlow-final-project-brief.pdf`. Each milestone (PA#<N>) has its rubric, plan and task list in `docs/pa<N>/`; the rubric of the current milestone is its brief. Tasks and deadlines are GitHub issues in the project board of https://github.com/NguyenTienMinh2510/clubflow.
+Quy tắc cho mọi assistant và mọi thành viên làm ClubFlow (đồ án cuối kỳ của lớp) trong repo này. Đề gốc: `docs/clubflow/ClubFlow-final-project-brief.pdf`. Mỗi mốc (PA#<N>) có rubric, kế hoạch và danh sách task trong `docs/pa<N>/`; rubric của mốc hiện tại chính là đề bài. Task và hạn là GitHub issues trên project board của https://github.com/NguyenTienMinh2510/clubflow. Hướng dẫn chung cho người: `README.md`.
 
-Current milestone: **PA#3 — Front end in React**, due 2026-11-30, 22:00 (`docs/pa3/PA3-rubric-react-front-end.pdf`, plan and tasks in `docs/pa3/PA3-meeting-prep.md`).
+Mốc hiện tại: **PA#3 — Front end in React**, hạn 30/11/2026, 22:00 (`docs/pa3/PA3-rubric-react-front-end.pdf`; kế hoạch và task trong `docs/pa3/PA3-meeting-prep.md`).
 
-## Team and ownership
+## Ngôn ngữ
 
-| Member | ID | Own log files |
+- Tài liệu nhóm đọc (`README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/pa<N>/` kế hoạch, comment trong issue) viết **tiếng Việt**. Thuật ngữ kỹ thuật, tên lệnh, tên file giữ nguyên.
+- File nộp mà rubric bắt buộc tiếng Anh thì viết **tiếng Anh**: `FRONTEND.md`, `docs/api/`, `brief.md` (riêng prompt giữ nguyên văn), `AI-LOG.md` và `ai-log/`, `SELF_ASSESSMENT_REPORT.md`. Commit message tiếng Anh.
+- Chữ trên giao diện tiếng Anh như brief (tên nút mà script chấm sẽ bấm: Publish Campaign, Shortlist Candidate, Approve & Confirm Schedule…). Tên người tiếng Việt.
+- Không sửa file gốc của thầy hoặc product owner (`docs/pa<N>/` rubric, `docs/clubflow/`, `tools/`).
+
+## Thành viên và phạm vi sửa
+
+| Thành viên | MSSV | File log của mình |
 |---|---|---|
 | Phạm Nhựt Anh | 24127014 | `brief/pa<N>/brief-24127014.md`, `ai-log/pa<N>/AI-LOG-24127014.md` |
 | Nguyễn Trường Sơn | 24127233 | `brief/pa<N>/brief-24127233.md`, `ai-log/pa<N>/AI-LOG-24127233.md` |
-| Nguyễn Tiến Minh | 24127079 | `brief/pa<N>/brief-24127079.md`, `ai-log/pa<N>/AI-LOG-24127079.md`, coordinator |
+| Nguyễn Tiến Minh | 24127079 | `brief/pa<N>/brief-24127079.md`, `ai-log/pa<N>/AI-LOG-24127079.md`, điều phối |
 
-- Each member owns the steps (C1–C11), the contract files in `docs/api/`, the mock routes and the screens assigned to them in their GitHub issue. Only edit what you own.
-- Shared files are edited by Minh: `CLAUDE.md`, `AGENTS.md`, `FRONTEND.md`, `docs/api/README.md`, `mock/server.mjs` (the shared part: modes, auth, routing), `client/src/` shared code (router, auth context, API helper, layout, styles), `client/package.json`, `client/vite.config.js`, root `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`. Ask in the team chat for a change.
-- When an assistant is asked to change a file outside the requester's ownership, it must stop and say so.
+- Mỗi người sở hữu các bước (C1–C11), file contract trong `docs/api/`, route của mock và màn hình được giao trong issue của mình. Chỉ sửa phần của mình.
+- File chung do Minh sửa: `CLAUDE.md`, `AGENTS.md`, `README.md`, `FRONTEND.md`, `docs/api/README.md`, phần chung của `mock/server.mjs` (chế độ, đăng nhập, routing), phần dùng chung trong `client/src/` (router, auth context, API helper, layout, styles), `client/package.json`, `client/vite.config.js`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`. Cần đổi thì nhắn nhóm.
+- Khi được nhờ sửa file ngoài phạm vi của người yêu cầu, assistant phải dừng lại và nói rõ.
 
 ## Stack
 
-- `client/`: React app made with Vite. React Router (`BrowserRouter`). Plain CSS (`client/src/styles/`), with the colour tokens, the spacing scale (`--space-1`…`--space-8`) and the self-hosted Inter font in `client/src/styles/tokens.css`; bundled into the build. Motion for animation (see *Design and motion*). No other JavaScript framework (no Next.js, no Remix framework mode), no CSS framework, no UI kit.
-- `mock/server.mjs`: Node built-in modules only (`node:http`, `node:fs`, `node:path`, `node:url`), no `npm install`. Starts on `PORT` (default 3001), mode from `MOCK_MODE` (`normal`, `slow`, `error`, `empty`), data from `mock/data/`, every change kept in memory, one log line per request (method, path, status).
-- `docs/api/`: the contract. `README.md` (base path `/api`, `Authorization: Bearer <token>`, the one error shape, status codes, the endpoint table) and one numbered file per resource (`01-auth.md`, `02-…`). Examples are `http` blocks that `tools/contract-check.mjs` sends, in file order, to a freshly started mock.
-- Node 18 or newer. Commands: `node mock/server.mjs`; in `client/`: `npm ci`, `npm run dev`, `npm run build`, `npx vite preview`; contract: `node tools/contract-check.mjs --base http://localhost:3001` (mock restarted first).
-- Sample data: only `mock/data/`. It tells the brief's example (section 3.4): Student A applies for Content and for Communications, making A01 and A02. One campaign and one timeline on every screen.
-- Interface text in English, as in the brief (button names the marking script presses: Publish Campaign, Shortlist Candidate, Approve & Confirm Schedule…). People's names are Vietnamese. The Markdown deliverables are in English.
+- `client/`: app React làm bằng Vite. React Router (`BrowserRouter`). CSS thường (`client/src/styles/`) với token màu, thang spacing (`--space-1`…`--space-8`) và font Inter tự host trong `client/src/styles/tokens.css`; đóng gói vào bản build. Motion cho animation (xem *Thiết kế và animation*). Không JS framework khác (không Next.js, không Remix framework mode), không CSS framework, không UI kit.
+- `mock/server.mjs`: chỉ module có sẵn của Node (`node:http`, `node:fs`, `node:path`, `node:url`), không `npm install`. Chạy ở cổng `PORT` (mặc định 3001), chế độ theo `MOCK_MODE` (`normal`, `slow`, `error`, `empty`), dữ liệu từ `mock/data/`, mọi thay đổi giữ trong bộ nhớ, mỗi request in một dòng log (method, path, status).
+- `docs/api/`: contract. `README.md` (base path `/api`, `Authorization: Bearer <token>`, một dạng lỗi chung, các status code, bảng endpoint) và mỗi resource một file có số thứ tự (`01-auth.md`, `02-…`). Ví dụ là các khối `http` mà `tools/contract-check.mjs` gửi theo thứ tự file vào một mock vừa khởi động.
+- Node 18 trở lên. Lệnh: `node mock/server.mjs`; trong `client/`: `npm ci`, `npm run dev`, `npm run build`, `npx vite preview`; contract: `node tools/contract-check.mjs --base http://localhost:3001` (restart mock trước).
+- Dữ liệu mẫu: chỉ trong `mock/data/`. Theo ví dụ của brief (mục 3.4): Student A nộp Content và Communications, tạo thành A01 và A02. Một chiến dịch và một mốc thời gian trên mọi màn hình. Nghiệp vụ chi tiết theo đặc tả của product owner (khi có trong `docs/clubflow/`).
 
-## The contract comes first
+## Contract đi trước
 
-1. Write or change the endpoint in `docs/api/` and commit it.
-2. Make the mock answer it exactly as written and commit that.
-3. Only then ask the assistant to connect a screen to it, giving it the contract file as the thing to follow.
+1. Viết hoặc sửa endpoint trong `docs/api/` rồi commit.
+2. Cho mock trả lời đúng như contract rồi commit.
+3. Sau đó mới nhờ assistant nối màn hình vào, đưa file contract cho nó làm theo.
 
-- Call only the endpoints in the contract. If a screen needs an endpoint or a field that is not there, **stop and say so**; do not invent one.
-- Never edit `docs/api/` or `mock/` unless the request asks for exactly that change. After every assistant change, run `git diff -- docs/api mock`; an unrequested change there is rejected and logged.
-- Once front-end code calls an endpoint, every later change to it gets a line in that file's `## Changes` section: date, what changed, why.
-- Front-end requests use relative paths only (`/api/applications`), through the one API helper in `client/src/`, which adds `Authorization: Bearer <token>` and reads the error shape. `client/vite.config.js` forwards `/api` to `http://localhost:3001` in both `server.proxy` and `preview.proxy`.
+- Chỉ gọi endpoint có trong contract. Màn hình cần endpoint hoặc trường chưa có thì **dừng lại và báo**; không tự thêm.
+- Không sửa `docs/api/` hay `mock/` nếu yêu cầu không nói đúng thay đổi đó. Sau mỗi lần assistant sửa, chạy `git diff -- docs/api mock`; thay đổi không được yêu cầu thì từ chối và ghi vào log.
+- Khi front end đã gọi một endpoint, mọi thay đổi sau đó của endpoint đó có một dòng trong `## Changes` của file: ngày, đổi gì, vì sao.
+- Front end chỉ gọi đường dẫn tương đối (`/api/applications`) qua một API helper duy nhất trong `client/src/lib/api.js`, helper này gắn `Authorization: Bearer <token>` và đọc dạng lỗi. `client/vite.config.js` chuyển `/api` sang `http://localhost:3001` ở cả `server.proxy` và `preview.proxy`.
 
-## Always
+## Luôn luôn
 
-- Every piece of data on a main-flow screen comes from the API. Counts (statistics, Proposed/Conflict/Unassigned) are computed from the API's answer, never typed in.
-- Every screen that loads data shows a loading state, an error with a Retry button (Retry reloads the data without reloading the page), and an empty state (in `empty` mode the counts read 0).
-- One request per thing a screen loads; the search box debounces or cancels (`AbortController`). After an action (Shortlist, Save Changes…) the screen updates from the API's answer, without a page reload.
-- Every route in `FRONTEND.md` → *Routes* opens directly and after a reload, and loads its own data. Unknown paths show a not-found screen. Signed out, a protected route goes to sign-in and back to that route afterwards; a role opening another role's route is turned away.
-- The signed-in user and the token live in one context read through a hook (`useAuth`); the role comes from the sign-in answer, never from the URL. Signing out clears both.
-- Forms: a visible `<label>` on every input; check the contract's limits before sending; after the first try, one message per field next to it, tied with `aria-describedby` and `aria-invalid`; a `400` from the API shows its field messages on the matching fields; typed values stay after an error; the submit button is disabled while a request is out. The application form refuses a non-PDF CV, a CV over 5 MB and a statement over 300 words before sending.
-- Responsive and semantic: usable at 360, 768 and 1280 px with no horizontal scroll; standalone buttons and links at least 44 px tall; wide tables scroll inside their own wrapper; landmarks (`header`, `nav`, `main`, `footer`), one `<h1>` per screen, no skipped heading level; actions are `<button>`, moving is a router `<Link>` (`<a href>`) or a form submit.
-- Status is never shown by colour alone: every badge has its word.
-- A01 and A02 stay separate applications: a decision on one never changes the other.
-- Commit before each request to the assistant, so each of its changes is its own diff.
-- After each assistant session: paste the exact prompt into your `brief/pa<N>/brief-<ID>.md` and add an entry to your `ai-log/pa<N>/AI-LOG-<ID>.md` (Tool, Asked for, Kept, Changed, Rejected, Checks, Commit), then commit them with the work.
-- Before saying a step is done: open its routes directly at 360/768/1280, run the mock in all four modes, read the mock's request log, run `contract-check` on a fresh mock.
+- Mọi dữ liệu trên màn hình của luồng chính lấy từ API. Số đếm (thống kê, Proposed/Conflict/Unassigned) tính từ câu trả lời của API, không gõ tay.
+- Mỗi màn có tải dữ liệu đều có trạng thái loading, lỗi kèm nút Retry (Retry tải lại dữ liệu, không reload trang) và trạng thái rỗng (ở chế độ `empty` số đếm về 0).
+- Mỗi thứ màn hình tải chỉ gửi một request; ô tìm kiếm có debounce hoặc huỷ request cũ (`AbortController`). Sau một hành động (Shortlist, Save Changes…) màn cập nhật từ câu trả lời của API, không reload trang.
+- Mọi route trong `FRONTEND.md` → *Routes* mở trực tiếp được, kể cả sau khi reload, và tự tải dữ liệu của nó. Đường dẫn lạ hiện màn not found. Chưa đăng nhập thì route bảo vệ chuyển tới sign-in rồi quay lại route đó; vai này mở route của vai khác thì bị chặn.
+- Người dùng đã đăng nhập và token nằm trong một context, đọc qua hook (`useAuth`); vai lấy từ câu trả lời đăng nhập, không lấy từ URL. Đăng xuất xoá cả hai.
+- Form: mỗi input có `<label>` nhìn thấy được; kiểm tra giới hạn của contract trước khi gửi; sau lần bấm đầu, mỗi ô có lỗi hiện thông báo ngay cạnh, gắn bằng `aria-describedby` và `aria-invalid`; lỗi `400` từ API hiện đúng vào ô tương ứng; dữ liệu đã nhập giữ nguyên sau lỗi; nút submit khoá khi đang gửi. Form nộp đơn chặn trước khi gửi: CV không phải PDF, CV trên 5 MB, statement trên 300 từ.
+- Responsive và semantic: dùng được ở 360, 768 và 1280 px, không tràn ngang; nút và link đứng riêng cao ít nhất 44 px; bảng rộng cuộn trong khung riêng; landmark (`header`, `nav`, `main`, `footer`), mỗi màn một `<h1>`, không nhảy cấp heading; hành động là `<button>`, chuyển trang là `<Link>` của router (`<a href>`) hoặc nút submit của form.
+- Trạng thái không bao giờ chỉ thể hiện bằng màu: badge nào cũng có chữ.
+- A01 và A02 là hai đơn riêng: quyết định trên đơn này không bao giờ đổi đơn kia.
+- Commit trước mỗi lần nhờ assistant, để mỗi thay đổi của nó là một diff riêng.
+- Sau mỗi phiên làm với assistant: dán prompt nguyên văn vào `brief/pa<N>/brief-<MSSV>.md`, thêm entry vào `ai-log/pa<N>/AI-LOG-<MSSV>.md` (Tool, Asked for, Kept, Changed, Rejected, Checks, Commit), rồi commit cùng công việc.
+- Trước khi nói một bước đã xong: mở route của bước đó trực tiếp ở 360/768/1280, chạy mock đủ 4 chế độ, đọc log request của mock, chạy `contract-check` trên mock mới.
 
-## Fix these (from the brief, must hold on every screen)
+## Fix these (theo brief, phải đúng trên mọi màn hình)
 
-- One timeline on every screen (open, close, interview day in that order).
-- Each screen has its own title (the review screen never says "Create Recruitment Campaign · DRAFT MODE").
-- The application drawer and the list are both readable at every width; the drawer never covers the list.
-- Counts add up, computed from the API's data.
-- A Conflict is a real overlap and names what it overlaps with.
-- No person is both an applicant and an interviewer.
-- Nothing says "verified" (university verification is under *Not Building*).
-- No template footer (no "©", Privacy Policy, Terms of Service, Support Center).
+- Một mốc thời gian trên mọi màn hình (mở đơn, đóng đơn, ngày phỏng vấn theo đúng thứ tự).
+- Mỗi màn có tiêu đề riêng (màn duyệt đơn không bao giờ ghi "Create Recruitment Campaign · DRAFT MODE").
+- Drawer chi tiết đơn và danh sách đều đọc được ở mọi độ rộng; drawer không bao giờ che danh sách.
+- Số đếm khớp nhau và tính từ dữ liệu của API.
+- Conflict là trùng giờ thật và nêu rõ trùng với buổi nào.
+- Không ai vừa là ứng viên vừa là người phỏng vấn.
+- Không có chữ "verified" ở đâu cả (xác minh tài khoản trường thuộc *Not Building*).
+- Không có footer mẫu ("©", Privacy Policy, Terms of Service, Support Center).
 
-## Never
+## Không bao giờ
 
-- No data written into components for main-flow screens; no arrays of sample data in `client/src/`.
-- No absolute API URLs (`http://localhost:3001/...`), no endpoint or field that is not in the contract.
-- No edit to `docs/api/` or `mock/` that the request did not ask for; no change to a contract that front-end code already calls without a `## Changes` line.
-- No `npm install` for the mock; no npm package imported by `mock/`.
-- No new dependency without asking Minh first; every dependency is listed in `FRONTEND.md` → *Libraries* with its reason. No CDN, no Tailwind, no icon fonts.
-- No fixed px widths on layout boxes, no `overflow-x: hidden` on `html`/`body`/page wrapper, no `!important`, no text under 16 px.
-- No `<div>` or `<span>` acting as a button or link; no `onClick` navigation where a `<Link>` belongs; no `href="#"`.
-- No lorem ipsum. Nothing from *Not Building*: multiple clubs, account registration or recovery, university verification, SSO, AI ranking, analytics dashboards, chat.
-- No `node_modules/` or `.env` in Git. `client/dist/` is built, not committed; it goes into the hand-in zip.
-- Never edit another member's files, brief or log; never rewrite pushed history (`--amend`/`rebase` of pushed commits, `push --force`); never `git add .` — add the exact files.
-- Never invent checks, dates, commits, team decisions or product-owner answers in logs or reports.
+- Không viết dữ liệu vào component ở các màn của luồng chính; không có mảng dữ liệu mẫu trong `client/src/`.
+- Không dùng URL API tuyệt đối (`http://localhost:3001/...`), không endpoint hay trường nào ngoài contract.
+- Không sửa `docs/api/` hay `mock/` khi yêu cầu không có; không đổi contract mà front end đã gọi khi chưa có dòng `## Changes`.
+- Không `npm install` cho mock; `mock/` không import gói npm nào.
+- Không thêm dependency khi chưa hỏi Minh; dependency nào cũng ghi vào `FRONTEND.md` → *Libraries* kèm lý do. Không CDN, không Tailwind, không icon font.
+- Không đặt chiều rộng cố định bằng px cho khối layout, không `overflow-x: hidden` trên `html`/`body`/khung trang, không `!important`, không chữ dưới 16 px.
+- Không dùng `<div>` hay `<span>` làm nút hoặc link; không dùng `onClick` để chuyển trang ở chỗ cần `<Link>`; không `href="#"`.
+- Không lorem ipsum. Không làm gì thuộc *Not Building*: nhiều CLB, đăng ký hoặc khôi phục tài khoản, xác minh tài khoản trường, SSO, xếp hạng bằng AI, dashboard phân tích, chat.
+- Không đưa `node_modules/` hay `.env` vào Git. `client/dist/` là bản build, không commit; nó được đưa vào zip nộp.
+- Không sửa file của thành viên khác, brief hay log của người khác; không viết lại lịch sử đã push (`--amend`/`rebase` commit đã push, `push --force`); không `git add .` — thêm đúng file.
+- Không bịa kết quả kiểm tra, ngày, commit, quyết định của nhóm hay câu trả lời của product owner trong log hay báo cáo.
 
-## Product owners
+## Product owner
 
-Questions go under the post "ClubFlow — questions for the product owners" in the course Facebook group, starting with `#WAD24KTPM1`. Every decision a screen relies on is cited in `FRONTEND.md` → *Product owner decisions* with its link. They cannot remove a step C1–C11.
+Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" trên group Facebook của lớp, bắt đầu bằng `#WAD24KTPM1`. Đọc các câu đã hỏi và đặc tả nghiệp vụ của product owner trước khi hỏi. Mọi quyết định mà màn hình dựa vào được dẫn link trong `FRONTEND.md` → *Product owner decisions*. Product owner không bỏ được bước nào trong C1–C11.
 
 ## Git
 
-- Set your identity once: `git config --global user.name "<full name>"`, `git config --global user.email "<student ID>@student.hcmus.edu.vn"`. The zip carries these, not the GitHub account.
-- Everyone commits on `main`. Before pushing: `git pull --rebase`, then `git push`. If a rebase stops on a conflict, do not force anything; ask Minh.
-- Order: the contract of an endpoint, then its mock, each committed before the front-end code that calls it. Then at least one commit per step or group of steps.
-- Conventional Commits in English: `<type>(<scope>): <what changed>`.
-  - types: `feat`, `fix`, `style`, `docs`, `chore`, `refactor`, `test`.
-  - scopes: `api` (contract), `mock`, `client`, `auth`, `campaign`, `apply`, `review`, `schedule`, `interview`, `results`, `brief`, `log`, `frontend`.
-  - examples: `docs(api): add GET /api/applications with filters`, `feat(mock): answer GET /api/applications`, `feat(review): application list with filters (C7)`.
-- Never a message like "update".
+- Đặt danh tính một lần: `git config --global user.name "<họ tên>"`, `git config --global user.email "<MSSV>@student.hcmus.edu.vn"`. Zip nộp mang theo thông tin này, không mang tài khoản GitHub.
+- Mọi người commit lên `main`. Trước khi push: `git pull --rebase`, rồi `git push`. Rebase dừng vì xung đột thì không ép gì cả, hỏi Minh.
+- Thứ tự: contract của endpoint, rồi mock của nó, mỗi cái commit trước code front end gọi nó. Sau đó mỗi bước hoặc nhóm bước ít nhất một commit.
+- Conventional Commits bằng tiếng Anh: `<type>(<scope>): <đổi gì>`.
+  - type: `feat`, `fix`, `style`, `docs`, `chore`, `refactor`, `test`.
+  - scope: `api` (contract), `mock`, `client`, `auth`, `campaign`, `apply`, `review`, `schedule`, `interview`, `results`, `brief`, `log`, `frontend`.
+  - ví dụ: `docs(api): add GET /api/applications with filters`, `feat(mock): answer GET /api/applications`, `feat(review): application list with filters (C7)`.
+- Không bao giờ ghi message kiểu "update".
 
-## Design and motion in `client/`
+## Thiết kế và animation trong `client/`
 
-- Design skills, when available on your machine:
-  - `ui-ux-pro-max` for layout, colour, typography, accessibility and responsive review of every screen.
-  - `frontend-design` for the visual direction of a screen (spacing, hierarchy, details), applied to the real ClubFlow content.
-  - `design-taste-frontend` only for the public campaign page (C1), which visitors see before signing in; not for the signed-in app screens.
-  - `dataviz` before any chart, stat tile or counter (statistics in C7, schedule counts in C8).
-  - `webapp-testing` or the Playwright MCP to check the result in a browser at 360, 768 and 1280 px.
-- If a named skill is unavailable, say so and use these rules. Skill advice never overrides the rubric, the brief or these rules.
-- Visual style: modern minimalism. White cards with a soft border and shadow on a light grey page; blue only for the one primary button, links and the current step; status colour only where it carries meaning. Colours only from the tokens in `client/src/styles/`; every text/background pair passes 4.5:1.
-- Animation library: Motion (`motion` package, `import { motion } from "motion/react"`), installed with npm and bundled into `client/dist/`. No CDN. It is listed in `FRONTEND.md` → *Libraries* with its reason. No second animation library.
-- Use motion only where it explains a change: the CV drawer opening beside the list (C7), moving between screens, loading skeletons, a row changing status (Shortlisted, Rejected, Proposed, Conflict, Unassigned), the result notification (C11), and an optional entrance on the public campaign page (C1).
-- Keep it short: 150–300 ms, ease-out, opacity and transform only. No looping or decorative animation on main-flow screens.
-- Respect `prefers-reduced-motion`: wrap the app in `<MotionConfig reducedMotion="user">`, so animation turns off for users who ask for it.
-- Motion must never: hide data while it waits (content is in the DOM and readable as soon as the API answers), cause horizontal scroll at 360 px, cover the list with the drawer, shrink a tap target under 44 px, or delay a button so a click is lost.
+- Skill thiết kế, nếu máy có:
+  - `ui-ux-pro-max` cho bố cục, màu, chữ, accessibility và kiểm tra responsive của mọi màn.
+  - `frontend-design` cho hướng thị giác của một màn (khoảng cách, thứ bậc, chi tiết), áp vào nội dung ClubFlow thật.
+  - `design-taste-frontend` chỉ cho trang chiến dịch công khai (C1) mà khách xem trước khi đăng nhập; không dùng cho các màn sau đăng nhập.
+  - `dataviz` trước khi làm biểu đồ, ô thống kê hay số đếm (thống kê ở C7, số đếm lịch ở C8).
+  - `webapp-testing` hoặc Playwright MCP để kiểm tra trên trình duyệt ở 360, 768 và 1280 px.
+- Skill nào không có thì nói rõ và làm theo quy tắc này. Lời khuyên của skill không bao giờ đè lên rubric, brief hay quy tắc này.
+- Phong cách: tối giản hiện đại. Card trắng viền nhạt có bóng nhẹ trên nền xám nhạt; màu xanh chỉ dùng cho một nút chính, link và bước hiện tại; màu trạng thái chỉ dùng ở chỗ có ý nghĩa. Màu chỉ lấy từ token trong `client/src/styles/`; mọi cặp chữ/nền đạt 4.5:1.
+- Thư viện animation: Motion (gói `motion`, `import { motion } from "motion/react"`), cài bằng npm và đóng gói vào `client/dist/`. Không CDN. Ghi trong `FRONTEND.md` → *Libraries* kèm lý do. Không dùng thư viện animation thứ hai.
+- Chỉ dùng animation ở chỗ giúp hiểu thay đổi: drawer CV mở cạnh danh sách (C7), chuyển màn, skeleton khi loading, dòng đổi trạng thái (Shortlisted, Rejected, Proposed, Conflict, Unassigned), thông báo kết quả (C11), và hiệu ứng mở đầu tuỳ chọn ở trang chiến dịch công khai (C1).
+- Ngắn: 150–300 ms, ease-out, chỉ opacity và transform. Không animation lặp hay trang trí trên các màn của luồng chính.
+- Tôn trọng `prefers-reduced-motion`: bọc app trong `<MotionConfig reducedMotion="user">` để tắt animation với người dùng đã chọn giảm chuyển động.
+- Animation không bao giờ được: giấu dữ liệu trong lúc chờ (nội dung có trong DOM và đọc được ngay khi API trả lời), gây tràn ngang ở 360 px, để drawer che danh sách, làm vùng bấm nhỏ hơn 44 px, hay làm chậm nút đến mức mất click.
 
-## Internal files
+## File nội bộ
 
-`task_plan.md`, `findings.md`, `progress.md` are internal planning files, ignored by Git.
+`task_plan.md`, `findings.md`, `progress.md` là file kế hoạch nội bộ, Git bỏ qua.
