@@ -88,3 +88,20 @@ Rules for every assistant and every team member working in this repository. Read
 - For layout, colour, accessibility and responsive review, use `ui-ux-pro-max` when it is available, applied to the three ClubFlow Executive screens and their real content.
 - `design-taste-frontend` targets public landing pages; do not apply it to these three screens.
 - If a named skill is unavailable, say so and use these rules. Skill advice never overrides the rubric, the brief, these rules or the no-JavaScript requirement.
+
+## PA#3 — design and motion in `client/`
+
+The PA#2 pages at the repository root stay static (no JavaScript). The rules below apply only to the React app in `client/` (PA#3).
+
+- Design skills, when available on your machine:
+  - `ui-ux-pro-max` for layout, colour, typography, accessibility and responsive review of every screen.
+  - `frontend-design` for the visual direction of a screen (spacing, hierarchy, details), applied to the real ClubFlow content.
+  - `design-taste-frontend` only for the public campaign page (C1), which visitors see before signing in; not for the signed-in app screens.
+  - `dataviz` before any chart, stat tile or counter (statistics in C7, schedule counts in C8).
+  - `webapp-testing` or the Playwright MCP to check the result in a browser at 360, 768 and 1280 px.
+- Animation library: Motion (`motion` package, `import { motion } from "motion/react"`), installed with npm and bundled into `client/dist/`. No CDN. It is listed in `FRONTEND.md` → *Libraries* with its reason. No second animation library.
+- Use motion only where it explains a change: the CV drawer opening beside the list (C7), moving between screens, loading skeletons, a row changing status (Shortlisted, Rejected, Proposed, Conflict, Unassigned), the result notification (C11), and an optional entrance on the public campaign page (C1).
+- Keep it short: 150–300 ms, ease-out, opacity and transform only. No looping or decorative animation on main-flow screens.
+- Respect `prefers-reduced-motion`: wrap the app in `<MotionConfig reducedMotion="user">`, so animation turns off for users who ask for it.
+- Motion must never: hide data while it waits (content is in the DOM and readable as soon as the API answers), cause horizontal scroll at 360 px, cover the list with the drawer, shrink a tap target under 44 px, or delay a button so a click is lost.
+- Any other new dependency (UI kit, icon set, form library) is asked in the team chat first and approved by Minh, then listed in `FRONTEND.md` → *Libraries*.
