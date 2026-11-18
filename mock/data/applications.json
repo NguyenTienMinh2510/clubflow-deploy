@@ -1,0 +1,242 @@
+[
+  {
+    "id": "A01",
+    "campaignId": "sab-2026",
+    "applicantId": "u-studenta",
+    "positionId": "p-content",
+    "submittedAt": "2026-10-02T14:05:00+07:00",
+    "status": "shortlisted",
+    "statement": "I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.",
+    "cv": {
+      "fileName": "NguyễnHoàiAn_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A02",
+    "campaignId": "sab-2026",
+    "applicantId": "u-studenta",
+    "positionId": "p-comms",
+    "submittedAt": "2026-10-02T14:22:00+07:00",
+    "status": "shortlisted",
+    "statement": "I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.",
+    "cv": {
+      "fileName": "NguyễnHoàiAn_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A03",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-ha",
+    "positionId": "p-content",
+    "submittedAt": "2026-09-18T09:41:00+07:00",
+    "status": "shortlisted",
+    "statement": "I have run a book-review page for two years and enjoy turning events into short, clear posts.",
+    "cv": {
+      "fileName": "LêThuHà_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A04",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-huy",
+    "positionId": "p-events",
+    "submittedAt": "2026-09-21T20:10:00+07:00",
+    "status": "shortlisted",
+    "statement": "I helped set up the stage and check-in desk for our faculty’s welcome day and want to do it at a larger scale.",
+    "cv": {
+      "fileName": "TrầnGiaHuy_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A05",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-bao",
+    "positionId": "p-comms",
+    "submittedAt": "2026-09-25T11:30:00+07:00",
+    "status": "shortlisted",
+    "statement": "I wrote press releases for a high-school charity run and want to keep practising with real announcements.",
+    "cv": {
+      "fileName": "PhạmQuốcBảo_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A06",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-thang",
+    "positionId": "p-events",
+    "submittedAt": "2026-09-29T16:48:00+07:00",
+    "status": "shortlisted",
+    "statement": "I organised transport and room bookings for my class trip and like making a plan work on the day.",
+    "cv": {
+      "fileName": "ĐỗĐứcThắng_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A07",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-linh",
+    "positionId": "p-content",
+    "submittedAt": "2026-10-06T08:15:00+07:00",
+    "status": "shortlisted",
+    "statement": "I write short video scripts for my own channel and want to learn how a club plans its content calendar.",
+    "cv": {
+      "fileName": "VũMaiLinh_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A08",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-vy",
+    "positionId": "p-events",
+    "submittedAt": "2026-10-11T22:03:00+07:00",
+    "status": "shortlisted",
+    "statement": "I volunteered at two campus concerts and want to coordinate the people on site next time.",
+    "cv": {
+      "fileName": "HoàngThảoVy_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T11:00:00+07:00",
+        "end": "2026-11-07T12:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A09",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-quanghuy",
+    "positionId": "p-comms",
+    "submittedAt": "2026-10-14T13:27:00+07:00",
+    "status": "rejected",
+    "statement": "I would like to try communications work and learn how SAB talks to sponsors.",
+    "cv": {
+      "fileName": "BùiQuangHuy_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A10",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-ngoc",
+    "positionId": "p-events",
+    "submittedAt": "2026-10-19T19:56:00+07:00",
+    "status": "rejected",
+    "statement": "I want to help with event logistics and meet students from other faculties.",
+    "cv": {
+      "fileName": "TônNữHoàngPhươngKhánhNgọc_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A11",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-khoa",
+    "positionId": "p-content",
+    "submittedAt": "2026-10-23T10:02:00+07:00",
+    "status": "rejected",
+    "statement": "I enjoy writing and want to contribute to SAB’s social media.",
+    "cv": {
+      "fileName": "TrươngMinhKhoa_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "A12",
+    "campaignId": "sab-2026",
+    "applicantId": "u-s-thao",
+    "positionId": "p-events",
+    "submittedAt": "2026-10-28T21:14:00+07:00",
+    "status": "submitted",
+    "statement": "I coordinated logistics for two faculty events this year: the Freshman Welcome Day for about 400 students and a charity book fair. I booked rooms, prepared check-in lists and kept a shared timeline so every volunteer knew their shift. I want to join Event Operations because I enjoy turning a plan into a day that runs on time, and I want to learn how SAB handles larger campus events with several teams working together.",
+    "cv": {
+      "fileName": "MaiPhươngThảo_CV.pdf",
+      "sizeBytes": 1258291
+    },
+    "availability": [
+      {
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      }
+    ],
+    "note": "Ran logistics for two faculty events. Check whether she can also help on weekends."
+  }
+]

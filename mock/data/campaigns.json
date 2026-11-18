@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sab-2026",
+    "club": "Student Activities Board (SAB)",
+    "name": "SAB Recruitment 2026",
+    "status": "published",
+    "description": "Join our student community and help organize creative campus events, lead multimedia storytelling, and foster campus life across university cohorts.",
+    "instructions": "Fill in your student information, attach your CV as a PDF (max 5 MB), write a motivation statement (max 300 words), and choose the interview time slots you can attend. Submit one application for each position you apply for.",
+    "opensAt": "2026-09-15T00:00:00+07:00",
+    "closesAt": "2026-10-30T23:59:00+07:00",
+    "interviewDate": "2026-11-07",
+    "slotMinutes": 20,
+    "positions": [
+      {
+        "id": "p-content",
+        "title": "Content Team Specialist",
+        "shortName": "Content",
+        "department": "Media & Communications",
+        "quota": 3,
+        "description": "Write engaging social media posts, press copy, and campaign narratives.",
+        "requirements": "Strong copywriting skills, familiarity with university channels, creative storytelling"
+      },
+      {
+        "id": "p-comms",
+        "title": "Communications Officer",
+        "shortName": "Communications",
+        "department": "External Relations",
+        "quota": 2,
+        "description": "Handle announcements, partner outreach and replies on the club’s channels.",
+        "requirements": "Clear written and spoken communication, quick replies, teamwork with other clubs and sponsors"
+      },
+      {
+        "id": "p-events",
+        "title": "Event Operations Coordinator",
+        "shortName": "Event Operations",
+        "department": "Logistics & Planning",
+        "quota": 5,
+        "description": "Support on-ground logistics, venue booking coordination, and stage management during events.",
+        "requirements": "Teamwork, problem-solving under pressure, on-site event coordination experience"
+      }
+    ]
+  }
+]

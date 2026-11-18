@@ -1,0 +1,108 @@
+[
+  {
+    "id": "u-exec",
+    "name": "Đặng Hải Yến",
+    "email": "exec@clubflow.test",
+    "password": "exec-demo",
+    "role": "executive"
+  },
+  {
+    "id": "u-int-content",
+    "name": "Ngô Thanh Tâm",
+    "email": "int-content@clubflow.test",
+    "password": "int-content-demo",
+    "role": "interviewer"
+  },
+  {
+    "id": "u-int-comms",
+    "name": "Lương Bảo Châu",
+    "email": "int-comms@clubflow.test",
+    "password": "int-comms-demo",
+    "role": "interviewer"
+  },
+  {
+    "id": "u-int-events",
+    "name": "Phạm Minh Đức",
+    "email": "int-events@clubflow.test",
+    "password": "int-events-demo",
+    "role": "interviewer"
+  },
+  {
+    "id": "u-studenta",
+    "name": "Nguyễn Hoài An",
+    "email": "studenta@clubflow.test",
+    "role": "applicant",
+    "studentId": "24127301",
+    "password": "studenta-demo"
+  },
+  {
+    "id": "u-s-ha",
+    "name": "Lê Thu Hà",
+    "email": "ha.lethu@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "24127118"
+  },
+  {
+    "id": "u-s-huy",
+    "name": "Trần Gia Huy",
+    "email": "huy.trangia@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "23127045"
+  },
+  {
+    "id": "u-s-bao",
+    "name": "Phạm Quốc Bảo",
+    "email": "bao.phamquoc@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "24127260"
+  },
+  {
+    "id": "u-s-thang",
+    "name": "Đỗ Đức Thắng",
+    "email": "thang.doduc@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "23127412"
+  },
+  {
+    "id": "u-s-linh",
+    "name": "Vũ Mai Linh",
+    "email": "linh.vumai@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "25127033"
+  },
+  {
+    "id": "u-s-vy",
+    "name": "Hoàng Thảo Vy",
+    "email": "vy.hoangthao@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "25127187"
+  },
+  {
+    "id": "u-s-quanghuy",
+    "name": "Bùi Quang Huy",
+    "email": "huy.buiquang@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "24127095"
+  },
+  {
+    "id": "u-s-ngoc",
+    "name": "Tôn Nữ Hoàng Phương Khánh Ngọc",
+    "email": "ngoc.tonnuhoangphuongkhanh@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "25127240"
+  },
+  {
+    "id": "u-s-khoa",
+    "name": "Trương Minh Khoa",
+    "email": "khoa.truongminh@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "23127356"
+  },
+  {
+    "id": "u-s-thao",
+    "name": "Mai Phương Thảo",
+    "email": "thao.maiphuong@univ.edu.vn",
+    "role": "applicant",
+    "studentId": "25127402"
+  }
+]
