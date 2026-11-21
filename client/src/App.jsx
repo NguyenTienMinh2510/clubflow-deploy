@@ -1,15 +1,21 @@
-import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
+import { useApi } from './lib/useApi.js'
+import { ErrorState, Loading } from './components/States.jsx'
 import SignIn from './pages/SignIn.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
 // Routes are added step by step (C1–C11); each one is listed in FRONTEND.md → Routes.
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <>
       <Header />
       <main className="container">
+        {/* Screen change: a short fade and rise; the content is in the DOM at once */}
+        <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: 'easeOut' }}>
         <Routes>
           <Route path="/" element={<h1>ClubFlow</h1>} />
           <Route path="/sign-in" element={<SignIn />} />
@@ -18,6 +24,7 @@ export default function App() {
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </motion.div>
       </main>
       <footer className="site-footer">
         <p className="container">ClubFlow · PA#3 front end · sample data from the mock API.</p>
@@ -40,7 +47,7 @@ function Header() {
         {user ? (
           <div className="nav-user">
             <NavLink to={HOME[user.role]} end>Home</NavLink>
-            <span className="nav-name">{user.name} · {ROLE_NAME[user.role]}</span>
+            <span className="nav-name">{user.name}<span className="nav-role">{ROLE_NAME[user.role]}</span></span>
             <button className="btn" type="button" onClick={out}>Sign out</button>
           </div>
         ) : (
@@ -53,11 +60,13 @@ function Header() {
 
 // The role's landing page; each step adds its link here.
 function RoleHome({ role }) {
-  const { user } = useAuth()
+  const { data, error, loading, reload } = useApi('/api/auth/me')
   return (
     <section className="page">
       <h1>{ROLE_NAME[role]} home</h1>
-      <p>Signed in as {user.name} ({user.email}).</p>
+      {loading ? <Loading label="Loading your account" lines={2} />
+        : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
+        : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
     </section>
   )
 }
