@@ -138,7 +138,8 @@ Khi front end đã gọi một endpoint, mọi thay đổi sau đó của endpoi
   gh pr create --base main --fill            # hoặc mở PR trên GitHub
   ```
 
-- PR có `Closes #<số>` và các kiểm tra đã chạy trong mô tả. Cần **1 người khác approve**: Anh review Sơn, Sơn review Minh, Minh review Anh. PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
+- PR có `Closes #<số>` và các kiểm tra đã chạy trong mô tả. Cần **1 người khác approve**: Sơn review Anh, Minh review Sơn, Anh review Minh. PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
+- **Cross-check** do người còn lại làm, nên phần của ai cũng được cả hai người kia xem: Anh cross-check Sơn (X1), Sơn cross-check Minh (X2), Minh cross-check Anh (X3). Review PR = đọc diff trước khi merge. Cross-check = chạy app thật trên `main` sau khi merge, đi các bước của người kia theo Phụ lục A của `docs/pa3/PA3-meeting-prep.md`, comment kết quả từng mục vào issue X. Lỗi tìm được sửa bằng PR mới.
 - Được approve thì người mở PR bấm **Create a merge commit** (không squash, không rebase merge), rồi xoá nhánh.
 - Cần lấy thay đổi mới của `main` vào nhánh: chưa push thì `git pull --rebase origin main`; đã push thì `git merge origin/main`. Xung đột thì không ép gì cả, hỏi Minh.
 - Không `git add .`; thêm đúng file mình sửa. Không `--amend`/`rebase` commit đã push, không `push --force`.
@@ -170,6 +171,6 @@ Quyết định của product owner (bài *ClubFlow — questions for the produc
 | 05/11/2026 | Minh | Đổi đề sang ClubFlow, giữ repo cũ (lịch sử commit tính điểm), đổi tên thành `clubflow` |
 | 07/11/2026 | Minh | PA#2 giữ HTML + CSS tĩnh dù thầy cho dùng React |
 | 18/11/2026 | Minh | PA#3: React + Vite + React Router (`BrowserRouter`), CSS thường dùng lại token và font Inter từ PA#2, Motion cho animation; không CSS framework, không UI kit |
-| 21/11/2026 | Minh | Bỏ commit thẳng lên `main`: mỗi issue một nhánh và một PR, cần 1 người khác approve, merge bằng merge commit |
+| 21/11/2026 | Minh | Bỏ commit thẳng lên `main`: mỗi issue một nhánh và một PR, cần 1 người khác approve, merge bằng merge commit; vẫn giữ cross-check X1–X3 do người thứ ba làm |
 | 18/11/2026 | Minh | Dữ liệu mẫu PA#3: giữ SAB Recruitment 2026 (mở 15/09, đóng 30/10, phỏng vấn 07/11/2026); vị trí thứ ba đổi từ *Design & Media* thành **Communications Officer** để khớp ví dụ của rubric. Student A = Nguyễn Hoài An: A01 Content, A02 Communications. Interviewer: Ngô Thanh Tâm (Content, `int-content`), Lương Bảo Châu (Communications, `int-comms`), Phạm Minh Đức (Event Operations, `int-events`) |
 | 18/11/2026 | Product owner | Một chiến dịch. Executive được **đóng nhận đơn sớm** (hoặc gia hạn) khi chiến dịch đang nhận đơn (trả lời Q-03), nên luồng đi được từ C5 (đang mở) đến C9 (đã đóng). Các quyết định khác của product owner (form nộp đơn, chọn ít nhất 3 khung giờ, đánh giá, công bố kết quả…) ghi trong `FRONTEND.md` → *Product owner decisions*; đặc tả nghiệp vụ v1.1 ở `docs/clubflow/ClubFlow_Business_Description-v1.1.docx` |
