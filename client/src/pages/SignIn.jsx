@@ -1,0 +1,77 @@
+// C2: sign in with a demo account (docs/api/01-auth.md), then back to the page asked for or the role's home.
+import { useState } from 'react'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { api, ApiError } from '../lib/api.js'
+import { HOME, useAuth } from '../lib/auth.jsx'
+
+function check({ email, password }) {
+  const errors = {}
+  if (!email.trim()) errors.email = 'Enter your e-mail.'
+  else if (!/^\S+@\S+\.\S+$/.test(email.trim())) errors.email = 'Enter an e-mail like name@example.com.'
+  if (!password) errors.password = 'Enter your password.'
+  return errors
+}
+
+export default function SignIn() {
+  const { user, signIn } = useAuth()
+  const navigate = useNavigate()
+  const from = useLocation().state?.from
+  const [values, setValues] = useState({ email: '', password: '' })
+  const [errors, setErrors] = useState({})
+  const [tried, setTried] = useState(false)
+  const [message, setMessage] = useState('')
+  const [sending, setSending] = useState(false)
+
+  if (user && !sending) return <Navigate to={HOME[user.role]} replace />
+
+  const change = (e) => {
+    const next = { ...values, [e.target.name]: e.target.value }
+    setValues(next)
+    if (tried) setErrors(check(next))
+  }
+
+  async function submit(e) {
+    e.preventDefault()
+    setTried(true)
+    setMessage('')
+    const found = check(values)
+    setErrors(found)
+    if (Object.keys(found).length) return
+    setSending(true)
+    try {
+      const { token, user } = await api('/api/auth/login', { method: 'POST', body: { email: values.email.trim(), password: values.password } })
+      signIn(token, user)
+      navigate(from || HOME[user.role], { replace: true })
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 400) setErrors(err.fields)
+      setMessage(err.message)
+      setSending(false)
+    }
+  }
+
+  const field = (name, label, type, autoComplete) => (
+    <div className="field">
+      <label htmlFor={name}>{label}</label>
+      <input
+        id={name} name={name} type={type} autoComplete={autoComplete} value={values[name]} onChange={change}
+        aria-invalid={errors[name] ? true : undefined} aria-describedby={errors[name] ? `${name}-error` : undefined}
+      />
+      {errors[name] && <p className="field-error" id={`${name}-error`}>{errors[name]}</p>}
+    </div>
+  )
+
+  return (
+    <section className="page page-narrow">
+      <h1>Sign in</h1>
+      <p>Use your ClubFlow account. Each role opens its own home page.</p>
+      <form className="card form" onSubmit={submit} noValidate>
+        {message && <p className="alert" role="alert">{message}</p>}
+        {field('email', 'E-mail', 'email', 'username')}
+        {field('password', 'Password', 'password', 'current-password')}
+        <button className="btn btn-primary" type="submit" disabled={sending}>
+          {sending ? 'Signing in…' : 'Sign in'}
+        </button>
+      </form>
+    </section>
+  )
+}
