@@ -89,7 +89,10 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
 ## Git
 
 - Đặt danh tính một lần: `git config --global user.name "<họ tên>"`, `git config --global user.email "<MSSV>@student.hcmus.edu.vn"`. Zip nộp mang theo thông tin này, không mang tài khoản GitHub.
-- Mọi người commit lên `main`. Trước khi push: `git pull --rebase`, rồi `git push`. Rebase dừng vì xung đột thì không ép gì cả, hỏi Minh.
+- **Không commit hay push thẳng lên `main`** (kể cả Minh). Mỗi issue một nhánh tạo từ `main` mới nhất, tên `<scope>/<số issue>-<mô tả ngắn>` (ví dụ `review/42-application-list`), mở Pull Request vào `main`.
+- PR: tiêu đề theo Conventional Commits, mô tả có `Closes #<số>` và các kiểm tra đã chạy. Cần **1 người khác approve** mới merge. Người review là người cross-check: Anh review Sơn, Sơn review Minh, Minh review Anh; PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
+- Merge bằng **Create a merge commit** (giữ từng commit và tác giả), người mở PR tự merge sau khi được approve, rồi xoá nhánh. Không squash, không rebase merge.
+- Nhánh cần lấy thay đổi mới của `main`: trước lần push đầu dùng `git pull --rebase origin main`; nhánh đã push thì dùng `git merge origin/main`. Xung đột thì không ép gì cả, hỏi Minh.
 - Thứ tự: contract của endpoint, rồi mock của nó, mỗi cái commit trước code front end gọi nó. Sau đó mỗi bước hoặc nhóm bước ít nhất một commit.
 - Conventional Commits bằng tiếng Anh: `<type>(<scope>): <đổi gì>`.
   - type: `feat`, `fix`, `style`, `docs`, `chore`, `refactor`, `test`.

@@ -122,12 +122,25 @@ Mỗi task là một GitHub issue, có người làm, hạn và điều kiện "
 3. **Màn hình:** commit trước, rồi mới nhờ assistant nối màn hình vào contract (đưa file contract cho nó làm theo). Sau mỗi lần assistant sửa: `git diff -- docs/api mock`. Có thay đổi mình không yêu cầu thì từ chối.
 4. **Kiểm tra:** mở route trực tiếp ở 360/768/1280, chạy mock đủ 4 chế độ, đọc log request của mock, form đúng quy tắc trong `CLAUDE.md`.
 5. **Ghi lại:** prompt vào `brief/pa<N>/brief-<MSSV>.md`, entry vào `ai-log/pa<N>/AI-LOG-<MSSV>.md`, commit cùng công việc. Comment kết quả vào issue.
+6. **Pull Request:** push nhánh, mở PR vào `main`, chờ người review approve rồi merge (mục 6).
 
 Khi front end đã gọi một endpoint, mọi thay đổi sau đó của endpoint đó phải có một dòng trong `## Changes` cuối file contract (ngày, đổi gì, vì sao).
 
 ## 6. Git và commit
 
-- Mọi người commit thẳng lên `main`. Trước khi push: `git pull --rebase`, rồi `git push`. Rebase dừng vì xung đột thì không ép gì cả, hỏi Minh.
+- **Không commit hay push thẳng lên `main`.** Mỗi issue làm trên một nhánh riêng rồi mở Pull Request:
+
+  ```sh
+  git switch main && git pull --rebase
+  git switch -c review/42-application-list   # <scope>/<số issue>-<mô tả ngắn>
+  # ... commit như bình thường ...
+  git push -u origin review/42-application-list
+  gh pr create --base main --fill            # hoặc mở PR trên GitHub
+  ```
+
+- PR có `Closes #<số>` và các kiểm tra đã chạy trong mô tả. Cần **1 người khác approve**: Anh review Sơn, Sơn review Minh, Minh review Anh. PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
+- Được approve thì người mở PR bấm **Create a merge commit** (không squash, không rebase merge), rồi xoá nhánh.
+- Cần lấy thay đổi mới của `main` vào nhánh: chưa push thì `git pull --rebase origin main`; đã push thì `git merge origin/main`. Xung đột thì không ép gì cả, hỏi Minh.
 - Không `git add .`; thêm đúng file mình sửa. Không `--amend`/`rebase` commit đã push, không `push --force`.
 - Message theo Conventional Commits, tiếng Anh: `<type>(<scope>): <đổi gì>`.
   - type: `feat`, `fix`, `style`, `docs`, `chore`, `refactor`, `test`.
@@ -157,5 +170,6 @@ Quyết định của product owner (bài *ClubFlow — questions for the produc
 | 05/11/2026 | Minh | Đổi đề sang ClubFlow, giữ repo cũ (lịch sử commit tính điểm), đổi tên thành `clubflow` |
 | 07/11/2026 | Minh | PA#2 giữ HTML + CSS tĩnh dù thầy cho dùng React |
 | 18/11/2026 | Minh | PA#3: React + Vite + React Router (`BrowserRouter`), CSS thường dùng lại token và font Inter từ PA#2, Motion cho animation; không CSS framework, không UI kit |
+| 21/11/2026 | Minh | Bỏ commit thẳng lên `main`: mỗi issue một nhánh và một PR, cần 1 người khác approve, merge bằng merge commit |
 | 18/11/2026 | Minh | Dữ liệu mẫu PA#3: giữ SAB Recruitment 2026 (mở 15/09, đóng 30/10, phỏng vấn 07/11/2026); vị trí thứ ba đổi từ *Design & Media* thành **Communications Officer** để khớp ví dụ của rubric. Student A = Nguyễn Hoài An: A01 Content, A02 Communications. Interviewer: Ngô Thanh Tâm (Content, `int-content`), Lương Bảo Châu (Communications, `int-comms`), Phạm Minh Đức (Event Operations, `int-events`) |
 | 18/11/2026 | Product owner | Một chiến dịch. Executive được **đóng nhận đơn sớm** (hoặc gia hạn) khi chiến dịch đang nhận đơn (trả lời Q-03), nên luồng đi được từ C5 (đang mở) đến C9 (đã đóng). Các quyết định khác của product owner (form nộp đơn, chọn ít nhất 3 khung giờ, đánh giá, công bố kết quả…) ghi trong `FRONTEND.md` → *Product owner decisions*; đặc tả nghiệp vụ v1.1 ở `docs/clubflow/ClubFlow_Business_Description-v1.1.docx` |
