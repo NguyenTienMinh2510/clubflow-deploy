@@ -35,7 +35,8 @@ class ApiError extends Error {
   }
 }
 
-const publicUser = ({ id, name, email, role }) => ({ id, name, email, role });
+const publicUser = ({ id, name, email, role, studentId, faculty, phone }) =>
+  role === 'applicant' ? { id, name, email, role, studentId, faculty, phone } : { id, name, email, role };
 
 // A made-up token that still works after a restart: token-<user id>.
 const tokenFor = (user) => `token-${user.id}`;
