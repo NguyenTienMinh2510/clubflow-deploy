@@ -89,7 +89,11 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
 ## Git
 
 - Đặt danh tính một lần: `git config --global user.name "<họ tên>"`, `git config --global user.email "<MSSV>@student.hcmus.edu.vn"`. Zip nộp mang theo thông tin này, không mang tài khoản GitHub.
-- Mọi người commit lên `main`. Trước khi push: `git pull --rebase`, rồi `git push`. Rebase dừng vì xung đột thì không ép gì cả, hỏi Minh.
+- **Không commit hay push thẳng lên `main`** (kể cả Minh). Mỗi issue một nhánh tạo từ `main` mới nhất, tên `<scope>/<số issue>-<mô tả ngắn>` (ví dụ `review/42-application-list`), mở Pull Request vào `main`.
+- PR: tiêu đề theo Conventional Commits, mô tả có `Closes #<số>` và các kiểm tra đã chạy. Cần **1 người khác approve** mới merge. Người review PR: Sơn review Anh, Minh review Sơn, Anh review Minh; PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
+- Ngoài review PR còn **cross-check**, do người còn lại làm, để phần của ai cũng được cả hai người kia xem: Anh cross-check Sơn (X1), Sơn cross-check Minh (X2), Minh cross-check Anh (X3). Review PR là đọc diff trước khi merge; cross-check là chạy app thật trên `main` sau khi merge, đi các bước của người kia theo `docs/pa3/PA3-meeting-prep.md` → Phụ lục A, comment kết quả từng mục vào issue X. Lỗi tìm được sửa bằng PR mới.
+- Merge bằng **Create a merge commit** (giữ từng commit và tác giả), người mở PR tự merge sau khi được approve, rồi xoá nhánh. Không squash, không rebase merge.
+- Nhánh cần lấy thay đổi mới của `main`: trước lần push đầu dùng `git pull --rebase origin main`; nhánh đã push thì dùng `git merge origin/main`. Xung đột thì không ép gì cả, hỏi Minh.
 - Thứ tự: contract của endpoint, rồi mock của nó, mỗi cái commit trước code front end gọi nó. Sau đó mỗi bước hoặc nhóm bước ít nhất một commit.
 - Conventional Commits bằng tiếng Anh: `<type>(<scope>): <đổi gì>`.
   - type: `feat`, `fix`, `style`, `docs`, `chore`, `refactor`, `test`.
