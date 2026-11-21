@@ -288,21 +288,20 @@ Mỗi người ghi những chỗ brief để ngỏ trong phần mình, ví dụ:
 
 ## Phần 7. Timeline
 
-Mốc cứng: **họp 19/11**, **chốt contract 21/11**, **chốt mock 22/11** (trước IA#5 hạn 23/11), **chạy hết C1–C11 ngày 28/11**, **nộp 30/11 trước 20:00**.
+Mốc cứng (chốt lại 21/11): **chốt contract 22/11, 22:00**, **chốt mock 23/11** (cùng ngày IA#5), **chạy hết C1–C11 ngày 28/11**, **nộp 30/11 trước 20:00**.
 
 | Ngày | Giai đoạn | Anh | Sơn | Minh | Xong khi |
 |---|---|---|---|---|---|
 | T4 18/11 | Khung repo | Đọc tài liệu này | Đọc tài liệu này | Dựng khung, gửi tài liệu họp ✓ | Khung đã push |
-| T5 19/11 | **Họp** + bắt đầu contract | T0, rồi A1 | T0, rồi S1 | Chủ trì họp; M1 | Biên bản 6.3 điền xong; PO đã hỏi |
-| T6 20/11 | Contract | A1, A2 | S1, S2 | M1, M2 | Mỗi file contract có bảng endpoint + ví dụ |
-| T7 21/11 | **Chốt contract** | Sửa theo góp ý | Sửa theo góp ý | Duyệt mọi file, gộp vào bảng `README.md` | Contract đã commit; `contract-check` đọc được mọi ví dụ |
-| CN 22/11 | **Chốt mock** | A3 | S3 | M3, M4 | `contract-check` 0 FAIL trên mock mới; 4 chế độ chạy |
-| T2 23/11 | IA#5 (hạn 22:00) | — | — | M5 (sign-in, nếu kịp) | — |
+| Đã họp | **Họp** | Họp | Họp | Chủ trì họp ✓; tạo issue #28–#51 ✓ (21/11) | Timeline và task đã chốt |
+| T7 21/11 | Review prep | Prep PR #27 ✓ | Prep PR #26 ✓; review PR #27 của Anh | Review PR #26 của Sơn | PR prep đã merge |
+| CN 22/11, 22:00 | **Chốt contract** | A1, A2 | S1, S2 | M1, M2, M3 (duyệt, gộp bảng `docs/api/README.md`) | Contract đã merge; `contract-check` đọc được mọi ví dụ |
+| T2 23/11 | **Chốt mock** + IA#5 (hạn 22:00) | A3 | S3 | M4; bắt đầu M5 | `contract-check` 0 FAIL trên mock mới; 4 chế độ chạy |
 | T3 24/11 | Màn hình | A4 (C1) | S4 (C5) | M5 (C2) | Route mở trực tiếp được |
-| T4 25/11 | Màn hình | A5 (C3) | S4 (C6), S5 (C7) | M6 (C8) | |
+| T4 25/11 | Màn hình | A5 (C3) | S4 (C6), S5 (C7) | M6 (C8) | Cross-check bắt đầu khi màn merge xong |
 | T5 26/11 | Màn hình | A5 (C3) | S5 (C7) | M6 (C8), M7 (C9) | |
 | T6 27/11 | Màn hình | A6 (C4) | S6 (C10) | M8 (C11) | Mỗi bước qua 4 chế độ mock, 3 độ rộng |
-| T7 28/11 | **Ghép + cross-check** | Kiểm tra phần Sơn (X1) | Kiểm tra phần Minh (X2) | Kiểm tra phần Anh (X3); đi C1–C11 | Đi hết C1–C11 với 4 tài khoản demo |
+| T7 28/11 | **Ghép + cross-check** | Xong X1 (phần Sơn) | Xong X2 (phần Minh) | Xong X3 (phần Anh); đi C1–C11 | Đi hết C1–C11 với 4 tài khoản demo |
 | CN 29/11 | Sửa lỗi + tài liệu | Sửa lỗi cross-check; log | Sửa lỗi cross-check; log | M9: `FRONTEND.md`, gộp brief/log, tự chấm, build `dist/` | Checklist Phụ lục A đạt |
 | T2 30/11 | **Nộp** | Xác nhận | Xác nhận | Zip + nộp trước 20:00 | Đã nộp |
 
@@ -325,9 +324,9 @@ File contract đánh số theo thứ tự luồng (để `contract-check` chạy
 
 | ID | Task | Hạn | Xong khi |
 |---|---|---|---|
-| A1 | Contract `02-campaigns.md`: xem chiến dịch đã publish (khách), đọc/lưu nháp, Preview, Publish, **Close Applications** (đóng nhận đơn sớm) (lỗi 400 từng trường kể cả `positions[i].…`, ngày vô lý), thêm/xoá vị trí | 21/11 | Commit; ví dụ cho mọi endpoint và mọi lỗi |
-| A2 | Contract `03-interview-setup.md`: interviewer ↔ vị trí, giờ rảnh, chọn phòng từ danh sách, độ dài slot 15/20/30 | 21/11 | Commit |
-| A3 | Mock cho A1, A2 trong `mock/server.mjs` (+ dữ liệu `mock/data/`) | 22/11 | `contract-check` PASS 02, 03 |
+| A1 | Contract `02-campaigns.md`: xem chiến dịch đã publish (khách), đọc/lưu nháp, Preview, Publish, **Close Applications** (đóng nhận đơn sớm) (lỗi 400 từng trường kể cả `positions[i].…`, ngày vô lý), thêm/xoá vị trí | 22/11 | Commit; ví dụ cho mọi endpoint và mọi lỗi |
+| A2 | Contract `03-interview-setup.md`: interviewer ↔ vị trí, giờ rảnh, chọn phòng từ danh sách, độ dài slot 15/20/30 | 22/11 | Commit |
+| A3 | Mock cho A1, A2 trong `mock/server.mjs` (+ dữ liệu `mock/data/`) | 23/11 | `contract-check` PASS 02, 03 |
 | A4 | Màn C1: trang chiến dịch công khai, Apply → đăng nhập (được dùng `design-taste-frontend` + Motion mở đầu) | 24/11 | Mở `/` hoặc `/campaign` khi chưa đăng nhập |
 | A5 | Màn C3: form chiến dịch + dòng vị trí thêm/xoá; Save as Draft, Preview Campaign, Publish Campaign; lỗi cạnh từng ô | 26/11 | Publish thiếu trường ở lại màn và báo đúng ô |
 | A6 | Màn C4: thiết lập phỏng vấn | 27/11 | Lưu xong màn cập nhật từ câu trả lời API |
@@ -337,9 +336,9 @@ File contract đánh số theo thứ tự luồng (để `contract-check` chạy
 
 | ID | Task | Hạn | Xong khi |
 |---|---|---|---|
-| S1 | Contract `04-applications.md`: nộp đơn (upload `curl` multipart; PDF ≤ 5 MB; statement ≤ 300 từ; 409 nộp trùng → trả đơn cũ; chiến dịch đóng), đơn của tôi, danh sách (tìm/lọc/sắp xếp/phân trang), một đơn, CV, ghi chú, Shortlist/Reject, xuất CSV, thống kê | 21/11 | Commit; ví dụ A01/A02 tách biệt |
-| S2 | Contract `06-assessments.md`: buổi phỏng vấn được gán của interviewer, CV của đơn được gán (403 đơn khác), gửi một đánh giá mỗi buổi | 21/11 | Commit |
-| S3 | Mock cho S1, S2 | 22/11 | `contract-check` PASS 04, 06 |
+| S1 | Contract `04-applications.md`: nộp đơn (upload `curl` multipart; PDF ≤ 5 MB; statement ≤ 300 từ; 409 nộp trùng → trả đơn cũ; chiến dịch đóng), đơn của tôi, danh sách (tìm/lọc/sắp xếp/phân trang), một đơn, CV, ghi chú, Shortlist/Reject, xuất CSV, thống kê | 22/11 | Commit; ví dụ A01/A02 tách biệt |
+| S2 | Contract `06-assessments.md`: buổi phỏng vấn được gán của interviewer, CV của đơn được gán (403 đơn khác), gửi một đánh giá mỗi buổi | 22/11 | Commit |
+| S3 | Mock cho S1, S2 | 23/11 | `contract-check` PASS 04, 06 |
 | S4 | Màn C5 (form nộp đơn, chặn PDF/5 MB/300 từ trước khi gửi) và C6 (đơn của tôi) | 25/11 | Nộp vị trí thứ 2 được; nộp lại mở đơn cũ |
 | S5 | Màn C7: list + drawer bên cạnh, ghi chú, Shortlist/Reject, CSV, Continue to Interview Scheduling; đóng drawer giữ bộ lọc | 26/11 | Shortlist A01 không đổi A02; search có debounce |
 | S6 | Màn C10: lịch của interviewer + CV + form đánh giá | 27/11 | `int-content` không thấy đơn Communications |
@@ -350,10 +349,10 @@ File contract đánh số theo thứ tự luồng (để `contract-check` chạy
 | ID | Task | Hạn | Xong khi |
 |---|---|---|---|
 | M0 | Khung repo, rules, contract auth, mock khung, `client/`, tài liệu họp | 18/11 | ✓ Đã push |
-| M1 | Contract `05-schedule.md`: tạo nháp (ngày, khung giờ, độ dài), dòng Proposed/Unassigned (lý do)/Conflict (trùng với gì), Edit/Resolve/+ Assign Slot, Save Changes, xuất bảng, Approve & Confirm (409 nêu tên đơn Unassigned/Conflict), trạng thái Confirmed chỉ đọc | 21/11 | Commit |
-| M2 | Contract `07-results.md`: ghi Pass/Fail, công bố, thông báo trong app của applicant | 21/11 | Commit |
-| M3 | Duyệt contract của Anh, Sơn; gộp bảng endpoint vào `docs/api/README.md` | 21/11 | Bảng đủ, `contract-check` không còn endpoint thiếu ví dụ |
-| M4 | Mock cho M1, M2 | 22/11 | `contract-check` toàn bộ 0 FAIL trên mock mới |
+| M1 | Contract `05-schedule.md`: tạo nháp (ngày, khung giờ, độ dài), dòng Proposed/Unassigned (lý do)/Conflict (trùng với gì), Edit/Resolve/+ Assign Slot, Save Changes, xuất bảng, Approve & Confirm (409 nêu tên đơn Unassigned/Conflict), trạng thái Confirmed chỉ đọc | 22/11 | Commit |
+| M2 | Contract `07-results.md`: ghi Pass/Fail, công bố, thông báo trong app của applicant | 22/11 | Commit |
+| M3 | Duyệt contract của Anh, Sơn; gộp bảng endpoint vào `docs/api/README.md` | 22/11 | Bảng đủ, `contract-check` không còn endpoint thiếu ví dụ |
+| M4 | Mock cho M1, M2 | 23/11 | `contract-check` toàn bộ 0 FAIL trên mock mới |
 | M5 | Phần chung + C2: `AuthContext`/`useAuth`, route bảo vệ (quay về trang định vào), chặn sai vai, màn Sign in, layout + trang chủ theo vai, đăng xuất | 24/11 | Script của thầy đăng nhập được bằng 4 tài khoản |
 | M6 | Màn C8: tạo nháp, bảng lịch, Edit/Resolve/+ Assign Slot, Save Changes, xuất bảng | 26/11 | Số Proposed/Conflict/Unassigned tính từ API |
 | M7 | Màn C9: tóm tắt, từ chối có nêu tên, Confirmed chỉ đọc | 26/11 | Sau chốt: sửa và tạo lại bị khoá |
@@ -365,7 +364,7 @@ File contract đánh số theo thứ tự luồng (để `contract-check` chạy
 
 - Màn hình của ai cũng cần **M5** (đăng nhập, route bảo vệ) → Minh xong M5 sớm nhất có thể; trước đó dùng route tạm không bảo vệ để làm giao diện.
 - **S4** (nộp đơn) cần chiến dịch từ **A1**; **M1** (xếp lịch) cần đơn Shortlisted từ **S1** và interviewer/phòng từ **A2**; **S6** cần lịch đã chốt từ **M1**; **M2/M8** cần đánh giá từ **S2**.
-- Vì vậy contract của cả nhóm phải chốt cùng ngày 21/11: các file đọc dữ liệu của nhau, ví dụ phải chạy được nối tiếp trên một mock mới.
+- Vì vậy contract của cả nhóm phải chốt cùng ngày 22/11: các file đọc dữ liệu của nhau, ví dụ phải chạy được nối tiếp trên một mock mới.
 
 ## Phụ lục A. Tự kiểm tra trước khi nộp (giống cách thầy chấm)
 
