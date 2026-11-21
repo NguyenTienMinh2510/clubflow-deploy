@@ -59,6 +59,10 @@ Every error answer, for every endpoint, has this body:
 | `POST` | `/api/campaigns/:campaignId/schedule/generate` | executive | `05-schedule.md` |
 | `PATCH` | `/api/campaigns/:campaignId/schedule` | executive | `05-schedule.md` |
 | `POST` | `/api/campaigns/:campaignId/schedule/confirm` | executive | `05-schedule.md` |
+| `GET` | `/api/campaigns/:campaignId/results` | executive | `07-results.md` |
+| `PATCH` | `/api/campaigns/:campaignId/results` | executive | `07-results.md` |
+| `POST` | `/api/campaigns/:campaignId/results/publish` | executive | `07-results.md` |
+| `GET` | `/api/notifications` | applicant | `07-results.md` |
 
 Each resource gets its own numbered file (`02-…`, `03-…`), in the order its examples must run on a freshly started mock. Every endpoint added to a file is added to this table in the same commit.
 
@@ -87,3 +91,4 @@ Each file ends with a `## Changes` section. Once front-end code calls an endpoin
 
 - 2026-11-18: first version (base path, auth header, error shape, status codes, auth endpoints).
 - 2026-11-21: *Time on the mock* (the mock's "now" follows the schedule state; review of PR #26); schedule endpoints of `05-schedule.md`.
+- 2026-11-22: results and notification endpoints of `07-results.md`.
