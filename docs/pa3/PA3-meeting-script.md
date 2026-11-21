@@ -74,6 +74,20 @@ Người khác hỏi lại tối đa 2 câu mỗi phần; việc chưa chốt đ
 | 5 | Thư viện form | Không dùng, form tự viết |
 | 6 | 7 câu ở `PA3-minh-prep.md` mục 4 | Theo cột đề xuất; câu 6 (gán tay ngoài giờ rảnh của interviewer) cần hỏi product owner nếu cả nhóm không chắc |
 | 7 | Câu hỏi product owner | Mỗi người đọc câu của mình; Minh đăng trong ngày, bắt đầu bằng `#WAD24KTPM1` |
+| 8 | Motion làm ở đâu | Theo bảng đề xuất dưới đây |
+
+**Đề xuất motion.** Rubric PA#3 không chấm motion, nên không có motion nào bắt buộc. Nếu dùng thì theo rule trong `CLAUDE.md`: `<MotionConfig reducedMotion="user">`, 150–300 ms, ease-out, chỉ opacity/transform; không giấu dữ liệu, không tràn ngang ở 360 px, drawer không che list, vùng bấm vẫn ≥ 44 px.
+
+| Ưu tiên | Chỗ | Motion | Ai làm |
+|---|---|---|---|
+| 1 | Drawer CV (C7) | Trượt vào cạnh danh sách (`x` + opacity), không che list | Sơn |
+| 2 | Dòng đổi trạng thái: Shortlisted, Rejected (C7); Proposed, Conflict, Unassigned (C8) | Badge mới mờ dần vào; dòng vừa đổi sáng nhẹ một lần | Sơn, Minh |
+| 3 | Thông báo kết quả (C11) | Thông báo trượt vào và mờ dần | Minh |
+| 4 | Skeleton khi loading | Hiện mờ dần, không shimmer lặp | Ai có màn tải dữ liệu |
+| 5 | Chuyển màn | Màn mới mờ dần vào, 150 ms | Minh (layout chung) |
+| Tuỳ chọn | Mở đầu trang chiến dịch công khai (C1) | Hero hiện dần một lần | Anh |
+
+Thiếu thời gian thì chỉ làm mục 1 và 2. Không làm animation lặp hay trang trí, không thêm thư viện animation thứ hai.
 
 ## 5. Timeline mới (10')
 
