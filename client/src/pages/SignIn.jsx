@@ -41,7 +41,10 @@ export default function SignIn() {
     try {
       const { token, user } = await api('/api/auth/login', { method: 'POST', body: { email: values.email.trim(), password: values.password } })
       signIn(token, user)
-      navigate(from || HOME[user.role], { replace: true })
+      // Go back only to a page of this role: after Sign out, `from` can still hold the previous account's page.
+      const home = HOME[user.role]
+      const path = from?.split(/[?#]/)[0]
+      navigate(path === home || path?.startsWith(home + '/') ? from : home, { replace: true })
     } catch (err) {
       if (err instanceof ApiError && err.status === 400) setErrors(err.fields)
       setMessage(err.message)
