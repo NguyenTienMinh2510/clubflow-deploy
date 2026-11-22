@@ -104,6 +104,12 @@ const userName = (id) => db.users.find((u) => u.id === id)?.name;
 const overlaps = (a, b) => Date.parse(a.start) < Date.parse(b.end) && Date.parse(b.start) < Date.parse(a.end);
 const within = (slot, ranges) =>
   ranges.some((r) => Date.parse(r.start) <= Date.parse(slot.start) && Date.parse(slot.end) <= Date.parse(r.end));
+const addMinutes = (iso, m) => new Date(Date.parse(iso) + (m + 420) * 60000).toISOString().slice(0, 19) + '+07:00';
+// A slot starts at a window's start and lasts slotMinutes; never shortened. fits: false when it runs past the window.
+const slotOf = (campaign, w) => {
+  const end = addMinutes(w.start, campaign.slotMinutes);
+  return { id: w.id, start: w.start, end, fits: Date.parse(end) <= Date.parse(w.end) };
+};
 
 function baseRow(campaign, app) {
   return {
@@ -150,9 +156,10 @@ function markConflicts(schedule) {
 function generate(campaign, params) {
   const from = Date.parse(`${params.date}T${params.start}:00+07:00`);
   const to = Date.parse(`${params.date}T${params.end}:00+07:00`);
-  const slots = campaign.interviewWindows
+  const windows = campaign.interviewWindows
     .filter((w) => Date.parse(w.start) >= from && Date.parse(w.end) <= to)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  const slots = windows.map((w) => slotOf(campaign, w)).filter((s) => s.fits);
   const interviewers = db.interviewers.filter((i) => i.campaignId === campaign.id).sort((a, b) => a.userId.localeCompare(b.userId));
   const rooms = [...db.rooms].sort((a, b) => a.id.localeCompare(b.id));
   const apps = db.applications
@@ -173,9 +180,11 @@ function generate(campaign, params) {
     }
     if (!row.start) {
       const position = campaign.positions.find((p) => p.id === app.positionId);
-      const chosen = slots.filter((s) => app.windowIds.includes(s.id));
+      const chosen = windows.filter((w) => app.windowIds.includes(w.id));
       const span = chosen.length ? ` (${hhmm(chosen[0].start)}–${hhmm(chosen.at(-1).end)})` : '';
-      row.reason = `No ${position.shortName} interviewer is free in the windows ${row.applicantName} chose${span}.`;
+      row.reason = chosen.length && !slots.some((s) => app.windowIds.includes(s.id))
+        ? `No window ${row.applicantName} chose${span} is long enough for a ${campaign.slotMinutes}-minute interview.`
+        : `No ${position.shortName} interviewer is free in the windows ${row.applicantName} chose${span}.`;
     }
     rows.push(row);
   }
@@ -237,6 +246,9 @@ const routes = [
     if (![15, 20, 30].includes(slotMinutes)) fields.slotMinutes = 'Choose 15, 20 or 30 minutes.';
     else if (slotMinutes !== campaign.slotMinutes) fields.slotMinutes = `The interview setup uses ${campaign.slotMinutes} minutes.`;
     if (Object.keys(fields).length) throw new ApiError(400, 'VALIDATION_ERROR', 'Some fields are not valid.', fields);
+    // BR-13: nothing Shortlisted → the interview step is skipped.
+    if (!db.applications.some((a) => a.campaignId === campaign.id && a.status === 'shortlisted'))
+      throw new ApiError(409, 'CONFLICT', 'No application is Shortlisted, so there are no interviews to schedule.');
     Object.assign(schedule, { status: 'draft', params: { date, start, end, slotMinutes }, rows: generate(campaign, { date, start, end }) });
     markConflicts(schedule);
     return { status: 201, body: { schedule } };
@@ -255,10 +267,12 @@ const routes = [
       const row = schedule.rows.find((r) => r.applicationId === item?.applicationId);
       if (!row) { fields[`${at}.applicationId`] = 'Not a row of this schedule.'; return null; }
       const app = db.applications.find((a) => a.id === row.applicationId);
-      const slot = campaign.interviewWindows.find((w) => w.start === item.start);
-      const window = slot ? `${hhmm(slot.start)}–${hhmm(slot.end)}` : 'that time';
+      const w = campaign.interviewWindows.find((x) => x.start === item.start);
+      const slot = w && slotOf(campaign, w);
+      const window = w ? `${hhmm(w.start)}–${hhmm(w.end)}` : 'that time';
       const problems = slotProblems(campaign, app, slot, item.interviewerId);
       if (problems.start) fields[`${at}.start`] = `${row.applicantName} did not choose ${window}.`;
+      else if (!slot.fits) fields[`${at}.start`] = `The window ${window} is shorter than a ${campaign.slotMinutes}-minute interview.`;
       if (problems.interviewerId === 'not assigned') fields[`${at}.interviewerId`] = `This interviewer does not interview for ${row.positionTitle}.`;
       if (problems.interviewerId === 'not available') fields[`${at}.interviewerId`] = `${userName(item.interviewerId)} is not available ${window}.`;
       if (!db.rooms.some((r) => r.id === item.roomId)) fields[`${at}.roomId`] = 'Choose a room of the interview setup.';
@@ -271,14 +285,20 @@ const routes = [
   }],
   ['POST', '/api/campaigns/:campaignId/schedule/confirm', ({ req, params }) => {
     requireRole(req, 'executive');
-    const schedule = scheduleOf(campaignOr404(params.campaignId).id);
+    const campaign = campaignOr404(params.campaignId);
+    const schedule = scheduleOf(campaign.id);
     if (schedule.status === 'none') throw new ApiError(409, 'CONFLICT', 'Generate a draft first.');
     if (schedule.status === 'confirmed') throw new ApiError(409, 'CONFLICT', 'The schedule is already confirmed.');
-    const open = schedule.rows.filter((r) => r.status !== 'proposed');
-    if (open.length) {
-      const list = open.map((r) => `${r.applicationId} (${r.applicantName}) is ${r.status === 'conflict' ? 'in Conflict' : 'Unassigned'}`);
-      throw new ApiError(409, 'CONFLICT', `Cannot confirm: ${list.join('; ')}.`);
-    }
+    // BR-13: applications closed, all reviewed, one row per Shortlisted application, every row Proposed.
+    const apps = db.applications.filter((a) => a.campaignId === campaign.id);
+    const list = [];
+    if (acceptsApplications(campaign)) list.push('the campaign accepts applications again');
+    for (const a of apps.filter((x) => x.status === 'submitted')) list.push(`${a.id} (${userName(a.applicantId)}) is still Pending Review`);
+    for (const a of apps.filter((x) => x.status === 'shortlisted' && !schedule.rows.some((r) => r.applicationId === x.id)))
+      list.push(`${a.id} (${userName(a.applicantId)}) is Shortlisted but has no row; generate the schedule again`);
+    for (const r of schedule.rows.filter((x) => x.status !== 'proposed'))
+      list.push(`${r.applicationId} (${r.applicantName}) is ${r.status === 'conflict' ? 'in Conflict' : 'Unassigned'}`);
+    if (list.length) throw new ApiError(409, 'CONFLICT', `Cannot confirm: ${list.join('; ')}.`);
     Object.assign(schedule, { status: 'confirmed', confirmedAt: now() });
     return { status: 200, body: { schedule } };
   }],
