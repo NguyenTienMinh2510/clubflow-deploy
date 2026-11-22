@@ -436,4 +436,3 @@ After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is
 ## Changes
 
 - 2026-11-22: A2 review contract; preserve path/body compatibility with PR #52's A08 availability update; use named catalogue wrappers. Coordinator index registration and peer review are merge prerequisites. Updated 05 slot policy at aea24f6 is reflected above.
-
