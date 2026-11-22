@@ -34,10 +34,11 @@ The counts on the screen (Proposed, Conflict, Unassigned) are counted from `rows
 
 ## Rules
 
-- **Slot fits (BR-10).** A slot is one of the campaign's interview windows (`slotMinutes` long, from `03-interview-setup.md`). It must be one of the windows the applicant chose, inside the availability of the interviewer, and the interviewer must be assigned to the application's position.
+- **Slot fits (BR-10).** A slot starts at the start of one of the campaign's interview windows and lasts `slotMinutes` (from `03-interview-setup.md`); it must end inside that window. The window must be one the applicant chose, the slot must be inside the availability of the interviewer, and the interviewer must be assigned to the application's position. A slot is never shortened: when `slotMinutes` is longer than the window, the window has no slot, and an application left without one is `unassigned` with that reason.
 - **Conflict (BR-11).** Two interviews overlap in time and share the applicant (the same person, even for two positions), the interviewer or the room. Back-to-back interviews (09:00–09:20 and 09:20–09:40) do not overlap. Both overlapping rows get `status: "conflict"`, each naming the other.
 - **First-fit generation (Q-01).** Shortlisted applications in submission order (application id breaks ties). For each one: the earliest slot that fits, with interviewers and rooms tried in a fixed order (interviewer id, then room id), skipping anything already taken at that time. No slot → `unassigned` with its reason. Generation never creates a conflict; conflicts come from changes saved by the Executive.
 - **Locks.** Generating needs the campaign closed for applications (`02-campaigns.md`, Close Applications). After confirmation the schedule is read-only: generating and saving changes answer `409`.
+- **Confirm (BR-13).** Confirming needs: applications closed, no application of the campaign still Pending Review (`submitted`), exactly one row for every Shortlisted application (one shortlisted after the draft was generated has no row: generate again), and no row `unassigned` or `conflict`. With no Shortlisted application there is nothing to schedule: generating answers `409` and the interview step is skipped (BR-13).
 
 ## GET /api/campaigns/:campaignId/schedule
 
@@ -66,7 +67,7 @@ Errors:
 
 - `400 VALIDATION_ERROR`: a field missing or out of its limits; `fields` names each one.
 - `401`, `403`, `404` as above.
-- `409 CONFLICT`: the campaign still accepts applications, or the schedule is confirmed.
+- `409 CONFLICT`: the campaign still accepts applications; the schedule is confirmed; or no application is Shortlisted ("No application is Shortlisted, so there are no interviews to schedule.").
 
 ## PATCH /api/campaigns/:campaignId/schedule
 
@@ -101,7 +102,7 @@ Success: `200` with `schedule` (`status: "confirmed"`, `confirmedAt` set). From 
 Errors:
 
 - `401`, `403`, `404` as above.
-- `409 CONFLICT`: no draft yet; the schedule is already confirmed; or a row is `unassigned` or `conflict`. The `message` names each of those rows, for example "Cannot confirm: A08 (Hoàng Thảo Vy) is Unassigned; A01 and A02 (Nguyễn Hoài An) are in Conflict."
+- `409 CONFLICT`: no draft yet; the schedule is already confirmed; or a condition of *Confirm (BR-13)* is not met. The `message` names each problem, for example "Cannot confirm: A08 (Hoàng Thảo Vy) is Unassigned; A01 and A02 (Nguyễn Hoài An) are in Conflict.", "Cannot confirm: A13 (Nguyễn Hoài An) is still Pending Review." or "Cannot confirm: A12 (Mai Phương Thảo) is Shortlisted but has no row; generate the schedule again." The examples below reach only the Unassigned/Conflict case: the examples of `04-applications.md` leave no application Pending Review.
 
 ## Examples
 
