@@ -21,6 +21,16 @@ InterviewWindow = {id:string,start:offset ISO timestamp,end:offset ISO timestamp
 
 InterviewerOption = {id,name,positionIds,availability}. Include only existing interviewer-role users and safe display/assignment fields, never passwords or tokens. Room = {id,name}. Catalogues are resource-named wrappers, not paginated items. Empty mode: interviewers:[], rooms:[], and lists inside setup are []; setup itself stays an object.
 
+## Authoritative setup, publication and storage integration
+
+C4 is the ONLY writer for persisted interviewDate/interviewWindows/slotMinutes/roomIds/assignments. The same campaign setup is read by 02 Public/Executive/Preview projections and 04 window membership validation. C3 payload date/windows are read-only assertions of that canonical setup: stale assertions produce 409, never overwrite these fields. See PR #56's isolated C3 -> C4 -> Public regression. This resolves data ownership; two independent copies in a campaign working draft and interview setup are forbidden.
+
+For the current mock integration, canonical date/windows/slotMinutes/roomIds reside on the campaign record, and canonical assignments/availability use db.interviewers records keyed by campaignId + userId. The API maps userId to interviewerId at the boundary. These are the underlying parts of ONE setup adaptor, not per-screen snapshots. A working campaign draft must not persist competing setup values. Successful PUT updates canonical configuration atomically and all subsequent projections read it, including public published campaigns; C3 content remains unchanged. Date/window changes still require no applications and no protected draft state.
+
+On fresh initialization only, the existing seed's absent roomIds is normalized to all current room catalogue IDs to preserve the baseline scenario. Persist that explicit selection. Once saved, [] means NO selected rooms, never "use all rooms". Do not use a falsy/empty fallback during reads or generation. GET rooms always returns the full safe catalogue independent of selection; GET setup returns the selected IDs. A3 owns persistence of this selection; Minh owns consuming it in Generate/PATCH (#54).
+
+Generate may try only room IDs in the saved selection; with [] it assigns no room and reports Unassigned. A schedule edit choosing a catalogue room outside selection is 400 VALIDATION_ERROR at rows[i].roomId, with no partial schedule mutation. A room ID absent from the catalogue is also invalid. Never delete/filter db.rooms itself to represent selection, because that would change the shared catalogue rather than the campaign configuration.
+
 ## Time and validation
 
 Use authoritative server now() from the shared time contract, never Date.now() or submitted browser time for lifecycle gates. Use UTC+7 offsets consistently; compare parsed instants, not lexicographic display strings.
@@ -427,6 +437,98 @@ Content-Type: application/json
 {"error": {"code": "CONFLICT", "message": "The interview date and offered windows are locked after the first application."}}
 ```
 
+## Room-selection sequence (same fresh normal run)
+
+These examples execute after the earlier 26, when no schedule draft exists. They change only selection, never date/windows/availability; the last PUT restores all seed-selected rooms before 04/05. Both one-room and empty selection must be persisted, not projected from the catalogue on read.
+
+### 27 Select one room
+
+```http
+PUT /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": ["r-a"], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup": {"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": ["r-a"], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}], "campaignId": "sab-2026", "locks": {"configuration": false, "interviewDate": true, "interviewWindows": true}}}
+```
+### 28 Read persisted one-room selection
+
+```http
+GET /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup": {"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": ["r-a"], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}], "campaignId": "sab-2026", "locks": {"configuration": false, "interviewDate": true, "interviewWindows": true}}}
+```
+### 29 Select no rooms
+
+```http
+PUT /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": [], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup": {"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": [], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}], "campaignId": "sab-2026", "locks": {"configuration": false, "interviewDate": true, "interviewWindows": true}}}
+```
+### 30 Read persisted empty selection
+
+```http
+GET /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup": {"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": [], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}], "campaignId": "sab-2026", "locks": {"configuration": false, "interviewDate": true, "interviewWindows": true}}}
+```
+### 31 Catalogue remains complete while selection is empty
+
+```http
+GET /api/executive/campaigns/sab-2026/rooms
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"rooms": [{"id": "r-a", "name": "Room A (Media Lab)"}, {"id": "r-b", "name": "Room B (Conference Room)"}, {"id": "r-c", "name": "Room C (Studio)"}]}
+```
+### 32 Restore baseline selection before applications/scheduling
+
+```http
+PUT /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": ["r-a", "r-b", "r-c"], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup": {"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "slotMinutes": 20, "roomIds": ["r-a", "r-b", "r-c"], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:00:00+07:00"}]}], "campaignId": "sab-2026", "locks": {"configuration": false, "interviewDate": true, "interviewWindows": true}}}
+```
+
 ## Cross-file success and phase checks
 
 The second successful PUT is the existing example in 05: it submits the same full setup with u-int-events availability extended from 11:00 to 11:20, expects 200 {setup:{…}}, and must not reset other interviewer records or the schedule. Keeping that mutation out of 03 is deliberate: otherwise 05's initial A08 Unassigned example would be false. Coordinator endpoint coverage must include this cross-file example.
@@ -435,4 +537,13 @@ After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is
 
 ## Changes
 
+- 2026-11-23: make setup storage ownership and room selection explicit; add persist/read one-room/empty/restore sequence, unchanged catalogue and isolated unselected-room consumer regression; cross-reference stale C3 assertions in 02.
 - 2026-11-22: A2 review contract; preserve path/body compatibility with PR #52's A08 availability update; use named catalogue wrappers. Coordinator index registration and peer review are merge prerequisites. Updated 05 slot policy at aea24f6 is reflected above.
+
+## Isolated consumer regression — catalogue room not selected
+
+Planned A3/M4 integration case; no runtime result is claimed. On a dedicated fresh fixture, choose only r-a through C4, close applications and Generate through 05. Every assigned room must be r-a. Then PATCH an otherwise valid row with roomId r-b (which exists in the unchanged catalogue but not selection) -> 400 fields.rows[0].roomId, and verify the schedule did not change. Repeat with selection [] in a separate no-draft fixture -> no assigned room and explicit Unassigned reasons. Restore/restart afterward; do not insert these phase changes before 04's successful submissions.
+
+## Stable-window compatibility with 04
+
+04's multipart field windowIds is a JSON array of distinct offered IDs. Current seed IDs w-0900 through w-1140 are unchanged by this file's normal examples. 02 public detail provides canonical windows; qualification/room selection does not change that membership. Once the first application references windows, changing date, ID membership or times is a 409 lock conflict. Before the first application C4 may replace them, but C3 old assertions are refused per 02; Public and C5 must use the new IDs. This is source/schema alignment by Anh, not a claim that Son has approved the integration. Son should confirm D3 against the updated contracts; 06's separate canonical interview/time fixture remains another owner task.
