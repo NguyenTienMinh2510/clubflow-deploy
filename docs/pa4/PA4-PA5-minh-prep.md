@@ -1,6 +1,12 @@
 # PA#4–PA#5 — Phần Minh mang tới họp
 
-Phần chuẩn bị cho [#60](https://github.com/NguyenTienMinh2510/clubflow/issues/60). Các mục dưới đây là **đề xuất**; chưa triển khai backend hay xác nhận gate nào đã chạy.
+Phần chuẩn bị cho [#60](https://github.com/NguyenTienMinh2510/clubflow/issues/60). Các mục dưới đây là **đề xuất**; chưa triển khai backend hay xác nhận gate nào đã chạy. Việc chi tiết của Minh theo mã M-0…M-10 ở [mục 6.3 bản chung](PA4-PA5-meeting-prep.md#63-nguyễn-tiến-minh--nền-chung-01-auth-05-schedule-07-results-r5r7-r8-results-s1s3-harness).
+
+## 0. Việc trước 30/11 (G0)
+
+- Mở PR riêng thêm `.github/workflows/gates.yml` chạy `npm ci`, `npm run lint`, `npm run build` trong `client/`. Không đụng code client, Anh review.
+- Lưu link run đầu tiên. Nếu đỏ thật thì giữ, sửa bằng commit mới và ghi vào AI log.
+- Formatter để sau khi nộp PA3, khi không còn PR PA3 mở.
 
 ## 1. Nền Express/DB/seed/auth
 
