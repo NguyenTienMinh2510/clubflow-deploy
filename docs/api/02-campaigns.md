@@ -29,16 +29,28 @@ CampaignEditable extends the campaign fields with locks:{configuration,interview
 ## Draft, preview and publication semantics
 
 - Read Executive detail returns the saved working draft if present, otherwise a working copy of the single campaign. Public reads always use the last published version.
-- PUT draft stores a working configuration, separate from the public version; it does not unpublish the existing campaign, reset submitted applications or create a second campaign. This lets the seeded published campaign demonstrate Draft/Preview/Publish without losing its applications. All working/public versions share the same campaign/position identity.
+- PUT draft stores a working configuration, separate from the public version; it does not unpublish the existing campaign, reset submitted applications or create a second campaign. This lets the seeded published campaign demonstrate Draft/Preview/Publish without losing its applications. All working/public versions share the same campaign/position identity. Working drafts store campaign content/positions only; setup fields in responses are always joined from the authoritative setup as described below.
 - Draft allows missing/blank required text, null dates and an empty positions list. Supplied fields must still have the correct structure/types; a supplied non-null date must be valid; a supplied quota must be a positive integer or null. It is not valid to preserve malformed timestamps or a fractional quota as a successful draft.
 - Preview consumes the current form payload without saving it. It permits the same incompleteness as Draft and displays blanks as such. It must not mutate public/draft state, allocate persistent IDs, publish or accept applications. Unsaved new rows may omit ID in Preview; React row keys remain frontend-local.
 - Publish consumes and validates the full payload, atomically updates the public configuration and working copy, and returns the saved campaign with published status. Failed publication leaves both unchanged. Republishing valid edits is supported while applications are accepted, subject to locks; no automatic reopening after an early close is supported here.
-- After the first application, published interviewDate/windows cannot change, even in Draft or Preview; equal preserved values are allowed. Existing positions with applications cannot be omitted or change identity (BR-04). Confirmed configuration is read-only. After acceptance has ended, writes to campaign configuration return 409; interview setup availability repair is governed separately by 03.
+- InterviewDate/windows in a campaign write are read-only snapshot assertions, not setters. Only the C4 setup operation owns these values. After the first application they are also locked by Q-03; equal preserved values are allowed. Existing positions with applications cannot be omitted or change identity (BR-04). Confirmed configuration is read-only. After acceptance has ended, writes to campaign configuration return 409; interview setup availability repair is governed separately by 03.
 - UI must preserve user input after errors and update from the canonical save response. Preview must not be implemented by a public read that silently ignores unsaved form changes.
+
+## One authoritative setup and stale campaign forms
+
+The authoritative setup is the current persisted configuration owned by `03-interview-setup.md`: interviewDate, interviewWindows, slotMinutes, roomIds and assignments. There is one setup per campaign, not independent setup copies in the public version, a C3 draft and a C4 form. The A3 implementation must define one canonical storage/adaptor and make both 02 and 03 read it. Never fall back to a stale working-draft copy when projecting public/Executive/Preview data.
+
+For backward compatibility with the complete C3 payload already specified here, interviewDate and interviewWindows remain required in Draft/Preview/Publish requests, but only as assertions of the setup snapshot the form last read. They are never written by these endpoints, even before the first application. C3 displays these fields read-only and directs setup changes to C4. Initial creation configures setup through C4 before Publish; Draft may be incomplete only when its assertions match the equally unconfigured canonical setup (null date/empty windows). A missing assertion is 400. Unknown top-level fields still follow the existing validation rules.
+
+After authentication, campaign/state locks and field validation, compare the snapshot with the CURRENT canonical setup in the same atomic operation as any draft save/publication. Compare interviewDate exactly and the window set by stable id and parsed start/end instants; array order or equivalent timezone notation alone is not a change. Changed window IDs, added/removed windows or changed start/end instants make it stale. With existing applications the Q-03 conflict message takes precedence, preserving the locked-date example below. Before any application, mismatched assertions return 409 CONFLICT with message "The interview setup changed. Reload it before saving or publishing the campaign.". No fields member, no partial content save, no setup overwrite, no change to public state. Apply the SAME rule to Draft, Preview and Publish, not just the final publication.
+
+On 409 the UI keeps campaign text/position edits, reloads canonical setup, shows the newly loaded read-only values, and asks the user to retry; it does not replace the whole form and lose input or silently submit with substituted assertions. All GET/Preview projections join current canonical setup. Publication updates only campaign-owned content/positions; date/windows/slot always come from the latest setup. A C4 save can therefore immediately update the displayed setup on an already-published campaign without republishing stale content. It still obeys date/window locks and validates compatibility with the campaign timeline. Publishing a closesAt incompatible with the current interviewDate is 400, not an implicit setup move.
+
+This content-equality rule needs no new version field, clock-control endpoint or client-owned lifecycle flag. It prevents the exact C3 -> C4 -> stale Publish overwrite identified in Minh's review. A change back to the same setup content is compatible because the effective IDs/times are identical.
 
 ## Write body and validation
 
-Draft/Preview/Publish use the same object: club,name,description,instructions,opensAt,closesAt,interviewDate,interviewWindows,positions. All ten keys are present; null dates and incomplete text are allowed only for Draft/Preview as above. Do not send id/status/slotMinutes/locks/acceptingApplications/closedEarlyAt. Unknown top-level fields return 400. No arbitrary text-length maximum is added. Trim surrounding text; preserve internal whitespace. A blank required Publish field is invalid.
+Draft/Preview/Publish use the same object: club,name,description,instructions,opensAt,closesAt,interviewDate,interviewWindows,positions. All nine keys are present; null dates and incomplete text are allowed only for Draft/Preview as above. Do not send id/status/slotMinutes/locks/acceptingApplications/closedEarlyAt. Unknown top-level fields return 400. No arbitrary text-length maximum is added. Trim surrounding text; preserve internal whitespace. A blank required Publish field is invalid.
 
 Publish requires nonblank club/name/description/instructions, valid opensAt < closesAt, interviewDate after the acceptance period, at least one offered interview window and at least one position. Windows lie within interviewDate and do not overlap; adjacent windows are allowed. Position title/department/description/requirements are required, and quota is a positive JSON integer. Exactly quota 1 is valid. A date-only closing input is converted by the form to midnight at the START of the following day in UTC+7; the API accepts offset timestamps. The existing explicit 23:59 seed is not silently reinterpreted. Compare instants, not display strings.
 
@@ -566,4 +578,28 @@ Minh must register the seven endpoint rows above in docs/api/README.md in the sa
 
 ## Changes
 
+- 2026-11-23: address Minh review: C4 is the sole setup owner; campaign writes compare read-only setup assertions atomically, reject stale forms and never overwrite setup; add isolated C3/C4/Public regression. Correct body-key count from ten to nine.
 - 2026-11-22: initial A1 review version; named campaign collection, distinct working draft/public versions, existing /executive integration paths and Close success in 05. Coordinator registration and review remain prerequisites for merge.
+
+## Isolated C3 -> C4 -> Public regression (before first application)
+
+Scenario data: brief/pa3/fixtures/C3-C4-public-24127014.json. This is an explicit fixture description for a later A3 run, NOT an installed/reset API, NOT a second campaign and NOT a claim that the server has passed. A separate fresh fixture has the SAME sab-2026 identity, no applications and no schedule draft; the default 12-application sequence above must not be modified to run it. This section uses text blocks rather than executable http blocks so the teacher's default 01–07 traversal cannot accidentally change its fixture.
+
+1. GET Executive campaign -> snapshot A. Save a working draft with a changed name and A assertions; Preview shows the name, but public content still has its previous name.
+2. PUT C4 setup with snapshot B (interviewDate 2026-11-08; new offered window IDs/times in the JSON fixture); expect 200 setup B. This is allowed only in this no-application/no-draft fixture.
+3. GET public -> original published name plus CURRENT setup B. No ID from A is offered to C5. GET Executive -> saved draft name plus CURRENT setup B, not its old setup A.
+4. Submit the previously retained form A separately to Draft, Preview and Publish -> each 409 with the stale-setup message, no mutation. Do not make the assertions stale by removing required keys; the payload must remain structurally valid.
+5. Reload setup B, preserve the edited campaign name, and retry Preview/Publish with B assertions -> 200; public now has the edited name and B setup. C5 must reject any old A window ID against the current campaign membership.
+
+```text
+POST /api/executive/campaigns/sab-2026/publish
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+<the complete captured C3 payload with snapshot A, from the JSON scenario>
+
+HTTP/1.1 409 Conflict
+{"error":{"code":"CONFLICT","message":"The interview setup changed. Reload it before saving or publishing the campaign."}}
+```
+
+The same stale response is required for PUT .../draft and POST .../preview. These are phase-specific API assertions for A3; static scenario validation only checks shapes and ID relationships, not backend behavior.
