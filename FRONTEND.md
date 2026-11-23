@@ -46,6 +46,12 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | Path | Role | Steps | Endpoints |
 |---|---|---|---|
 | `/` | anyone | — | none yet |
+| `/sign-in` | anyone | C2 | `POST /api/auth/login` |
+| `/executive` | executive | C2 | `GET /api/auth/me` |
+| `/applicant` | applicant | C2 | `GET /api/auth/me` |
+| `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
+
+Signed out, a protected route goes to `/sign-in` and comes back after signing in. A route of another role shows "Not available for your role".
 
 Any other path shows the not-found screen. Rows are added with each step.
 
