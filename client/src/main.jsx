@@ -5,13 +5,16 @@ import { MotionConfig } from 'motion/react'
 import './styles/tokens.css'
 import './styles/base.css'
 import App from './App.jsx'
+import { AuthProvider } from './lib/auth.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <MotionConfig reducedMotion="user">
-        <App />
-      </MotionConfig>
+      <AuthProvider>
+        <MotionConfig reducedMotion="user">
+          <App />
+        </MotionConfig>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )
