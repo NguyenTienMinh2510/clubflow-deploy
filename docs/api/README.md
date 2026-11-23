@@ -55,6 +55,10 @@ Every error answer, for every endpoint, has this body:
 |---|---|---|---|
 | `POST` | `/api/auth/login` | anyone | `01-auth.md` |
 | `GET` | `/api/auth/me` | executive, applicant, interviewer | `01-auth.md` |
+| `GET` | `/api/executive/campaigns/:campaignId/interview-setup` | executive | `03-interview-setup.md` |
+| `GET` | `/api/executive/campaigns/:campaignId/interviewers` | executive | `03-interview-setup.md` |
+| `GET` | `/api/executive/campaigns/:campaignId/rooms` | executive | `03-interview-setup.md` |
+| `PUT` | `/api/executive/campaigns/:campaignId/interview-setup` | executive | `03-interview-setup.md` |
 
 Each resource gets its own numbered file (`02-…`, `03-…`), in the order its examples must run on a freshly started mock. Every endpoint added to a file is added to this table in the same commit.
 
@@ -71,3 +75,4 @@ Each endpoint has at least one example: a request block followed by its answer b
 Each file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why.
 
 - 2026-11-18: first version (base path, auth header, error shape, status codes, auth endpoints).
+- 2026-11-23: register the interview setup and catalogue endpoints from `03-interview-setup.md`.
