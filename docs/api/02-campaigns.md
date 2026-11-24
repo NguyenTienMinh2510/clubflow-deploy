@@ -48,6 +48,14 @@ On 409 the UI keeps campaign text/position edits, reloads canonical setup, shows
 
 This content-equality rule needs no new version field, clock-control endpoint or client-owned lifecycle flag. It prevents the exact C3 -> C4 -> stale Publish overwrite identified in Minh's review. A change back to the same setup content is compatible because the effective IDs/times are identical.
 
+## Position catalogue and setup references
+
+C4 validates positionIds against the current published position catalogue when a published version exists; it does not select rows that exist only in an unpublished C3 working draft or Preview. C4 loads that catalogue from GET /api/campaigns/:campaignId. A new position in a published campaign must first be saved and published in C3, then assigned in C4. Before the first publication only, the catalogue is the persisted Executive working draft, read from GET /api/executive/campaigns/:campaignId; save the new row to allocate its stable ID before assigning it. Preview-only rows never belong to the catalogue. Do not merge published and draft catalogues or accept an arbitrary client-provided ID.
+
+Before replacing a catalogue, check every current C4 assignments[].positionIds reference atomically. Publish that omits a referenced position returns 409 CONFLICT with message "A position is assigned to an interviewer. Remove its assignment in Interview Setup before deleting it." and no fields member. Preserve the complete published campaign, working draft, setup and applications. C3 cannot remove assignments as a side effect: clear the reference through C4 first, then retry publication explicitly. This applies even when the position has zero applications. Application-backed deletion remains prohibited independently; clearing an interviewer assignment never permits deleting a position with applications.
+
+Saving a draft of an already-published campaign does not replace its published catalogue, so it may stage deletion of an assigned position with no applications; Preview may show that staged content without mutation. Publish is where the assignment-reference conflict is enforced. Before first publication, PUT draft itself replaces the catalogue, so the same reference guard applies there. Preview never replaces a catalogue. Existing application-deletion locks and Confirmed/closed locks still apply to every operation as specified above. A stale setup assertion is checked before this reference guard; when both are current, an application-backed deletion conflict takes precedence over the assignment-only conflict. The guards and write form one atomic operation, so a concurrent C4 assignment cannot leave a dangling position ID.
+
 ## Write body and validation
 
 Draft/Preview/Publish use the same object: club,name,description,instructions,opensAt,closesAt,interviewDate,interviewWindows,positions. All nine keys are present; null dates and incomplete text are allowed only for Draft/Preview as above. Do not send id/status/slotMinutes/locks/acceptingApplications/closedEarlyAt. Unknown top-level fields return 400. No arbitrary text-length maximum is added. Trim surrounding text; preserve internal whitespace. A blank required Publish field is invalid.
@@ -578,6 +586,8 @@ Minh must register the seven endpoint rows above in docs/api/README.md in the sa
 
 ## Changes
 
+- 2026-11-24: address PR #56 reference-integrity feedback: define the C4 position catalogue, reject deletion of assigned positions when replacing it, preserve all state on conflict, and add an isolated zero-application regression fixture.
+
 - 2026-11-23: address Minh review: C4 is the sole setup owner; campaign writes compare read-only setup assertions atomically, reject stale forms and never overwrite setup; add isolated C3/C4/Public regression. Correct body-key count from ten to nine.
 - 2026-11-22: initial A1 review version; named campaign collection, distinct working draft/public versions, existing /executive integration paths and Close success in 05. Coordinator registration and review remain prerequisites for merge.
 
@@ -603,3 +613,16 @@ HTTP/1.1 409 Conflict
 ```
 
 The same stale response is required for PUT .../draft and POST .../preview. These are phase-specific API assertions for A3; static scenario validation only checks shapes and ID relationships, not backend behavior.
+
+## Isolated assigned-position deletion regression
+
+Fixture: brief/pa3/fixtures/C3-C4-position-reference-24127014.json. This is PLANNED_NOT_EXECUTED until A3 implements the API; no reset endpoint or change to the default seed is introduced. The default seed has applications for all positions, which would mask this assignment-only guard. Use a separate in-memory test fixture with no applications, the seed windows and an extra published position p-spare assigned to u-int-content.
+
+1. Read public campaign, Executive working draft and setup; capture complete snapshots.
+2. POST Publish with the complete fixture payload, omitting p-spare but preserving current setup assertions. Expect 409 with the exact assignment-reference message above, without fields.
+3. Read all three resources again; assert deep equality to the snapshots, not just an unchanged status/count. No assignment is silently removed.
+4. Remove only p-spare from u-int-content.positionIds using a complete PUT setup body, keeping all other setup values unchanged. Expect 200.
+5. Retry the same Publish payload; expect 200, p-spare absent from public/Executive positions, all assignment IDs still resolve.
+6. On a separate initial-unpublished fixture, persist a draft row, assign it in C4, then try removing it through PUT draft: expect the same 409 and unchanged snapshots. On the published fixture, a newly saved draft-only row is not selectable in C4 (400 assignments[i].positionIds[j]) until published. Preview cannot allocate a selectable position ID.
+
+The JSON records explicit request bodies and assertions for A3. These isolated cases are outside the default teacher HTTP traversal so they cannot erase the applications needed by 04/05.
