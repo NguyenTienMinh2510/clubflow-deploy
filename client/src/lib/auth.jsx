@@ -1,7 +1,7 @@
 // Signed-in user and token (CLAUDE.md → Luôn luôn). Read them with useAuth(); never from the URL.
 // Kept in localStorage so a reload stays signed in; the mock's token-<user id> still works after it restarts.
 import { createContext, useContext, useState } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 
 const KEY = 'clubflow.auth'
 const AuthContext = createContext(null)
@@ -36,21 +36,11 @@ export function AuthProvider({ children }) {
 
 export const useAuth = () => useContext(AuthContext)
 
-// Wrap a protected route. Signed out: go to sign-in, then come back here. Wrong role: say so.
+// Signed-out users return after sign-in; signed-in users with the wrong role go home.
 export function RequireRole({ roles, children }) {
   const { user } = useAuth()
   const location = useLocation()
   if (!user) return <Navigate to="/sign-in" replace state={{ from: location.pathname + location.search }} />
-  if (!roles.includes(user.role)) return <Forbidden home={HOME[user.role]} />
+  if (!roles.includes(user.role)) return <Navigate to={HOME[user.role]} replace />
   return children
-}
-
-function Forbidden({ home }) {
-  return (
-    <section className="page">
-      <h1>Not available for your role</h1>
-      <p>This page belongs to another role. Sign out and sign in with that account, or go back to your home page.</p>
-      <Link className="btn" to={home}>Go to my home page</Link>
-    </section>
-  )
 }
