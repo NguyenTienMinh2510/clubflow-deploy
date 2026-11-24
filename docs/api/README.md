@@ -60,6 +60,14 @@ Every error answer, for every endpoint, has this body:
 | `GET` | `/api/executive/campaigns/:campaignId/rooms` | executive | `03-interview-setup.md` |
 | `PUT` | `/api/executive/campaigns/:campaignId/interview-setup` | executive | `03-interview-setup.md` |
 
+| `GET` | `/api/campaigns` | anyone | `02-campaigns.md` |
+| `GET` | `/api/campaigns/:campaignId` | anyone | `02-campaigns.md` |
+| `GET` | `/api/executive/campaigns/:campaignId` | executive | `02-campaigns.md` |
+| `PUT` | `/api/executive/campaigns/:campaignId/draft` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns/:campaignId/preview` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns/:campaignId/publish` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns/:campaignId/close-applications` | executive | `02-campaigns.md` |
+
 Each resource gets its own numbered file (`02-…`, `03-…`), in the order its examples must run on a freshly started mock. Every endpoint added to a file is added to this table in the same commit.
 
 ## How examples are written
