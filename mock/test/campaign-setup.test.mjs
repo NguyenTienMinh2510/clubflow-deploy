@@ -22,11 +22,11 @@ function fixture({ noApplications = false, unpublished = false } = {}) {
     now:() => db.clock.now,getSchedule:() => schedule});
   const routes = [...api.routes,...createSetupRoutes(api,{db})];
   const base = '/api/executive/campaigns/sab-2026';
-  async function call(method,suffix,body) {
+  async function call(method,suffix,body,contentType='application/json') {
     const route = routes.find(([m,p]) => m===method && p === '/api/executive/campaigns/:campaignId'+suffix);
     assert.ok(route,`${method} ${suffix}`);
     const req = Readable.from(body === undefined ? [] : [JSON.stringify(body)]);
-    req.headers = {'content-type':'application/json'};
+    req.headers = {'content-type':contentType};
     try { return await route[2]({req,params:{campaignId:'sab-2026'}}); }
     catch (error) { if (!(error instanceof ApiError)) throw error; return {status:error.status,body:{error:{code:error.code,message:error.message,...(error.fields?{fields:error.fields}:{})}}}; }
   }
@@ -147,4 +147,25 @@ test('incomplete draft permits absent quota but Publish rejects it without mutat
   const result=await f.call('PUT','/draft',body);assert.equal(result.status,200);
   const before=await f.snapshot();assert.equal((await f.call('POST','/publish',body)).status,400);
   assert.deepEqual(await f.snapshot(),before);
+});
+
+test('unknown prototype-named top-level keys are rejected atomically',async () => {
+  const f=fixture();const body=f.payload();
+  Object.defineProperty(body,'__proto__',{value:'unexpected',enumerable:true});
+  const before=await f.snapshot();const result=await f.call('POST','/publish',body);
+  assert.equal(result.status,400);assert.equal(result.body.error.fields.__proto__,'This field is not accepted.');
+  assert.deepEqual(await f.snapshot(),before);
+});
+
+test('existing schedule draft accepts reordered equivalent window assertions',async () => {
+  const f=fixture();f.setSchedule({status:'draft'});const body=f.setupBody();
+  body.interviewWindows.reverse();body.interviewWindows=body.interviewWindows.map(w=>({...w,start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString()}));
+  assert.equal((await f.call('PUT','/interview-setup',body)).status,200);
+});
+
+test('JSON media type is exact while a charset parameter remains valid',async () => {
+  const f=fixture();const body=f.payload();const before=await f.snapshot();
+  assert.equal((await f.call('POST','/publish',body,'application/jsonp')).status,400);
+  assert.deepEqual(await f.snapshot(),before);
+  assert.equal((await f.call('POST','/preview',body,'application/json; charset=utf-8')).status,200);
 });

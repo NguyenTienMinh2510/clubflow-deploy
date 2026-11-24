@@ -47,12 +47,12 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
     status: drafts.has(c.id) ? 'draft' : c.status, locks: locks(c) });
   const catalogue = (c) => c.status === 'published' ? c.positions : (drafts.get(c.id) || c).positions;
   async function bodyOf(req, keys) {
-    if (!(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    if ((req.headers['content-type'] || '').split(';')[0].trim().toLowerCase() !== 'application/json') {
       fail(400, 'VALIDATION_ERROR', 'Send a JSON object.', {});
     }
     const body = await readJson(req);
     if (!object(body)) fail(400, 'VALIDATION_ERROR', 'Send a JSON object.', {});
-    const fields = {};
+    const fields = Object.create(null);
     for (const key of Object.keys(body)) if (!keys.includes(key)) fields[key] = 'This field is not accepted.';
     for (const key of keys) if (!Object.hasOwn(body, key)) fields[key] = 'Include this field.';
     return { body, fields };
@@ -177,12 +177,12 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
     }],
   ];
   return {routes, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
-    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail};
+    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail, unchangedWindows};
 }
 
 export function createSetupRoutes(api, { db }) {
   const { setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
-    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same } = api;
+    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, unchangedWindows } = api;
   const set = (list) => [...list].sort();
   const routes = [
     ['GET','/api/executive/campaigns/:campaignId/interview-setup',({req,params}) =>
@@ -264,7 +264,7 @@ export function createSetupRoutes(api, { db }) {
       const old = setup(c);
       if (old.locks.interviewDate) snapshotGuard(c,body);
       if (getSchedule(c.id).status === 'draft') {
-        const sameBase = body.interviewDate === old.interviewDate && same(body.interviewWindows,old.interviewWindows)
+        const sameBase = body.interviewDate === old.interviewDate && unchangedWindows(body.interviewWindows,old.interviewWindows)
           && body.slotMinutes === old.slotMinutes && same(set(body.roomIds),set(old.roomIds));
         const extendOnly = old.assignments.length === body.assignments.length && old.assignments.every((a) => {
           const b = body.assignments.find((v) => v.interviewerId === a.interviewerId);
