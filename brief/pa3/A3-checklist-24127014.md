@@ -83,3 +83,35 @@ All rows below are planned, not results. Paths and exact messages follow the app
 For each actual run record: revision(s), fresh/reused state, mode/port, command/request, expected/actual status/body, invariant after failure, exit code and owner of any fix. Leave status PENDING until executed. Static JSON parsing proves syntax only, not authorization, schema completeness, state sequencing or network behavior.
 
 No test framework or npm dependency is added. The teacher's checker and built-in Node HTTP/fetch are sufficient for API checks; browser testing belongs to A4–A6 and X1 afterward.
+
+## 2026-11-24 update — supersedes revision-dependent findings above
+
+Preparation only. Main inspected: 3b9ed83. A1 head 0a513d5; A2 head e4afa07. Neither contract is merged. #56 needs peer re-review after the assigned-position fix; #57 also changed after its earlier approval, so the new head needs review. Sơn's D3/window-ID check remains pending. Minh registered A2 endpoints at f45a61c on its branch; shared 02 endpoint registration remains Minh's responsibility. Do not start A3 until both contract issues merge.
+
+Historical findings INT-05/06/07 are not current unresolved bugs in their original form: the 22 Nov review verified duration/confirmation fixes in #52/#54 and sign-out/sign-in repair in #55, now merged as 9ec90d3. That scoped verification was not a full 01–07 contract run. INT-04 (room selection in M4) remains pending. #63 separately requires wrong-role URLs to automatically redirect home; the existing Forbidden screen is insufficient under the teacher's added instruction. Do not repeat the earlier test result as proof of this new requirement.
+
+Additional planned cases, all PENDING (not executed):
+
+| ID | Request/scenario | Required result |
+|---|---|---|
+| C17 | No-application fixture: capture C3 A, save setup B, read public/Executive | Both projections use B; saved/public content remains as specified |
+| C18 | Stale A assertions to Draft, Preview and Publish | Each 409; deep equality of all stored resources; no overwritten setup |
+| C19 | Reload B and explicitly retry unchanged content edits | 200; content retained, all setup fields still B |
+| C20 | Isolated assigned p-spare with zero applications; Publish omits it | Exact assignment-reference 409 without fields; public/draft/setup/apps unchanged |
+| C21 | Explicit C4 unassignment then same Publish | 200; p-spare removed; every remaining assignment ID resolves |
+| C22 | Initial unpublished persisted draft with an assigned position; PUT draft omits it | Same assignment-reference 409 and unchanged state |
+| S15 | Published campaign: save new draft-only row; assign returned ID in C4 | Indexed 400; setup unchanged; no union of catalogues |
+| S16 | Publish new row, then assign it in C4 | 200; assignment references published stable ID |
+| S17 | Preview-only row | No persisted/selectable ID; C4 cannot assign it |
+
+Fixture sources after A1 merge: C3-C4-public-24127014.json and C3-C4-position-reference-24127014.json under brief/pa3/fixtures/. Use isolated in-memory fixtures; never add reset/clock-control production routes or alter the default 12 applications merely to reach a test state. Capture complete before/after resources for each rejected write, not just counts.
+
+### Implementation batches once the gate opens
+
+1. Merge latest main into this published branch using merge, retaining all personal brief/log entries. Inspect the accepted 02/03 revisions and shared mock integration points before editing.
+2. Implement only campaign handlers/projections/validation; commit with actual HTTP results. Public/draft content and canonical setup are distinct; retain stable IDs and all existing application links.
+3. Implement setup handlers and canonical selection/assignment persistence; commit separately with actual HTTP results. Do not edit Minh's schedule handlers to hide consumer failures.
+4. Fresh mock: run the teacher checker against every contract on main, capture own 02/03 results and report cross-owner failures precisely. Exercise normal/slow/error/empty and isolated state/reference regressions. Commit evidence and fixes in related batches.
+5. Open PR closing #30 with exact tested revisions, checker output, mode results and remaining integration limits. Request Sơn review; merge only after required approval. A4/A5/A6 implementation then follows, each on its own issue branch.
+
+A4–A6 verification must use built client/dist via preview, direct URLs and reload at 360/768/1280, visible labels, indexed server errors with retained input, one request per load, Retry without document reload, and role guards matching #63. Give Minh route records as path | role | step | endpoint for the shared router/FRONTEND update; do not silently edit his shared files.
