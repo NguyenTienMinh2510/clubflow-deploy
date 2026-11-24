@@ -179,3 +179,107 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
   return {routes, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
     invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail};
 }
+
+export function createSetupRoutes(api, { db }) {
+  const { setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
+    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same } = api;
+  const set = (list) => [...list].sort();
+  const routes = [
+    ['GET','/api/executive/campaigns/:campaignId/interview-setup',({req,params}) =>
+      ({status:200,body:{setup:setup(protectedCampaign(req,params))}})],
+    ['GET','/api/executive/campaigns/:campaignId/rooms',({req,params}) => {
+      protectedCampaign(req,params);
+      return {status:200,body:{rooms:db.rooms.map(({id,name}) => ({id,name}))}};
+    }],
+    ['GET','/api/executive/campaigns/:campaignId/interviewers',({req,params}) => {
+      const c = protectedCampaign(req,params);
+      const assignments = setup(c).assignments;
+      return {status:200,body:{interviewers:db.users.filter((u) => u.role === 'interviewer').map((u) => {
+        const a = assignments.find((v) => v.interviewerId === u.id);
+        return {id:u.id,name:u.name,positionIds:copy(a?.positionIds || []),availability:copy(a?.availability || [])};
+      })}};
+    }],
+    ['PUT','/api/executive/campaigns/:campaignId/interview-setup',async ({req,params}) => {
+      const c = protectedCampaign(req,params);
+      if (confirmed(c)) conflict('The interview setup is locked after schedule confirmation.');
+      const {body,fields} = await bodyOf(req,['interviewDate','interviewWindows','slotMinutes','roomIds','assignments']);
+      if (Object.hasOwn(body,'interviewDate') && !date(body.interviewDate)) fields.interviewDate = 'Enter a valid interview date.';
+      if (date(body.interviewDate) && Number.isFinite(instant(c.closesAt)) && body.interviewDate <= localDate(c.closesAt)) fields.interviewDate = 'Interview date must be after the acceptance period.';
+      if (Object.hasOwn(body,'interviewWindows')) {
+        windows(body.interviewWindows,body.interviewDate,fields);
+        if (Array.isArray(body.interviewWindows) && !body.interviewWindows.length) fields.interviewWindows = 'Add at least one offered window.';
+      }
+      if (Object.hasOwn(body,'slotMinutes') && ![15,20,30].includes(body.slotMinutes)) fields.slotMinutes = 'Choose 15, 20 or 30 minutes.';
+      if (Object.hasOwn(body,'roomIds')) {
+        if (!Array.isArray(body.roomIds)) fields.roomIds = 'Send a list of room ids.';
+        else {
+          const ids = new Set();
+          body.roomIds.forEach((id,i) => {
+            if (!db.rooms.some((r) => r.id === id)) fields[`roomIds[${i}]`] = 'Choose an existing room.';
+            else if (ids.has(id)) fields[`roomIds[${i}]`] = 'Room ids must be unique.';
+            ids.add(id);
+          });
+        }
+      }
+      if (Object.hasOwn(body,'assignments')) {
+        if (!Array.isArray(body.assignments)) fields.assignments = 'Send a list of assignments.';
+        else {
+          const users = new Set();
+          const positionIds = new Set(catalogue(c).map((p) => p.id));
+          body.assignments.forEach((a,i) => {
+            const prefix = `assignments[${i}]`;
+            if (!object(a)) { fields[prefix] = 'Enter an assignment.'; return; }
+            if (!db.users.some((u) => u.id === a.interviewerId && u.role === 'interviewer')) fields[`${prefix}.interviewerId`] = 'Choose an interviewer account.';
+            else if (users.has(a.interviewerId)) fields[`${prefix}.interviewerId`] = 'Interviewer ids must be unique.';
+            users.add(a.interviewerId);
+            if (!Array.isArray(a.positionIds)) fields[`${prefix}.positionIds`] = 'Send a list of position ids.';
+            else {
+              const ids = new Set();
+              a.positionIds.forEach((id,j) => {
+                if (!positionIds.has(id)) fields[`${prefix}.positionIds[${j}]`] = 'Choose an existing campaign position.';
+                else if (ids.has(id)) fields[`${prefix}.positionIds[${j}]`] = 'Position ids must be unique.';
+                ids.add(id);
+              });
+            }
+            if (!Array.isArray(a.availability)) fields[`${prefix}.availability`] = 'Send a list of availability ranges.';
+            else {
+              const ranges = [];
+              a.availability.forEach((range,j) => {
+                const key = `${prefix}.availability[${j}]`;
+                if (!object(range)) { fields[key] = 'Enter an availability range.'; return; }
+                if (!Number.isFinite(instant(range.start))) fields[`${key}.start`] = 'Enter a valid timestamp with timezone.';
+                if (!Number.isFinite(instant(range.end))) fields[`${key}.end`] = 'Enter a valid timestamp with timezone.';
+                if (Number.isFinite(instant(range.start)) && Number.isFinite(instant(range.end))) {
+                  if (instant(range.end) <= instant(range.start)) fields[`${key}.end`] = 'End must be after start.';
+                  if (date(body.interviewDate) && (localDate(range.start) !== body.interviewDate || localDate(range.end) !== body.interviewDate)) fields[`${key}.start`] = 'Availability must be on the interview date.';
+                  if (ranges.some((old) => instant(range.start) < instant(old.end) && instant(range.end) > instant(old.start))) fields[`${key}.start`] = 'Availability ranges must not overlap.';
+                  ranges.push(range);
+                }
+              });
+            }
+          });
+        }
+      }
+      invalid(fields);
+      const old = setup(c);
+      if (old.locks.interviewDate) snapshotGuard(c,body);
+      if (getSchedule(c.id).status === 'draft') {
+        const sameBase = body.interviewDate === old.interviewDate && same(body.interviewWindows,old.interviewWindows)
+          && body.slotMinutes === old.slotMinutes && same(set(body.roomIds),set(old.roomIds));
+        const extendOnly = old.assignments.length === body.assignments.length && old.assignments.every((a) => {
+          const b = body.assignments.find((v) => v.interviewerId === a.interviewerId);
+          return b && same(set(a.positionIds),set(b.positionIds)) && a.availability.every((range) =>
+            b.availability.some((r) => instant(r.start) <= instant(range.start) && instant(r.end) >= instant(range.end)));
+        });
+        if (!sameBase || !extendOnly) conflict('Only unchanged setup or extended interviewer availability may be saved while a schedule draft exists.');
+      }
+      // Validate completely before applying either part of the canonical setup.
+      Object.assign(c,copy(Object.fromEntries(['interviewDate','interviewWindows','slotMinutes','roomIds'].map((key) => [key,body[key]]))));
+      db.interviewers = db.interviewers.filter((i) => i.campaignId !== c.id).concat(body.assignments.map((a) => ({
+        campaignId:c.id,userId:a.interviewerId,positionIds:copy(a.positionIds),availability:copy(a.availability)
+      })));
+      return {status:200,body:{setup:setup(c)}};
+    }],
+  ];
+  return routes;
+}

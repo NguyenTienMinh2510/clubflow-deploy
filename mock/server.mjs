@@ -7,7 +7,7 @@
 // Data starts from mock/data/*.json, every change stays in memory, a restart starts over.
 // One log line per request: method, path, status.
 
-import { createCampaignRoutes } from './campaign-setup.mjs';
+import { createCampaignRoutes, createSetupRoutes } from './campaign-setup.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -80,6 +80,7 @@ async function readJson(req) {
 const campaignApi = createCampaignRoutes({ db, ApiError, readJson, requireRole });
 const routes = [
   ...campaignApi.routes,
+  ...createSetupRoutes(campaignApi, { db }),
   ['POST', '/api/auth/login', async ({ req }) => {
     const { email, password } = await readJson(req);
     const fields = {};
