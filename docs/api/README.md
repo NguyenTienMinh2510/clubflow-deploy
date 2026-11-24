@@ -70,10 +70,10 @@ Every error answer, for every endpoint, has this body:
 
 | `POST` | `/api/applications` | applicant | `04-applications.md` |
 | `GET` | `/api/applications` | applicant owner, managed executive | `04-applications.md` |
-| `GET` | `/api/applications/:id` | applicant owner, managed executive | `04-applications.md` |
-| `GET` | `/api/applications/:id/cv` | applicant owner, managed executive, assigned Confirmed interviewer | `04-applications.md` |
 | `GET` | `/api/applications/statistics` | managed executive | `04-applications.md` |
 | `GET` | `/api/applications/export.csv` | managed executive | `04-applications.md` |
+| `GET` | `/api/applications/:id` | applicant owner, managed executive | `04-applications.md` |
+| `GET` | `/api/applications/:id/cv` | applicant owner, managed executive, assigned Confirmed interviewer | `04-applications.md` |
 | `PATCH` | `/api/applications/:id/note` | managed executive | `04-applications.md` |
 | `PATCH` | `/api/applications/:id/screening` | managed executive | `04-applications.md` |
 
