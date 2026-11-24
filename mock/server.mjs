@@ -242,7 +242,6 @@ const routes = [
     const campaign = campaignOr404(params.campaignId);
     const schedule = scheduleOf(campaign.id);
     if (schedule.status === 'confirmed') throw new ApiError(409, 'CONFLICT', 'The schedule is confirmed and read-only.');
-    if (acceptsApplications(campaign)) throw new ApiError(409, 'CONFLICT', 'Close applications before generating the schedule.');
     const { date, start, end, slotMinutes } = await readJson(req);
     const fields = {};
     const time = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -300,7 +299,7 @@ const routes = [
     // BR-13: applications closed, all reviewed, one row per Shortlisted application, every row Proposed.
     const apps = db.applications.filter((a) => a.campaignId === campaign.id);
     const list = [];
-    if (acceptsApplications(campaign)) list.push('the campaign accepts applications again');
+    if (acceptsApplications(campaign)) list.push('the campaign still accepts applications');
     for (const a of apps.filter((x) => x.status === 'submitted')) list.push(`${a.id} (${userName(a.applicantId)}) is still Pending Review`);
     for (const a of apps.filter((x) => x.status === 'shortlisted' && !schedule.rows.some((r) => r.applicationId === x.id)))
       list.push(`${a.id} (${userName(a.applicantId)}) is Shortlisted but has no row; generate the schedule again`);
