@@ -26,6 +26,9 @@ const db = {};
 for (const file of fs.readdirSync(DATA_DIR).filter((f) => f.endsWith('.json'))) {
   db[path.basename(file, '.json')] = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8'));
 }
+for (const campaign of db.campaigns) {
+  campaign.roomIds ??= db.rooms.map((room) => room.id);
+}
 
 // ---------- helpers ----------
 class ApiError extends Error {
@@ -101,6 +104,7 @@ const acceptsApplications = (c) =>
 // ---------- schedule (05-schedule.md) ----------
 const hhmm = (iso) => iso.slice(11, 16);
 const userName = (id) => db.users.find((u) => u.id === id)?.name;
+const selectedRooms = (campaign) => db.rooms.filter((room) => campaign.roomIds.includes(room.id));
 const overlaps = (a, b) => Date.parse(a.start) < Date.parse(b.end) && Date.parse(b.start) < Date.parse(a.end);
 const within = (slot, ranges) =>
   ranges.some((r) => Date.parse(r.start) <= Date.parse(slot.start) && Date.parse(slot.end) <= Date.parse(r.end));
@@ -161,13 +165,14 @@ function generate(campaign, params) {
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
   const slots = windows.map((w) => slotOf(campaign, w)).filter((s) => s.fits);
   const interviewers = db.interviewers.filter((i) => i.campaignId === campaign.id).sort((a, b) => a.userId.localeCompare(b.userId));
-  const rooms = [...db.rooms].sort((a, b) => a.id.localeCompare(b.id));
+  const rooms = selectedRooms(campaign).sort((a, b) => a.id.localeCompare(b.id));
   const apps = db.applications
     .filter((a) => a.campaignId === campaign.id && a.status === 'shortlisted')
     .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt) || a.id.localeCompare(b.id));
   const rows = [];
   for (const app of apps) {
     const row = baseRow(campaign, app);
+    let blockedByRoom = rooms.length === 0;
     const busy = (slot, test) => rows.some((r) => r.start && overlaps(r, slot) && test(r));
     found: for (const slot of slots) {
       if (!app.windowIds.includes(slot.id)) continue;
@@ -176,6 +181,7 @@ function generate(campaign, params) {
         if (Object.keys(slotProblems(campaign, app, slot, iv.userId)).length || busy(slot, (r) => r.interviewerId === iv.userId)) continue;
         const room = rooms.find((rm) => !busy(slot, (r) => r.roomId === rm.id));
         if (room) { place(row, slot, iv.userId, room.id); break found; }
+        blockedByRoom = true;
       }
     }
     if (!row.start) {
@@ -185,6 +191,7 @@ function generate(campaign, params) {
       row.reason = chosen.length && !slots.some((s) => app.windowIds.includes(s.id))
         ? `No window ${row.applicantName} chose${span} is long enough for a ${campaign.slotMinutes}-minute interview.`
         : `No ${position.shortName} interviewer is free in the windows ${row.applicantName} chose${span}.`;
+      if (blockedByRoom) row.reason = 'No selected interview room is available.';
     }
     rows.push(row);
   }
@@ -262,6 +269,7 @@ const routes = [
     const { rows } = await readJson(req);
     if (!Array.isArray(rows) || !rows.length) throw new ApiError(400, 'VALIDATION_ERROR', 'Some fields are not valid.', { rows: 'Send at least one row.' });
     const fields = {};
+    const rooms = selectedRooms(campaign);
     const changes = rows.map((item, i) => {
       const at = `rows[${i}]`;
       const row = schedule.rows.find((r) => r.applicationId === item?.applicationId);
@@ -275,7 +283,7 @@ const routes = [
       else if (!slot.fits) fields[`${at}.start`] = `The window ${window} is shorter than a ${campaign.slotMinutes}-minute interview.`;
       if (problems.interviewerId === 'not assigned') fields[`${at}.interviewerId`] = `This interviewer does not interview for ${row.positionTitle}.`;
       if (problems.interviewerId === 'not available') fields[`${at}.interviewerId`] = `${userName(item.interviewerId)} is not available ${window}.`;
-      if (!db.rooms.some((r) => r.id === item.roomId)) fields[`${at}.roomId`] = 'Choose a room of the interview setup.';
+      if (!rooms.some((r) => r.id === item.roomId)) fields[`${at}.roomId`] = 'Choose a room of the interview setup.';
       return { row, slot, item };
     });
     if (Object.keys(fields).length) throw new ApiError(400, 'VALIDATION_ERROR', 'Some rows cannot be saved.', fields);
