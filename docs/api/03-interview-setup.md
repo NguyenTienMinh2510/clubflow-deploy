@@ -31,6 +31,14 @@ On fresh initialization only, the existing seed's absent roomIds is normalized t
 
 Generate may try only room IDs in the saved selection; with [] it assigns no room and reports Unassigned. A schedule edit choosing a catalogue room outside selection is 400 VALIDATION_ERROR at rows[i].roomId, with no partial schedule mutation. A room ID absent from the catalogue is also invalid. Never delete/filter db.rooms itself to represent selection, because that would change the shared catalogue rather than the campaign configuration.
 
+## Position catalogue shared with C3
+
+When the campaign has a published version, assignments[].positionIds must resolve in its current published positions (GET /api/campaigns/:campaignId). A position added only to a C3 working draft or unsaved Preview is not selectable: PUT setup rejects it with 400 VALIDATION_ERROR at assignments[i].positionIds[j], without changing setup. Publish the new row through C3 before assigning it here. Before first publication only, use the persisted Executive working-draft positions (GET /api/executive/campaigns/:campaignId); save the draft first to obtain stable IDs. Preview cannot allocate IDs or expand this catalogue. The C4 screen loads the appropriate saved catalogue and never unions it with unsaved C3 rows.
+
+C3 cannot remove a catalogue position still referenced by this setup: Publish (or initial-unpublished PUT draft) returns 409 without changing public data, the working draft or setup. Only an explicit PUT setup may remove the assignment; then C3 can retry, subject to independent application/Confirmed locks. Assignment validation and catalogue replacement are atomic relative to each other. See 02-campaigns.md, Position catalogue and setup references, for the exact error and precedence. This contract does not permit automatic removal of assignments or selection from an obsolete draft.
+
+Isolated A3 checks (planned, not runtime PASS): save a new draft-only row on a published campaign, try assigning its returned ID -> 400 indexed position error and unchanged setup; publish it -> 200, then assign it -> 200. Also use brief/pa3/fixtures/C3-C4-position-reference-24127014.json from A1 to check a zero-application assigned position cannot be published away; after explicit unassignment the same Publish succeeds. These fixtures are separate from the default 01–07 seed traversal.
+
 ## Time and validation
 
 Use authoritative server now() from the shared time contract, never Date.now() or submitted browser time for lifecycle gates. Use UTC+7 offsets consistently; compare parsed instants, not lexicographic display strings.
@@ -536,6 +544,8 @@ The second successful PUT is the existing example in 05: it submits the same ful
 After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is read-only."; check on that phase or an isolated run. Before-first-application date/window edits and 15/30 duration success should be tested on an explicitly coordinated initial-state scenario, not by deleting existing application references. A3 must test empty/slow/error and actual interval/submission lock behavior; no API PASS is claimed here.
 
 ## Changes
+
+- 2026-11-24: align with A1 PR #56 reference-integrity correction: select published positions (persisted draft only before initial publication), reject draft-only IDs, and require explicit C4 unassignment before C3 removes referenced catalogue positions.
 
 - 2026-11-23: make setup storage ownership and room selection explicit; add persist/read one-room/empty/restore sequence, unchanged catalogue and isolated unselected-room consumer regression; cross-reference stale C3 assertions in 02.
 - 2026-11-22: A2 review contract; preserve path/body compatibility with PR #52's A08 availability update; use named catalogue wrappers. Coordinator index registration and peer review are merge prerequisites. Updated 05 slot policy at aea24f6 is reflected above.
