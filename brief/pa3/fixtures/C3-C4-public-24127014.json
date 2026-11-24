@@ -1,0 +1,256 @@
+{
+  "status": "PLANNED_NOT_EXECUTED",
+  "campaignId": "sab-2026",
+  "preconditions": {
+    "applicationCount": 0,
+    "scheduleStatus": "none",
+    "publicCampaign": "seed published content",
+    "canonicalSetup": "seed setup A"
+  },
+  "capturedC3PayloadA": {
+    "club": "Student Activities Board (SAB)",
+    "name": "SAB Recruitment 2026 - edited draft",
+    "description": "Join our student community and help organize creative campus events, lead multimedia storytelling, and foster campus life across university cohorts.",
+    "instructions": "Fill in your student information, attach your CV as a PDF (max 5 MB), write a motivation statement (max 300 words), and choose the interview time slots you can attend. Submit one application for each position you apply for.",
+    "opensAt": "2026-09-15T00:00:00+07:00",
+    "closesAt": "2026-10-30T23:59:00+07:00",
+    "interviewDate": "2026-11-07",
+    "interviewWindows": [
+      {
+        "id": "w-0900",
+        "start": "2026-11-07T09:00:00+07:00",
+        "end": "2026-11-07T09:20:00+07:00"
+      },
+      {
+        "id": "w-0920",
+        "start": "2026-11-07T09:20:00+07:00",
+        "end": "2026-11-07T09:40:00+07:00"
+      },
+      {
+        "id": "w-0940",
+        "start": "2026-11-07T09:40:00+07:00",
+        "end": "2026-11-07T10:00:00+07:00"
+      },
+      {
+        "id": "w-1000",
+        "start": "2026-11-07T10:00:00+07:00",
+        "end": "2026-11-07T10:20:00+07:00"
+      },
+      {
+        "id": "w-1020",
+        "start": "2026-11-07T10:20:00+07:00",
+        "end": "2026-11-07T10:40:00+07:00"
+      },
+      {
+        "id": "w-1040",
+        "start": "2026-11-07T10:40:00+07:00",
+        "end": "2026-11-07T11:00:00+07:00"
+      },
+      {
+        "id": "w-1100",
+        "start": "2026-11-07T11:00:00+07:00",
+        "end": "2026-11-07T11:20:00+07:00"
+      },
+      {
+        "id": "w-1120",
+        "start": "2026-11-07T11:20:00+07:00",
+        "end": "2026-11-07T11:40:00+07:00"
+      },
+      {
+        "id": "w-1140",
+        "start": "2026-11-07T11:40:00+07:00",
+        "end": "2026-11-07T12:00:00+07:00"
+      }
+    ],
+    "positions": [
+      {
+        "id": "p-content",
+        "title": "Content Team Specialist",
+        "shortName": "Content",
+        "department": "Media & Communications",
+        "quota": 3,
+        "description": "Write engaging social media posts, press copy, and campaign narratives.",
+        "requirements": "Strong copywriting skills, familiarity with university channels, creative storytelling"
+      },
+      {
+        "id": "p-comms",
+        "title": "Communications Officer",
+        "shortName": "Communications",
+        "department": "External Relations",
+        "quota": 2,
+        "description": "Handle announcements, partner outreach and replies on the club’s channels.",
+        "requirements": "Clear written and spoken communication, quick replies, teamwork with other clubs and sponsors"
+      },
+      {
+        "id": "p-events",
+        "title": "Event Operations Coordinator",
+        "shortName": "Event Operations",
+        "department": "Logistics & Planning",
+        "quota": 5,
+        "description": "Support on-ground logistics, venue booking coordination, and stage management during events.",
+        "requirements": "Teamwork, problem-solving under pressure, on-site event coordination experience"
+      }
+    ]
+  },
+  "c4UpdateB": {
+    "interviewDate": "2026-11-08",
+    "interviewWindows": [
+      {
+        "id": "w-0900-new",
+        "start": "2026-11-08T09:00:00+07:00",
+        "end": "2026-11-08T09:20:00+07:00"
+      },
+      {
+        "id": "w-0920-new",
+        "start": "2026-11-08T09:20:00+07:00",
+        "end": "2026-11-08T09:40:00+07:00"
+      },
+      {
+        "id": "w-0940-new",
+        "start": "2026-11-08T09:40:00+07:00",
+        "end": "2026-11-08T10:00:00+07:00"
+      },
+      {
+        "id": "w-1000-new",
+        "start": "2026-11-08T10:00:00+07:00",
+        "end": "2026-11-08T10:20:00+07:00"
+      },
+      {
+        "id": "w-1020-new",
+        "start": "2026-11-08T10:20:00+07:00",
+        "end": "2026-11-08T10:40:00+07:00"
+      },
+      {
+        "id": "w-1040-new",
+        "start": "2026-11-08T10:40:00+07:00",
+        "end": "2026-11-08T11:00:00+07:00"
+      },
+      {
+        "id": "w-1100-new",
+        "start": "2026-11-08T11:00:00+07:00",
+        "end": "2026-11-08T11:20:00+07:00"
+      },
+      {
+        "id": "w-1120-new",
+        "start": "2026-11-08T11:20:00+07:00",
+        "end": "2026-11-08T11:40:00+07:00"
+      },
+      {
+        "id": "w-1140-new",
+        "start": "2026-11-08T11:40:00+07:00",
+        "end": "2026-11-08T12:00:00+07:00"
+      }
+    ],
+    "slotMinutes": 20,
+    "roomIds": [
+      "r-a",
+      "r-b",
+      "r-c"
+    ],
+    "assignments": []
+  },
+  "retryC3PayloadB": {
+    "club": "Student Activities Board (SAB)",
+    "name": "SAB Recruitment 2026 - edited draft",
+    "description": "Join our student community and help organize creative campus events, lead multimedia storytelling, and foster campus life across university cohorts.",
+    "instructions": "Fill in your student information, attach your CV as a PDF (max 5 MB), write a motivation statement (max 300 words), and choose the interview time slots you can attend. Submit one application for each position you apply for.",
+    "opensAt": "2026-09-15T00:00:00+07:00",
+    "closesAt": "2026-10-30T23:59:00+07:00",
+    "interviewDate": "2026-11-08",
+    "interviewWindows": [
+      {
+        "id": "w-0900-new",
+        "start": "2026-11-08T09:00:00+07:00",
+        "end": "2026-11-08T09:20:00+07:00"
+      },
+      {
+        "id": "w-0920-new",
+        "start": "2026-11-08T09:20:00+07:00",
+        "end": "2026-11-08T09:40:00+07:00"
+      },
+      {
+        "id": "w-0940-new",
+        "start": "2026-11-08T09:40:00+07:00",
+        "end": "2026-11-08T10:00:00+07:00"
+      },
+      {
+        "id": "w-1000-new",
+        "start": "2026-11-08T10:00:00+07:00",
+        "end": "2026-11-08T10:20:00+07:00"
+      },
+      {
+        "id": "w-1020-new",
+        "start": "2026-11-08T10:20:00+07:00",
+        "end": "2026-11-08T10:40:00+07:00"
+      },
+      {
+        "id": "w-1040-new",
+        "start": "2026-11-08T10:40:00+07:00",
+        "end": "2026-11-08T11:00:00+07:00"
+      },
+      {
+        "id": "w-1100-new",
+        "start": "2026-11-08T11:00:00+07:00",
+        "end": "2026-11-08T11:20:00+07:00"
+      },
+      {
+        "id": "w-1120-new",
+        "start": "2026-11-08T11:20:00+07:00",
+        "end": "2026-11-08T11:40:00+07:00"
+      },
+      {
+        "id": "w-1140-new",
+        "start": "2026-11-08T11:40:00+07:00",
+        "end": "2026-11-08T12:00:00+07:00"
+      }
+    ],
+    "positions": [
+      {
+        "id": "p-content",
+        "title": "Content Team Specialist",
+        "shortName": "Content",
+        "department": "Media & Communications",
+        "quota": 3,
+        "description": "Write engaging social media posts, press copy, and campaign narratives.",
+        "requirements": "Strong copywriting skills, familiarity with university channels, creative storytelling"
+      },
+      {
+        "id": "p-comms",
+        "title": "Communications Officer",
+        "shortName": "Communications",
+        "department": "External Relations",
+        "quota": 2,
+        "description": "Handle announcements, partner outreach and replies on the club’s channels.",
+        "requirements": "Clear written and spoken communication, quick replies, teamwork with other clubs and sponsors"
+      },
+      {
+        "id": "p-events",
+        "title": "Event Operations Coordinator",
+        "shortName": "Event Operations",
+        "department": "Logistics & Planning",
+        "quota": 5,
+        "description": "Support on-ground logistics, venue booking coordination, and stage management during events.",
+        "requirements": "Teamwork, problem-solving under pressure, on-site event coordination experience"
+      }
+    ]
+  },
+  "expected": {
+    "staleDraftStatus": 409,
+    "stalePreviewStatus": 409,
+    "stalePublishStatus": 409,
+    "retryPublishStatus": 200,
+    "publicWindowIdsAfterC4": [
+      "w-0900-new",
+      "w-0920-new",
+      "w-0940-new",
+      "w-1000-new",
+      "w-1020-new",
+      "w-1040-new",
+      "w-1100-new",
+      "w-1120-new",
+      "w-1140-new"
+    ],
+    "discardCapturedDraftContent": false,
+    "overwriteSetupFromCampaignWrite": false
+  }
+}

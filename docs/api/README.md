@@ -55,6 +55,28 @@ Every error answer, for every endpoint, has this body:
 |---|---|---|---|
 | `POST` | `/api/auth/login` | anyone | `01-auth.md` |
 | `GET` | `/api/auth/me` | executive, applicant, interviewer | `01-auth.md` |
+| `GET` | `/api/executive/campaigns/:campaignId/interview-setup` | executive | `03-interview-setup.md` |
+| `GET` | `/api/executive/campaigns/:campaignId/interviewers` | executive | `03-interview-setup.md` |
+| `GET` | `/api/executive/campaigns/:campaignId/rooms` | executive | `03-interview-setup.md` |
+| `PUT` | `/api/executive/campaigns/:campaignId/interview-setup` | executive | `03-interview-setup.md` |
+
+| `GET` | `/api/campaigns` | anyone | `02-campaigns.md` |
+| `GET` | `/api/campaigns/:campaignId` | anyone | `02-campaigns.md` |
+| `GET` | `/api/executive/campaigns/:campaignId` | executive | `02-campaigns.md` |
+| `PUT` | `/api/executive/campaigns/:campaignId/draft` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns/:campaignId/preview` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns/:campaignId/publish` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns/:campaignId/close-applications` | executive | `02-campaigns.md` |
+
+| `POST` | `/api/applications` | applicant | `04-applications.md` |
+| `GET` | `/api/applications` | applicant owner, managed executive | `04-applications.md` |
+| `GET` | `/api/applications/statistics` | managed executive | `04-applications.md` |
+| `GET` | `/api/applications/export.csv` | managed executive | `04-applications.md` |
+| `GET` | `/api/applications/:id` | applicant owner, managed executive | `04-applications.md` |
+| `GET` | `/api/applications/:id/cv` | applicant owner, managed executive, assigned Confirmed interviewer | `04-applications.md` |
+| `PATCH` | `/api/applications/:id/note` | managed executive | `04-applications.md` |
+| `PATCH` | `/api/applications/:id/screening` | managed executive | `04-applications.md` |
+
 | `GET` | `/api/interviews` | interviewer (own Confirmed assignments) | `06-assessments.md` |
 | `GET` | `/api/interviews/:id` | assigned Confirmed interviewer | `06-assessments.md` |
 | `GET` | `/api/interviews/:id/assessment` | assigned Confirmed interviewer, managed executive (Confirmed) | `06-assessments.md` |
@@ -75,3 +97,4 @@ Each endpoint has at least one example: a request block followed by its answer b
 Each file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why.
 
 - 2026-11-18: first version (base path, auth header, error shape, status codes, auth endpoints).
+- 2026-11-23: register the interview setup and catalogue endpoints from `03-interview-setup.md`.
