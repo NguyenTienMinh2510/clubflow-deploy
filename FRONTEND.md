@@ -49,9 +49,10 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/sign-in` | anyone | C2 | `POST /api/auth/login` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
+| `/executive/schedule` | executive | C8, after C4 and screening | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
 
-Signed out, a protected route goes to `/sign-in` and comes back after signing in. A route of another role shows "Not available for your role".
+Signed out, a protected route goes to `/sign-in` and comes back after signing in. Opening a route for another role sends the signed-in user to their own home.
 
 Any other path shows the not-found screen. Rows are added with each step.
 
@@ -86,4 +87,4 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-Work in progress: no step C1–C11 is built yet. This section lists what still does not work at hand-in.
+See Routes for the screens currently available. The complete C1–C11 flow is still being integrated.
