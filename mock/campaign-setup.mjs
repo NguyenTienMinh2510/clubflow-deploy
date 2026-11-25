@@ -144,11 +144,15 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
     return result;
   }
   const protectedCampaign = (req, params) => { requireRole(req,'executive'); return campaignOf(params.campaignId); };
-  const campaignWrite = (operation) => async ({req,params}) => {
-    const c = protectedCampaign(req,params);
+  function assertCampaignWritable(c) {
     if (confirmed(c)) conflict('The campaign configuration is locked after schedule confirmation.');
     if (c.status === 'published' && (c.closedEarlyAt || instant(now()) >= instant(c.closesAt))) conflict('Campaign configuration cannot change after acceptance has ended.');
+  }
+  const campaignWrite = (operation) => async ({req,params}) => {
+    const c = protectedCampaign(req,params);
+    assertCampaignWritable(c);
     const {body,fields} = await bodyOf(req,[...contentKeys,'interviewDate','interviewWindows']);
+    assertCampaignWritable(c);
     validateContent(c,body,fields,operation === 'publish'); invalid(fields);
     snapshotGuard(c,body); referenceGuard(c,body.positions,operation === 'publish' || (operation === 'draft' && c.status !== 'published'));
     const values = normalizeContent(body,operation !== 'preview');
@@ -170,6 +174,7 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
       const c = protectedCampaign(req,params);
       if (confirmed(c)) conflict('The campaign configuration is locked after schedule confirmation.');
       const body = await readJson(req);
+      if (confirmed(c)) conflict('The campaign configuration is locked after schedule confirmation.');
       if (!object(body)) fail(400,'VALIDATION_ERROR','Send a JSON object.',{});
       invalid(Object.fromEntries(Object.keys(body).map((key) => [key,'This field is not accepted.'])));
       if (c.status !== 'published' || instant(now()) < instant(c.opensAt)) conflict('Applications cannot be closed before they open.');
@@ -204,6 +209,7 @@ export function createSetupRoutes(api, { db }) {
       const c = protectedCampaign(req,params);
       if (confirmed(c)) conflict('The interview setup is locked after schedule confirmation.');
       const {body,fields} = await bodyOf(req,['interviewDate','interviewWindows','slotMinutes','roomIds','assignments']);
+      if (confirmed(c)) conflict('The interview setup is locked after schedule confirmation.');
       if (Object.hasOwn(body,'interviewDate') && !date(body.interviewDate)) fields.interviewDate = 'Enter a valid interview date.';
       if (date(body.interviewDate) && Number.isFinite(instant(c.closesAt)) && body.interviewDate <= localDate(c.closesAt)) fields.interviewDate = 'Interview date must be after the acceptance period.';
       if (Object.hasOwn(body,'interviewWindows')) {
