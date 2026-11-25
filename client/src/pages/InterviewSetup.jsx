@@ -106,10 +106,10 @@ function SetupForm({campaign,setup,path,interviewers,rooms,setSetup}) {
           <div className="field"><label htmlFor="setup-slotMinutes">Slot length (minutes)</label><select id="setup-slotMinutes" value={form.slotMinutes} aria-invalid={fields.slotMinutes?true:undefined} aria-describedby={fields.slotMinutes?'setup-slot-error':undefined} onChange={e=>change('slotMinutes',Number(e.target.value))}>{[15,20,30].map(value=><option key={value} value={value}>{value}</option>)}</select>{fields.slotMinutes&&<p className="field-error" id="setup-slot-error">{fields.slotMinutes}</p>}</div>
           <p>Appointments must fit a window selected by the applicant and the interviewer's availability; a longer slot may leave an application Unassigned.</p>
         </div>
-        <fieldset className="card form"><legend>Selected rooms</legend><p>Selecting no rooms is allowed. Scheduling will report that no selected room is available.</p>
+        <fieldset className="card form" aria-invalid={Object.keys(fields).some(key=>key.startsWith('roomIds'))?true:undefined} aria-describedby={Object.keys(fields).some(key=>key.startsWith('roomIds'))?'setup-room-errors':undefined}><legend>Selected rooms</legend><p>Selecting no rooms is allowed. Scheduling will report that no selected room is available.</p>
           {!rooms.length&&<EmptyState title="No rooms available"><p>The room catalogue is empty.</p></EmptyState>}
           {rooms.map(room=><label className="setup-checkbox" key={room.id}><input type="checkbox" checked={form.roomIds.includes(room.id)} onChange={()=>change('roomIds',checked(form.roomIds,room.id))} />{room.name}</label>)}
-          {Object.entries(fields).filter(([key])=>key.startsWith('roomIds')).map(([key,value])=><p className="field-error" key={key}>{value}</p>)}
+          <div id="setup-room-errors">{Object.entries(fields).filter(([key])=>key.startsWith('roomIds')).map(([key,value])=><p className="field-error" key={key}>{value}</p>)}</div>
         </fieldset>
         <section className="form" aria-labelledby="setup-interviewers"><h2 id="setup-interviewers">Interviewers and availability</h2>
           {!form.assignments.length&&<EmptyState title="No assigned interviewers"><p>Add an interviewer and select the positions they interview.</p></EmptyState>}
@@ -117,10 +117,10 @@ function SetupForm({campaign,setup,path,interviewers,rooms,setSetup}) {
             const person=interviewers.find(user=>user.id===assignment.interviewerId)
             return <fieldset className="card form" key={assignment.interviewerId}><legend>{person?.name || 'Interviewer account unavailable'}</legend>
               {fields[`assignments[${i}].interviewerId`]&&<p className="field-error">{fields[`assignments[${i}].interviewerId`]}</p>}
-              <fieldset className="form"><legend>Positions for {person?.name || assignment.interviewerId}</legend>
+              <fieldset className="form" aria-invalid={Object.keys(fields).some(key=>key.startsWith(`assignments[${i}].positionIds`))?true:undefined} aria-describedby={Object.keys(fields).some(key=>key.startsWith(`assignments[${i}].positionIds`))?`setup-position-errors-${i}`:undefined}><legend>Positions for {person?.name || assignment.interviewerId}</legend>
                 {!campaign.positions.length&&<p>No saved positions are available in this campaign catalogue.</p>}
                 {campaign.positions.map(position=><label className="setup-checkbox" key={position.id}><input type="checkbox" checked={assignment.positionIds.includes(position.id)} onChange={()=>changeAssignment(i,a=>({...a,positionIds:checked(a.positionIds,position.id)}),'.positionIds')} />{position.title}</label>)}
-                {Object.entries(fields).filter(([key])=>key.startsWith(`assignments[${i}].positionIds`)).map(([key,value])=><p className="field-error" key={key}>{value}</p>)}
+                <div id={`setup-position-errors-${i}`}>{Object.entries(fields).filter(([key])=>key.startsWith(`assignments[${i}].positionIds`)).map(([key,value])=><p className="field-error" key={key}>{value}</p>)}</div>
               </fieldset>
               <h3>Availability for {person?.name || assignment.interviewerId}</h3>
               {!assignment.availability.length&&<p>No availability entered. This interviewer cannot receive an appointment yet.</p>}
