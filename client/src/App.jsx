@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
 import { useApi } from './lib/useApi.js'
+import InterviewScheduling from './pages/InterviewScheduling.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/sign-in" element={<SignIn />} />
           <Route path="/executive/schedule/confirm" element={<RequireRole roles={['executive']}><ConfirmSchedule /></RequireRole>} />
           <Route path="/executive" element={<RequireRole roles={['executive']}><RoleHome role="executive" /></RequireRole>} />
+          <Route path="/executive/schedule" element={<RequireRole roles={['executive']}><InterviewScheduling /></RequireRole>} />
           <Route path="/applicant" element={<RequireRole roles={['applicant']}><RoleHome role="applicant" /></RequireRole>} />
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
           <Route path="/executive/results" element={<RequireRole roles={['executive']}><Results /></RequireRole>} />
@@ -71,6 +73,7 @@ function RoleHome({ role }) {
   return (
     <section className="page">
       <h1>{ROLE_NAME[role]} home</h1>
+      {role === 'executive' && <p><Link className="btn" to="/executive/schedule">Interview scheduling</Link></p>}
       {loading ? <Loading label="Loading your account" lines={2} />
         : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
         : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
