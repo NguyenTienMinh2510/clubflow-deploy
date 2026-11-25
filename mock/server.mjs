@@ -216,7 +216,7 @@ function resultsBody(campaignId) {
 // Each route: [method, path with :params, handler(ctx) → { status, body, headers? }].
 // body: an object (sent as JSON) or a string/Buffer (CSV, PDF: pass headers with its Content-Type).
 // Add a route only after its endpoint is in docs/api/.
-const campaignApi = createCampaignRoutes({ db, ApiError, readJson, requireRole });
+const campaignApi = createCampaignRoutes({ db, ApiError, readJson, requireRole, now, getSchedule: scheduleOf });
 const routes = [
   ...campaignApi.routes,
   ...createSetupRoutes(campaignApi, { db }),
