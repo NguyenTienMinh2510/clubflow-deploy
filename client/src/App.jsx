@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
+import PublicCampaign from './pages/PublicCampaign.jsx'
 import { useApi } from './lib/useApi.js'
 import InterviewScheduling from './pages/InterviewScheduling.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
@@ -20,7 +21,8 @@ export default function App() {
         {/* Screen change: a short fade and rise; the content is in the DOM at once */}
         <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: 'easeOut' }}>
         <Routes>
-          <Route path="/" element={<h1>ClubFlow</h1>} />
+          <Route path="/" element={<PublicCampaign />} />
+          <Route path="/campaign" element={<PublicCampaign />} />
           <Route path="/sign-in" element={<SignIn />} />
           <Route path="/executive/schedule/confirm" element={<RequireRole roles={['executive']}><ConfirmSchedule /></RequireRole>} />
           <Route path="/executive" element={<RequireRole roles={['executive']}><RoleHome role="executive" /></RequireRole>} />

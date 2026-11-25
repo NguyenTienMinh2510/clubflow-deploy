@@ -45,7 +45,7 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 
 | Path | Role | Steps | Endpoints |
 |---|---|---|---|
-| `/` | anyone | — | none yet |
+| `/`, `/campaign` | anyone | C1 | `GET /api/campaigns` |
 | `/sign-in` | anyone | C2 | `POST /api/auth/login` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
