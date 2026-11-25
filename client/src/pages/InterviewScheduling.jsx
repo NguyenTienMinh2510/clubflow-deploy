@@ -1,0 +1,310 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import StatusBadge from '../components/StatusBadge.jsx'
+import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
+import { api } from '../lib/api.js'
+import { useAuth } from '../lib/auth.jsx'
+import { useApi } from '../lib/useApi.js'
+import './InterviewScheduling.css'
+
+const vietnamTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+})
+const clock = (value) => vietnamTime.format(new Date(value))
+const statuses = { proposed: 'Proposed', conflict: 'Conflict', unassigned: 'Unassigned', confirmed: 'Confirmed' }
+const editActions = { proposed: 'Edit', conflict: 'Resolve', unassigned: '+ Assign Slot' }
+const requiredSlotMessages = {
+  start: 'Choose an interview time.',
+  interviewerId: 'Choose an interviewer.',
+  roomId: 'Choose a selected room.',
+}
+const slotFields = Object.keys(requiredSlotMessages)
+
+function ScheduleCounts({ rows, confirmed = false }) {
+  return (
+    <div className="btn-row" role="group" aria-label="Schedule summary">
+      {confirmed ? <strong>{rows.length} confirmed interviews</strong> :
+        Object.entries(statuses).filter(([status]) => status !== 'confirmed').map(([status, label]) => (
+          <StatusBadge key={status} status={status} label={`${rows.filter((row) => row.status === status).length} ${label}`} />
+        ))}
+    </div>
+  )
+}
+
+export default function InterviewScheduling() {
+  const { data, loading, error, reload } = useApi('/api/campaigns')
+  const campaign = data?.campaigns[0]
+
+  return (
+    <section className="page form">
+      <h1>Interview scheduling</h1>
+      {loading ? <Loading label="Loading campaigns" />
+        : error ? <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
+        : campaign ? <CampaignSchedule campaign={campaign} />
+        : <><ScheduleCounts rows={[]} /><EmptyState title="No published campaign"><p>Publish a campaign before scheduling interviews.</p></EmptyState></>}
+    </section>
+  )
+}
+
+function CampaignSchedule({ campaign }) {
+  const id = encodeURIComponent(campaign.id)
+  const path = `/api/campaigns/${id}/schedule`
+  const setupPath = `/api/executive/campaigns/${id}`
+  const schedule = useApi(path)
+  const setup = useApi(`${setupPath}/interview-setup`)
+  const interviewers = useApi(`${setupPath}/interviewers`)
+  const rooms = useApi(`${setupPath}/rooms`)
+  const queries = [schedule, setup, interviewers, rooms]
+  const failed = queries.filter((query) => query.error)
+
+  if (queries.some((query) => query.loading)) return <Loading label="Loading the schedule and interview setup" />
+  if (failed.length) {
+    return <ErrorState error={failed[0].error} onRetry={() => failed.forEach((query) => query.reload())} title="Scheduling data could not be loaded" />
+  }
+
+  return (
+    <ScheduleWorkspace campaign={campaign} path={path} schedule={schedule.data.schedule} setSchedule={schedule.setData}
+      setup={setup.data.setup} interviewers={interviewers.data.interviewers} rooms={rooms.data.rooms} />
+  )
+}
+
+function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, interviewers, rooms }) {
+  const { token } = useAuth()
+  const { rows, status, params } = schedule
+  const confirmed = status === 'confirmed'
+  const [range, setRange] = useState(() => {
+    const first = setup.interviewWindows.map((window) => clock(window.start)).sort()[0] ?? ''
+    const last = setup.interviewWindows.map((window) => clock(window.end)).sort().at(-1) ?? ''
+    return { start: params?.start ?? first, end: params?.end ?? last }
+  })
+  const [edits, setEdits] = useState({})
+  const [action, setAction] = useState(null)
+  const [generateError, setGenerateError] = useState(null)
+  const [showRequiredErrors, setShowRequiredErrors] = useState(false)
+  const [saveFeedback, setSaveFeedback] = useState(null)
+
+  const pending = rows.flatMap((row) => {
+    const draft = edits[row.applicationId]
+    return draft && slotFields.some((key) => draft[key] !== (row[key] ?? ''))
+      ? [{ applicationId: row.applicationId, ...draft }] : []
+  })
+  const incompleteRows = new Set(pending.filter((row) => slotFields.some((field) => !row[field]))
+    .map((row) => row.applicationId))
+  const timeOptions = setup.interviewWindows
+    .filter((window) => Date.parse(window.end) - Date.parse(window.start) >= setup.slotMinutes * 60_000)
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
+    .map((window) => ({ value: window.start, label: clock(window.start) }))
+  const roomOptions = rooms.filter((room) => setup.roomIds.includes(room.id))
+    .map(({ id, name }) => ({ value: id, label: name }))
+
+  function changeRange(key, value) {
+    setRange((current) => ({ ...current, [key]: value }))
+    setGenerateError(null)
+  }
+
+  function startEditing(row) {
+    const { start, interviewerId, roomId, applicationId } = row
+    setEdits((current) => ({ ...current, [applicationId]: {
+      start: start ?? '', interviewerId: interviewerId ?? '', roomId: roomId ?? '',
+    } }))
+  }
+
+  function editField(id, field, value) {
+    setEdits((current) => ({ ...current, [id]: { ...current[id], [field]: value } }))
+    clearSaveErrors(id, field)
+  }
+
+  function cancelEdit(id) {
+    setEdits((current) => {
+      const next = { ...current }
+      delete next[id]
+      return next
+    })
+    clearSaveErrors(id)
+  }
+
+  function clearSaveErrors(id, field) {
+    setSaveFeedback((current) => {
+      if (!current) return null
+      const prefix = `rows[${current.ids.indexOf(id)}].`
+      const fields = Object.fromEntries(Object.entries(current.error.fields ?? {}).filter(([key]) =>
+        field ? key !== prefix + field : !key.startsWith(prefix),
+      ))
+      return Object.keys(fields).length
+        ? { ...current, error: { message: current.error.message, fields } }
+        : null
+    })
+  }
+
+  async function generate(event) {
+    event.preventDefault()
+    if (action || confirmed || pending.length) return
+    const errors = {}
+    if (!range.start) errors.start = 'Enter the earliest start time.'
+    if (!range.end) errors.end = 'Enter the latest end time.'
+    else if (range.start && range.end <= range.start) errors.end = 'The end must be after the start.'
+    setGenerateError(null)
+    if (Object.keys(errors).length) {
+      setGenerateError({ fields: errors })
+      return
+    }
+    setAction('generate')
+    try {
+      const body = { date: setup.interviewDate, ...range, slotMinutes: setup.slotMinutes }
+      setSchedule(await api(`${path}/generate`, { method: 'POST', token, body }))
+      setEdits({})
+      setShowRequiredErrors(false)
+      setSaveFeedback(null)
+    } catch (error) {
+      setGenerateError(error)
+    } finally {
+      setAction(null)
+    }
+  }
+
+  async function save(event) {
+    event.preventDefault()
+    if (action || confirmed || !pending.length) return
+    setShowRequiredErrors(true)
+    setSaveFeedback(null)
+    if (incompleteRows.size) return
+    setAction('save')
+    try {
+      setSchedule(await api(path, { method: 'PATCH', token, body: { rows: pending } }))
+      setEdits({})
+      setShowRequiredErrors(false)
+    } catch (error) {
+      setSaveFeedback({ ids: pending.map((row) => row.applicationId), error })
+    } finally {
+      setAction(null)
+    }
+  }
+
+  return (
+    <>
+      {!confirmed && (
+        <form className="card form" onSubmit={generate} noValidate>
+          <h2>Create a draft</h2>
+          <div className="schedule-fields">
+            <Field id="schedule-date" label="Interview date" type="date" value={setup.interviewDate} readOnly error={generateError?.fields?.date} />
+            <Field id="schedule-start" label="Earliest start" type="time" disabled={Boolean(action)} value={range.start} onChange={(e) => changeRange('start', e.target.value)} error={generateError?.fields?.start} />
+            <Field id="schedule-end" label="Latest end" type="time" disabled={Boolean(action)} value={range.end} onChange={(e) => changeRange('end', e.target.value)} error={generateError?.fields?.end} />
+            <Field id="schedule-length" label="Slot length (minutes)" type="number" value={setup.slotMinutes} readOnly error={generateError?.fields?.slotMinutes} />
+          </div>
+          <p>Times use Vietnam time. Change the date or slot length in Interview Setup.</p>
+          {generateError?.message && <p className="alert" role="alert">{generateError.message}</p>}
+          <div className="btn-row">
+            <button className="btn btn-primary" disabled={Boolean(action) || pending.length > 0}>
+              {action === 'generate' ? 'Generating…' : 'Generate Draft'}
+            </button>
+          </div>
+          {pending.length > 0 && <p>Save or cancel your slot edits before generating another draft.</p>}
+        </form>
+      )}
+      <div className="card">
+        <h2>{campaign.name}</h2>
+        {status !== 'none' && <p><StatusBadge status={status} /></p>}
+        <ScheduleCounts rows={rows} confirmed={confirmed} />
+      </div>
+      {confirmed && <p role="status">The confirmed schedule is read-only.</p>}
+      {rows.length ? (
+        <form className="form" onSubmit={save} noValidate>
+          <div className="table-wrap schedule-slots" tabIndex={0} role="region" aria-label="Interview slots">
+            <table>
+              <caption className="visually-hidden">Interview slots grouped by application</caption>
+              <thead><tr>
+                <th scope="col">Application</th><th scope="col">Time</th><th scope="col">Interviewer</th><th scope="col">Room</th><th scope="col">Status</th>{!confirmed && <th scope="col">Actions</th>}
+              </tr></thead>
+              <tbody>
+                {rows.map((row) => {
+                  const { applicationId } = row
+                  const edit = !confirmed && edits[applicationId]
+                  const index = saveFeedback?.ids.indexOf(applicationId)
+                  const rowError = (field) => {
+                    if (showRequiredErrors && incompleteRows.has(applicationId) && !edit[field]) {
+                      return requiredSlotMessages[field]
+                    }
+                    return saveFeedback?.error.fields?.[`rows[${index}].${field}`]
+                  }
+                  const qualified = setup.assignments.filter((assignment) => assignment.positionIds.includes(row.positionId))
+                  const interviewerOptions = interviewers.filter(({ id }) => qualified.some((a) => a.interviewerId === id))
+                    .map(({ id, name }) => ({ value: id, label: name }))
+
+                  return (
+                    <tr key={applicationId}>
+                      <th scope="row">{row.applicantName}<br />{applicationId} · {row.positionTitle}</th>
+                      <td>{edit ? <Field id={`time-${applicationId}`} label="Start time" disabled={Boolean(action)} value={edit.start} options={timeOptions}
+                        onChange={(e) => editField(applicationId, 'start', e.target.value)} error={rowError('start')} />
+                        : row.start ? `${clock(row.start)}–${clock(row.end)}` : '—'}</td>
+                      <td>{edit ? <Field id={`interviewer-${applicationId}`} label="Interviewer" disabled={Boolean(action)} value={edit.interviewerId} options={interviewerOptions}
+                        onChange={(e) => editField(applicationId, 'interviewerId', e.target.value)} error={rowError('interviewerId')} />
+                        : row.interviewerName ?? '—'}</td>
+                      <td>{edit ? <Field id={`room-${applicationId}`} label="Room" disabled={Boolean(action)} value={edit.roomId} options={roomOptions}
+                        onChange={(e) => editField(applicationId, 'roomId', e.target.value)} error={rowError('roomId')} />
+                        : row.roomName ?? '—'}</td>
+                      <td><StatusBadge status={confirmed ? 'confirmed' : row.status} />{row.reason && <div>{row.reason}</div>}</td>
+                      {!confirmed && <td>
+                        <button className="btn" type="button" disabled={Boolean(action)}
+                          onClick={() => edit ? cancelEdit(applicationId) : startEditing(row)}>{edit ? 'Cancel edit' : editActions[row.status]}</button>
+                      </td>}
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          {showRequiredErrors && incompleteRows.size > 0
+            ? <ErrorState error={{ message: 'Complete the selected slots before saving.' }} title="Changes could not be saved" />
+            : saveFeedback && <ErrorState error={saveFeedback.error} title="Changes could not be saved" />}
+          <div className="btn-row">
+            {!confirmed && <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
+              {action === 'save' ? 'Saving…' : 'Save Changes'}
+            </button>}
+            <button className="btn" type="button" onClick={() => exportSchedule(schedule)} disabled={Boolean(action)}>Export CSV</button>
+            {!action && pending.length === 0 && (
+              <Link className="btn" to="/executive/schedule/confirm">
+                {confirmed ? 'View confirmed schedule' : 'Continue to schedule confirmation'}
+              </Link>
+            )}
+          </div>
+        </form>
+      ) : <EmptyState title="No interview slots"><p>{status === 'none' ? 'Generate a draft to see the interview schedule.' : 'There are no interviews to show.'}</p></EmptyState>}
+    </>
+  )
+}
+
+function Field({ id, label, error, options, ...props }) {
+  const aria = { 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${id}-error` : undefined }
+
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {options ? (
+        <select id={id} {...aria} {...props}>
+          <option value="">Select {label.toLowerCase()}</option>
+          {options.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      ) : <input id={id} {...aria} {...props} />}
+      {error && <p className="field-error" id={`${id}-error`}>{error}</p>}
+    </div>
+  )
+}
+
+function exportSchedule({ campaignId, status, rows }) {
+  const table = [
+    ['Application', 'Applicant', 'Position', 'Start (Vietnam time)', 'End (Vietnam time)', 'Interviewer', 'Room', 'Status', 'Reason'],
+    ...rows.map((row) => [row.applicationId, row.applicantName, row.positionTitle, row.start, row.end,
+      row.interviewerName, row.roomName, statuses[status === 'confirmed' ? 'confirmed' : row.status], row.reason]),
+  ]
+  const csv = table.map((row) => row.map((cell) => {
+    const value = String(cell ?? '')
+    const text = /^[\t\r\n]/.test(value) || /^\s*[=+\-@]/.test(value) ? `'${value}` : value
+    return `"${text.replaceAll('"', '""')}"`
+  }).join(',')).join('\r\n')
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv, '\r\n'], { type: 'text/csv;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `interview-schedule-${campaignId}.csv`
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 0)
+}
