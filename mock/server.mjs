@@ -11,6 +11,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createApplicationRoutes } from './applications-assessments.mjs';
 
 const PORT = Number(process.env.PORT) || 3001;
 const MODE = process.env.MOCK_MODE || 'normal';
@@ -232,6 +233,7 @@ const routes = [
   }],
 
   // 05-schedule.md
+  ...createApplicationRoutes({ db, ApiError, requireRole, now, getSchedule: scheduleOf, getResults: resultsOf, mode: MODE }),
   ['GET', '/api/campaigns/:campaignId/schedule', ({ req, params }) => {
     requireRole(req, 'executive');
     campaignOr404(params.campaignId);
@@ -385,7 +387,8 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   let status = 500;
   let body;
-  let headers = {};
+  let headers = /^\/api\/(applications|interviews)(?:\/|$)/.test(url.pathname)
+    ? { 'Cache-Control': 'private, no-store' } : {};
   try {
     await new Promise((r) => setTimeout(r, MODES[MODE]));
     const found = match(req.method, url.pathname);
@@ -410,7 +413,7 @@ const server = http.createServer(async (req, res) => {
   } else if (typeof body === 'string' || Buffer.isBuffer(body)) {
     res.writeHead(status, headers).end(body);
   } else {
-    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(body));
+    res.writeHead(status, { ...headers, 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(body));
   }
   console.log(`${req.method} ${url.pathname}${url.search} ${status}`);
 });

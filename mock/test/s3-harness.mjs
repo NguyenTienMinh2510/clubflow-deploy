@@ -1,4 +1,4 @@
-// Temporary integration assembly only. Never edits the coordinator's server or A3 source.
+// Run the registered server in a fresh directory, or assemble an older server ref for comparison.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,15 +30,15 @@ export async function startS3({ mode = 'normal', campaignRef = process.env.S3_CA
       fs.writeFileSync(path.join(directory, 'campaign-setup.mjs'), campaignRef ? gitFile('mock/campaign-setup.mjs')
         : fs.readFileSync(path.join(root, 'mock/campaign-setup.mjs')));
     }
-    if (source.includes('createApplicationRoutes')) throw new Error('S3 already registered; retire the temporary assembly first.');
-    source = "import { createApplicationRoutes } from './applications-assessments.mjs';\n" + source;
-    source = source.replace('const routes = [', `const routes = [
+    if (!source.includes('createApplicationRoutes')) {
+      source = "import { createApplicationRoutes } from './applications-assessments.mjs';\n" + source;
+      source = source.replace('const routes = [', `const routes = [
   ...createApplicationRoutes({ db, ApiError, requireRole, now, getSchedule: scheduleOf, getResults: resultsOf, mode: MODE }),`);
-    // Required shared integration: headers must also cover the server-level error-mode override.
-    source = source.replace('let headers = {};', `let headers = /^\\/api\\/(applications|interviews)(?:\\/|$)/.test(url.pathname)
+      // Backfill the private headers for server refs that predate S3 registration.
+      source = source.replace('let headers = {};', `let headers = /^\\/api\\/(applications|interviews)(?:\\/|$)/.test(url.pathname)
     ? { 'Cache-Control': 'private, no-store' } : {};`);
-    source = source.replace("res.writeHead(status, { 'Content-Type':", "res.writeHead(status, { ...headers, 'Content-Type':");
-    // Handler replies carry their own headers; exceptions keep the initialized private headers.
+      source = source.replace("res.writeHead(status, { 'Content-Type':", "res.writeHead(status, { ...headers, 'Content-Type':");
+    }
     source = source.replace('const PORT = Number(process.env.PORT) || 3001;', 'const PORT = 0;');
     source = source.replace('http://localhost:${PORT}', 'http://127.0.0.1:${server.address().port}');
     fs.writeFileSync(path.join(directory, 'server.mjs'), source);
