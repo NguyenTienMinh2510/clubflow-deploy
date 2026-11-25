@@ -78,15 +78,14 @@ Every error answer, for every endpoint, has this body:
 | `POST` | `/api/campaigns/:campaignId/schedule/generate` | executive | `05-schedule.md` |
 | `PATCH` | `/api/campaigns/:campaignId/schedule` | executive | `05-schedule.md` |
 | `POST` | `/api/campaigns/:campaignId/schedule/confirm` | executive | `05-schedule.md` |
-| `GET` | `/api/campaigns/:campaignId/results` | executive | `07-results.md` |
-| `PATCH` | `/api/campaigns/:campaignId/results` | executive | `07-results.md` |
-| `POST` | `/api/campaigns/:campaignId/results/publish` | executive | `07-results.md` |
-| `GET` | `/api/notifications` | applicant | `07-results.md` |
-
 | `GET` | `/api/interviews` | interviewer (own Confirmed assignments) | `06-assessments.md` |
 | `GET` | `/api/interviews/:id` | assigned Confirmed interviewer | `06-assessments.md` |
 | `GET` | `/api/interviews/:id/assessment` | assigned Confirmed interviewer, managed executive (Confirmed) | `06-assessments.md` |
 | `POST` | `/api/interviews/:id/assessment` | assigned Confirmed interviewer | `06-assessments.md` |
+| `GET` | `/api/campaigns/:campaignId/results` | executive | `07-results.md` |
+| `PATCH` | `/api/campaigns/:campaignId/results` | executive | `07-results.md` |
+| `POST` | `/api/campaigns/:campaignId/results/publish` | executive | `07-results.md` |
+| `GET` | `/api/notifications` | applicant | `07-results.md` |
 
 Each resource gets its own numbered file (`02-…`, `03-…`), in the order its examples must run on a freshly started mock. Every endpoint added to a file is added to this table in the same commit.
 
@@ -117,3 +116,6 @@ Each file ends with a `## Changes` section. Once front-end code calls an endpoin
 - 2026-11-21: *Time on the mock* (the mock's "now" follows the schedule state; review of PR #26); schedule endpoints of `05-schedule.md`.
 - 2026-11-22: results and notification endpoints of `07-results.md`.
 - 2026-11-23: register the interview setup and catalogue endpoints from `03-interview-setup.md`.
+- 2026-11-24: register the campaign endpoints in `02-campaigns.md` (#64) and the application endpoints in `04-applications.md` (#66).
+- 2026-11-25: register the interview and assessment endpoints in `06-assessments.md` (#68).
+- 2026-11-25: restore one continuous endpoint table for the submission guide.

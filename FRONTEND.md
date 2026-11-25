@@ -10,7 +10,7 @@
 
 ## 2. How to run it
 
-Node 18 or newer. From the repository root:
+Use Node.js 22.12 or newer for the client. Node.js 20.19 or newer in the 20.x line also works with the locked Vite and lint packages. The mock and contract checker run on Node.js 18 or newer without package installation. From the repository root:
 
 ```sh
 # terminal 1 — the mock API on http://localhost:3001 (no npm install)
@@ -89,4 +89,6 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-See Routes for the screens currently available. The complete C1–C11 flow is still being integrated.
+- C1, C3–C7 and C10 are pending. The public home currently displays the app title. The campaign form, interview setup, application and review screens, and interviewer assessment screen still need to be integrated.
+- C8 is under review in PR #71. The C9 and C11 routes are available, with the complete mock still pending PRs #67 and #74. The result on each application depends on C6.
+- The final end-to-end run from the submission build is pending.
