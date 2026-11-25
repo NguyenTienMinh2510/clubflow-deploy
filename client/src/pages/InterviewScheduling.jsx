@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
@@ -260,6 +261,11 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
               {action === 'save' ? 'Saving…' : 'Save Changes'}
             </button>}
             <button className="btn" type="button" onClick={() => exportSchedule(schedule)} disabled={Boolean(action)}>Export CSV</button>
+            {!action && pending.length === 0 && (
+              <Link className="btn" to="/executive/schedule/confirm">
+                {confirmed ? 'View confirmed schedule' : 'Continue to schedule confirmation'}
+              </Link>
+            )}
           </div>
         </form>
       ) : <EmptyState title="No interview slots"><p>{status === 'none' ? 'Generate a draft to see the interview schedule.' : 'There are no interviews to show.'}</p></EmptyState>}
