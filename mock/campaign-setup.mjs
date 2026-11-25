@@ -76,6 +76,7 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
       }
     });
   }
+  const vietnamTimestamp = (value) => new Date(instant(value) + 7 * 60 * 60 * 1000).toISOString().replace(/Z$/, '').replace(/\.000$/, '') + '+07:00';
   const normalizedWindows = (ws) => ws.map((w) => [w.id, instant(w.start), instant(w.end)]).sort((a,b) => a[0].localeCompare(b[0]));
   const unchangedWindows = (a,b) => same(normalizedWindows(a), normalizedWindows(b));
   function snapshotGuard(c, body) {
@@ -177,12 +178,12 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
     }],
   ];
   return {routes, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
-    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail, unchangedWindows};
+    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail, unchangedWindows, vietnamTimestamp};
 }
 
 export function createSetupRoutes(api, { db }) {
   const { setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
-    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, unchangedWindows } = api;
+    invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, unchangedWindows, vietnamTimestamp } = api;
   const set = (list) => [...list].sort();
   const routes = [
     ['GET','/api/executive/campaigns/:campaignId/interview-setup',({req,params}) =>
@@ -274,9 +275,15 @@ export function createSetupRoutes(api, { db }) {
         if (!sameBase || !extendOnly) conflict('Only unchanged setup or extended interviewer availability may be saved while a schedule draft exists.');
       }
       // Validate completely before applying either part of the canonical setup.
-      Object.assign(c,copy(Object.fromEntries(['interviewDate','interviewWindows','slotMinutes','roomIds'].map((key) => [key,body[key]]))));
+      // Semantically unchanged windows retain their exact canonical spelling/order,
+      // because scheduling's display and slot lookup consume these saved values.
+      const savedWindows = unchangedWindows(body.interviewWindows, old.interviewWindows)
+        ? copy(old.interviewWindows)
+        : body.interviewWindows.map((w) => ({id:w.id,start:vietnamTimestamp(w.start),end:vietnamTimestamp(w.end)}));
+      Object.assign(c,{interviewDate:body.interviewDate,interviewWindows:savedWindows,
+        slotMinutes:body.slotMinutes,roomIds:copy(body.roomIds)});
       db.interviewers = db.interviewers.filter((i) => i.campaignId !== c.id).concat(body.assignments.map((a) => ({
-        campaignId:c.id,userId:a.interviewerId,positionIds:copy(a.positionIds),availability:copy(a.availability)
+        campaignId:c.id,userId:a.interviewerId,positionIds:copy(a.positionIds),availability:a.availability.map((r) => ({start:vietnamTimestamp(r.start),end:vietnamTimestamp(r.end)}))
       })));
       return {status:200,body:{setup:setup(c)}};
     }],
