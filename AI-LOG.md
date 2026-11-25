@@ -1204,6 +1204,68 @@ AI/harness issue: row locator failed, then an attempt to Save with no pending ed
 Rejected: no approval based only on author claims, no fake complete flow or all-mutation/all-mode coverage.
 Commit: this review evidence commit.
 
+#### P3-24127014-22 — C1 public campaign page
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Changed: own PublicCampaign page and co-located CSS; one collection read through useApi, actual campaign/position content and quota targets, Vietnam-time timeline, text status, loading/error Retry/empty, role-aware Apply links retaining campaign/position query. Uses supplied applicationPath (proposed /applicant/apply), pending exact C5/router agreement.
+Kept: shared API/auth/state components, tokens and self-hosted Inter; no browser-clock acceptance calculation, fixture arrays, new package, contract/mock change or shared-router edit.
+Checks: browser/build verification follows in a separate evidence commit; this implementation commit does not claim production-route or complete C5 integration.
+Rejected: no invented registered C5 route or completed sign-in/application flow claimed before the coordinator handoff is tested.
+Commit: this C1 implementation commit.
+
+#### P3-24127014-23 — C1 candidate verification and C8 re-review
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Checks: candidate build/lint passed (three existing warnings); real HTTP browser checks recorded in C1-verification-24127014.md, including 360/768/1280, direct route/reload, one GET, local-only network, roles, authoritative Close, slow/error Retry/empty and real sign-in with preserved campaign/position query. Screenshot 768 inspected; three widths retained as candidate evidence.
+Limits: production shared router remains untouched. Candidate registers a protected C5 placeholder only; Son must confirm actual application route, Minh must register public routes/FRONTEND. Draft PR #75 and issue #31 remain incomplete pending that integration.
+Result: re-review #71 cfa26fd passes original validation/ARIA case and cross-row error preservation, actual PATCH after explicit C4 repair; approved with fixture/scope limits.
+Kept: no API/mock/contract/shared-style edits, no fixture arrays in source, existing tokens/font. Rejected: no production/C5 completion claimed from a temporary adapter.
+Commit: this verification/evidence commit.
+
+#### P3-24127014-24 — C3 editor implementation
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Changed: own CampaignEditor and co-located CSS, campaign selection from route ID or API, dynamic positions, Vietnam-time inputs, nine-key Draft/Preview/Publish bodies, indexed validation with retained input, read-only C4 snapshot, explicit refresh preserving content and explicit early-Close confirmation.
+Kept: shared API/auth hooks, canonical C4 ownership, token-based styling; no contract/mock/shared router/dependency change.
+Checks: candidate build/browser checks follow; this implementation commit does not claim final route or acceptance completion.
+Rejected: no browser-clock lifecycle inference, hardcoded campaign ID or automatic setup substitution/resubmission.
+Commit: this C3 implementation commit.
+
+#### P3-24127014-25 — C3 candidate verification and usability follow-up
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Changed: avoid invalid type attribute on textarea; rename unused destructured row key; collapse saved windows into accessible details to avoid eighteen always-visible read-only inputs; show empty-position guidance.
+Checks: candidate build/lint passed with only three existing warnings. Chromium real API Draft/Preview/Publish, dynamic positions, protected deletion 409, explicit Close/cancel/reload, local indexed errors and stale snapshot refresh/retry pass. Injected 400 checks field mapping/retained values only. 360/768/1280 and four initial modes pass. Details in C3-verification-24127014.md.
+Limits: temporary candidate router; real App/FRONTEND integration pending coordinator. Isolated no-application fixture used only for the stale setup case; production seed unchanged.
+Kept: read-only setup assertions and retained input; no shared router/API/mock/contract change. Rejected: no production-route/full-flow completion claim.
+Commit: this verified C3 follow-up commit.
+
+#### P3-24127014-26 — C4 setup page implementation
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Changed: own InterviewSetup/CSS, canonical setup and safe resource reads, published-position catalogue with explicit public-404 fallback to saved initial draft, dynamic windows/assignments/availability, room selection including empty, 15/20/30 slots, field validation, atomic save-response update and explicit reload.
+Kept: current API schemas, stable window IDs, token helpers/styles and first-application/Confirmed locks; no mock/contract/router/dependency change.
+Checks: candidate build/browser verification follows; no production-route or final acceptance claim in this implementation commit.
+Rejected: no fake default interviewer/room, union of published/draft position catalogues, browser-clock business logic or silent loss of input after error.
+Commit: this C4 implementation commit.
+
+#### P3-24127014-27 — C4 candidate verification
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Changed: associated array/group error messages with room/position fieldsets using aria-invalid/aria-describedby.
+Checks: candidate build/lint has only three existing warnings. Chromium at three widths and real API verification recorded in C4-verification-24127014.md: one GET per resource, local/400 mapping, one PUT save/no reload, empty rooms/catalogue integrity, 15-minute generation, draft lock/retained input/extension, real Confirmed readonly, dynamic windows and public canonical projection, initial unpublished catalogue fallback. All four initial modes pass; Retry reloads each failed resource once.
+Limits: temporary route adapter; separate prepared fixtures and one injected 400 mapping probe are explicitly labelled. Actual shared App/FRONTEND integration and peer review remain pending; no full-flow claim.
+Kept: canonical IDs/setup and shared-owner boundaries. Rejected: no test-only production endpoints, hidden fallback after non-404 failure or overwritten input on failed save.
+Commit: this C4 evidence/accessibility follow-up commit.
+
+#### P3-24127014-28 — C4 assignment verification and draft publication
+
+Date: 2026-11-25. Tool: Codex desktop. Asked for: Prompt 10.
+Checks: actual browser qualification toggle, interviewer removal/re-addition and availability entry all saved through real PUT; GET setup confirmed stable IDs, correct positionIds and +07 timestamps. No source changes needed.
+Result: C1/C3/C4 published separately as draft PRs #75/#76/#77. Shared route/C5 handoffs are concrete in each PR; issues remain open pending integration/review. GitHub created #77 but reviewer-assignment calls returned GraphQL server errors/HTTP 502; retried separately, without treating that as an approval.
+Kept: only own page/styles/brief/evidence/log changes, no production route/mock/contract/dependency edits. Rejected: no claim that temporary route adapters are deployed main routes or that X1/full flow has passed.
+Commit: this follow-up verification record.
+
 ### Nguyễn Tiến Minh (24127079)
 
 Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
@@ -1494,6 +1556,28 @@ Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
 **Rejected:** Dropping the C9/C11 entries, rewriting published Git history, and using the combined mock run as evidence that the current main passes.
 **Checks:** Both conflict files were verified append-only against the merge base and each parent's additions were kept. Build and lint passed with three existing warnings. Playwright clicked the C8 link, reproduced the named C9 refusal, resolved the draft, confirmed it and reopened the confirmed schedule via the C8 link. Independent A01/A02 results and four mock modes passed on the combined A3/S3 mock; missing UI prerequisites were supplied via their documented APIs. Populated tables had no page overflow at 360/768/1280 px. Nu HTML Checker reported zero errors in the four rendered workflow snapshots.
 **Commit:** `ce9d815` (merge) and `13536a3` (navigation).
+
+#### P3-24127079-27 · Register C1, C3 and C4 routes
+
+**Date / Time:** 2026-11-25, evening (UTC+7).
+**Tool:** Codex, Git, GitHub CLI, Playwright and the Node.js contract checker.
+**Asked for:** Prompt 30 to connect the shared routes and determine when each PR can be marked ready for review.
+**Kept:** The three screen components, existing role guards, contracts and mock data.
+**Changed:** Registered the public campaign routes and protected Executive editor and interview setup routes. Added Executive home links and documented the route endpoints.
+**Rejected:** A placeholder for C5. Its route still needs to be confirmed and supplied by #37. The C3 Close Applications finding remains with #76.
+**Checks:** Each branch and the combined production build passed build and lint with three existing warnings. On the combined build with #74, Playwright opened and reloaded all six paths at 360, 768 and 1280 px, checked Executive navigation, C3 to C4, post-login URL restoration, wrong-role redirection and four mock modes. Mock tests passed 39/39 and the checker passed 146/146 examples across 33 endpoints. The Apply link carried both IDs to a path that still returns the not-found screen.
+**Commit:** `c50a698` (C1), `6bfef04` (C3) and `5d2bd18` (C4).
+
+#### P3-24127079-28 · Prepare the cross-check and PA#3 submission draft
+
+**Date / Time:** 2026-11-25, evening (UTC+7).
+**Tool:** Codex, Git, GitHub CLI, Vite, lint and the supplied Node.js contract checker.
+**Asked for:** Prompt 31 to record C8 to C9 evidence, prepare the cross-check, and update the PA#3 submission draft.
+**Kept:** The merged app, mock, contract examples and PA#2 AI log, and both of Sơn's entries from #73 and #74. Preserved the source wording of all added prompts.
+**Changed:** Posted #46 evidence and the #50 check matrix. Synced the submission branch to the latest main, updated the route notes and provisional self-assessment, and included the newest prompts and AI-log entries from the frontend PRs.
+**Rejected:** Claiming a full pass from the candidate or assigning final points and producing the final ZIP before the main-branch cross-check.
+**Checks:** The draft built successfully and lint reported three existing warnings. Fresh checker on the draft's main-based runtime covered 33/33 endpoints and answered 89/146 examples. The earlier #74 integration answered 146/146. Checked that the draft preserves the PA#2 log and three members' source records.
+**Commit:** The docs commit that refreshes the PA#3 submission draft for #51.
 
 ### Nguyễn Trường Sơn (24127233)
 

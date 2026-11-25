@@ -50,12 +50,14 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
-| `/executive/schedule` | executive | C8, after C4 and screening | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
+| `/executive/schedule` | executive | C8, after C4 and C7 | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
 | `/executive/results` | executive | C11, after C9 | `GET /api/campaigns`, `GET/PATCH /api/campaigns/:campaignId/results`, `POST /api/campaigns/:campaignId/results/publish` |
 | `/applicant/notifications` | applicant | C11 | `GET /api/notifications` |
 
 Signed out, a protected route goes to `/sign-in` and comes back after signing in. Opening a route for another role sends the signed-in user to their own home.
+
+In C8, save the draft before choosing **Continue to schedule confirmation**. After confirmation, **View confirmed schedule** opens the read-only C9 screen.
 
 Any other path shows the not-found screen. Rows are added with each step.
 
@@ -90,6 +92,6 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- C1, C3–C7 and C10 are pending. The public home currently displays the app title. The campaign form, interview setup, application and review screens, and interviewer assessment screen still need to be integrated.
-- C8 is under review in PR #71. The C9 and C11 routes are available, with the complete mock still pending PRs #67 and #74. The result on each application depends on C6.
-- The final end-to-end run from the submission build is pending.
+- C1, C3 and C4 have working routes on PRs #75, #76 and #77, respectively. The route table above covers the merged app. C1 still needs a working link to C5. C3 still needs the Close Applications fix for a published campaign with a saved working draft.
+- C5, C6, C7 and C10 still need their frontend screens on the submission branch. Results and notifications are available through C11. Showing the result on the application itself depends on C6.
+- The C8 → C9 route is merged. The full mock requires S3 from #74. The final contract run and C1–C11 walkthrough are pending.

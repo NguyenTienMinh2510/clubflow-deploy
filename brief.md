@@ -111,6 +111,26 @@ Tool: Codex desktop. Starting A3 8439b5e; merged main 119cddc as b7a0178 without
 
 Context: execute the updated PA3 plan: reproduce/fix timestamp and post-await lock findings in #67, wire main M4 callbacks, verify actual HTTP integration and request re-review; review #71/#70/#69, then proceed through C1/C3/C4 after dependencies merge. Preserve shared ownership and all logs.
 
+### Prompt 10 — 2026-11-25, merge A3 and implement C1
+
+Tool: Codex desktop. A3 approved head 01862b4 merged as 4612ba2; branch campaign/31-public-campaign starts from that main.
+
+> OK please do it
+
+Context: implement the accepted PA3 task plan. This batch builds C1, rechecks #71, and prepares exact shared-router/C5 handoff. Shared router/styles remain Minh-owned; own page styles are co-located. UI/UX Pro Max React guidance used with existing ClubFlow tokens; no new dependency, font, API or seed.
+
+### Prompt 10 — 2026-11-25, C3 implementation batch
+
+> OK please do it
+
+Tool: Codex desktop. C3 branch starts from main 4612ba2. Build own campaign editor against merged 02/03; shared routes remain coordinator-owned. This branch is independent from C1 and does not assume its PR is merged.
+
+### Prompt 10 — 2026-11-25, C4 implementation batch
+
+> OK please do it
+
+Tool: Codex desktop. C4 branch starts from main 4612ba2, independent of C1/C3 branches. Build only owned setup page/styles against merged 03; shared route registration remains a coordinator handoff.
+
 ## Nguyễn Tiến Minh (24127079)
 
 The exact prompts I gave the assistant for PA#3, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).
@@ -551,6 +571,22 @@ Date: 2026-11-25. Tool: Codex. Context: PR #71 and issue #51 after C9 and C11 la
 
 ```text
 gỡ xung đột và chuẩn bị #51
+```
+
+### Prompt 30 — Register C1, C3 and C4 routes
+
+Date: 2026-11-25. Tool: Codex. Context: the shared routing handoff on ClubFlow PRs #75–#77.
+
+```text
+nối route, có cần chuyển sang ready cho các PR không
+```
+
+### Prompt 31 — Prepare the PA#3 cross-check and submission draft
+
+Date: 2026-11-25. Tool: Codex. Context: ClubFlow #46, #50 and #51.
+
+```text
+cập nhật bằng chứng #46, chuẩn bị crosscheck và chuẩn bị hồ sơ nộp đi
 ```
 
 ## Nguyễn Trường Sơn (24127233)
