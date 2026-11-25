@@ -28,3 +28,7 @@ Register InterviewSetup from client/src/pages/InterviewSetup.jsx using RequireRo
 Published detail selects the catalogue. Only an actual public 404 with successful Executive detail falls back to the saved initial draft. Other failures remain visible. No draft/published catalogue union or fake interviewer/room is used.
 
 C4 remains Draft/pending production route integration and peer review. Candidate success does not close #33, X3, S3 or the complete C1–C11 acceptance.
+
+## Assignment follow-up
+
+Actual C4 UI against a fresh normal backend: qualify int-content for p-comms and save; remove int-comms and save; re-add int-comms, select p-comms, enter availability and save. GET setup confirmed each qualification/removal and canonical +07 availability. This is an actual producer API check, not an injected response.
