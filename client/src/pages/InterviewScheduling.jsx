@@ -12,7 +12,12 @@ const vietnamTime = new Intl.DateTimeFormat('en-GB', {
 const clock = (value) => vietnamTime.format(new Date(value))
 const statuses = { proposed: 'Proposed', conflict: 'Conflict', unassigned: 'Unassigned', confirmed: 'Confirmed' }
 const editActions = { proposed: 'Edit', conflict: 'Resolve', unassigned: '+ Assign Slot' }
-const slotFields = ['start', 'interviewerId', 'roomId']
+const requiredSlotMessages = {
+  start: 'Choose an interview time.',
+  interviewerId: 'Choose an interviewer.',
+  roomId: 'Choose a selected room.',
+}
+const slotFields = Object.keys(requiredSlotMessages)
 
 function ScheduleCounts({ rows, confirmed = false }) {
   return (
@@ -74,6 +79,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
   const [edits, setEdits] = useState({})
   const [action, setAction] = useState(null)
   const [generateError, setGenerateError] = useState(null)
+  const [showRequiredErrors, setShowRequiredErrors] = useState(false)
   const [saveFeedback, setSaveFeedback] = useState(null)
 
   const pending = rows.flatMap((row) => {
@@ -81,6 +87,8 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
     return draft && slotFields.some((key) => draft[key] !== (row[key] ?? ''))
       ? [{ applicationId: row.applicationId, ...draft }] : []
   })
+  const incompleteRows = new Set(pending.filter((row) => slotFields.some((field) => !row[field]))
+    .map((row) => row.applicationId))
   const timeOptions = setup.interviewWindows
     .filter((window) => Date.parse(window.end) - Date.parse(window.start) >= setup.slotMinutes * 60_000)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
@@ -102,7 +110,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
 
   function editField(id, field, value) {
     setEdits((current) => ({ ...current, [id]: { ...current[id], [field]: value } }))
-    setSaveFeedback(null)
+    clearSaveErrors(id, field)
   }
 
   function cancelEdit(id) {
@@ -111,7 +119,20 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       delete next[id]
       return next
     })
-    setSaveFeedback(null)
+    clearSaveErrors(id)
+  }
+
+  function clearSaveErrors(id, field) {
+    setSaveFeedback((current) => {
+      if (!current) return null
+      const prefix = `rows[${current.ids.indexOf(id)}].`
+      const fields = Object.fromEntries(Object.entries(current.error.fields ?? {}).filter(([key]) =>
+        field ? key !== prefix + field : !key.startsWith(prefix),
+      ))
+      return Object.keys(fields).length
+        ? { ...current, error: { message: current.error.message, fields } }
+        : null
+    })
   }
 
   async function generate(event) {
@@ -131,6 +152,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       const body = { date: setup.interviewDate, ...range, slotMinutes: setup.slotMinutes }
       setSchedule(await api(`${path}/generate`, { method: 'POST', token, body }))
       setEdits({})
+      setShowRequiredErrors(false)
       setSaveFeedback(null)
     } catch (error) {
       setGenerateError(error)
@@ -142,24 +164,16 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
   async function save(event) {
     event.preventDefault()
     if (action || confirmed || !pending.length) return
-    const ids = pending.map((row) => row.applicationId)
-    const fields = {}
-    pending.forEach((row, i) => {
-      if (!row.start) fields[`rows[${i}].start`] = 'Choose an interview time.'
-      if (!row.interviewerId) fields[`rows[${i}].interviewerId`] = 'Choose an interviewer.'
-      if (!row.roomId) fields[`rows[${i}].roomId`] = 'Choose a selected room.'
-    })
+    setShowRequiredErrors(true)
     setSaveFeedback(null)
-    if (Object.keys(fields).length) {
-      setSaveFeedback({ ids, error: { message: 'Complete the selected slots before saving.', fields } })
-      return
-    }
+    if (incompleteRows.size) return
     setAction('save')
     try {
       setSchedule(await api(path, { method: 'PATCH', token, body: { rows: pending } }))
       setEdits({})
+      setShowRequiredErrors(false)
     } catch (error) {
-      setSaveFeedback({ ids, error })
+      setSaveFeedback({ ids: pending.map((row) => row.applicationId), error })
     } finally {
       setAction(null)
     }
@@ -205,7 +219,12 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                   const { applicationId } = row
                   const edit = !confirmed && edits[applicationId]
                   const index = saveFeedback?.ids.indexOf(applicationId)
-                  const rowError = (field) => saveFeedback?.error.fields?.[`rows[${index}].${field}`]
+                  const rowError = (field) => {
+                    if (showRequiredErrors && incompleteRows.has(applicationId) && !edit[field]) {
+                      return requiredSlotMessages[field]
+                    }
+                    return saveFeedback?.error.fields?.[`rows[${index}].${field}`]
+                  }
                   const qualified = setup.assignments.filter((assignment) => assignment.positionIds.includes(row.positionId))
                   const interviewerOptions = interviewers.filter(({ id }) => qualified.some((a) => a.interviewerId === id))
                     .map(({ id, name }) => ({ value: id, label: name }))
@@ -233,7 +252,9 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
               </tbody>
             </table>
           </div>
-          {saveFeedback && <ErrorState error={saveFeedback.error} title="Changes could not be saved" />}
+          {showRequiredErrors && incompleteRows.size > 0
+            ? <ErrorState error={{ message: 'Complete the selected slots before saving.' }} title="Changes could not be saved" />
+            : saveFeedback && <ErrorState error={saveFeedback.error} title="Changes could not be saved" />}
           <div className="btn-row">
             {!confirmed && <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
               {action === 'save' ? 'Saving…' : 'Save Changes'}
