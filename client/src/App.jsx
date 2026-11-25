@@ -5,6 +5,7 @@ import { useApi } from './lib/useApi.js'
 import { ErrorState, Loading } from './components/States.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
+import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
@@ -20,6 +21,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<h1>ClubFlow</h1>} />
           <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/executive/schedule/confirm" element={<RequireRole roles={['executive']}><ConfirmSchedule /></RequireRole>} />
           <Route path="/executive" element={<RequireRole roles={['executive']}><RoleHome role="executive" /></RequireRole>} />
           <Route path="/applicant" element={<RequireRole roles={['applicant']}><RoleHome role="applicant" /></RequireRole>} />
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
@@ -72,6 +74,7 @@ function RoleHome({ role }) {
       {loading ? <Loading label="Loading your account" lines={2} />
         : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
         : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
+      {role === 'executive' && <Link className="btn" to="/executive/schedule/confirm">Confirm interview schedule</Link>}
     </section>
   )
 }
