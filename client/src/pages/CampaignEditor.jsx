@@ -17,7 +17,7 @@ function formFrom(campaign) {
 }
 function payload(form) {
   return { ...form, opensAt: offsetTime(form.opensAt), closesAt: offsetTime(form.closesAt),
-    positions: form.positions.map(({ rowKey, quota, ...position }) => ({ ...position, quota: quota === '' ? null : Number(quota) })) }
+    positions: form.positions.map(({ rowKey: _rowKey, quota, ...position }) => ({ ...position, quota: quota === '' ? null : Number(quota) })) }
 }
 function errorsFor(form, publish) {
   const errors = {}
@@ -126,15 +126,18 @@ function Editor({ campaign, path, setCampaign }) {
         <p>C4 owns these values. <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>Open Interview Setup</Link> to change them.</p>
         <CampaignField name="interviewDate" label="Interview date" type="date" value={form.interviewDate || ''} error={fields.interviewDate} readOnly />
         <p>{form.interviewWindows.length} offered windows · {campaign.slotMinutes} minute slots</p>
+        <details open={Object.keys(fields).some((key) => key.startsWith('interviewWindows[')) || undefined}><summary>View saved offered windows</summary>
         {form.interviewWindows.map((window,i) => <div className="campaign-editor-grid" key={window.id}>
           <CampaignField name={`interviewWindows[${i}].start`} label={`Window ${i+1} start`} value={window.start} error={fields[`interviewWindows[${i}].start`]} readOnly />
           <CampaignField name={`interviewWindows[${i}].end`} label={`Window ${i+1} end`} value={window.end} error={fields[`interviewWindows[${i}].end`]} readOnly />
         </div>)}
+        </details>
         {fields.interviewWindows && <p className="field-error">{fields.interviewWindows}</p>}
         <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>Refresh saved setup</button>
       </fieldset>
       <section className="form" aria-labelledby="editor-positions"><h2 id="editor-positions">Positions</h2>
         {fields.positions && <p className="field-error">{fields.positions}</p>}
+        {!form.positions.length && <EmptyState title="No positions"><p>Add a position before publishing the campaign.</p></EmptyState>}
         {form.positions.map((position,i) => <fieldset className="card form" key={position.rowKey} disabled={Boolean(sending) || readOnly}>
           <legend>Position {i+1}</legend>
           {['title','shortName','department','quota','description','requirements'].map((key) => <CampaignField key={key} name={`positions[${i}].${key}`}
@@ -158,8 +161,8 @@ function Editor({ campaign, path, setCampaign }) {
     </section>}
   </>
 }
-function CampaignField({name,label,error,multiline,...props}) {
+function CampaignField({name,label,error,multiline,type='text',...props}) {
   const id=fieldId(name)
   const attrs={id,name,'aria-invalid':error?true:undefined,'aria-describedby':error?`${id}-error`:undefined,...props}
-  return <div className="field"><label htmlFor={id}>{label}</label>{multiline?<textarea {...attrs} rows={4} />:<input type="text" {...attrs} />}{error&&<p className="field-error" id={`${id}-error`}>{error}</p>}</div>
+  return <div className="field"><label htmlFor={id}>{label}</label>{multiline?<textarea {...attrs} rows={4} />:<input type={type} {...attrs} />}{error&&<p className="field-error" id={`${id}-error`}>{error}</p>}</div>
 }

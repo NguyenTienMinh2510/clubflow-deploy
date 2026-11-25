@@ -5,3 +5,5 @@
 .campaign-editor legend { color: var(--color-text); font-weight: 650; }
 .campaign-editor textarea { width: 100%; font: inherit; color: var(--color-text); background: var(--color-surface); padding: var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); }
 @media (min-width: 768px) { .campaign-editor-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.campaign-editor summary { min-height: var(--tap); padding-block: var(--space-3); cursor: pointer; }
