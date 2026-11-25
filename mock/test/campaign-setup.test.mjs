@@ -14,11 +14,12 @@ function fixture({ noApplications = false, unpublished = false } = {}) {
   const campaign = db.campaigns[0];
   if (unpublished) campaign.status = 'draft';
   let schedule = {status:'none'};
+  let beforeRead = async () => {};
   class ApiError extends Error {
     constructor(status,code,message,fields) { super(message); Object.assign(this,{status,code,fields}); }
   }
   const api = createCampaignRoutes({db,ApiError,requireRole:() => db.users.find((u) => u.role === 'executive'),
-    readJson:async (req) => { let body=''; for await (const chunk of req) body+=chunk; return JSON.parse(body || '{}'); },
+    readJson:async (req) => { let body=''; for await (const chunk of req) body+=chunk; await beforeRead(); return JSON.parse(body || '{}'); },
     now:() => db.clock.now,getSchedule:() => schedule});
   const routes = [...api.routes,...createSetupRoutes(api,{db})];
   const base = '/api/executive/campaigns/sab-2026';
@@ -35,7 +36,7 @@ function fixture({ noApplications = false, unpublished = false } = {}) {
   }
   const setupBody = () => { const {campaignId,locks,...value}=api.setup(campaign); return value; };
   async function snapshot() { return {db:structuredClone(db),executive:await call('GET',''),setup:await call('GET','/interview-setup')}; }
-  return {api,db,campaign,call,payload,setupBody,snapshot,base,setSchedule:(value)=>{schedule=value;}};
+  return {api,db,campaign,call,payload,setupBody,snapshot,base,setReadGate:(gate)=>{beforeRead=gate;},setSchedule:(value)=>{schedule=value;}};
 }
 
 test('C3 stale snapshots reject all three operations and preserve all stored state',async () => {
@@ -181,4 +182,35 @@ test('new C4 windows and availability are persisted in Vietnam time',async () =>
   for(const w of result.body.setup.interviewWindows){assert.match(w.start,/\+07:00$/);assert.match(w.end,/\+07:00$/);}
   assert.equal(result.body.setup.interviewWindows[0].start,'2026-11-07T09:00:00+07:00');
   for(const a of result.body.setup.assignments)for(const r of a.availability){assert.match(r.start,/\+07:00$/);assert.match(r.end,/\+07:00$/);}
+});
+
+function deferredRead(f) {
+  let release,entered;
+  const gate=new Promise(r=>{release=r;});
+  const started=new Promise(r=>{entered=r;});
+  f.setReadGate(async()=>{entered();await gate;});
+  return {started,release,allowOtherReads:()=>f.setReadGate(async()=>{})};
+}
+
+for(const [method,path] of [['POST','/publish'],['PUT','/draft'],['POST','/preview']]) {
+  test(`${path} rechecks closure after a deferred body read`,async()=>{
+    const f=fixture();const body=f.payload();body.name='Must not save after close';
+    const gate=deferredRead(f);const pending=f.call(method,path,body);await gate.started;gate.allowOtherReads();
+    assert.equal((await f.call('POST','/close-applications',{})).status,200);
+    const before=await f.snapshot();gate.release();
+    assert.equal((await pending).status,409);assert.deepEqual(await f.snapshot(),before);
+  });
+}
+
+test('setup PUT rechecks Confirmed after a deferred body read',async()=>{
+  const f=fixture();const body=f.setupBody();body.roomIds=['r-c'];
+  const gate=deferredRead(f);const pending=f.call('PUT','/interview-setup',body);await gate.started;gate.allowOtherReads();
+  f.setSchedule({status:'confirmed'});const before=await f.snapshot();gate.release();
+  assert.equal((await pending).status,409);assert.deepEqual(await f.snapshot(),before);
+});
+
+test('Close rechecks Confirmed after a deferred body read',async()=>{
+  const f=fixture();const gate=deferredRead(f);const pending=f.call('POST','/close-applications',{});
+  await gate.started;gate.allowOtherReads();f.setSchedule({status:'confirmed'});const before=await f.snapshot();gate.release();
+  assert.equal((await pending).status,409);assert.deepEqual(await f.snapshot(),before);
 });
