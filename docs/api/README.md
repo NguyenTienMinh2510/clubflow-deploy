@@ -83,6 +83,11 @@ Every error answer, for every endpoint, has this body:
 | `POST` | `/api/campaigns/:campaignId/results/publish` | executive | `07-results.md` |
 | `GET` | `/api/notifications` | applicant | `07-results.md` |
 
+| `GET` | `/api/interviews` | interviewer (own Confirmed assignments) | `06-assessments.md` |
+| `GET` | `/api/interviews/:id` | assigned Confirmed interviewer | `06-assessments.md` |
+| `GET` | `/api/interviews/:id/assessment` | assigned Confirmed interviewer, managed executive (Confirmed) | `06-assessments.md` |
+| `POST` | `/api/interviews/:id/assessment` | assigned Confirmed interviewer | `06-assessments.md` |
+
 Each resource gets its own numbered file (`02-…`, `03-…`), in the order its examples must run on a freshly started mock. Every endpoint added to a file is added to this table in the same commit.
 
 ## Time on the mock
