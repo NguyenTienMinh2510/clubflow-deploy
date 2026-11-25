@@ -160,7 +160,10 @@ test('unknown prototype-named top-level keys are rejected atomically',async () =
 test('existing schedule draft accepts reordered equivalent window assertions',async () => {
   const f=fixture();f.setSchedule({status:'draft'});const body=f.setupBody();
   body.interviewWindows.reverse();body.interviewWindows=body.interviewWindows.map(w=>({...w,start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString()}));
+  const original=structuredClone(f.campaign.interviewWindows);
   assert.equal((await f.call('PUT','/interview-setup',body)).status,200);
+  assert.deepEqual(f.campaign.interviewWindows,original);
+  assert.deepEqual((await f.call('GET','/interview-setup')).body.setup.interviewWindows,original);
 });
 
 test('JSON media type is exact while a charset parameter remains valid',async () => {
@@ -168,4 +171,14 @@ test('JSON media type is exact while a charset parameter remains valid',async ()
   assert.equal((await f.call('POST','/publish',body,'application/jsonp')).status,400);
   assert.deepEqual(await f.snapshot(),before);
   assert.equal((await f.call('POST','/preview',body,'application/json; charset=utf-8')).status,200);
+});
+
+test('new C4 windows and availability are persisted in Vietnam time',async () => {
+  const f=fixture({noApplications:true});const body=f.setupBody();
+  body.interviewWindows=body.interviewWindows.map(w=>({...w,id:w.id+'-new',start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString()}));
+  body.assignments=body.assignments.map(a=>({...a,availability:a.availability.map(r=>({start:new Date(r.start).toISOString(),end:new Date(r.end).toISOString()}))}));
+  const result=await f.call('PUT','/interview-setup',body);assert.equal(result.status,200);
+  for(const w of result.body.setup.interviewWindows){assert.match(w.start,/\+07:00$/);assert.match(w.end,/\+07:00$/);}
+  assert.equal(result.body.setup.interviewWindows[0].start,'2026-11-07T09:00:00+07:00');
+  for(const a of result.body.setup.assignments)for(const r of a.availability){assert.match(r.start,/\+07:00$/);assert.match(r.end,/\+07:00$/);}
 });
