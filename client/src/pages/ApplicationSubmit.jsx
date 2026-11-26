@@ -1,0 +1,155 @@
+import { useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
+import { api } from '../lib/api.js'
+import { useAuth } from '../lib/auth.jsx'
+import { useApi } from '../lib/useApi.js'
+import { pdfContentError, validateApplication, wordCount } from './application-form.mjs'
+import { ApplicationTime } from './application-view.jsx'
+import './ApplicantApplications.css'
+
+export default function ApplicationSubmit() {
+  const [query] = useSearchParams()
+  const campaignId = query.get('campaignId'), positionId = query.get('positionId')
+  if (!campaignId || !positionId || query.getAll('campaignId').length !== 1 || query.getAll('positionId').length !== 1) {
+    return <section className="page applicant-applications"><h1>Apply for a position</h1>
+      <EmptyState title="Choose a campaign position"><p>Open a position's Apply link to start your application.</p></EmptyState>
+      <Link className="btn" to="/campaign">View recruitment campaign</Link>
+      <Link className="btn" to="/applicant/applications">My applications</Link>
+    </section>
+  }
+  return <SubmissionContext key={`${campaignId}:${positionId}`} campaignId={campaignId} positionId={positionId} />
+}
+
+function SubmissionContext({ campaignId, positionId }) {
+  const campaign = useApi(`/api/campaigns/${encodeURIComponent(campaignId)}`)
+  const profile = useApi('/api/auth/me')
+  const failed = [campaign, profile].filter(query => query.error)
+  const position = campaign.data?.campaign.positions.find(item => item.id === positionId)
+  return <section className="page applicant-applications">
+    <div className="page-header"><h1>Apply for a position</h1><Link className="btn" to="/applicant/applications">My applications</Link></div>
+    {campaign.loading || profile.loading ? <Loading label="Loading the application form" />
+      : failed.length ? <ErrorState title="The application form could not be loaded" error={failed[0].error} onRetry={() => failed.forEach(query => query.reload())} />
+      : !position ? <EmptyState title="Position unavailable"><p>This position is not in the published campaign. <Link to="/campaign">Choose an available position</Link>.</p></EmptyState>
+      : <SubmissionForm campaign={campaign.data.campaign} position={position} profile={profile.data.user} />}
+  </section>
+}
+
+function SubmissionForm({ campaign, position, profile }) {
+  const { token } = useAuth()
+  const [values, setValues] = useState({ email: profile.email, phone: profile.phone, statement: '', windowIds: [], cv: null })
+  const [tried, setTried] = useState(false), [serverFields, setServerFields] = useState({})
+  const [fileError, setFileError] = useState(''), [error, setError] = useState(null)
+  const [busy, setBusy] = useState(false), [created, setCreated] = useState(null)
+  const [duplicate, setDuplicate] = useState(null), [duplicateError, setDuplicateError] = useState(null)
+  const pending = useRef(false), fileVersion = useRef(0), formRef = useRef(null)
+  const validation = tried ? validateApplication(values, campaign.interviewWindows) : {}
+  const fields = { ...validation, ...(fileError ? { cv: fileError } : {}), ...serverFields }
+  const disabled = busy || !campaign.acceptingApplications || campaign.interviewWindows.length < 3
+  function change(name, value) {
+    setValues(current => ({ ...current, [name]: value }))
+    setServerFields(current => { const next = { ...current }; delete next[name]; return next })
+  }
+  async function chooseFile(file) {
+    change('cv', file); setFileError('')
+    const version = ++fileVersion.current
+    if (tried && file && !validateApplication({ ...values, cv: file }, campaign.interviewWindows).cv) {
+      const message = await pdfContentError(file)
+      if (fileVersion.current === version) setFileError(message)
+    }
+  }
+  async function findDuplicate() {
+    setDuplicateError(null)
+    try {
+      const { applications } = await api('/api/applications', { token })
+      const existing = applications.find(item => item.campaignId === campaign.id && item.positionId === position.id)
+      if (!existing) throw new Error('The existing application could not be found. Open My applications or retry the lookup.')
+      setDuplicate(existing)
+    } catch (failure) { setDuplicateError(failure) }
+  }
+  async function submit(event) {
+    event.preventDefault()
+    if (pending.current || disabled || created || duplicate) return
+    pending.current = true; setBusy(true); setTried(true); setServerFields({}); setError(null); setDuplicateError(null)
+    try {
+      const invalid = validateApplication(values, campaign.interviewWindows)
+      if (!invalid.cv) {
+        const message = await pdfContentError(values.cv)
+        if (message) invalid.cv = message
+        setFileError(message)
+      }
+      if (Object.keys(invalid).length) {
+        // Focus the first invalid field after React renders its message.
+        requestAnimationFrame(() => formRef.current?.querySelector('[aria-invalid="true"]')?.focus())
+        return
+      }
+      const body = new FormData()
+      for (const key of ['email', 'phone', 'statement']) body.append(key, values[key])
+      body.append('campaignId', campaign.id); body.append('positionId', position.id)
+      body.append('windowIds', JSON.stringify(values.windowIds)); body.append('cv', values.cv)
+      const result = await api('/api/applications', { method: 'POST', token, body })
+      setCreated(result.application)
+    } catch (failure) {
+      setError(failure); setServerFields(failure.fields || {})
+      if (failure.status === 409 && failure.message === 'You already applied for this position.') await findDuplicate()
+    } finally { pending.current = false; setBusy(false) }
+  }
+  const attrs = (name, help) => ({ id: `application-${name}`, name, 'aria-invalid': fields[name] ? true : undefined,
+    'aria-describedby': [help, fields[name] ? `application-${name}-error` : null].filter(Boolean).join(' ') || undefined })
+  const fieldError = name => fields[name] && <p id={`application-${name}-error`} className="field-error">{fields[name]}</p>
+  if (created) return <div className="card form">
+    <div role="status"><h2>Application submitted</h2><p>Application {created.id} for {position.title} has been received.</p></div>
+    <p>Your application and CV were saved together. Other applications remain separate.</p>
+    <div className="btn-row"><Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(created.id)}`}>View application {created.id}</Link>
+      <Link className="btn" to="/campaign">Explore other positions</Link></div>
+  </div>
+  return <>
+    <div className="card form"><h2>{position.title}</h2><p>{campaign.name} · {position.department}</p>
+      <p>Applications close <ApplicationTime value={campaign.closesAt} /> (Vietnam time).</p>
+      <p>{campaign.instructions}</p>
+    </div>
+    {!campaign.acceptingApplications && <p className="alert" role="status">This campaign is not accepting applications. Existing applications remain available in My applications.</p>}
+    {campaign.interviewWindows.length < 3 && <p className="alert" role="status">There are fewer than three offered windows. Submission is unavailable until the campaign provides enough choices.</p>}
+    {duplicate ? <div className="card form" role="status"><h2>You already applied for this position</h2>
+      <p>Your existing application {duplicate.id} has been preserved.</p>
+      <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(duplicate.id)}`}>Open existing application {duplicate.id}</Link>
+    </div> : null}
+    <form ref={formRef} className="form" onSubmit={submit} noValidate aria-busy={busy}>
+      <fieldset className="card form" disabled={busy || Boolean(duplicate)}><legend>Applicant information</legend>
+        <div className="application-form-grid">
+          {[['name', 'Full name'], ['studentId', 'Student ID'], ['faculty', 'Faculty']].map(([key, label]) =>
+            <div className="field" key={key}><label htmlFor={`application-profile-${key}`}>{label}</label><input id={`application-profile-${key}`} value={profile[key]} readOnly /></div>)}
+          <div className="field"><label htmlFor="application-email">Email</label><input {...attrs('email')} type="email" autoComplete="email" value={values.email} onChange={event => change('email', event.target.value)} required />{fieldError('email')}</div>
+          <div className="field"><label htmlFor="application-phone">Phone</label><input {...attrs('phone')} type="tel" autoComplete="tel" value={values.phone} onChange={event => change('phone', event.target.value)} required />{fieldError('phone')}</div>
+        </div>
+        <p>Only email and phone can be changed for this application. Your account profile stays unchanged.</p>
+      </fieldset>
+      <fieldset className="card form" disabled={busy || Boolean(duplicate)}><legend>CV and motivation</legend>
+        <div className="field"><label htmlFor="application-cv">CV (PDF)</label><p id="application-cv-help">One nonempty PDF, at most 5 MB. Your CV is accessible only to authorized users.</p>
+          <input {...attrs('cv', 'application-cv-help')} type="file" accept=".pdf,application/pdf" onChange={event => chooseFile(event.target.files[0] || null)} required />{fieldError('cv')}
+        </div>
+        <div className="field"><label htmlFor="application-statement">Motivation statement</label><p id="application-statement-help">Required. At most 300 whitespace-separated words.</p>
+          <textarea {...attrs('statement', 'application-statement-help application-word-count')} rows={7} value={values.statement} onChange={event => change('statement', event.target.value)} required />
+          <p id="application-word-count">{wordCount(values.statement)} / 300 words</p>{fieldError('statement')}
+        </div>
+      </fieldset>
+      <fieldset className="card form" disabled={busy || Boolean(duplicate)} aria-invalid={fields.windowIds ? true : undefined} aria-describedby={`application-windows-help${fields.windowIds ? ' application-windowIds-error' : ''}`}>
+        <legend>Interview availability</legend><p id="application-windows-help">Choose at least three distinct windows. All times are Vietnam time; your interview is assigned later.</p>
+        <div className="application-window-grid">{campaign.interviewWindows.map(window => <label className="application-window" key={window.id}>
+          <input type="checkbox" name="availability" checked={values.windowIds.includes(window.id)} aria-invalid={fields.windowIds ? true : undefined} aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
+            onChange={() => change('windowIds', values.windowIds.includes(window.id) ? values.windowIds.filter(id => id !== window.id) : [...values.windowIds, window.id])} />
+          <span><ApplicationTime value={window.start} /> – <ApplicationTime value={window.end} /></span>
+        </label>)}</div>
+        <p>{values.windowIds.length} selected</p>{fieldError('windowIds')}
+      </fieldset>
+      {error && !duplicate && <div className="alert" role="alert"><p>{error.message}</p>
+        {Object.entries(serverFields).filter(([key]) => !['email', 'phone', 'cv', 'statement', 'windowIds'].includes(key)).map(([key, message]) => <p key={key}>{message}</p>)}
+        <p>Your entered information and selected file have been retained.</p>
+      </div>}
+      {duplicateError && <ErrorState title="The existing application could not be loaded" error={duplicateError} onRetry={findDuplicate} />}
+      {busy && <p role="status">Submitting your application. Please wait.</p>}
+      <div className="btn-row"><button className="btn btn-primary" type="submit" disabled={disabled || Boolean(duplicate)}>{busy ? 'Submitting…' : error && error.status !== 400 && error.status !== 409 ? 'Retry submission' : 'Submit application'}</button>
+        <Link className="btn" to="/applicant/applications">Back to My applications</Link></div>
+    </form>
+  </>
+}
