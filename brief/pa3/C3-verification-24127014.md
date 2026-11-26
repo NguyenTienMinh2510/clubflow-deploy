@@ -38,3 +38,7 @@ Regression evidence/c3/close-after-draft.cjs first failed on d13978a with Close 
 Repeated C3 browser suite on registered routes passes 360/768/1280, local/indexed errors, Draft/Preview/Publish, dynamic positions/protected deletion, Close/cancel, slow/error/empty and Retry. Injected 400 and isolated no-application stale-setup cases remain explicitly scoped. C3 Open Interview Setup reaches the actual registered C4 screen and survives reload. Build/lint pass with three existing warnings.
 
 Fresh actual integrated server, unchanged seed and lecturer checker (standard mode): 146/146, 33/33 endpoint coverage, exit 0. This is API integration PASS, not a complete browser C1–C11 claim. C5 routes exist in unmerged PR #79 and will be tested with C1 separately.
+
+## Exact main verification — 2026-11-26
+
+PR #76 merged as 7d1ee20. A clean detached worktree at exactly that main SHA passed npm ci/build/lint (three existing warnings), the committed close-after-draft browser regression, and registered C3->C4 navigation/reload at 360/768/1280. No temporary route adapter or seed override was used. This closes #32's merge step; independent X3/full-flow acceptance remains separate.
