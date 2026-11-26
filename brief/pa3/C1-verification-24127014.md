@@ -32,3 +32,15 @@ The candidate registers a protected Application handoff placeholder only to test
 Merged A3 source verified again through the real four-mode runner: own 02/03 strict 32/32 each, full 84/146 with S3 still pending. Do not label the complete project PASS.
 
 PR #71 cfa26fd re-review: original A08 error count now 2 -> 1; remaining Interviewer retains ARIA association. Cancelling A01 retains A08 server error; C4 repair then actual PATCH succeeds. Build/lint and three widths pass; approved re-review submitted. Prepared final-04 fixture, not S3 replay.
+
+## Actual registered C1/S4 integration — 2026-11-26
+
+C1 synchronized to 759c492, including coordinator public routes and main ae8486a. S4 a77b584 contains Minh's real ApplicationSubmit/MyApplications/ApplicationDetail routes; its older routing-blocked PR text is stale. PR #79 remains draft/unmerged.
+
+An isolated worktree combined these exact real branches. Temporary App conflicts were resolved by retaining their existing imports/routes; no placeholder or invented screen was introduced, no teammate source was pushed, and unrelated teammate log conflicts were left untouched in that disposable tree. Build/lint pass with three existing warnings. This is a combined-branch test, NOT a claim that S4 is on main.
+
+Actual Chromium checks in evidence/c1/actual-s4-2026-11-26.json: C1 and actual C5 at 360/768/1280, real sign-in return with both IDs, direct reload, real multipart PDF 201 with one POST, original A01/A02 unchanged, actual C6 detail link, account-role handling, server Close state, slow/error/empty and one GET per Retry. Normal seed and actual integrated mock were used; no application-data fixture override.
+
+The first submission probe returned PDF 400 through test forwarding. The harness was corrected to send explicit binary postDataBuffer and explicit PDF file MIME. The unchanged product then passed; no product defect is asserted from that harness failure.
+
+Remaining acceptance: merge/review of real S4 #79 and final C1->C5 verification on main. Keep #75 Draft until that dependency is satisfied. Own public-route registration is complete; do not continue describing App.jsx as unregistered.

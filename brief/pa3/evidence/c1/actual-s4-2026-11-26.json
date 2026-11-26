@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-26",
+  "revisions": {
+    "C1": "759c492",
+    "S4": "a77b584"
+  },
+  "checks": [
+    "registered C1 360/768/1280 no overflow, standalone controls >=44px",
+    "actual C5 after C1 sign-in 360/768/1280 no overflow, standalone controls >=44px",
+    "actual C1 Apply -> real sign-in -> actual S4 form with campaign/position intact; direct reload works",
+    "real multipart PDF submit 201, one POST, original A01/A02 unchanged, real C6 detail route",
+    "Applicant action/Executive restriction and authoritative closed-intake state",
+    "C1 slow initial state",
+    "C1 error initial state and one GET per Retry",
+    "C1 empty initial state"
+  ],
+  "findings": [],
+  "limits": "Isolated combination of real C1 and S4 registered source; temporary App merge retains both existing route sets. No placeholder, no application/seed fixture override, no claim that unmerged PR79 is on main."
+}
