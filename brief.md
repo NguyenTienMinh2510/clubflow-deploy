@@ -145,6 +145,12 @@ Context: execute the updated PA3 plan: fast-forward the approved remote C4 head,
 
 Tool: Codex desktop. Synchronize C1's coordinator-owned routes and current main ae8486a, retaining all C1/C4 logs. Test an isolated combination with actual registered S4 a77b584; keep main acceptance separate while PR #79 remains unmerged.
 
+### Prompt 12 — 2026-11-26, approved C3 merge and final C1 dependency
+
+> Do it please
+
+Tool: Codex desktop. Execute the accepted plan: merge approved #76, verify on actual main, synchronize C1 retaining all logs and check whether S4 #79 is merged before final C1 acceptance.
+
 ## Nguyễn Tiến Minh (24127079)
 
 The exact prompts I gave the assistant for PA#3, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).
@@ -641,6 +647,14 @@ Date: 2026-11-26. Tool: Codex. Context: #51 after the S3, C4 and checkpoint merg
 
 ```text
 làm #51
+```
+
+### Prompt 37 — Cross-check C3 and refresh the PA#3 hand-in
+
+Date: 2026-11-26. Tool: Codex. Context: #50 and #51 after #76 merged.
+
+```text
+thực hiện #50 và #51
 ```
 
 ## Nguyễn Trường Sơn (24127233)

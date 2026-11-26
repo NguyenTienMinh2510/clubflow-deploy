@@ -96,6 +96,6 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- The route table covers the merged app at `cdedb6a`. C4 is available from the Executive home and its campaign-specific URL. S3 is integrated, and the 01–07 contract checker passed 146 of 146 examples.
-- C1 (#75), C3 (#76) and C5/C6 (#79) are awaiting merge. The C3 Close Applications fix passed review. The combined C1 and C5/C6 preview passed the Apply, sign-in and submission flow. The result on each individual application becomes available through C6 after #79 merges.
+- The route table covers main at `7d1ee20`. C3 and C4 are available from Executive Home. The campaign editor links to its campaign-specific Interview Setup route. The 01–07 contract checker passed 146/146 examples.
+- C1 (#75) and C5/C6 (#79) are awaiting merge. C3 and the C3 → C4 link passed cross-check on main. [X3 evidence](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7195495231). The combined C1 and C5/C6 preview passed the Apply, sign-in and submission flow. The result on each individual application becomes available through C6 after #79 merges.
 - C7 (#80) and C10 (#81) have registered routes on their PRs and still have open review findings. The final C1–C11 walkthrough and cross-checks remain pending.

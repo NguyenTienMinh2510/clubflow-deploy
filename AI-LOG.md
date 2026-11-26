@@ -1310,6 +1310,24 @@ Limits: S4 #79 still draft/unmerged, so final main acceptance and #31 closure ar
 Kept: ownership, actual registered screens and truthful separation of candidate/combined/main evidence. Rejected: no teammate source edit/push or full browser C1–C11 success claim.
 Commit: this C1 integration-evidence commit.
 
+#### P3-24127014-34 — Merge approved C3 and synchronize C1
+
+Date: 2026-11-26. Tool: Codex desktop. Asked for: Prompt 12.
+Result: verified exact approved C3 head 3ddd97b and merged #76 with a merge commit (main 7d1ee20). Synchronized C1 with that main.
+Changed: retained both sides of append conflicts in own brief/AI log; shared App/FRONTEND merged automatically, preserving coordinator registrations. No shared source manually rewritten.
+Checks: exact approval/head/mergeability and clean initial tree verified; conflict-marker and whitespace checks passed. Actual main build/regression follows and is not claimed here.
+Kept: all personal entries and published history. Rejected: no force push, squash, discarded log side or teammate PR self-merge.
+Commit: this C1 synchronization merge.
+
+#### P3-24127014-35 — Exact main C3 verification and X1 preflight
+
+Date: 2026-11-26. Tool: Codex desktop. Asked for: Prompt 12.
+Checks: clean detached main 7d1ee20, npm ci/build/lint pass (three existing warnings), committed Save Draft/reload/Close regression passes with public/draft names, closesAt and applications preserved; real C3->C4 navigation/reload and three widths pass. No route adapter or seed override.
+Prepared: X1 history audit verifies relevant contract/S3 file presence and invoked mock registration before each first Son UI commit (049e107, 390fb1c, 293f4a6). Recorded exact branch heads and a runtime checklist with every unexecuted check PENDING.
+Limits: #79 remains unmerged despite approval; #80/#81 remain Draft. Static preflight is not runtime X1 or full browser C1-C11 PASS. Asked Son to merge his approved S4 under team rules; did not self-merge a teammate PR.
+Kept: existing scope/ownership and all personal entries. Rejected: no fake completed cross-check or new source fix without evidence.
+Commit: this verification/preflight record.
+
 ### Nguyễn Tiến Minh (24127079)
 
 Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
@@ -1677,6 +1695,17 @@ Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
 **Rejected:** Assigning points or representing PR previews as the complete acceptance run on main.
 **Checks:** Compared the client and mock with main, ran the build, lint and fresh checker, and checked the consolidated sections and the local packaging layout.
 **Commit:** The documentation refresh for #51.
+
+#### P3-24127079-34 · Cross-check merged C3 and refresh the hand-in
+
+**Date / Time:** 2026-11-26 (UTC+7).
+**Tool:** Codex, Playwright, Vite, Git and Nu HTML Checker.
+**Asked for:** Prompt 37 to continue #50 and #51.
+**Kept:** The main runtime, existing contract examples and both PA#2 records.
+**Changed:** Verified C3 and its C4 handoff on main, posted the evidence, and updated the route table, self-assessment and team records.
+**Rejected:** Treating the empty mock selector as evidence that a stored campaign cannot be loaded by ID. Browser and mock logs showed a successful detail GET, and the check now covers both cases.
+**Checks:** Three widths, four modes and Retry, six wrong-role pairs, C3 actions and C4 save, zero Nu errors on four snapshots, and fresh checker 146/146.
+**Evidence:** https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7195495231
 
 ### Nguyễn Trường Sơn (24127233)
 
