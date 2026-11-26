@@ -154,7 +154,7 @@ function Editor({ campaign, path, setCampaign }) {
         <button className={`btn${value==='publish'?' btn-primary':''}`} type="submit" value={value} key={value} disabled={Boolean(sending)||readOnly}>{sending===value?'Working…':label}</button>)}</div>
     </form>
     {preview && <section className="card form" aria-labelledby="campaign-preview"><h2 id="campaign-preview">Campaign preview</h2><h3>{preview.name || 'Untitled draft'}</h3><p className="campaign-editor-copy">{preview.description}</p><p className="campaign-editor-copy">{preview.instructions}</p><ul>{preview.positions.map((p,i) => <li key={p.id || i}>{p.title || 'Untitled position'} · target {p.quota ?? 'not set'}</li>)}</ul></section>}
-    {!readOnly && campaign.status==='published' && <section className="card form" aria-labelledby="close-applications"><h2 id="close-applications">Close applications</h2>
+    {!readOnly && campaign.acceptingApplications && <section className="card form" aria-labelledby="close-applications"><h2 id="close-applications">Close applications</h2>
       <p>Close recruitment early without deleting existing applications. This does not publish unsaved form changes.</p>
       {closing ? <><p>Close applications now? This API does not provide a reopen action.</p><div className="btn-row"><button className="btn btn-danger" type="button" onClick={closeApplications} disabled={Boolean(sending)}>Confirm close</button><button className="btn" type="button" onClick={() => setClosing(false)} disabled={Boolean(sending)}>Cancel</button></div></>
         : <button className="btn" type="button" onClick={() => setClosing(true)} disabled={Boolean(sending)||!campaign.acceptingApplications}>Close Applications</button>}

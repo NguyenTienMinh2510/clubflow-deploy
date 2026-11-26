@@ -28,3 +28,13 @@ The 400 mapping probe is an injected contract-shaped response, not a backend err
 Minh must register routes using RequireRole(executive), link from Executive navigation and update FRONTEND Routes, or grant narrow scope for those exact edits. C3 links to proposed /executive/campaigns/:campaignId/interview-setup; register it with C4. No new API is required.
 
 Keep Draft until real shared routing and acceptance are verified. Candidate checks do not prove production-route availability or the complete C1–C11 flow.
+
+## Registered routes and review fix — 2026-11-26
+
+Minh's production route registration was fast-forwarded from 6bfef04; current main ae8486a (integrated S3 + merged C4) was merged without changing shared route semantics. The earlier routing-pending section describes the original candidate only. Current C3 routes and FRONTEND rows are present.
+
+Regression evidence/c3/close-after-draft.cjs first failed on d13978a with Close counts [0,0] after Save/reload, expected [1,1]. The fix gates Close on authoritative acceptingApplications rather than working-draft status. The unchanged regression then passed on the rebuilt registered preview: Save Draft -> reload -> Close; public name, draft name, closesAt and complete application response preserved; reload is read-only. The script starts a fresh actual mock, uses real auth/API and requires an existing Playwright runtime through PLAYWRIGHT_MODULE, with optional CHROME_BIN/PREVIEW_URL. No app dependency or route adapter was added.
+
+Repeated C3 browser suite on registered routes passes 360/768/1280, local/indexed errors, Draft/Preview/Publish, dynamic positions/protected deletion, Close/cancel, slow/error/empty and Retry. Injected 400 and isolated no-application stale-setup cases remain explicitly scoped. C3 Open Interview Setup reaches the actual registered C4 screen and survives reload. Build/lint pass with three existing warnings.
+
+Fresh actual integrated server, unchanged seed and lecturer checker (standard mode): 146/146, 33/33 endpoint coverage, exit 0. This is API integration PASS, not a complete browser C1–C11 claim. C5 routes exist in unmerged PR #79 and will be tested with C1 separately.
