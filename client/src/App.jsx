@@ -10,6 +10,7 @@ import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
 import ApplicationSubmit from './pages/ApplicationSubmit.jsx'
 import MyApplications from './pages/MyApplications.jsx'
 import ApplicationDetail from './pages/ApplicationDetail.jsx'
+import InterviewSetup from './pages/InterviewSetup.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
@@ -35,6 +36,8 @@ export default function App() {
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
           <Route path="/executive/results" element={<RequireRole roles={['executive']}><Results /></RequireRole>} />
           <Route path="/applicant/notifications" element={<RequireRole roles={['applicant']}><Notifications /></RequireRole>} />
+          <Route path="/executive/interview-setup" element={<RequireRole roles={['executive']}><InterviewSetup /></RequireRole>} />
+          <Route path="/executive/campaigns/:campaignId/interview-setup" element={<RequireRole roles={['executive']}><InterviewSetup /></RequireRole>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </motion.div>
@@ -85,6 +88,7 @@ function RoleHome({ role }) {
       {loading ? <Loading label="Loading your account" lines={2} />
         : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
         : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
+      {role === 'executive' && <p><Link className="btn" to="/executive/interview-setup">Interview setup</Link></p>}
       {role === 'executive' && <Link className="btn" to="/executive/schedule/confirm">Confirm interview schedule</Link>}
     </section>
   )
