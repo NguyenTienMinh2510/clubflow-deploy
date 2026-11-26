@@ -3,18 +3,22 @@
 Ngày 25/11/2026 (UTC+7). Nhánh `mock/36-applications-assessments` tạo từ
 `origin/main` tại `43b363e`. S1 #66 và S2 #68 đã merge.
 
-## Trạng thái và blocker
+## Trạng thái hiện tại — 26/11/2026
 
 - `mock/applications-assessments.mjs` triển khai đủ 8 endpoint của 04 và 4 endpoint
   của 06, không đổi contract. Literal statistics/export đứng trước `:id`.
-- #67 vẫn OPEN ở `01862b43a2681d66e3d84aeca0635eecb70e32f5` khi bắt đầu.
-  Không lấy merge ref tạm của GitHub làm bằng chứng đã merge.
-- **Chưa hoàn tất acceptance trên main.** Chờ Anh merge #67 sau khi Minh xử lý
-  verdict cũ, và Minh đăng ký S3 vào server chung. PR S3 giữ Draft đến khi nối
-  thật và chạy lại checker trên mock mới. Không tự sửa server chung thuộc Minh.
+- #67 đã merge bằng `4612ba2`; issue A3 #30 đã đóng. Minh đã đăng ký S3 và
+  truyền header qua server chung trong `6572f32` trên nhánh #74.
+- #73 đã được Minh approve đúng head `74193d9` và merge bằng `6298cae`.
+  Nhánh S3 đã merge `main` mới bằng `562afc4`, giữ đủ Prompt/entry 19 và 20.
+- **Acceptance API trên nhánh tích hợp đã đạt:** server thật, seed nguyên trạng,
+  checker 01–07 đạt 146/146, phủ 33/33 endpoint; 04 đạt 30/30 và 06 đạt 20/20.
+  A3 + S3 regression đạt 39/39; hai lượt chuẩn/strict mỗi lượt 150 request,
+  không 500. Đây chưa phải bằng chứng S3 trên `main`: #74 còn cần Minh approve
+  head cuối và merge theo quy tắc. Không dùng COMMENT review làm approval.
 - Không triển khai S4, client, API mới, auth, mode hay thuật toán M4.
 
-## Thay đổi cần Minh áp dụng vào `mock/server.mjs`
+## Điểm nối đã được Minh áp dụng vào `mock/server.mjs`
 
 Import factory:
 
@@ -42,8 +46,8 @@ chính array này. Callback thiếu thì factory từ chối khởi tạo; data/
 đầu tiên của seed một CLB; có thể inject `canManageCampaign(user, campaign)`
 nếu lớp scope chung được Minh mở rộng sau này.
 
-Có hai điểm truyền header cần nối cùng registration vì serializer hiện tại
-không chuyển header của handler sang JSON, còn error mode chạy trước handler:
+Minh đã nối hai điểm truyền header cùng registration; error mode chạy trước
+handler nên cần header mặc định cho đường dẫn S3:
 
 ```js
 // Trong request callback, thay let headers = {}:
@@ -65,25 +69,20 @@ trong bộ nhớ. Không có public/static CV route.
 
 ## Kiểm chứng tái lập
 
-Không sửa `tools/contract-check.mjs`. Harness tạo bản sao tạm trong thư mục temp,
-ghép chính xác registration/header handoff ở trên, khởi động mock mới trên cổng
-tự cấp rồi xoá bản sao sau khi dừng process. Không sửa source của Anh/Minh hay
-seed ngoài thư mục tạm; không dùng fixture final-04 chuẩn bị sẵn.
+Không sửa `tools/contract-check.mjs`. Kiểm tra ngày 26/11 chạy trực tiếp
+`mock/server.mjs` đã merge, không chèn registration hoặc dùng fixture final-04.
+Khởi động server mới cho mỗi lượt chuẩn/strict; giữ nguyên seed.
 
 ```powershell
-node --test mock/test/applications-assessments.test.mjs
-
-# Đối chứng shared server hiện tại + S3 (chưa có A3):
-node mock/test/s3-contracts.mjs
-
-# Candidate tích hợp đúng HEAD A3 đã được review; cần có commit này local:
-$env:S3_CAMPAIGN_REF = '01862b43a2681d66e3d84aeca0635eecb70e32f5'
-node mock/test/s3-contracts.mjs
-node mock/test/s3-contracts.mjs --strict-values
-Remove-Item Env:S3_CAMPAIGN_REF
+node --test mock/test/applications-assessments.test.mjs mock/test/campaign-setup.test.mjs
+node mock/server.mjs
+# Ở terminal khác, dùng đúng cổng của mock mới:
+node tools/contract-check.mjs --base http://localhost:3001
+# Dừng/khởi động lại mock trước lượt chẩn đoán strict:
+node tools/contract-check.mjs --base http://localhost:3001 --strict-values
 ```
 
-Kết quả đã quan sát trong phiên (bản ghép tạm, không phải main):
+Kết quả lịch sử ngày 25/11 (bản ghép tạm, không phải main):
 
 | Nguồn shared/A3 | Checker | 04 | 06 | Toàn bộ 01–07 |
 |---|---|---|---|---|
@@ -107,7 +106,8 @@ assignment/qualification, thu hồi quyền trong lúc đọc body, exact-end b�
 UTC tương đương, concurrent first submit và assessment uniqueness, 300/301 từ,
 5 MB, private note/public reason, A01/A02, late assessment không đổi final result.
 
-Đây là bằng chứng candidate API, **không phải** full-chain PASS trên main, browser
-C1–C11 hoặc X1. Sau khi Minh nối source thật và A3 merge, restart mock rồi chạy
-`node tools/contract-check.mjs --base http://localhost:3001` với toàn bộ contracts;
-chỉ khi acceptance thật đạt mới chuyển PR Ready và đóng #36 sau approval/merge.
+Ngày 26/11, strict trên server thật đã ghép vẫn đạt 143/146: đúng hai PDF và một
+CSV có status 200, `problems: []`, chỉ có ghi chú body; cả 143 ví dụ JSON đạt.
+Regression riêng xác minh transport PDF/CSV và bốn mode. Không đổi checker để
+che chẩn đoán này. API branch đủ điều kiện chuyển Ready sau cập nhật tài liệu;
+đóng #36 chỉ sau approval/merge. Chưa claim browser C1–C11 hoặc X1.
