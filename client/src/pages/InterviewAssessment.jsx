@@ -1,0 +1,192 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ErrorState, Loading } from '../components/States.jsx'
+import { api } from '../lib/api.js'
+import { useAuth } from '../lib/auth.jsx'
+import { useInterviewResource } from './useInterviewResource.js'
+import { assessmentBody, assessmentErrors, interviewTime, SCORE_METRICS } from './interview-assessment.js'
+import './InterviewerSchedule.css'
+
+export default function InterviewAssessment() {
+  const { interviewId } = useParams()
+  const { token } = useAuth()
+  // A new identity unmounts forms, in-flight requests and protected Blob URLs immediately.
+  return <InterviewDetail key={`${token}:${interviewId}`} interviewId={interviewId} />
+}
+
+function InterviewDetail({ interviewId }) {
+  const path = `/api/interviews/${encodeURIComponent(interviewId)}`
+  const detail = useInterviewResource(path)
+  return (
+    <section className="page interview-page">
+      <Link className="btn" to="/interviewer/interviews">Back to my interviews</Link>
+      <h1>Interview detail and assessment</h1>
+      {detail.loading ? <Loading label="Loading interview detail" />
+        : detail.error ? <ErrorState error={detail.error} onRetry={detail.reload} title="Interview unavailable" />
+          : <>
+            <section className="card" aria-labelledby="interview-applicant">
+              <h2 id="interview-applicant">{detail.data.interview.applicant.name}</h2>
+              <InterviewInformation interview={detail.data.interview} />
+              <InterviewCV applicationId={detail.data.interview.applicationId} />
+            </section>
+            <Assessment interview={detail.data.interview} path={path} />
+          </>}
+    </section>
+  )
+}
+
+function InterviewInformation({ interview }) {
+  return <dl className="interview-information">
+    <div><dt>Application</dt><dd>{interview.applicationId}</dd></div>
+    <div><dt>Student ID</dt><dd>{interview.applicant.studentId}</dd></div>
+    <div><dt>Campaign</dt><dd>{interview.campaignId}</dd></div>
+    <div><dt>Position</dt><dd>{interview.position.title}</dd></div>
+    <div><dt>Start (UTC+7)</dt><dd><time dateTime={interview.start}>{interviewTime(interview.start)}</time></dd></div>
+    <div><dt>End (UTC+7)</dt><dd><time dateTime={interview.end}>{interviewTime(interview.end)}</time></dd></div>
+    <div><dt>Room</dt><dd>{interview.room.name}</dd></div>
+    <div><dt>Schedule</dt><dd><span className="badge badge-success">Confirmed</span></dd></div>
+  </dl>
+}
+
+function InterviewCV({ applicationId }) {
+  const { token } = useAuth()
+  const [state, setState] = useState({})
+  const request = useRef(null)
+  const blobUrl = useRef(null)
+  useEffect(() => () => {
+    request.current?.abort()
+    if (blobUrl.current) URL.revokeObjectURL(blobUrl.current)
+  }, [])
+  async function load() {
+    if (request.current) return
+    const controller = new AbortController()
+    request.current = controller
+    setState({ loading: true })
+    try {
+      const blob = await api(`/api/applications/${encodeURIComponent(applicationId)}/cv`, { token, signal: controller.signal })
+      if (controller.signal.aborted) return
+      blobUrl.current = URL.createObjectURL(blob)
+      setState({ url: blobUrl.current })
+    } catch (error) {
+      if (!controller.signal.aborted) setState({ error })
+    } finally { if (request.current === controller) request.current = null }
+  }
+  return <div className="interview-cv">
+    <h3>Applicant CV</h3>
+    {state.error ? <div role="alert"><p>{state.error.message}</p><button className="btn" type="button" onClick={load}>Retry CV</button></div>
+      : state.url ? <a className="btn" href={state.url} download={`${applicationId}-CV.pdf`}>Download CV (PDF)</a>
+        : <button className="btn" type="button" disabled={state.loading} onClick={load}>{state.loading ? 'Loading CV…' : 'Load CV'}</button>}
+    <p role="status">{state.loading ? 'Loading the protected PDF.' : 'CV access is checked against your assignment on every request.'}</p>
+  </div>
+}
+
+function Assessment({ interview, path }) {
+  const resource = useInterviewResource(`${path}/assessment`)
+  return <section className="card" aria-labelledby="assessment-heading">
+    <h2 id="assessment-heading">Assessment</h2>
+    {resource.loading ? <Loading label="Loading existing assessment" />
+      : resource.error ? <ErrorState error={resource.error} onRetry={resource.reload} title="Assessment could not be loaded" />
+        : <AssessmentForm key={resource.key} interview={interview} path={path} initial={resource.data.assessment} />}
+  </section>
+}
+
+function AssessmentForm({ interview, path, initial }) {
+  const { token } = useAuth()
+  const [assessment, setAssessment] = useState(initial)
+  const [values, setValues] = useState({ comment: '', fit: '', communication: '', motivation: '', recommendation: '' })
+  const [attempted, setAttempted] = useState(false)
+  const [serverFields, setServerFields] = useState({})
+  const [error, setError] = useState(null)
+  const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [needsReconcile, setNeedsReconcile] = useState(false)
+  const lock = useRef(false)
+  const controller = useRef(null)
+  const form = useRef(null)
+  useEffect(() => () => controller.current?.abort(), [])
+  const errors = { ...(attempted ? assessmentErrors(values) : {}), ...serverFields }
+  const fieldProps = name => ({ 'aria-invalid': !!(errors[name] || (name.startsWith('scores.') && errors.scores)), 'aria-describedby': errors[name] ? `assessment-${name}-error` : name.startsWith('scores.') && errors.scores ? 'assessment-scores-error' : undefined })
+  const fieldError = name => errors[name] && <p className="field-error" id={`assessment-${name}-error`}>{errors[name]}</p>
+  function change(name, value) {
+    setValues(current => ({ ...current, [name]: value }))
+    const field = SCORE_METRICS.includes(name) ? `scores.${name}` : name
+    setServerFields(current => { const next = { ...current }; delete next[field]; if (SCORE_METRICS.includes(name)) delete next.scores; return next })
+  }
+  async function reconcile(signal) {
+    setNeedsReconcile(true)
+    const result = await api(`${path}/assessment`, { token, signal })
+    if (signal.aborted) return
+    setAssessment(result.assessment)
+    setNeedsReconcile(false)
+    if (result.assessment) setNotice('The saved assessment is shown below. Only one assessment is permitted per interview.')
+  }
+  async function recover() {
+    if (lock.current) return
+    lock.current = true
+    setBusy(true)
+    const active = new AbortController()
+    controller.current = active
+    try { await reconcile(active.signal) }
+    catch (failure) { if (!active.signal.aborted) setError(failure) }
+    finally { if (!active.signal.aborted) { lock.current = false; setBusy(false) } }
+  }
+  async function submit(event) {
+    event.preventDefault()
+    if (lock.current || assessment || needsReconcile) return
+    setAttempted(true)
+    setServerFields({})
+    if (Object.keys(assessmentErrors(values)).length) {
+      requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus())
+      return
+    }
+    lock.current = true
+    setBusy(true)
+    setError(null)
+    setNotice('')
+    const active = new AbortController()
+    controller.current = active
+    try {
+      const result = await api(`${path}/assessment`, { token, method: 'POST', body: assessmentBody(values), signal: active.signal })
+      if (!active.signal.aborted) { setAssessment(result.assessment); setNotice('Assessment submitted.'); }
+    } catch (failure) {
+      if (active.signal.aborted) return
+      setError(failure)
+      if (failure.status === 400) {
+        setServerFields(failure.fields || {})
+        requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus())
+      }
+      // Duplicate/time conflicts and uncertain outcomes re-read the unique record.
+      if ([0, 409, 500].includes(failure.status)) {
+        try { await reconcile(active.signal) }
+        catch (readError) { if (!active.signal.aborted) setError(readError) }
+      }
+    } finally { if (!active.signal.aborted) { lock.current = false; setBusy(false) } }
+  }
+  if (assessment) return <>
+    {notice && <p role="status">{notice}</p>}
+    <p><span className="badge badge-success">Assessment submitted</span></p>
+    <p>Submitted <time dateTime={assessment.submittedAt}>{interviewTime(assessment.submittedAt)}</time></p>
+    <h3>Written assessment</h3><p className="interview-comment">{assessment.comment}</p>
+    <dl className="interview-information">{SCORE_METRICS.map(metric => <div key={metric}><dt className="interview-capitalize">{metric}</dt><dd>{assessment.scores[metric] ?? 'Not provided'}</dd></div>)}
+      <div><dt>Recommendation</dt><dd>{assessment.recommendation ? (assessment.recommendation === 'pass' ? 'Pass' : 'Fail') : 'Not provided'}</dd></div>
+    </dl>
+    <p>Recommendations are internal. Final recruitment decisions are recorded separately by the Executive.</p>
+  </>
+  // A true schedule flag with a null read is inconsistent; never offer a second create.
+  if (interview.assessmentSubmitted && !initial) return <div role="alert"><p>The schedule reports an existing assessment. Check the saved assessment before continuing.</p><button className="btn" type="button" disabled={busy} onClick={recover}>Check saved assessment</button></div>
+  return <form className="form interview-form" ref={form} onSubmit={submit} noValidate aria-busy={busy}>
+    <p>Submit once after the interview ends. The server checks the authoritative time; your device clock does not enable submission. Scores and a recommendation are optional.</p>
+    {error && <p className="alert" role="alert">{error.message}</p>}
+    {needsReconcile && <div role="alert"><p>Check whether an assessment was saved before submitting again. Your draft is retained.</p><button className="btn" type="button" disabled={busy} onClick={recover}>Check saved assessment</button></div>}
+    <div className="field"><label htmlFor="assessment-comment">Written assessment (required)</label>
+      <textarea id="assessment-comment" required rows={6} value={values.comment} disabled={busy} onChange={event => change('comment', event.target.value)} {...fieldProps('comment')} />{fieldError('comment')}</div>
+    <fieldset disabled={busy}><legend>Optional scores (1–5)</legend>
+      {SCORE_METRICS.map(metric => <div className="field" key={metric}><label htmlFor={`assessment-${metric}`}>{metric[0].toUpperCase() + metric.slice(1)}</label>
+        <input id={`assessment-${metric}`} type="number" min="1" max="5" step="1" value={values[metric]} onChange={event => change(metric, event.target.value)} {...fieldProps(`scores.${metric}`)} />{fieldError(`scores.${metric}`)}</div>)}
+      {errors.scores && <p className="field-error" id="assessment-scores-error" role="alert">{errors.scores}</p>}
+    </fieldset>
+    <div className="field"><label htmlFor="assessment-recommendation">Recommendation (optional)</label>
+      <select id="assessment-recommendation" value={values.recommendation} disabled={busy} onChange={event => change('recommendation', event.target.value)} {...fieldProps('recommendation')}><option value="">No recommendation</option><option value="pass">Pass</option><option value="fail">Fail</option></select>{fieldError('recommendation')}</div>
+    <button className="btn btn-primary" type="submit" disabled={busy || needsReconcile}>{busy ? 'Checking assessment…' : 'Submit Assessment'}</button>
+  </form>
+}
