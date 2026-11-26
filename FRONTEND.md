@@ -52,6 +52,8 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
 | `/executive/schedule` | executive | C8, after C4 and screening | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
+| `/executive/interview-setup` | executive | C4 | `GET /api/campaigns` to select the campaign, then the same endpoints as the campaign setup route |
+| `/executive/campaigns/:campaignId/interview-setup` | executive | C4 | `GET /api/campaigns/:campaignId`, `GET /api/executive/campaigns/:campaignId` and `/{interview-setup,interviewers,rooms}` under it, `PUT /api/executive/campaigns/:campaignId/interview-setup` |
 | `/executive/results` | executive | C11, after C9 | `GET /api/campaigns`, `GET/PATCH /api/campaigns/:campaignId/results`, `POST /api/campaigns/:campaignId/results/publish` |
 | `/applicant/notifications` | applicant | C11 | `GET /api/notifications` |
 
