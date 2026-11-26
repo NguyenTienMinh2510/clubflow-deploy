@@ -51,7 +51,8 @@ backend authorization/validation. The matching real 400/403/409 cases also run.
 | Shared/contracts/mock ownership | PASS | `git diff -- docs/api mock` empty; no App/auth/API/styles/config/package edit |
 | Production C10 route/navigation acceptance | BLOCKED | Minh must integrate the exact handoff and repeat checks on actual `client/dist` |
 | Full C1–C11 production flow | NOT RUN | Unmerged shared integration and other screens are outside this owned candidate |
-| X1 / X2 | NOT RUN | X1 belongs to Anh after merge; X2 is explicitly excluded |
+| X1 | NOT RUN | Anh after merge |
+| X2 | BLOCKED / NOT RUN | Read-only readiness check: #49 remains OPEN, prerequisites #46 (C9) and #47 (C11) OPEN; #44/#45/#63 CLOSED. Execution is explicitly excluded |
 
 The browser runner checks actual assignment list/detail, no draft leakage,
 wrong-role/same-position-unassigned/wrong-department denial, missing-resource
