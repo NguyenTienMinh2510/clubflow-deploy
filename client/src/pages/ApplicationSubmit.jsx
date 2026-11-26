@@ -80,7 +80,7 @@ function SubmissionForm({ campaign, position, profile }) {
       }
       if (Object.keys(invalid).length) {
         // Focus the first invalid field after React renders its message.
-        requestAnimationFrame(() => formRef.current?.querySelector('[aria-invalid="true"]')?.focus())
+        requestAnimationFrame(() => formRef.current?.querySelector('input[aria-invalid="true"], textarea[aria-invalid="true"]')?.focus())
         return
       }
       const body = new FormData()

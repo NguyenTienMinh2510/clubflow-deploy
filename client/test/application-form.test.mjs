@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { File } from 'node:buffer'
 import { MAX_CV_BYTES, pdfContentError, validateApplication, wordCount } from '../src/pages/application-form.mjs'
 
 const windows = ['first', 'second', 'third', 'fourth'].map(id => ({ id }))
