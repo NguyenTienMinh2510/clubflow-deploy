@@ -8,6 +8,8 @@ import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
 import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
 import InterviewSetup from './pages/InterviewSetup.jsx'
+import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
+import InterviewAssessment from './pages/InterviewAssessment.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
@@ -28,6 +30,8 @@ export default function App() {
           <Route path="/executive/schedule" element={<RequireRole roles={['executive']}><InterviewScheduling /></RequireRole>} />
           <Route path="/applicant" element={<RequireRole roles={['applicant']}><RoleHome role="applicant" /></RequireRole>} />
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
+          <Route path="/interviewer/interviews" element={<RequireRole roles={['interviewer']}><InterviewerSchedule /></RequireRole>} />
+          <Route path="/interviewer/interviews/:interviewId" element={<RequireRole roles={['interviewer']}><InterviewAssessment /></RequireRole>} />
           <Route path="/executive/results" element={<RequireRole roles={['executive']}><Results /></RequireRole>} />
           <Route path="/applicant/notifications" element={<RequireRole roles={['applicant']}><Notifications /></RequireRole>} />
           <Route path="/executive/interview-setup" element={<RequireRole roles={['executive']}><InterviewSetup /></RequireRole>} />
@@ -59,6 +63,7 @@ function Header() {
             <NavLink to={HOME[user.role]} end>Home</NavLink>
             {user.role === 'executive' && <NavLink to="/executive/results">Results</NavLink>}
             {user.role === 'applicant' && <NavLink to="/applicant/notifications">Notifications</NavLink>}
+            {user.role === 'interviewer' && <NavLink to="/interviewer/interviews">My interviews</NavLink>}
             <span className="nav-name">{user.name}<span className="nav-role">{ROLE_NAME[user.role]}</span></span>
             <button className="btn" type="button" onClick={out}>Sign out</button>
           </div>
@@ -81,6 +86,7 @@ function RoleHome({ role }) {
         : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
         : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
       {role === 'executive' && <p><Link className="btn" to="/executive/interview-setup">Interview setup</Link></p>}
+      {role === 'interviewer' && <p><Link className="btn" to="/interviewer/interviews">My interviews</Link></p>}
       {role === 'executive' && <Link className="btn" to="/executive/schedule/confirm">Confirm interview schedule</Link>}
     </section>
   )
