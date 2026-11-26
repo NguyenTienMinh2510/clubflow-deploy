@@ -2,8 +2,11 @@ import { motion } from 'motion/react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
 import { useApi } from './lib/useApi.js'
+import InterviewScheduling from './pages/InterviewScheduling.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
+import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
+import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
@@ -19,9 +22,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<h1>ClubFlow</h1>} />
           <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/executive/schedule/confirm" element={<RequireRole roles={['executive']}><ConfirmSchedule /></RequireRole>} />
           <Route path="/executive" element={<RequireRole roles={['executive']}><RoleHome role="executive" /></RequireRole>} />
+          <Route path="/executive/schedule" element={<RequireRole roles={['executive']}><InterviewScheduling /></RequireRole>} />
           <Route path="/applicant" element={<RequireRole roles={['applicant']}><RoleHome role="applicant" /></RequireRole>} />
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
+          <Route path="/executive/results" element={<RequireRole roles={['executive']}><Results /></RequireRole>} />
+          <Route path="/applicant/notifications" element={<RequireRole roles={['applicant']}><Notifications /></RequireRole>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </motion.div>
@@ -47,6 +54,8 @@ function Header() {
         {user ? (
           <div className="nav-user">
             <NavLink to={HOME[user.role]} end>Home</NavLink>
+            {user.role === 'executive' && <NavLink to="/executive/results">Results</NavLink>}
+            {user.role === 'applicant' && <NavLink to="/applicant/notifications">Notifications</NavLink>}
             <span className="nav-name">{user.name}<span className="nav-role">{ROLE_NAME[user.role]}</span></span>
             <button className="btn" type="button" onClick={out}>Sign out</button>
           </div>
@@ -64,9 +73,11 @@ function RoleHome({ role }) {
   return (
     <section className="page">
       <h1>{ROLE_NAME[role]} home</h1>
+      {role === 'executive' && <p><Link className="btn" to="/executive/schedule">Interview scheduling</Link></p>}
       {loading ? <Loading label="Loading your account" lines={2} />
         : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
         : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
+      {role === 'executive' && <Link className="btn" to="/executive/schedule/confirm">Confirm interview schedule</Link>}
     </section>
   )
 }
