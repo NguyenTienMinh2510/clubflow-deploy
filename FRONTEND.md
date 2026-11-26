@@ -94,6 +94,6 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- C1, C3 and C4 have working routes on PRs #75, #76 and #77, respectively. The route table above covers the merged app. C1 still needs a working link to C5. C3 still needs the Close Applications fix for a published campaign with a saved working draft.
-- C5, C6, C7 and C10 still need their frontend screens on the submission branch. Results and notifications are available through C11. Showing the result on the application itself depends on C6.
-- The C8 → C9 route is merged. The full mock requires S3 from #74. The final contract run and C1–C11 walkthrough are pending.
+- The route table covers the merged app at `cdedb6a`. C4 is available from the Executive home and its campaign-specific URL. S3 is integrated, and the 01–07 contract checker passed 146 of 146 examples.
+- C1 (#75), C3 (#76) and C5/C6 (#79) are awaiting merge. The C3 Close Applications fix passed review. The combined C1 and C5/C6 preview passed the Apply, sign-in and submission flow. The result on each individual application becomes available through C6 after #79 merges.
+- C7 (#80) and C10 (#81) have registered routes on their PRs and still have open review findings. The final C1–C11 walkthrough and cross-checks remain pending.
