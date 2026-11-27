@@ -1,0 +1,34 @@
+{
+  "releaseUrl": "https://github.com/validator/validator/releases/tag/latest",
+  "published": "2026-11-26T17:22:52Z",
+  "tag": "latest",
+  "asset": "vnu.windows.zip",
+  "assetId": 796948117,
+  "url": "https://github.com/validator/validator/releases/download/latest/vnu.windows.zip",
+  "bytes": 62670347,
+  "sha256": "a4af64b4adc5c9878d79179930d6848fe4570a17b1f739b58164db9ccca78fd9",
+  "expectedDigest": "sha256:a4af64b4adc5c9878d79179930d6848fe4570a17b1f739b58164db9ccca78fd9",
+  "digestMatched": true,
+  "version": "26.11.26 (21f3003)",
+  "releaseCommit": "21f300308ed813256a6814a3e23ceadebf5ad062",
+  "cli": {
+    "executable": "official Windows distribution bundled java.exe",
+    "arguments": [
+      "nu.validator.client.SimpleCommandLineValidator",
+      "--format",
+      "json",
+      "--stdout",
+      "rendered/"
+    ],
+    "exitCode": 0
+  },
+  "service": {
+    "url": "http://127.0.0.1:8891/",
+    "arguments": [
+      "-Dnu.validator.servlet.bind-address=127.0.0.1",
+      "nu.validator.servlet.Main",
+      "8891"
+    ]
+  },
+  "messageFiltering": "none; no errors-only/filter/no-langdetect/Werror/exit-zero override"
+}
