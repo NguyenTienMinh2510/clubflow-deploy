@@ -1,0 +1,10 @@
+{
+  "which": "s4",
+  "results": [
+    {
+      "name": "actual C5/C6 guarded direct URLs, query return and responsive reload",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}
