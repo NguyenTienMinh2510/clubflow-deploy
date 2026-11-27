@@ -3,13 +3,17 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
 import { useApi } from './lib/useApi.js'
 import InterviewScheduling from './pages/InterviewScheduling.jsx'
+import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
+import InterviewAssessment from './pages/InterviewAssessment.jsx'
+import CampaignEditor from './pages/CampaignEditor.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
 import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
+import ApplicationSubmit from './pages/ApplicationSubmit.jsx'
+import MyApplications from './pages/MyApplications.jsx'
+import ApplicationDetail from './pages/ApplicationDetail.jsx'
 import InterviewSetup from './pages/InterviewSetup.jsx'
-import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
-import InterviewAssessment from './pages/InterviewAssessment.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
@@ -27,8 +31,13 @@ export default function App() {
           <Route path="/sign-in" element={<SignIn />} />
           <Route path="/executive/schedule/confirm" element={<RequireRole roles={['executive']}><ConfirmSchedule /></RequireRole>} />
           <Route path="/executive" element={<RequireRole roles={['executive']}><RoleHome role="executive" /></RequireRole>} />
+          <Route path="/executive/campaign" element={<RequireRole roles={['executive']}><CampaignEditor /></RequireRole>} />
+          <Route path="/executive/campaigns/:campaignId/edit" element={<RequireRole roles={['executive']}><CampaignEditor /></RequireRole>} />
           <Route path="/executive/schedule" element={<RequireRole roles={['executive']}><InterviewScheduling /></RequireRole>} />
           <Route path="/applicant" element={<RequireRole roles={['applicant']}><RoleHome role="applicant" /></RequireRole>} />
+          <Route path="/applicant/apply" element={<RequireRole roles={['applicant']}><ApplicationSubmit /></RequireRole>} />
+          <Route path="/applicant/applications" element={<RequireRole roles={['applicant']}><MyApplications /></RequireRole>} />
+          <Route path="/applicant/applications/:applicationId" element={<RequireRole roles={['applicant']}><ApplicationDetail /></RequireRole>} />
           <Route path="/interviewer" element={<RequireRole roles={['interviewer']}><RoleHome role="interviewer" /></RequireRole>} />
           <Route path="/interviewer/interviews" element={<RequireRole roles={['interviewer']}><InterviewerSchedule /></RequireRole>} />
           <Route path="/interviewer/interviews/:interviewId" element={<RequireRole roles={['interviewer']}><InterviewAssessment /></RequireRole>} />
@@ -62,6 +71,7 @@ function Header() {
           <div className="nav-user">
             <NavLink to={HOME[user.role]} end>Home</NavLink>
             {user.role === 'executive' && <NavLink to="/executive/results">Results</NavLink>}
+            {user.role === 'applicant' && <NavLink to="/applicant/applications">My applications</NavLink>}
             {user.role === 'applicant' && <NavLink to="/applicant/notifications">Notifications</NavLink>}
             {user.role === 'interviewer' && <NavLink to="/interviewer/interviews">My interviews</NavLink>}
             <span className="nav-name">{user.name}<span className="nav-role">{ROLE_NAME[user.role]}</span></span>
@@ -81,7 +91,9 @@ function RoleHome({ role }) {
   return (
     <section className="page">
       <h1>{ROLE_NAME[role]} home</h1>
+      {role === 'executive' && <p><Link className="btn" to="/executive/campaign">Campaign editor</Link></p>}
       {role === 'executive' && <p><Link className="btn" to="/executive/schedule">Interview scheduling</Link></p>}
+      {role === 'applicant' && <p><Link className="btn" to="/applicant/applications">My applications</Link></p>}
       {loading ? <Loading label="Loading your account" lines={2} />
         : error ? <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
         : <p>Signed in as {data.user.name} ({data.user.email}).</p>}
