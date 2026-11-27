@@ -52,6 +52,9 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/executive/campaigns/:campaignId/edit` | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
+| `/applicant/apply?campaignId=...&positionId=...` | applicant | C5, after C1 Apply | `GET /api/campaigns/:campaignId`, `GET /api/auth/me`, `POST /api/applications`, `GET /api/applications` on duplicate |
+| `/applicant/applications` | applicant | C6 | `GET /api/applications` |
+| `/applicant/applications/:applicationId` | applicant | C6, after C5 or for an existing application | `GET /api/applications/:id`, `GET /api/applications/:id/cv` on request |
 | `/executive/schedule` | executive | C8, after C4 and C7 | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
 | `/executive/interview-setup` | executive | C4 | `GET /api/campaigns` to select the campaign, then the same endpoints as the campaign setup route |
@@ -96,6 +99,6 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- The route table covers main at `7d1ee20`. C3 and C4 are available from Executive Home. The campaign editor links to its campaign-specific Interview Setup route. The 01–07 contract checker passed 146/146 examples.
-- C1 (#75) and C5/C6 (#79) are awaiting merge. C3 and the C3 → C4 link passed cross-check on main. [X3 evidence](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7195495231). The combined C1 and C5/C6 preview passed the Apply, sign-in and submission flow. The result on each individual application becomes available through C6 after #79 merges.
-- C7 (#80) and C10 (#81) have registered routes on their PRs and still have open review findings. The final C1–C11 walkthrough and cross-checks remain pending.
+- The route table describes main at `64df289`, including C5 and C6 from #79. X2 verified C11 results on the separate A01 and A02 application pages and the two Applicant notifications. [X2 report](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071)
+- C1 (#75) is still in Draft, C7 (#80) is approved for merge, and C10 (#81) is awaiting a fix for an invalid optional score that can be saved as blank. The combined C1 preview passed Apply → Sign in → C5. C1 on main and the C1–C11 walkthrough remain in [#50](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7208010104).
+- X1 and the final submission checks are pending.

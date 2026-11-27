@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-26",
+  "routing": "temporary production-build candidate: S4 + exact C1 c50a698; shared production files unchanged",
+  "backend": "actual integrated mock; original seed except explicitly labeled first/second-application fixture",
+  "successfulChecks": 32,
+  "checks": [
+    {
+      "group": "forms",
+      "name": "C5 real profile/context, one read each",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "C5 responsive",
+      "status": "PASS",
+      "widths": [
+        360,
+        768,
+        1280
+      ]
+    },
+    {
+      "group": "forms",
+      "name": "missing required fields blocked before network",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "wrong type, oversize and disguised PDF blocked",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "301 words/two windows blocked; live field correction",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "injected 400 field mapping and retained file/contact",
+      "status": "PASS",
+      "limit": "UI mapping probe; not a backend validation claim"
+    },
+    {
+      "group": "forms",
+      "name": "retry succeeds with 300 words, multipart contact editing and double-submit guard",
+      "status": "PASS",
+      "id": "A13"
+    },
+    {
+      "group": "forms",
+      "name": "authenticated CV downloads exact uploaded bytes",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "public rejection only; private note excluded",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "duplicate resolves to own existing A01 without mutation",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "C6-list responsive",
+      "status": "PASS",
+      "widths": [
+        360,
+        768,
+        1280
+      ]
+    },
+    {
+      "group": "forms",
+      "name": "C6 list shows independent own applications",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "C6-detail responsive",
+      "status": "PASS",
+      "widths": [
+        360,
+        768,
+        1280
+      ]
+    },
+    {
+      "group": "forms",
+      "name": "foreign/missing application detail denied safely",
+      "status": "PASS"
+    },
+    {
+      "group": "forms",
+      "name": "keyboard contact order and availability toggles",
+      "status": "PASS"
+    },
+    {
+      "group": "forms-tail",
+      "name": "C1 Apply -> real sign-in -> C5 preserves both query IDs",
+      "status": "PASS",
+      "limit": "temporary combined routing candidate"
+    },
+    {
+      "group": "forms-tail",
+      "name": "wrong roles redirected before C5 resource reads",
+      "status": "PASS"
+    },
+    {
+      "group": "forms-tail",
+      "name": "closed-intake race retains input/file; direct closed route blocks new submit",
+      "status": "PASS"
+    },
+    {
+      "group": "forms-tail",
+      "name": "first and second position succeed independently; exact 5 MB accepted",
+      "status": "PASS",
+      "ids": [
+        "A13",
+        "A14"
+      ],
+      "fixture": "temporary mock copy removes only Student A applications; production seed unchanged"
+    },
+    {
+      "group": "lifecycle",
+      "name": "C6 before confirmation hides assignments/results",
+      "status": "PASS"
+    },
+    {
+      "group": "lifecycle",
+      "name": "C6 Confirmed room/time visible; saved/unpublished results hidden",
+      "status": "PASS"
+    },
+    {
+      "group": "lifecycle",
+      "name": "Published A01 Pass / A02 Fail stay independent in list/detail",
+      "status": "PASS"
+    },
+    {
+      "group": "lifecycle",
+      "name": "fresh-state continuous 01-07 contract replay",
+      "status": "PASS",
+      "pass": 146,
+      "total": 146,
+      "method": "one unchanged checker invocation per file, same fresh server, frontend lifecycle probes between files"
+    },
+    {
+      "group": "modes",
+      "name": "slow actual mock: C5/C6 direct routes, states, Retry/request counts",
+      "status": "PASS"
+    },
+    {
+      "group": "modes",
+      "name": "error actual mock: C5/C6 direct routes, states, Retry/request counts",
+      "status": "PASS"
+    },
+    {
+      "group": "modes",
+      "name": "empty actual mock: C5/C6 direct routes, states, Retry/request counts",
+      "status": "PASS"
+    },
+    {
+      "group": "focus",
+      "name": "window validation focuses an invalid checkbox for keyboard/screen-reader correction",
+      "status": "PASS"
+    },
+    {
+      "group": "extra",
+      "name": "missing/invalid campaign/position context explains recovery",
+      "status": "PASS"
+    },
+    {
+      "group": "extra",
+      "name": "C5 Retry reloads only the failed resource",
+      "status": "PASS"
+    },
+    {
+      "group": "extra",
+      "name": "failed duplicate lookup retries lookup without resubmitting",
+      "status": "PASS"
+    },
+    {
+      "group": "extra",
+      "name": "CV transport failure offers working Retry",
+      "status": "PASS",
+      "limit": "first response injected; retry is real protected PDF"
+    },
+    {
+      "group": "extra",
+      "name": "C6 list/detail role guards prevent resource reads",
+      "status": "PASS"
+    }
+  ],
+  "initialRunnerInterruptions": [
+    {
+      "group": "forms",
+      "name": "forms",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Email', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Email', { exact: true })\u001b[22m\n\n    at D:\\HCMUS\\HK7\\PTUDW\\PA3\\clubflow\\.s4-work\\browser-check.mjs:72:278"
+    }
+  ],
+  "resolution": "Sign-in helper corrected Email to the actual E-mail label; only remaining forms-tail checks rerun. Availability focus fixed in owned source; awaited rendered-frame regression passes.",
+  "productionIntegration": "BLOCKED: Minh owns App.jsx/FRONTEND.md; no authorization to edit shared files"
+}

@@ -641,7 +641,15 @@ Date: 2026-11-26. Tool: Codex. Context: ClubFlow PRs #79 and #80.
 review và nối route
 ```
 
-### Prompt 36 — Refresh the PA#3 submission draft
+### Prompt 36 — Resolve the C7 and C10 conflicts and assess C11
+
+Date: 2026-11-27. Tool: Codex. Context: ClubFlow PRs #80 and #81 and issue #47.
+
+```text
+Gỡ xung đột trước đi rồi đưa ra khỏi draft. Khi nào chốt C11 được
+```
+
+### Prompt 37 — Refresh the PA#3 submission draft
 
 Date: 2026-11-26. Tool: Codex. Context: #51 after the S3, C4 and checkpoint merges.
 
@@ -649,13 +657,22 @@ Date: 2026-11-26. Tool: Codex. Context: #51 after the S3, C4 and checkpoint merg
 làm #51
 ```
 
-### Prompt 37 — Cross-check C3 and refresh the PA#3 hand-in
+### Prompt 38 — Cross-check C3 and refresh the PA#3 hand-in
 
 Date: 2026-11-26. Tool: Codex. Context: #50 and #51 after #76 merged.
 
 ```text
 thực hiện #50 và #51
 ```
+
+### Prompt 39 — Coordinate the remaining PA#3 PRs and publish the hand-in draft
+
+Date: 2026-11-27. Tool: Codex. Context: ClubFlow PRs #75 and #80–#82, and issues #50–#51.
+
+```text
+comment cho Sơn, Anh và các PR của Sơn, chốt #50, đưa hồ sơ nháp #51
+```
+
 
 ## Nguyễn Trường Sơn (24127233)
 
@@ -4255,6 +4272,156 @@ Report:\
 Complete actual implementation, verification and publication in this session. Do not stop at planning.
 
 ```
+
+### Prompt 26 - Completion checkpoint, 27 November 2026
+
+The following attachment is the exact request supplied for this session.
+
+````text
+# ClubFlow PA#3 — Completion Checkpoint (27/11/2026)
+
+Repository: NguyenTienMinh2510/clubflow.
+Assignee: Nguyễn Trường Sơn (TruongSn).
+
+## Previous checkpoint
+
+- S1 #34 / #66: MERGED.
+- S2 #35 / #68: MERGED.
+- S3 #36 / #74: MERGED.
+- S4 #37 / #79: owned implementation complete, previously Draft, waiting for routing integration.
+- S5 #38 / #80: owned implementation complete, previously Draft, waiting for routing integration.
+- S6 #39 / #81: owned implementation complete, previously Draft, waiting for routing integration.
+- #78: personal brief/AI-LOG PR.
+- #75: C1 integration requires C5.
+- #76: C3 finding regarding Close disappearing after Save Draft/reload.
+- #77: previously approved by Sơn.
+- X2 #49: previously blocked by #46/C9 and #47/C11.
+
+This checkpoint is historical. Do not assume its statuses or blockers are still valid.
+
+## Objective
+
+Refresh the actual project status and complete all feasible outstanding responsibilities assigned to Sơn, including overdue work, tasks due today and remaining PA3 work that can safely proceed.
+
+### 1. Refresh current status
+
+- Fetch latest main and inspect current GitHub issues, PRs, assignments, deadlines, approvals, reviews, comments and mentions.
+- Check all assigned issues and authored PRs, including newly assigned tasks.
+- Verify which PRs have been approved or merged since the previous checkpoint.
+- Verify issue closure and main ancestry where applicable.
+- Check whether previous dependencies and blockers have been resolved.
+
+### 2. Complete S4/S5/S6 integration
+
+For PRs #79/#80/#81:
+
+- Check whether Minh has integrated the required routes, navigation and FRONTEND.md changes.
+- If integration is available, verify the actual application configuration and execute relevant acceptance checks.
+- Resolve conflicts and valid feedback within Sơn's ownership.
+- Preserve all existing brief/AI-LOG entries across branches.
+- Commit, push and respond to review threads.
+- Move Draft PRs to Ready for Review when requirements are satisfied.
+- Merge using Create a merge commit only after all valid approvals and repository requirements are satisfied.
+- If already merged, verify the result without repeating work.
+- If still blocked by Minh, report the exact remaining integration changes.
+
+Do not modify Minh-owned shared files without explicit authorization.
+
+### 3. Review obligations
+
+- Inspect all current review requests and cross-review responsibilities assigned to Sơn.
+- Check #75/#76/#77 and any newer PRs.
+- Re-review relevant changes and verify previously reported findings.
+- Complete assigned reviews and publish justified verdicts.
+- Do not duplicate reviews for unchanged content.
+- Do not merge PRs owned by other members.
+
+### 4. Execute X2 if ready
+
+Check issue #49 and its current dependencies, including the merged frontend work of Minh.
+
+If prerequisites are satisfied, complete the assigned X2 cross-check using the actual application on latest main:
+
+- Execute the official cross-check acceptance criteria.
+- Verify functional behavior, authorization, responsive layout, mock modes, navigation, validation and error handling.
+- Record reproducible findings with evidence and severity.
+- Publish results in the assigned issue or required repository location.
+- Do not fix other members' code without authorization.
+
+If full X2 remains blocked, complete independent cross-check scenarios that are valid and useful. Clearly distinguish partial verification from full completion.
+
+### 5. Final personal completion check
+
+- Identify any missing acceptance criteria, documentation, evidence or deliverables required for Sơn's PA3 responsibilities.
+- Check brief/AI-LOG completeness and consistency.
+- Record actual activities from this session without fabricating or duplicating history.
+- Check #78 and any additional documentation PRs for approval, feedback and merge eligibility.
+- Identify remaining obligations through the PA3 submission deadline.
+- Do not start PA4/PA5 preparation #59 unless PA3 is complete and its prerequisites are satisfied.
+
+### Constraints
+
+- Perform actual work, not just planning or reporting.
+- No full repository re-audit.
+- No repeated tests or reviews without a relevant reason.
+- No GitNexus refresh unless required by the environment.
+- No direct push main, force push, published-history rewrite or approval bypass.
+- Respect shared-file ownership.
+- Use professional English for GitHub communication and verify published encoding.
+- Avoid overengineering and unnecessary token consumption.
+
+## Final Report
+
+| Task/PR | Deadline | Latest status | Approval | Actions completed | Remaining work | Blocker/owner |
+
+Classify all remaining work as:
+
+- DONE
+- ACTION REQUIRED
+- WAITING FOR REVIEW
+- WAITING FOR INTEGRATION
+- BLOCKED
+
+Explicitly answer:
+
+1. Which tasks have been approved or merged since yesterday?
+2. Is there any coding or bug fixing Sơn still needs to complete?
+3. Are there outstanding reviews, feedback or conflicts?
+4. Are S4/S5/S6 fully integrated and merged?
+5. Is X2 completed, partially completed or blocked?
+6. Is brief/AI-LOG complete?
+7. What exactly must Sơn still do to finish PA3?
+8. Has Sơn completed all independently actionable work?
+
+Include actual verification results, commit hashes, PR/review links and any access limitations.
+
+Complete all feasible outstanding work in this session, including X2 if ready, then stop.
+````
+
+
+### Prompt 27 - Complete X2 rendered HTML validation
+
+````text
+Hoàn tất phần HTML validation còn thiếu của X2 #49.
+
+- Kiểm tra acceptance criteria xem có chấp nhận Nu HTML Checker chạy local hay không.
+- Sử dụng bản chính thức từ [https://github.com/validator/validator](https://github.com/validator/validator) nếu phù hợp, thay cho W3C online đang trả 403.
+- Kiểm tra HTML thực tế được render sau khi React chạy, không chỉ kiểm tra index.html.
+- Ghi rõ phiên bản validator, commit được kiểm tra, các màn hình, errors, warnings và bằng chứng.
+- Nếu phát hiện lỗi thuộc đồng đội, báo finding có thể tái hiện; không tự ý sửa code của họ.
+- Nếu đáp ứng toàn bộ acceptance criteria, cập nhật kết quả X2 và hoàn tất issue theo workflow nhóm.
+- Cập nhật brief/AI-LOG và bằng chứng vào PR #82 nếu PR còn mở.
+- Không thêm dependency không cần thiết vào repository.
+- Không chạy lại 14 nhóm kiểm thử đã đạt nếu code không thay đổi.
+- Không audit lại repository hoặc chạy GitNexus nếu không bắt buộc.
+
+Nếu đề bài bắt buộc sử dụng validator online, ghi rõ giới hạn và không tuyên bố PASS thay thế khi chưa được chấp nhận.
+
+
+
+Hoàn thành phần việc khả thi rồi dừng.
+````
+
 
 ## PA#2 — Archived brief
 
