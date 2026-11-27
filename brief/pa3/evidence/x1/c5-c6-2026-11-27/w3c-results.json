@@ -1,0 +1,20 @@
+[
+  {
+    "file": "c5",
+    "url": "https://validator.w3.org/nu/#file",
+    "errors": 0,
+    "success": true
+  },
+  {
+    "file": "c6-list",
+    "url": "https://validator.w3.org/nu/#file",
+    "errors": 0,
+    "success": true
+  },
+  {
+    "file": "c6-detail",
+    "url": "https://validator.w3.org/nu/#file",
+    "errors": 0,
+    "success": true
+  }
+]
