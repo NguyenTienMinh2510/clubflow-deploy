@@ -147,6 +147,7 @@ function AssessmentForm({ interview, path, initial }) {
     controller.current = active
     try {
       const result = await api(`${path}/assessment`, { token, method: 'POST', body: assessmentBody(values), signal: active.signal })
+      if (!result?.assessment) throw new Error('The assessment response could not be read. Checking the saved record.')
       if (!active.signal.aborted) { setAssessment(result.assessment); setNotice('Assessment submitted.'); }
     } catch (failure) {
       if (active.signal.aborted) return
@@ -155,8 +156,9 @@ function AssessmentForm({ interview, path, initial }) {
         setServerFields(failure.fields || {})
         requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus())
       }
-      // Duplicate/time conflicts and uncertain outcomes re-read the unique record.
-      if ([0, 409, 500].includes(failure.status)) {
+      // A successful write may lose its response or fail during body decoding.
+      // Treat all 5xx and statusless decode failures as uncertain outcomes too.
+      if (failure.status == null || failure.status === 0 || failure.status === 409 || failure.status >= 500) {
         try { await reconcile(active.signal) }
         catch (readError) { if (!active.signal.aborted) setError(readError) }
       }

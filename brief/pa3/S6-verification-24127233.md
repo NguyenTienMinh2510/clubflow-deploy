@@ -1,5 +1,8 @@
 # S6 / C10 verification — issue #39
 
+> 27 November update: the routes are registered on this branch. The old candidate/integration-blocker account below is historical. See [current production follow-up](S6-completion-24127233.md) for the review fix, actual production checks and remaining main-conflict/approval gates.
+
+
 Date: 26 November 2026 (UTC+7). Baseline: fetched `origin/main` at `b7ae780`.
 Implementation owner: Nguyễn Trường Sơn (24127233).
 
