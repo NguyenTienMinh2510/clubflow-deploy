@@ -83,4 +83,3 @@ async function invalid(u,field){const count=u.requests.filter(r=>r.method==='POS
  report.requestRecords=u.requests;report.contextsUsed=contexts.length;
 
 })().catch(e=>{report.fatal=e.stack;console.error(e);process.exitCode=1;}).finally(async()=>{for(const [i,s] of servers.entries()){fs.writeFileSync(path.join(out,`mock-${i}-${s.mode}.log`),s.logs());s.child.kill();}for(const c of contexts){try{await c.unrouteAll({behavior:'wait'});await c.close();}catch{}}if(browser)await browser.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({sha:report.sha,passed:report.checks.length,findings:report.findings,fatal:report.fatal}));if(report.findings.length)process.exitCode=1;});
-
