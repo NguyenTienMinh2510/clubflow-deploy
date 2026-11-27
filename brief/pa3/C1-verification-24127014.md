@@ -44,3 +44,11 @@ Actual Chromium checks in evidence/c1/actual-s4-2026-11-26.json: C1 and actual C
 The first submission probe returned PDF 400 through test forwarding. The harness was corrected to send explicit binary postDataBuffer and explicit PDF file MIME. The unchanged product then passed; no product defect is asserted from that harness failure.
 
 Remaining acceptance: merge/review of real S4 #79 and final C1->C5 verification on main. Keep #75 Draft until that dependency is satisfied. Own public-route registration is complete; do not continue describing App.jsx as unregistered.
+
+## Final branch integration after S4 merge — 2026-11-27
+
+Tested C1 merge commit f10cafd, containing actual main 64df289 and merged S4 #79. Shared routes merged automatically; no placeholder, manual router rewrite or seed override. This supersedes the dependency status above; historical candidate results remain historical.
+
+Production build and lint pass, with the same three pre-existing shared warnings. Chromium against a fresh actual mock, blocking external network: C1 and real C5 at 360/768/1280, no horizontal overflow and standalone controls at least 44 px; Apply -> actual sign-in -> C5 retains campaignId/positionId; reload works; real PDF upload returns 201 with one POST; original A01/A02 unchanged; created application opens real C6. Executive action restriction and server-authoritative Close state pass. Slow/loading, error/one GET per Retry and empty pass. Machine record: evidence/c1/final-s4-2026-11-27.json.
+
+C1 is ready for final peer review. It is not yet on main; post-merge C1/X3 and the complete C1-C11 UI lifecycle remain separate acceptance steps. No contract/mock/tool or product source change was required in this synchronization.
