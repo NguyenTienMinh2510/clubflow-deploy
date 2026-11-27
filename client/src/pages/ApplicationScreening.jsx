@@ -173,20 +173,24 @@ function Select({ label, value, onChange, options, error }) {
 
 function ApplicationDrawer({ id, campaign, onClose, onReviewed, onBusy, locked, busy }) {
   const detail = useScreeningResource(`/api/applications/${encodeURIComponent(id)}`)
+  // Detail reloads unmount the form. Keep only this application's unsaved text
+  // in the drawer so a concurrent confirmation cannot discard the user's work.
+  const [draft, setDraft] = useState({})
+  const updateDraft = (field, value) => setDraft(current => ({ ...current, [field]: value }))
   const heading = useRef(null)
   useEffect(() => { heading.current?.focus() }, [])
   return <motion.aside id="screening-detail" className="screening-detail card" aria-labelledby="screening-detail-title" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }} onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); onClose() } }}>
     <h2 id="screening-detail-title" ref={heading} tabIndex={-1}>Application {id}</h2>
     <button className="btn" type="button" disabled={busy} onClick={onClose}>Close details</button>
-    {detail.loading ? <Loading label="Loading application details" /> : detail.error ? <ErrorState error={detail.error} onRetry={detail.reload} title="Application details could not be loaded" /> : detail.data?.application.campaignId !== campaign.id ? <p role="alert">This application does not belong to the selected campaign.</p> : <ApplicationReview key={detail.data.application.id} application={detail.data.application} campaign={campaign} locked={locked} onBusy={onBusy} onReviewed={onReviewed} onRefresh={detail.reload} />}
+    {detail.loading ? <Loading label="Loading application details" /> : detail.error ? <ErrorState error={detail.error} onRetry={detail.reload} title="Application details could not be loaded" /> : detail.data?.application.campaignId !== campaign.id ? <p role="alert">This application does not belong to the selected campaign.</p> : <ApplicationReview key={detail.data.application.id} application={detail.data.application} draft={draft} onDraft={updateDraft} campaign={campaign} locked={locked} onBusy={onBusy} onReviewed={onReviewed} onRefresh={detail.reload} />}
   </motion.aside>
 }
 
-function ApplicationReview({ application: initial, campaign, locked, onBusy, onReviewed, onRefresh }) {
+function ApplicationReview({ application: initial, draft, onDraft, campaign, locked, onBusy, onReviewed, onRefresh }) {
   const { token } = useAuth()
   const [application, setApplication] = useState(initial)
-  const [note, setNote] = useState(initial.note)
-  const [reason, setReason] = useState('')
+  const [note, setNote] = useState(draft.note ?? initial.note)
+  const [reason, setReason] = useState(draft.reason ?? '')
   const [attempted, setAttempted] = useState({})
   const [failure, setFailure] = useState(null)
   const [message, setMessage] = useState('')
@@ -220,7 +224,7 @@ function ApplicationReview({ application: initial, campaign, locked, onBusy, onR
       const response = await api(`/api/applications/${encodeURIComponent(application.id)}/${kind}`, { method: 'PATCH', body, token, signal: controller.signal })
       if (controller.signal.aborted) return
       setApplication(current => ({ ...current, ...response.application }))
-      if (kind === 'note') { setNote(response.application.note); setMessage('Internal note saved.') }
+      if (kind === 'note') { onDraft('note', undefined); setNote(response.application.note); setMessage('Internal note saved.') }
       else { setMessage('Screening decision saved.'); onReviewed(response.application) }
     } catch (error) {
       if (controller.signal.aborted) return
@@ -246,6 +250,7 @@ function ApplicationReview({ application: initial, campaign, locked, onBusy, onR
   }
 
   function edit(field, value) {
+    onDraft(field, value)
     if (field === 'note') setNote(value)
     else setReason(value)
     setFailure(current => current ? { ...current, message: current.message, fields: { ...current.fields, [field === 'note' ? 'note' : 'rejectionReason']: undefined } } : null)
@@ -261,12 +266,12 @@ function ApplicationReview({ application: initial, campaign, locked, onBusy, onR
     {failure && <div className="alert" role="alert"><p>{failure.message}</p>{readOnly && <button className="btn" type="button" disabled={Boolean(action)} onClick={onRefresh}>Refresh application</button>}</div>}
     <p role="status" aria-live="polite">{message}</p>
     <form className="form" onSubmit={event => { event.preventDefault(); mutate('note') }} noValidate>
-      <h3>Internal note</h3><div className="field"><label htmlFor="screening-note">Private to the Executive</label><textarea id="screening-note" rows={5} value={note} disabled={readOnly || Boolean(action)} onChange={event => edit('note', event.target.value)} aria-invalid={Boolean(noteError)} aria-describedby="screening-note-count screening-note-error" /><span id="screening-note-count">{codePoints(note)} / 2,000 characters</span><span id="screening-note-error" className="field-error">{noteError}</span></div>
+      <h3>Internal note</h3><div className="field"><label htmlFor="screening-note">Private to the Executive</label><textarea id="screening-note" rows={5} value={note} readOnly={readOnly} disabled={Boolean(action)} onChange={event => edit('note', event.target.value)} aria-invalid={Boolean(noteError)} aria-describedby="screening-note-count screening-note-error" /><span id="screening-note-count">{codePoints(note)} / 2,000 characters</span><span id="screening-note-error" className="field-error">{noteError}</span></div>
       <button className="btn" type="submit" disabled={readOnly || Boolean(action)}>{action === 'note' ? 'Saving…' : 'Save Changes'}</button>
     </form>
     <form className="form" onSubmit={event => { event.preventDefault(); mutate('screening', 'rejected') }} noValidate>
       <h3>CV screening decision</h3>
-      {application.status === 'submitted' ? <><p>The decision applies only to {application.id} and cannot be reversed here.</p><div className="field"><label htmlFor="screening-reason">Public rejection reason (optional)</label><textarea id="screening-reason" rows={3} value={reason} disabled={readOnly || Boolean(action)} onChange={event => edit('reason', event.target.value)} aria-invalid={Boolean(reasonError)} aria-describedby="screening-reason-help screening-reason-error" /><span id="screening-reason-help">Visible to the applicant only when rejected. Maximum 500 characters.</span><span id="screening-reason-error" className="field-error">{reasonError}</span></div>{failure?.fields?.status && <p className="field-error" role="alert">{failure.fields.status}</p>}<div className="btn-row"><button className="btn btn-primary" type="button" disabled={readOnly || Boolean(action)} onClick={() => mutate('screening', 'shortlisted')}>Shortlist Candidate</button><button className="btn screening-reject" type="submit" disabled={readOnly || Boolean(action)}>Reject Candidate</button></div></>
+      {application.status === 'submitted' ? <><p>The decision applies only to {application.id} and cannot be reversed here.</p><div className="field"><label htmlFor="screening-reason">Public rejection reason (optional)</label><textarea id="screening-reason" rows={3} value={reason} readOnly={readOnly} disabled={Boolean(action)} onChange={event => edit('reason', event.target.value)} aria-invalid={Boolean(reasonError)} aria-describedby="screening-reason-help screening-reason-error" /><span id="screening-reason-help">Visible to the applicant only when rejected. Maximum 500 characters.</span><span id="screening-reason-error" className="field-error">{reasonError}</span></div>{failure?.fields?.status && <p className="field-error" role="alert">{failure.fields.status}</p>}<div className="btn-row"><button className="btn btn-primary" type="button" disabled={readOnly || Boolean(action)} onClick={() => mutate('screening', 'shortlisted')}>Shortlist Candidate</button><button className="btn screening-reject" type="submit" disabled={readOnly || Boolean(action)}>Reject Candidate</button></div></>
         : <p>This application's screening decision is final. {application.rejectionReason && <>Public reason: {application.rejectionReason}</>}</p>}
     </form>
   </div>

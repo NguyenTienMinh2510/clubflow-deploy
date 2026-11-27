@@ -1,5 +1,8 @@
 # S5/C7 — bàn giao tích hợp cho Minh
 
+> 27 November update: the routes are registered on this branch. The old candidate/integration-blocker account below is historical. See [current production follow-up](S5-completion-24127233.md) for the review fix, actual production checks and remaining main-conflict/approval gates.
+
+
 Ngày: 26/11/2026 (UTC+7). Sơn sở hữu màn C7; Minh sở hữu router, navigation và `FRONTEND.md`.
 
 **Production integration: BLOCKED.** Nhánh S5 tạo từ `origin/main` tại `b7ae780`, độc lập với S4 #79. Sơn không sửa file chung. Candidate chỉ thêm route/header trong bản sao ở `.playwright-mcp/s5-candidate`; kết quả candidate không thay thế kiểm tra production sau tích hợp.

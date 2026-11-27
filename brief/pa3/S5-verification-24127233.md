@@ -1,5 +1,8 @@
 # S5/C7 verification — 26 November 2026
 
+> 27 November update: the routes are registered on this branch. The old candidate/integration-blocker account below is historical. See [current production follow-up](S5-completion-24127233.md) for the review fix, actual production checks and remaining main-conflict/approval gates.
+
+
 **Owned implementation: PASS. Production integration: BLOCKED (Minh).** C7 is implemented on `review/38-application-screening`, based on fetched main `b7ae780`, and published in [Draft PR #80](https://github.com/NguyenTienMinh2510/clubflow/pull/80), implementation commit `390fb1c`. Minh's review has been requested and read back. Production `App.jsx` does not register C7; the actual production preview was opened and showed Page not found. Keep the PR Draft until Minh applies the routing/navigation/FRONTEND handoff and verifies the real integration.
 
 ## Evidence boundaries
