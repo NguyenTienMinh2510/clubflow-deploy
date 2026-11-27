@@ -53,6 +53,6 @@ In a browser, open http://127.0.0.1:8891/, choose Check by -> text input, paste 
 
 ## Workflow outcome
 
-No HTML errors or warnings were found, so there is no teammate code finding or unauthorized fix. All four additional checklist items in #49 now have evidence: commit ordering, pre-step routes, zero-error browser checker results and six wrong-role pairs. The previously passed 14 groups remain valid on unchanged main. X2 can be completed by posting this result and closing Son's assigned cross-check issue after evidence publication.
+No HTML errors or warnings were found, so there is no teammate code finding or unauthorized fix. All four additional checklist items in #49 now have evidence: commit ordering, pre-step routes, zero-error browser checker results and six wrong-role pairs. The previously passed 14 groups remain valid on unchanged main. X2 #49 is now CLOSED as completed after evidence publication and the [final per-item result](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071). All four audit checkboxes are checked. Validation evidence commit: ec9d226e6ddc8dbfe190e8266514daaeb0b4397f; PR #82 remains open for peer review.
 
 #47 remains open under Minh's ownership; its implementation is already merged via #69 and the real C6 handoff via #79 was exercised in the retained X2 results. Completing the performed cross-check does not close or certify Minh's administrative task, merge #80/#81, or declare PA3 submission complete. Documentation PR #82 still requires peer review/merge under the normal workflow.
