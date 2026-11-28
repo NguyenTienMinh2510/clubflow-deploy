@@ -50,6 +50,7 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |
 | `/executive/campaigns/:campaignId/edit` | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
+| `/executive/applications` (optional `campaignId` and `applicationId` queries) | executive | C7, after campaign publication | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `GET /api/applications`, `GET /api/applications/statistics`, on-demand `GET /api/applications/:id`, `GET /api/applications/:id/cv`, `GET /api/applications/export.csv`, `PATCH /api/applications/:id/note`, `PATCH /api/applications/:id/screening` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
 | `/applicant/apply?campaignId=...&positionId=...` | applicant | C5, after C1 Apply | `GET /api/campaigns/:campaignId`, `GET /api/auth/me`, `POST /api/applications`, `GET /api/applications` on duplicate |

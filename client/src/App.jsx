@@ -14,6 +14,7 @@ import ApplicationSubmit from './pages/ApplicationSubmit.jsx'
 import MyApplications from './pages/MyApplications.jsx'
 import ApplicationDetail from './pages/ApplicationDetail.jsx'
 import InterviewSetup from './pages/InterviewSetup.jsx'
+import ApplicationScreening from './pages/ApplicationScreening.jsx'
 
 const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer: 'Interviewer' }
 
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/executive" element={<RequireRole roles={['executive']}><RoleHome role="executive" /></RequireRole>} />
           <Route path="/executive/campaign" element={<RequireRole roles={['executive']}><CampaignEditor /></RequireRole>} />
           <Route path="/executive/campaigns/:campaignId/edit" element={<RequireRole roles={['executive']}><CampaignEditor /></RequireRole>} />
+          <Route path="/executive/applications" element={<RequireRole roles={['executive']}><ApplicationScreening /></RequireRole>} />
           <Route path="/executive/schedule" element={<RequireRole roles={['executive']}><InterviewScheduling /></RequireRole>} />
           <Route path="/applicant" element={<RequireRole roles={['applicant']}><RoleHome role="applicant" /></RequireRole>} />
           <Route path="/applicant/apply" element={<RequireRole roles={['applicant']}><ApplicationSubmit /></RequireRole>} />
@@ -70,6 +72,7 @@ function Header() {
         {user ? (
           <div className="nav-user">
             <NavLink to={HOME[user.role]} end>Home</NavLink>
+            {user.role === 'executive' && <NavLink to="/executive/applications">Applications</NavLink>}
             {user.role === 'executive' && <NavLink to="/executive/results">Results</NavLink>}
             {user.role === 'applicant' && <NavLink to="/applicant/applications">My applications</NavLink>}
             {user.role === 'applicant' && <NavLink to="/applicant/notifications">Notifications</NavLink>}
@@ -92,6 +95,7 @@ function RoleHome({ role }) {
     <section className="page">
       <h1>{ROLE_NAME[role]} home</h1>
       {role === 'executive' && <p><Link className="btn" to="/executive/campaign">Campaign editor</Link></p>}
+      {role === 'executive' && <p><Link className="btn" to="/executive/applications">Application screening</Link></p>}
       {role === 'executive' && <p><Link className="btn" to="/executive/schedule">Interview scheduling</Link></p>}
       {role === 'applicant' && <p><Link className="btn" to="/applicant/applications">My applications</Link></p>}
       {loading ? <Loading label="Loading your account" lines={2} />
