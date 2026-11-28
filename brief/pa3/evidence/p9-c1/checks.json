@@ -1,0 +1,26 @@
+{
+  "kind": "c1",
+  "checks": [
+    {
+      "name": "C1 final PR Apply -> sign-in -> actual C5/C6, duplicate and new independent application",
+      "status": "PASS"
+    },
+    {
+      "name": "C1 wrong-role action restriction and server Close state",
+      "status": "PASS"
+    },
+    {
+      "name": "C1 slow final PR direct state",
+      "status": "PASS"
+    },
+    {
+      "name": "C1 error final PR direct state",
+      "status": "PASS"
+    },
+    {
+      "name": "C1 empty final PR direct state",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}
