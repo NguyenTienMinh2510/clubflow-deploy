@@ -673,6 +673,14 @@ Date: 2026-11-27. Tool: Codex. Context: ClubFlow PRs #75 and #80–#82, and issu
 comment cho Sơn, Anh và các PR của Sơn, chốt #50, đưa hồ sơ nháp #51
 ```
 
+### Prompt 40 — Resolve the PA#3 hand-in draft conflicts
+
+Date: 2026-11-28. Tool: Codex. Context: ClubFlow Draft PR #83.
+
+```text
+gỡ xung đột draft #83
+```
+
 
 ## Nguyễn Trường Sơn (24127233)
 

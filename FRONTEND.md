@@ -50,6 +50,7 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |
 | `/executive/campaigns/:campaignId/edit` | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
+| `/executive/applications` (optional `campaignId` and `applicationId` queries) | executive | C7, after campaign publication | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `GET /api/applications`, `GET /api/applications/statistics`, on-demand `GET /api/applications/:id`, `GET /api/applications/:id/cv`, `GET /api/applications/export.csv`, `PATCH /api/applications/:id/note`, `PATCH /api/applications/:id/screening` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
 | `/applicant/apply?campaignId=...&positionId=...` | applicant | C5, after C1 Apply | `GET /api/campaigns/:campaignId`, `GET /api/auth/me`, `POST /api/applications`, `GET /api/applications` on duplicate |
@@ -99,6 +100,6 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- The route table describes main at `64df289`, including C5 and C6 from #79. X2 verified C11 results on the separate A01 and A02 application pages and the two Applicant notifications. [X2 report](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071)
-- C1 (#75) is still in Draft, C7 (#80) is approved for merge, and C10 (#81) is awaiting a fix for an invalid optional score that can be saved as blank. The combined C1 preview passed Apply → Sign in → C5. C1 on main and the C1–C11 walkthrough remain in [#50](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7208010104).
+- The route table describes main at `a2b3fbd`, including C5/C6 from #79 and C7 from #80. X2 verified C11 results on the separate A01 and A02 application pages and the two Applicant notifications. [X2 report](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071)
+- C1 (#75) and C10 (#81) are approved and awaiting their authors' merges. The combined preview passed C1–C11 through the UI with four demo accounts. The walkthrough on main remains in [#50](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7234718660).
 - X1 and the final submission checks are pending.

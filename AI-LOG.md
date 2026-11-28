@@ -1730,6 +1730,15 @@ Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
 **Evidence:** https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7208010104
 **Pending:** C1 on main, the full C1–C11 walkthrough, X1, and the final score and ZIP.
 
+#### P3-24127079-37 · Resolve the hand-in draft conflicts
+
+**Date:** 2026-11-28 (UTC+7).
+**Tool:** Codex and Git.
+**Asked for:** Prompt 40 to resolve Draft #83's conflicts.
+**Changed:** Merged main `a2b3fbd` locally. Both draft files contained the full main prefix, so the brief and AI log retained the draft's additional entries. Updated the C7 route and recorded the four-account preview result.
+**Checks:** Build passed, lint reported three existing warnings, unit tests passed 6/6, and a fresh mock answered 146/146 contract examples across 33 endpoints.
+**Pending:** Push the merge commit to #83. The C1–C11 walkthrough on main and final submission checks remain open.
+
 
 ### Nguyễn Trường Sơn (24127233)
 
