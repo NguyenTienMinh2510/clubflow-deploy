@@ -1,0 +1,22 @@
+{
+  "kind": "main",
+  "checks": [
+    {
+      "name": "actual main C7 note retention regression and C7 -> C8",
+      "status": "PASS"
+    },
+    {
+      "name": "actual main rejects applicant C7; C10 is still absent",
+      "status": "PASS"
+    },
+    {
+      "name": "affected X2: executive home navigation after C7 integration",
+      "status": "PASS"
+    },
+    {
+      "name": "actual main C5/C6 submission, duplicate and independent applications",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

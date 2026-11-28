@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {spawn,spawnSync}=require('node:child_process')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const which='s6',root=path.resolve(__dirname,'../..')
-const out=path.join(root,'brief/pa3/evidence/completion-'+which); fs.mkdirSync(out,{recursive:true})
+const out=path.resolve(root,process.env.TEST_EVIDENCE_DIR || 'brief/pa3/evidence/completion-'+which); fs.mkdirSync(out,{recursive:true})
 const children=[],results=[],errors=[];let mock,browser
 const base='http://127.0.0.1:3001',origin='http://127.0.0.1:4201'
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
@@ -22,7 +22,35 @@ const scenario=async({assert,pageFor,prepare,call,check,layout,origin})=>{
  await prepare();await call('campaigns/sab-2026/schedule/confirm',{method:'POST'})
  const page=await pageFor('int-content','/interviewer/interviews/I-A01')
  await check('registered C10 direct detail/list reload at all required widths',async()=>{await page.getByLabel('Written assessment (required)',{exact:true}).waitFor();await layout(page,'c10-detail');await page.goto(origin+'/interviewer/interviews');await layout(page,'c10-list')})
- for(const [id,status,body] of [['I-A01',502,'{"error":{"code":"BAD_GATEWAY","message":"Response lost after save."}}'],['I-A03',201,'{"assessment":']]){
+ await check('invalid numeric input blocks POST; correcting or truly blank scores remain optional',async()=>{
+  await page.goto(origin+'/interviewer/interviews/I-A03')
+  const comment=page.getByLabel('Written assessment (required)',{exact:true})
+  const submit=page.getByRole('button',{name:'Submit Assessment',exact:true})
+  await comment.fill('Assessment retained while correcting optional scores.')
+  let posts=0
+  const record=request=>{if(request.method()==='POST'&&request.url().endsWith('/interviews/I-A03/assessment'))posts++}
+  page.on('request',record)
+  for(const metric of ['Fit','Communication','Motivation']){
+   const input=page.getByLabel(metric,{exact:true})
+   await input.fill('');await input.pressSequentially('1e')
+   assert.deepEqual(await input.evaluate(el=>({value:el.value,badInput:el.validity.badInput})),{value:'',badInput:true})
+   await submit.click()
+   assert.equal(await input.getAttribute('aria-invalid'),'true')
+   const errorId=await input.getAttribute('aria-describedby')
+   assert.equal(await page.locator('[id="'+errorId+'"]').innerText(),'Choose a whole number from 1 to 5, or leave blank.')
+   assert.equal(await comment.inputValue(),'Assessment retained while correcting optional scores.')
+   assert.equal(posts,0)
+   await input.fill('3');assert.equal(await input.getAttribute('aria-invalid'),'false')
+   await input.fill('')
+  }
+  assert.equal((await call('interviews/I-A03/assessment',{user:'u-int-content'})).assessment,null)
+  await submit.click();await page.getByText('Assessment submitted',{exact:true}).waitFor()
+  assert.equal(posts,1)
+  const saved=(await call('interviews/I-A03/assessment',{user:'u-int-content'})).assessment
+  assert.deepEqual(saved.scores,{fit:null,communication:null,motivation:null})
+  page.off('request',record)
+ })
+ for(const [id,status,body] of [['I-A01',502,'{"error":{"code":"BAD_GATEWAY","message":"Response lost after save."}}'],['I-A07',201,'{"assessment":']]){
   await check('saved POST response '+status+' '+id+' reconciles before any second POST',async()=>{
    await page.goto(origin+'/interviewer/interviews/'+id)
    const comment=page.getByLabel('Written assessment (required)',{exact:true});await comment.fill('Saved once despite response failure '+id)

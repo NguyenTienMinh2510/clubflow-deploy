@@ -1,12 +1,12 @@
 // Contract 06: omitted optional values stay omitted; no client clock grants access.
 export const SCORE_METRICS = ['fit', 'communication', 'motivation']
 
-export function assessmentErrors(values) {
+export function assessmentErrors(values, badInput = {}) {
   const errors = {}
   if (!values.comment.trim()) errors.comment = 'Enter a written assessment.'
   for (const metric of SCORE_METRICS) {
     const value = values[metric]
-    if (value !== '' && (!Number.isInteger(Number(value)) || Number(value) < 1 || Number(value) > 5)) {
+    if (badInput[metric] || (value !== '' && (!Number.isInteger(Number(value)) || Number(value) < 1 || Number(value) > 5))) {
       errors[`scores.${metric}`] = 'Choose a whole number from 1 to 5, or leave blank.'
     }
   }

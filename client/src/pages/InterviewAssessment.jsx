@@ -94,6 +94,7 @@ function AssessmentForm({ interview, path, initial }) {
   const { token } = useAuth()
   const [assessment, setAssessment] = useState(initial)
   const [values, setValues] = useState({ comment: '', fit: '', communication: '', motivation: '', recommendation: '' })
+  const [badInput, setBadInput] = useState({})
   const [attempted, setAttempted] = useState(false)
   const [serverFields, setServerFields] = useState({})
   const [error, setError] = useState(null)
@@ -104,11 +105,12 @@ function AssessmentForm({ interview, path, initial }) {
   const controller = useRef(null)
   const form = useRef(null)
   useEffect(() => () => controller.current?.abort(), [])
-  const errors = { ...(attempted ? assessmentErrors(values) : {}), ...serverFields }
+  const errors = { ...(attempted ? assessmentErrors(values, badInput) : {}), ...serverFields }
   const fieldProps = name => ({ 'aria-invalid': !!(errors[name] || (name.startsWith('scores.') && errors.scores)), 'aria-describedby': errors[name] ? `assessment-${name}-error` : name.startsWith('scores.') && errors.scores ? 'assessment-scores-error' : undefined })
   const fieldError = name => errors[name] && <p className="field-error" id={`assessment-${name}-error`}>{errors[name]}</p>
-  function change(name, value) {
+  function change(name, value, invalidNumber = false) {
     setValues(current => ({ ...current, [name]: value }))
+    if (SCORE_METRICS.includes(name)) setBadInput(current => ({ ...current, [name]: invalidNumber }))
     const field = SCORE_METRICS.includes(name) ? `scores.${name}` : name
     setServerFields(current => { const next = { ...current }; delete next[field]; if (SCORE_METRICS.includes(name)) delete next.scores; return next })
   }
@@ -135,7 +137,9 @@ function AssessmentForm({ interview, path, initial }) {
     if (lock.current || assessment || needsReconcile) return
     setAttempted(true)
     setServerFields({})
-    if (Object.keys(assessmentErrors(values)).length) {
+    const invalidNumbers = Object.fromEntries(SCORE_METRICS.map(metric => [metric, form.current.querySelector(`#assessment-${metric}`).validity.badInput]))
+    setBadInput(invalidNumbers)
+    if (Object.keys(assessmentErrors(values, invalidNumbers)).length) {
       requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus())
       return
     }
@@ -184,7 +188,7 @@ function AssessmentForm({ interview, path, initial }) {
       <textarea id="assessment-comment" required rows={6} value={values.comment} disabled={busy} onChange={event => change('comment', event.target.value)} {...fieldProps('comment')} />{fieldError('comment')}</div>
     <fieldset disabled={busy}><legend>Optional scores (1–5)</legend>
       {SCORE_METRICS.map(metric => <div className="field" key={metric}><label htmlFor={`assessment-${metric}`}>{metric[0].toUpperCase() + metric.slice(1)}</label>
-        <input id={`assessment-${metric}`} type="number" min="1" max="5" step="1" value={values[metric]} onChange={event => change(metric, event.target.value)} {...fieldProps(`scores.${metric}`)} />{fieldError(`scores.${metric}`)}</div>)}
+        <input id={`assessment-${metric}`} type="number" min="1" max="5" step="1" value={values[metric]} onChange={event => change(metric, event.target.value, event.target.validity.badInput)} {...fieldProps(`scores.${metric}`)} />{fieldError(`scores.${metric}`)}</div>)}
       {errors.scores && <p className="field-error" id="assessment-scores-error" role="alert">{errors.scores}</p>}
     </fieldset>
     <div className="field"><label htmlFor="assessment-recommendation">Recommendation (optional)</label>
