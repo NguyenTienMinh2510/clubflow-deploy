@@ -1,0 +1,340 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "method": "Authenticated gh CLI using existing Git credential in child-process memory; no secret stored.",
+  "main": "572203016579ab8d7671b1a5334867ed4233ab80",
+  "issueSearch": {
+    "state": "all",
+    "perPage": 100,
+    "returned": 84,
+    "paginationComplete": true
+  },
+  "pullSearch": {
+    "state": "all",
+    "perPage": 100,
+    "returned": 31,
+    "paginationComplete": true
+  },
+  "assignedIssues": [
+    {
+      "number": 59,
+      "title": "Chuẩn bị họp PA#4–PA#5 — Nguyễn Trường Sơn",
+      "state": "open",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/59"
+    },
+    {
+      "number": 49,
+      "title": "X2 · Cross-check phần Minh (C2, C8, C9, C11)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/49"
+    },
+    {
+      "number": 39,
+      "title": "S6 · Màn C10: lịch của interviewer",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/39"
+    },
+    {
+      "number": 38,
+      "title": "S5 · Màn C7: duyệt đơn",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/38"
+    },
+    {
+      "number": 37,
+      "title": "S4 · Màn C5 (nộp đơn) và C6 (đơn của tôi)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/37"
+    },
+    {
+      "number": 36,
+      "title": "S3 · Mock cho `04-applications` và `06-assessments`",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/36"
+    },
+    {
+      "number": 35,
+      "title": "S2 · Contract `06-assessments.md` (C10)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/35"
+    },
+    {
+      "number": 34,
+      "title": "S1 · Contract `04-applications.md` (C5, C6, C7)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/34"
+    },
+    {
+      "number": 24,
+      "title": "Chuẩn bị họp PA#3 — Nguyễn Trường Sơn\r",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/24"
+    },
+    {
+      "number": 15,
+      "title": "review · B4 — Ảnh chụp, W3C và dòng PROTOTYPE",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/15"
+    },
+    {
+      "number": 14,
+      "title": "review · B3 — Sửa lỗi kiểm tra chéo và responsive pass",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/14"
+    },
+    {
+      "number": 13,
+      "title": "review · B2 — Bản đầu của trang",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/13"
+    },
+    {
+      "number": 12,
+      "title": "review · B1 — Đọc tài liệu và viết prompt",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/12"
+    },
+    {
+      "number": 5,
+      "title": "Cross-check schedule.html",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/5"
+    },
+    {
+      "number": 2,
+      "title": "Build review.html — Application Review",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/2"
+    }
+  ],
+  "authoredPulls": [
+    {
+      "number": 82,
+      "state": "closed",
+      "head": "63b864c27bc91b55744b8c38d6967cdaed099859",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/82"
+    },
+    {
+      "number": 81,
+      "state": "closed",
+      "head": "4b92361bb570ac110e3150cce8da4aaccbe5e664",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/81"
+    },
+    {
+      "number": 80,
+      "state": "closed",
+      "head": "a7b918cc30bd7d10d132e94663324859a15fb7ff",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/80"
+    },
+    {
+      "number": 79,
+      "state": "closed",
+      "head": "345812163fe85c7d2db390566ce563086ff21fbd",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/79"
+    },
+    {
+      "number": 78,
+      "state": "closed",
+      "head": "06e11a3aacacc77af2b67e3f22d2c4dde4309dce",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/78"
+    },
+    {
+      "number": 74,
+      "state": "closed",
+      "head": "d6e848806a8ef5ecb1b06f0d875eb893f4f7b9da",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/74"
+    },
+    {
+      "number": 73,
+      "state": "closed",
+      "head": "74193d97e8476749ff68b404dd1b680bbaf3c2c1",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/73"
+    },
+    {
+      "number": 72,
+      "state": "closed",
+      "head": "f8145221e934ae52c8ed9f69a99a5201186679de",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/72"
+    },
+    {
+      "number": 68,
+      "state": "closed",
+      "head": "271fb69b0bcfeb488863659aefa281bd54bd65cb",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/68"
+    },
+    {
+      "number": 66,
+      "state": "closed",
+      "head": "d5f867ec1db49adf6ac6908538e541dd8e0552c8",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/66"
+    },
+    {
+      "number": 26,
+      "state": "closed",
+      "head": "4fa1d25bddc4c8434f3d9a5f1ed3d133755374cd",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/26"
+    }
+  ],
+  "allOwnedAndAnhReviewThreads": [
+    {
+      "number": 84,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 82,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 81,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 80,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 79,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 78,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 77,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 76,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 75,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 74,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 73,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 72,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 68,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 67,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 66,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 57,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 56,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 27,
+      "hasNextPage": false,
+      "unresolved": []
+    },
+    {
+      "number": 26,
+      "hasNextPage": false,
+      "unresolved": []
+    }
+  ],
+  "pr82": {
+    "head": "63b864c27bc91b55744b8c38d6967cdaed099859",
+    "approval": "https://github.com/NguyenTienMinh2510/clubflow/pull/82#pullrequestreview-6101291788",
+    "merge": "572203016579ab8d7671b1a5334867ed4233ab80",
+    "mergedAt": "2026-11-29T07:49:55Z",
+    "method": "Create a merge commit",
+    "statusCount": 0,
+    "checkRunCount": 0
+  },
+  "pr84Review": {
+    "id": 6101988420,
+    "node_id": "PRR_kwDOVc0qds8AAAABa7T0RA",
+    "user": {
+      "login": "TruongSn",
+      "id": 148886960,
+      "node_id": "U_kgDOCN_VsA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/148886960?u=f24347cc5a0fc2c7c7c2d9e12979d330e49366fe&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/TruongSn",
+      "html_url": "https://github.com/TruongSn",
+      "followers_url": "https://api.github.com/users/TruongSn/followers",
+      "following_url": "https://api.github.com/users/TruongSn/following{/other_user}",
+      "gists_url": "https://api.github.com/users/TruongSn/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/TruongSn/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/TruongSn/subscriptions",
+      "organizations_url": "https://api.github.com/users/TruongSn/orgs",
+      "repos_url": "https://api.github.com/users/TruongSn/repos",
+      "events_url": "https://api.github.com/users/TruongSn/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/TruongSn/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "No blocking findings. APPROVE exact HEAD 8e7593d5c70b669f7e5e22e425d594f58eaf2005 (merge base 282a47903ea9536577c99297134c77cf8472c91d).\n\nReviewed all 123 changed paths, #48 acceptance criteria, the current hand-in audit, append-only personal records, portable runners, raw failed runs/corrections, request logs, screenshots and validator output. Scope is Anh's personal records/evidence only; client, contracts, mock and lecturer tools are byte-identical to actual main after #82 (5722030). Both personal-file prefixes are preserved. All JSON parses and authored Markdown/scripts/HTML are valid UTF-8. Raw PDF-response text in checker logs and retained old harness error text are intentionally preserved rather than rewritten.\n\nVerification performed for this review:\n- Traced all nine independent PASS groups to their actual raw passing runs, with the three original harness failures retained separately. Verified the separately attributed production C10 record contains eight PASS groups, and the full UI run is pinned to actual main 282a479.\n- Replayed all nine exact Git-blob HTML snapshots (three C5/C6 and six C7/C10) with the existing official Nu CLI: messages=[], exit 0. Retained browser validator evidence also reports no errors/warnings. This CLI replay is separate from the author's browser runs.\n- npm ci --offline and production build pass; the existing >500 kB bundle warning remains.\n- Independently reran both portable recovery probes against the unchanged production build and fresh original mock: C7 injected 400 then actual concurrent Confirm/409/Refresh preserves the note and locks writes; C10 persisted POST/502 plus lookup/503 keeps the draft/submit lock and recovers exactly one saved assessment. 2/2 PASS, no findings.\n- Syntax checks pass for all three added runners. No application source changed, so no graph/index refresh or full duplicate functional suite was needed; no graph/taint coverage is claimed.\n\nThe report distinguishes API-prepared concurrency probes from the all-UI lifecycle and historical C5/C6 evidence from final-main checks. #50 is now closed; the later hand-in audit explicitly supersedes that older pending handoff. #83 still needs complete current personal records (Anh entries 37-41/Prompts 14-15, Son entry 29 and subsequent audit records), updated X3 status, final marks, build/archive inspection and submission evidence. These are Minh's final hand-in responsibilities, not defects introduced by this evidence PR.\n\nAnh should merge #84 with Create a merge commit after rechecking its current head/merge gate; this review does not merge another member's PR or claim PA3 has been submitted.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/NguyenTienMinh2510/clubflow/pull/84#pullrequestreview-6101988420",
+    "pull_request_url": "https://api.github.com/repos/NguyenTienMinh2510/clubflow/pulls/84",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/NguyenTienMinh2510/clubflow/pull/84#pullrequestreview-6101988420"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/NguyenTienMinh2510/clubflow/pulls/84"
+      }
+    },
+    "submitted_at": "2026-11-29T07:56:06Z",
+    "commit_id": "8e7593d5c70b669f7e5e22e425d594f58eaf2005"
+  },
+  "limits": [
+    "Connected GitHub app identifies TruongSn but repository returns 404; authenticated CLI fallback succeeded.",
+    "GitHub Projects read denied: token lacks read:project. No scope change attempted.",
+    "main protected=false; rules endpoint 403 due private-repository plan; protection endpoint 404. Required other-person approval and author-only merge were honored.",
+    "No Facebook, Classroom, external team-chat or final submission receipt was accessible. Repository rubric, plans, issues, comments and evidence are the audit basis."
+  ],
+  "newlyObserved": [
+    "Exact-head #82 approval is present; merged by Son.",
+    "#75 is merged and C1 accepted on actual main.",
+    "#84 contains completed X1 runtime and hand-in gap audit; Son published APPROVE on exact current head.",
+    "#50 X3 is closed with actual-main C1-C11 acceptance.",
+    "#83 draft misses Son entry 29, Anh entries 37-41/Prompts 14-15, and current X3 status; this new audit entry also requires aggregation."
+  ],
+  "ownership": "No shared file, teammate record, API/mock/tool or application source was modified."
+}
