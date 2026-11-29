@@ -39,3 +39,7 @@ The main-run JSON preserves its two remaining failed harness/preparation groups;
 ## Remaining work
 
 Keep #48 open. Run C7 after #80 merges and C10 after #81's requested fix is approved/merged, pinning the new main SHA. Add their mode/width/form/prerequisite/HTML evidence, report defects to the owner for a separate fix PR, then finish the complete UI lifecycle. C1 #75 has a separate final peer-review request; post-merge C1/X3 acceptance belongs to that sequence. This report does not close another member's issue or authorize their PR merge.
+
+## Follow-up — 2026-11-29
+
+C7 and C10 have merged. All remaining independent X1 runtime checks and the actual-main UI lifecycle are now recorded in [X1 completion](X1-completion-24127014.md), pinned to main 282a479. This supersedes the remaining-work status above; the 27 November evidence remains historical and unchanged.

@@ -1,0 +1,26 @@
+ClubFlow mock on http://localhost:63613 (MOCK_MODE=normal)
+POST /api/auth/login 200
+GET /api/campaigns 200
+GET /api/applications?campaignId=sab-2026&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026 200
+GET /api/campaigns/sab-2026/schedule 200
+GET /api/campaigns 200
+GET /api/applications?campaignId=sab-2026&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026 200
+GET /api/campaigns/sab-2026/schedule 200
+GET /api/applications/statistics?campaignId=sab-2026 200
+GET /api/applications?campaignId=sab-2026&sortBy=submittedAt&sortOrder=asc&page=2&pageSize=10 200
+GET /api/campaigns 200
+GET /api/applications?campaignId=sab-2026&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026 200
+GET /api/campaigns/sab-2026/schedule 200
+GET /api/applications?campaignId=sab-2026&q=Nguyen&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026&q=Nguyen 200
+GET /api/applications?campaignId=sab-2026&q=Nguyen&positionId=p-content&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026&q=Nguyen&positionId=p-content 200
+GET /api/applications?campaignId=sab-2026&q=Nguyen&positionId=p-content&status=shortlisted&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026&q=Nguyen&positionId=p-content&status=shortlisted 200
+GET /api/applications?campaignId=sab-2026&q=Nguyen&positionId=p-content&status=shortlisted&sortBy=applicantName&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications?campaignId=sab-2026&q=Nguyen&positionId=p-content&status=shortlisted&sortBy=applicantName&sortOrder=desc&page=1&pageSize=10 200
+GET /api/applications/export.csv?campaignId=sab-2026&q=Nguyen&positionId=p-content&status=shortlisted&sortBy=applicantName&sortOrder=desc 200
+GET /api/applications/export.csv?campaignId=sab-2026&q=Nguyen&positionId=p-content&status=shortlisted&sortBy=applicantName&sortOrder=desc 200
