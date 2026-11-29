@@ -52,3 +52,9 @@ Tested C1 merge commit f10cafd, containing actual main 64df289 and merged S4 #79
 Production build and lint pass, with the same three pre-existing shared warnings. Chromium against a fresh actual mock, blocking external network: C1 and real C5 at 360/768/1280, no horizontal overflow and standalone controls at least 44 px; Apply -> actual sign-in -> C5 retains campaignId/positionId; reload works; real PDF upload returns 201 with one POST; original A01/A02 unchanged; created application opens real C6. Executive action restriction and server-authoritative Close state pass. Slow/loading, error/one GET per Retry and empty pass. Machine record: evidence/c1/final-s4-2026-11-27.json.
 
 C1 is ready for final peer review. It is not yet on main; post-merge C1/X3 and the complete C1-C11 UI lifecycle remain separate acceptance steps. No contract/mock/tool or product source change was required in this synchronization.
+
+## C1 merged-main acceptance — 2026-11-29
+
+PR #75 was merged with Create a merge commit after Son's exact-head approval of 0d34578; actual main is 282a47903ea9536577c99297134c77cf8472c91d. Issue #31 is closed. Fresh detached checkout: npm ci/build/lint pass; three existing lint warnings and one >500 kB bundle warning remain.
+
+Production Chromium on this exact main, actual fresh mock/unchanged seed: C1 and real C5 at 360/768/1280, no horizontal overflow and standalone controls >=44px; actual Apply -> sign-in -> C5 retains campaign/position IDs; reload, one PDF POST/201, A01/A02 unchanged, actual C6 detail; Executive restriction, authoritative Close and slow/error/empty/one GET per Retry pass. Record: evidence/c1/main-2026-11-29.json. No routing adapter, application fixture or API/source change. Minh's independent X3/final group acceptance remains a separate responsibility.
