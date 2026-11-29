@@ -696,6 +696,26 @@ xem Sơn và Anh đã merge chưa rồi gỡ xung đột
 ```
 
 
+### Prompt 42 — Remind teammates to merge and sync the hand-in with main
+
+Date: 2026-11-29. Tool: Claude Code (Claude Sonnet 5.5). Context: ClubFlow Draft PR #83; four prompts in one session, in order.
+
+```text
+kiểm tra tiến độ nhóm hiện tại trên github và xem task Minh với vị trí leader có thể là gì
+```
+
+```text
+soạn comment nhắc Anh và Sơn merge PR
+```
+
+```text
+sơn đã approved rồi, chốt đi
+```
+
+```text
+chạy đi
+```
+
 ## Nguyễn Trường Sơn (24127233)
 
 The exact prompts I gave the assistant for PA#3, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).
@@ -4575,6 +4595,125 @@ Include actual commit hashes, PR/review links, verification results and access l
 
 Do not stop after reporting a problem that can be resolved within Sơn's authority. Complete all feasible work in this session, then report remaining external blockers only.
 ````
+
+### Prompt 29 — Final PA3 completion, 29 November 2026
+
+Date: 2026-11-29 (Asia/Ho_Chi_Minh). Tool: Codex (GPT-6; exact served model identifier not exposed). Context: repository rules, historical 28 November checkpoint, fresh origin/main, live GitHub issue/review/approval/thread status, official PA3 rubric and issue #59.
+
+```text
+# ClubFlow PA3 — Final Completion (29/11/2026)
+
+Repository: NguyenTienMinh2510/clubflow.\
+Assignee: Nguyễn Trường Sơn (TruongSn).
+
+## Previous checkpoint — 28/11
+
+- S1–S5: MERGED, assigned issues CLOSED.
+- S6 #39 / PR #81: Ready for Review, last known HEAD `4b92361`, C10 finding fixed, awaiting Minh's approval.
+- PR #75: Sơn approved HEAD `0d34578`, awaiting author merge.
+- X1 #48: C5/C6 passed; C7/C10 awaiting Anh's cross-check.
+- X2 #49: COMPLETED and CLOSED.
+- Documentation PR #82: Ready, last known HEAD `53ecb7d`, awaiting approval on updated HEAD.
+- PA3 submission deadline: 30/11/2026, 22:00.
+- Prep #59: deadline 01/12/2026, 22:00; not started.
+
+Treat these statuses as historical, not current facts.
+
+## Objective
+
+Complete all remaining feasible PA3 responsibilities assigned to Sơn today. Do not merely report tasks that can be resolved directly.
+
+### 1. Refresh actual status
+
+- Fetch latest main and inspect GitHub issues, PRs, approvals, review threads, comments, assignments and mentions.
+- Check all tasks assigned to TruongSn, including newly assigned work.
+- Verify which PRs have been approved, updated or merged since yesterday.
+- Check whether previous blockers still exist.
+- Identify overdue work, tasks due today and remaining submission requirements.
+
+### 2. Finish S6 — PR #81
+
+- Check current HEAD, approval, checks, feedback and mergeability.
+- If already merged, verify the result without repeating work.
+- Otherwise, resolve outstanding feedback and conflicts within Sơn's ownership.
+- Run targeted verification when implementation changes.
+- Merge using Create a merge commit once all repository requirements are satisfied.
+- Verify #39 is CLOSED and C10 is present and operational on actual main.
+
+### 3. Complete remaining reviews and cross-check obligations
+
+- Check #75, X1 #48 and all new review requests involving Sơn.
+- Review relevant changes and post justified verdicts when necessary.
+- Resolve all valid X1 findings belonging to Sơn.
+- Check whether X3 or other integration findings require Sơn's involvement.
+- Do not duplicate reviews or modify other members' work without authorization.
+- Confirm X2 remains valid; only rerun scenarios affected by subsequent changes.
+
+### 4. Complete documentation — PR #82
+
+- Check approval, feedback, conflicts and merge status.
+- Resolve all issues within Sơn's ownership.
+- Preserve complete brief/AI-LOG history, prompts, findings and verification evidence.
+- Merge when valid approval and repository requirements are satisfied.
+- Verify required personal documentation is present on main.
+- Record actual activities from this session using the repository's documentation workflow.
+
+### 5. Final acceptance and handoff
+
+Once all implementations are merged:
+
+- Verify S1–S6 issues are closed.
+- Verify C5/C6/C7/C10 operate correctly on latest main.
+- Run only necessary regression, integration and acceptance checks affected by recent changes.
+- Check all personal deliverables against the official rubric and submission instructions.
+- Verify there are no required files, evidence or changes remaining only in local or unmerged branches.
+- Complete personal handoff and report any outstanding group-level dependencies.
+
+### 6. Upcoming work
+
+Inspect issue #59 for PA4/PA5 preparation, its requirements, deadline and prerequisites.
+
+
+
+Determine whether it is ready to begin after PA3 completion. Report its scope and remaining work, but do not mix PA4/PA5 implementation into PA3 branches.
+
+## Constraints
+
+- Perform actual work, not just an audit or plan.
+- Do not repeat completed tasks, tests or reviews unnecessarily.
+- No full repository re-audit.
+- No GitNexus refresh unless required by the environment.
+- No unauthorized shared-file modifications.
+- No direct push main, force push or approval bypass.
+- Respect repository ownership and merge requirements.
+- Use professional English for GitHub communication and verify UTF-8 encoding.
+- Keep brief/AI-LOG truthful and complete.
+- Avoid overengineering and minimize token consumption.
+
+## Final Report
+
+\| Task/PR | Deadline | Latest status | Actions completed | Verification | Remaining work | Blocker/owner |
+
+
+
+Explicitly answer:
+
+1. Are all S1–S6 tasks merged and closed?
+2. Are C5/C6/C7/C10 operational on main?
+3. Are there outstanding reviews, feedback, conflicts or bugs?
+4. Are X1 and X2 completed?
+5. Are all required personal documents and AI-LOG entries merged?
+6. Is any personal deliverable missing before PA3 submission?
+7. Does Sơn have any remaining independently actionable work?
+8. Is Sơn's PA3 responsibility fully completed?
+9. Is #59 ready to start?
+
+Include actual commit hashes, PR/review links and verification evidence. Disclose inaccessible information.
+
+
+
+Complete every feasible remaining action in this session. Only leave tasks unfinished when there is a genuine external dependency, missing authorization or required approval.
+```
 
 ## PA#2 — Archived brief
 
