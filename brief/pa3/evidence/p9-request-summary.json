@@ -1,0 +1,80 @@
+{
+  "s6": {
+    "contracts-requests.log": {
+      "requests": 151,
+      "serverErrors": 0
+    },
+    "empty-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    },
+    "error-requests.log": {
+      "requests": 2,
+      "serverErrors": 2
+    },
+    "mode-login-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    },
+    "normal-requests.log": {
+      "requests": 35,
+      "serverErrors": 0
+    },
+    "retry-normal-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    },
+    "slow-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    }
+  },
+  "main": {
+    "c5-c6-requests.log": {
+      "requests": 28,
+      "serverErrors": 0
+    },
+    "c7-requests.log": {
+      "requests": 33,
+      "serverErrors": 0
+    },
+    "last-mock.log": {
+      "requests": 1,
+      "serverErrors": 0
+    },
+    "normal-requests.log": {
+      "requests": 1,
+      "serverErrors": 0
+    }
+  },
+  "c1": {
+    "c5-c6-requests.log": {
+      "requests": 33,
+      "serverErrors": 0
+    },
+    "empty-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    },
+    "error-requests.log": {
+      "requests": 2,
+      "serverErrors": 2
+    },
+    "last-mock.log": {
+      "requests": 2,
+      "serverErrors": 0
+    },
+    "normal-requests.log": {
+      "requests": 6,
+      "serverErrors": 0
+    },
+    "retry-normal-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    },
+    "slow-requests.log": {
+      "requests": 2,
+      "serverErrors": 0
+    }
+  }
+}

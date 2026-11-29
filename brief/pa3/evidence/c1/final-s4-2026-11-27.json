@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "revisions": {
+    "tested": "f10cafdddfe44f5a53c34acb00321eceafe62310",
+    "main": "64df289"
+  },
+  "checks": [
+    "registered C1 360/768/1280 no overflow, standalone controls >=44px",
+    "actual C5 after C1 sign-in 360/768/1280 no overflow, standalone controls >=44px",
+    "actual C1 Apply -> real sign-in -> actual S4 form with campaign/position intact; direct reload works",
+    "real multipart PDF submit 201, one POST, original A01/A02 unchanged, real C6 detail route",
+    "Applicant action/Executive restriction and authoritative closed-intake state",
+    "C1 slow initial state",
+    "C1 error initial state and one GET per Retry",
+    "C1 empty initial state"
+  ],
+  "findings": [],
+  "limits": "C1 branch after clean merge of main 64df289 containing S4. Built production routes, unchanged standard seed and actual mock; no placeholder or seed override. C1 remains under review until merged."
+}

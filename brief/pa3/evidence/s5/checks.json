@@ -1,0 +1,70 @@
+{
+  "integration": "Temporary candidate App.jsx route/header patch only; actual integrated mock server and seeds except explicitly labelled injected cases.",
+  "results": [
+    {
+      "name": "candidate: actual sign-in returns to requested C7 URL",
+      "status": "PASS"
+    },
+    {
+      "name": "normal: one read per resource; API statistics and pagination",
+      "status": "PASS"
+    },
+    {
+      "name": "normal: debounce, filters, sorting, CSV all rows and distinct people",
+      "status": "PASS"
+    },
+    {
+      "name": "normal: drawer, authenticated PDF, private note and A01/A02 isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "normal: Unicode validation, double-submit guard and filtered-page recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "normal: direct URL/reload at 360/768/1280, no overlap or page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "normal: Applicant and Interviewer blocked before C7 data reads",
+      "status": "PASS"
+    },
+    {
+      "name": "prepared seed: Shortlist A01 leaves A02 unchanged; Reject A12 with public reason",
+      "status": "PASS"
+    },
+    {
+      "name": "injected failures: field 400 preserves draft; 409 locks writes without retry",
+      "status": "PASS"
+    },
+    {
+      "name": "injected failures: list/statistics/detail/CV/CSV Retry; stale detail cancellation",
+      "status": "PASS"
+    },
+    {
+      "name": "slow: real mock direct route and recovery state",
+      "status": "PASS"
+    },
+    {
+      "name": "error: real mock direct route and recovery state",
+      "status": "PASS"
+    },
+    {
+      "name": "empty: real mock direct route and recovery state",
+      "status": "PASS"
+    },
+    {
+      "name": "empty: scoped counts/list/CSV from real API with injected published-campaign discovery",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh integrated mock: all contracts; actual Confirmed locks C7",
+      "status": "PASS"
+    },
+    {
+      "name": "production boundary: actual App.jsx still shows not-found for unregistered C7",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": []
+}

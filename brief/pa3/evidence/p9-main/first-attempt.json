@@ -1,0 +1,11 @@
+{
+  "kind": "main",
+  "checks": [
+    {
+      "name": "actual main C5/C6 submission, duplicate and independent applications",
+      "status": "FAIL",
+      "error": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    }
+  ],
+  "errors": []
+}
