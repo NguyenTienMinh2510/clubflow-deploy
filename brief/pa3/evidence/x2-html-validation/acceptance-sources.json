@@ -1,0 +1,36 @@
+{
+  "rubric": {
+    "path": "docs/pa3/PA3-rubric-react-front-end.pdf",
+    "sha256": "b63b57dcdacf8091203607f90391ebec842ed7b6bdcc9a99081e1fc666cc1c35",
+    "pages": [
+      {
+        "page": 6,
+        "excerpt": "We run the W3C checker on the rendered HTML of the main screens."
+      },
+      {
+        "page": 8,
+        "text": "5. The contract and the mock — 15 points\nPoints What it looks like\n14–15 docs/api/README.md  has the base path, the auth header, one error shape and the\ntable of every endpoint with its roles. Every endpoint has its ﬁelds, limits and error\nanswers, and at least one example. Every request the app makes in our walk\nis in the contract, and every example gets the answer it shows from the mock.\nEach endpoint was committed to docs/api/  before the ﬁrst commit of front-end\ncode that calls it (we check a sample with git log ). Every later change to\ndocs/api/  or mock/  has its line in ## Changes . The mock uses only Node's built-in\nmodules and has the four modes.\n9–13 A real contract, but a few requests in the walk are missing from it, a few examples\nget a diﬀerent answer, or the error answers are left out.\n4–8 The contract was written after the code (same commit or later), or it changed to\nmatch the code with no line in ## Changes ; or the mock needs npm install .\n0–3 No contract, or no mock: the app reads ﬁles or arrays of its own.\nWhy this order matters. When the front end and the mock disagree, an assistant usually\n\"ﬁxes\" it by changing the mock or the contract to match its code. Commit the contract ﬁrst,\nthen the mock, then hand the screens to the assistant, and read git diff -- docs/api mock\nafter every request. A change there that you did not ask for is the ﬁrst thing to reject.\n6. Responsive, semantic, valid — 5 points\nPoints What it looks like\n5 Every route at 360, 768 and 1280 px: no horizontal scroll, nothing cut oﬀ, buttons\nand links that stand on their own at least 44 px tall at 360 px; a wide table scrolls\ninside its own wrapper. Landmarks, one <h1>  per screen, no skipped heading level,\nactions as <button> , moving as <a href> . 0 errors in the W3C checker on the\nrendered HTML of the main screens.\n3–4 One or two ﬂaws: a small sideways scroll, a tap target under 44 px, a checker error.\n0–2 One width broken on several screens, or screens built from <div> s.\nThe two Console lines of the PA#2 rubric still apply. The checker on dist/index.html  shows 0\nerrors even when a screen is broken: copy the rendered <html>  from DevTools, as in PA#2.\n7. The brief and the rules ﬁle — 10 points\nbrief.md  is what you actually gave the assistant, not a summary written afterwards. Several\nprompts are ﬁne — paste them in order."
+      }
+    ]
+  },
+  "issue": {
+    "number": 49,
+    "stateAtRead": "open",
+    "body": "**Hạn:** 28/11. Task **X2** trong `docs/pa3/PA3-meeting-prep.md` Phần 8.\n\n### Việc\nMỗi màn của Minh merge xong thì chạy app thật trên `main` theo Phụ lục A: 360/768/1280, 4 chế độ mock, log request, form.\n\n### Xong khi\nComment có kết quả từng mục vào issue này; lỗi ghi lại cho Minh sửa bằng PR mới.\n\n### Phụ thuộc\n- **Bị chặn bởi (làm xong trước):** #44 (M5), #45 (M6), #46 (M7), #47 (M8), #63 (sai vai tự về home)\n- **Đang chặn (chờ task này):** #51 (M9)\n- Ghi chú: Sau M5–M8.\n\n### Nhánh, review, cross-check\n- Cross-check chạy trên `main`, không cần nhánh. Lỗi tìm được: người làm sửa bằng PR mới.\n- Rule: `CLAUDE.md` → *Git*, `README.md` mục 6.\n\n### Bổ sung sau audit 23/11\nTheo audit PA#3 (rubric và thông báo bổ sung của thầy), task chỉ xong khi có thêm:\n- [ ] Đọc `git log` phần của người được cross-check: contract (`docs(api)`) và mock (`feat(mock)`) commit trước code front end gọi nó; mỗi bước ít nhất 1 commit; ghi kết quả vào comment.\n- [ ] Mở các route `after Cx` trước bước đó: thấy thông báo, không màn trống.\n- [ ] Copy HTML đã render từ DevTools của từng màn chính, chạy W3C validator (trình duyệt): 0 lỗi; dán kết quả.\n- [ ] Gõ URL của vai khác khi đã đăng nhập: tự về home của mình (6 cặp vai, sau #63).\n\n",
+    "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/49"
+  },
+  "teamChecklist": {
+    "path": "docs/pa3/PA3-meeting-prep.md",
+    "sections": [
+      "4.6/4.9",
+      "Appendix A item 8"
+    ],
+    "requirement": "W3C on rendered HTML of main screens; no mandated online URL"
+  },
+  "officialDocumentation": [
+    "https://github.com/validator/validator",
+    "https://validator.github.io/validator/",
+    "https://validator.github.io/validator/docs/vnu-server.1.html"
+  ],
+  "interpretation": "The rubric requires W3C checker on rendered HTML, not a specific online deployment. Issue #49 additionally asks for a browser. Running the unmodified official Nu service and using its text-input browser UI satisfies that method; no teacher/PO waiver or online PASS is claimed."
+}

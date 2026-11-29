@@ -1,0 +1,54 @@
+{
+  "which": "x2",
+  "results": [
+    {
+      "name": "C2: four demo logins, persistence, sign-out and all six cross-role redirects",
+      "status": "PASS"
+    },
+    {
+      "name": "C2: validation, incorrect password retention and sign-in return with query",
+      "status": "PASS"
+    },
+    {
+      "name": "early C9 and C11 direct routes explain missing prerequisites",
+      "status": "PASS"
+    },
+    {
+      "name": "C8: one request per resource, invalid range, generation and API-derived counts",
+      "status": "PASS"
+    },
+    {
+      "name": "C8/C9: real overlap names both interviews and Confirm refuses named blockers",
+      "status": "PASS"
+    },
+    {
+      "name": "C8: indexed field errors, Resolve, Assign Slot, Save and CSV",
+      "status": "PASS"
+    },
+    {
+      "name": "C9: missing late shortlist is named, regenerate, Confirm and immutable reload",
+      "status": "PASS"
+    },
+    {
+      "name": "C11: missing assessments warn, incomplete Publish fails, A01 Pass/A02 Fail publish independently",
+      "status": "PASS"
+    },
+    {
+      "name": "not-found and navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "X2 slow: C8/C9/C11/Notifications direct state and error Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "X2 error: C8/C9/C11/Notifications direct state and error Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "X2 empty: C8/C9/C11/Notifications direct state and error Retry",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

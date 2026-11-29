@@ -1,0 +1,86 @@
+[
+  {
+    "which": "s5",
+    "file": "contracts-requests.log",
+    "requests": 151,
+    "serverErrors": 0
+  },
+  {
+    "which": "s5",
+    "file": "empty-requests.log",
+    "requests": 2,
+    "serverErrors": 0
+  },
+  {
+    "which": "s5",
+    "file": "error-requests.log",
+    "requests": 2,
+    "serverErrors": 2
+  },
+  {
+    "which": "s5",
+    "file": "mode-login-requests.log",
+    "requests": 2,
+    "serverErrors": 0
+  },
+  {
+    "which": "s5",
+    "file": "normal-requests.log",
+    "requests": 31,
+    "serverErrors": 0
+  },
+  {
+    "which": "s5",
+    "file": "retry-normal-requests.log",
+    "requests": 5,
+    "serverErrors": 0
+  },
+  {
+    "which": "s5",
+    "file": "slow-requests.log",
+    "requests": 5,
+    "serverErrors": 0
+  },
+  {
+    "which": "s6",
+    "file": "contracts-requests.log",
+    "requests": 151,
+    "serverErrors": 0
+  },
+  {
+    "which": "s6",
+    "file": "empty-requests.log",
+    "requests": 2,
+    "serverErrors": 0
+  },
+  {
+    "which": "s6",
+    "file": "error-requests.log",
+    "requests": 2,
+    "serverErrors": 2
+  },
+  {
+    "which": "s6",
+    "file": "mode-login-requests.log",
+    "requests": 2,
+    "serverErrors": 0
+  },
+  {
+    "which": "s6",
+    "file": "normal-requests.log",
+    "requests": 30,
+    "serverErrors": 0
+  },
+  {
+    "which": "s6",
+    "file": "retry-normal-requests.log",
+    "requests": 2,
+    "serverErrors": 0
+  },
+  {
+    "which": "s6",
+    "file": "slow-requests.log",
+    "requests": 2,
+    "serverErrors": 0
+  }
+]

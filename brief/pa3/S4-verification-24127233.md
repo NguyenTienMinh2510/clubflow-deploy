@@ -1,5 +1,8 @@
 # S4 C5/C6 verification — 26 November 2026
 
+> 27 November update: Minh registered the actual routes; #79 was approved at 3458121 and merged as 64df289. #37 is closed. The candidate/blocker account below is historical. Current production evidence is in evidence/completion-s4 and AI-LOG entry 26.
+
+
 Owned implementation: initial `049e107`, followed by the availability-focus fix in this PR. Branch: `apply/37-application-submission`, Draft PR #79. Base: integrated main `b7ae780`.
 
 **Owned implementation: complete. Candidate acceptance: PASS. Production registration/acceptance: BLOCKED (Minh).** No production integration or full C1–C11/X1 completion is claimed.

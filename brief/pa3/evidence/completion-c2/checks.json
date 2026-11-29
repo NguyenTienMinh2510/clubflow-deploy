@@ -1,0 +1,14 @@
+{
+  "which": "c2",
+  "results": [
+    {
+      "name": "C2 supplementary: all three role homes direct/reload at 360/768/1280 and standalone targets",
+      "status": "PASS"
+    },
+    {
+      "name": "C2 supplementary: signed-out foreign protected URL then wrong-role login returns to own home",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

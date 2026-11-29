@@ -1,0 +1,23 @@
+{
+  "which": "x2",
+  "results": [
+    {
+      "name": "C2: four demo logins, persistence, sign-out and all six cross-role redirects",
+      "status": "PASS"
+    },
+    {
+      "name": "C2: validation, incorrect password retention and sign-in return with query",
+      "status": "PASS"
+    },
+    {
+      "name": "early C9 and C11 direct routes explain missing prerequisites",
+      "status": "PASS"
+    },
+    {
+      "name": "C8: one request per resource, invalid range, generation and API-derived counts",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n6 !== 5\n"
+    }
+  ],
+  "errors": []
+}

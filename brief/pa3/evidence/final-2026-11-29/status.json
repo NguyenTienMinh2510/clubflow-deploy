@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "main": "29f53b9e62557d38398541ba344b2023ceb26f13",
+  "s6": {
+    "head": "4b92361bb570ac110e3150cce8da4aaccbe5e664",
+    "approval": "https://github.com/NguyenTienMinh2510/clubflow/pull/81#pullrequestreview-6096001508",
+    "reviewDecision": "APPROVED",
+    "merge": {
+      "sha": "29f53b9e62557d38398541ba344b2023ceb26f13",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    "closedIssue": {
+      "number": 39,
+      "state": "closed",
+      "closed_at": "2026-11-29T01:14:45Z"
+    },
+    "thread": {
+      "id": "PRRT_kwDOVc0qds68nj10",
+      "isResolved": true
+    },
+    "ci": {
+      "statuses": 0,
+      "checks": 0
+    }
+  },
+  "assigned": [
+    {
+      "number": 59,
+      "title": "Chuẩn bị họp PA#4–PA#5 — Nguyễn Trường Sơn",
+      "state": "open",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/59"
+    },
+    {
+      "number": 49,
+      "title": "X2 · Cross-check phần Minh (C2, C8, C9, C11)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/49"
+    },
+    {
+      "number": 39,
+      "title": "S6 · Màn C10: lịch của interviewer",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/39"
+    },
+    {
+      "number": 38,
+      "title": "S5 · Màn C7: duyệt đơn",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/38"
+    },
+    {
+      "number": 37,
+      "title": "S4 · Màn C5 (nộp đơn) và C6 (đơn của tôi)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/37"
+    },
+    {
+      "number": 36,
+      "title": "S3 · Mock cho `04-applications` và `06-assessments`",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/36"
+    },
+    {
+      "number": 35,
+      "title": "S2 · Contract `06-assessments.md` (C10)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/35"
+    },
+    {
+      "number": 34,
+      "title": "S1 · Contract `04-applications.md` (C5, C6, C7)",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/34"
+    },
+    {
+      "number": 24,
+      "title": "Chuẩn bị họp PA#3 — Nguyễn Trường Sơn\r",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/24"
+    },
+    {
+      "number": 15,
+      "title": "review · B4 — Ảnh chụp, W3C và dòng PROTOTYPE",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/15"
+    },
+    {
+      "number": 14,
+      "title": "review · B3 — Sửa lỗi kiểm tra chéo và responsive pass",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/14"
+    },
+    {
+      "number": 13,
+      "title": "review · B2 — Bản đầu của trang",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/13"
+    },
+    {
+      "number": 12,
+      "title": "review · B1 — Đọc tài liệu và viết prompt",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/12"
+    },
+    {
+      "number": 5,
+      "title": "Cross-check schedule.html",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/5"
+    },
+    {
+      "number": 2,
+      "title": "Build review.html — Application Review",
+      "state": "closed",
+      "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/2"
+    }
+  ],
+  "openReviewRequests": 0,
+  "documentation": {
+    "previousApprovedHead": "53ecb7db6a3796b43c546337c4753ca9cd7c44a3",
+    "approval": "https://github.com/NguyenTienMinh2510/clubflow/pull/82#pullrequestreview-6096107398",
+    "synchronization": "c00d292",
+    "history": "origin/main AI-LOG was an exact prefix of reviewed #82 AI-LOG; reviewed #82 content retained unchanged once. New head requires Minh re-check under explicit review instruction."
+  },
+  "scope": {
+    "noSourceChanges": true,
+    "gitnexusRefresh": false,
+    "fullX2Rerun": false,
+    "externalClassroomFacebookAccess": false
+  }
+}

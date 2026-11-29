@@ -1,0 +1,19 @@
+{
+  "sha": "29f53b9e62557d38398541ba344b2023ceb26f13",
+  "checks": [
+    {
+      "name": "merged router preserves C5/C6 direct reload at three widths",
+      "status": "PASS"
+    },
+    {
+      "name": "merged router preserves C7 drawer and navigation to C8",
+      "status": "PASS"
+    },
+    {
+      "name": "affected X2 home link and both interviewer assessments feed C11 independently",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "boundary": "Fresh original mock and registered production main. API preparation for confirmed schedule and other result rows; UI for both assessments and A01/A02 decisions/publish. This is targeted integration, not full C1-C11 cross-check."
+}
