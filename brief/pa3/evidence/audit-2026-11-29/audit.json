@@ -336,5 +336,12 @@
     "#50 X3 is closed with actual-main C1-C11 acceptance.",
     "#83 draft misses Son entry 29, Anh entries 37-41/Prompts 14-15, and current X3 status; this new audit entry also requires aggregation."
   ],
-  "ownership": "No shared file, teammate record, API/mock/tool or application source was modified."
+  "ownership": "No shared file, teammate record, API/mock/tool or application source was modified.",
+  "publication": {
+    "initialContent": "3c881997734ba5028a3968e1ab8c4f81f7815170",
+    "pr85": "https://github.com/NguyenTienMinh2510/clubflow/pull/85",
+    "handoff84": "https://github.com/NguyenTienMinh2510/clubflow/pull/84#issuecomment-7252847065",
+    "handoff51": "https://github.com/NguyenTienMinh2510/clubflow/issues/51#issuecomment-7252847295",
+    "gate": "Minh must approve the final published head; no merge claimed."
+  }
 }
