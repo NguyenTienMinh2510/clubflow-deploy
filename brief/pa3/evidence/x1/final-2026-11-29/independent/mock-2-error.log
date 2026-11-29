@@ -1,0 +1,5 @@
+ClubFlow mock on http://localhost:54356 (MOCK_MODE=error)
+GET /api/campaigns 500
+GET /api/campaigns 500
+GET /api/interviews 500
+GET /api/interviews 500
