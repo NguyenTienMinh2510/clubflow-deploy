@@ -10,7 +10,7 @@
 
 ## 2. How to run it
 
-Node 18 or newer. From the repository root:
+Use Node.js 22.12 or newer for the client. Node.js 20.19 or newer in the 20.x line also works with the locked Vite and lint packages. The mock and contract checker run on Node.js 18 or newer without package installation. From the repository root:
 
 ```sh
 # terminal 1 — the mock API on http://localhost:3001 (no npm install)
@@ -49,25 +49,27 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/sign-in` | anyone | C2 | `POST /api/auth/login` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |
-| `/executive/campaigns/:campaignId/edit` | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
+| `/executive/campaigns/sab-2026/edit` (pattern `/executive/campaigns/:campaignId/edit`) | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
 | `/executive/applications` (optional `campaignId` and `applicationId` queries) | executive | C7, after campaign publication | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `GET /api/applications`, `GET /api/applications/statistics`, on-demand `GET /api/applications/:id`, `GET /api/applications/:id/cv`, `GET /api/applications/export.csv`, `PATCH /api/applications/:id/note`, `PATCH /api/applications/:id/screening` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
 | `/applicant` | applicant | C2 | `GET /api/auth/me` |
-| `/applicant/apply?campaignId=...&positionId=...` | applicant | C5, after C1 Apply | `GET /api/campaigns/:campaignId`, `GET /api/auth/me`, `POST /api/applications`, `GET /api/applications` on duplicate |
+| `/applicant/apply?campaignId=sab-2026&positionId=p-content` (pattern `/applicant/apply?campaignId=:campaignId&positionId=:positionId`) | applicant | C5, after C1 Apply | `GET /api/campaigns/:campaignId`, `GET /api/auth/me`, `POST /api/applications`, `GET /api/applications` on duplicate |
 | `/applicant/applications` | applicant | C6 | `GET /api/applications` |
-| `/applicant/applications/:applicationId` | applicant | C6, after C5 or for an existing application | `GET /api/applications/:id`, `GET /api/applications/:id/cv` on request |
-| `/executive/schedule` | executive | C8, after C4 and screening | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
+| `/applicant/applications/A01` (pattern `/applicant/applications/:applicationId`) | applicant | C6, after C5 or for an existing application | `GET /api/applications/:id`, `GET /api/applications/:id/cv` on request |
+| `/executive/schedule` | executive | C8, after C4 and C7 | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
 | `/interviewer/interviews` | interviewer | C10, after C9 | `GET /api/interviews` |
-| `/interviewer/interviews/:interviewId` | assigned interviewer | C10, after C9 | `GET /api/interviews/:id`, `GET/POST /api/interviews/:id/assessment`, `GET /api/applications/:id/cv` on request |
+| `/interviewer/interviews/I-A01` (pattern `/interviewer/interviews/:interviewId`; signed in as `int-content`) | assigned interviewer | C10, after C9 | `GET /api/interviews/:id`, `GET/POST /api/interviews/:id/assessment`, `GET /api/applications/:id/cv` on request |
 | `/executive/interview-setup` | executive | C4 | `GET /api/campaigns` to select the campaign, then the same endpoints as the campaign setup route |
-| `/executive/campaigns/:campaignId/interview-setup` | executive | C4 | `GET /api/campaigns/:campaignId`, `GET /api/executive/campaigns/:campaignId` and `/{interview-setup,interviewers,rooms}` under it, `PUT /api/executive/campaigns/:campaignId/interview-setup` |
+| `/executive/campaigns/sab-2026/interview-setup` (pattern `/executive/campaigns/:campaignId/interview-setup`) | executive | C4 | `GET /api/campaigns/:campaignId`, `GET /api/executive/campaigns/:campaignId` and `/{interview-setup,interviewers,rooms}` under it, `PUT /api/executive/campaigns/:campaignId/interview-setup` |
 | `/executive/results` | executive | C11, after C9 | `GET /api/campaigns`, `GET/PATCH /api/campaigns/:campaignId/results`, `POST /api/campaigns/:campaignId/results/publish` |
 | `/applicant/notifications` | applicant | C11 | `GET /api/notifications` |
 
 Signed out, a protected route goes to `/sign-in` and comes back after signing in. Opening a route for another role sends the signed-in user to their own home.
 
-Any other path shows the not-found screen. Rows are added with each step.
+In C8, save the draft before choosing **Continue to schedule confirmation**. After confirmation, **View confirmed schedule** opens the read-only C9 screen.
+
+Any other path shows the not-found screen.
 
 ## 5. Product owner decisions
 
@@ -100,4 +102,5 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-See Routes for the screens currently available. The complete C1–C11 flow is still being integrated.
+- Main at `02ae7d6` (app unchanged since `282a479`) includes C1 (#75), C7 (#80), and C10 (#81). The production preview passed C1–C11 through the UI with four demo accounts and the original mock.
+- X1 (#48, evidence merged in #84), X2 and X3 are complete. Final submission checks are pending. [X1 report](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X3 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7250290932)

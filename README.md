@@ -68,7 +68,7 @@ Kế hoạch, timeline và task của PA#3: **`docs/pa3/PA3-meeting-prep.md`**.
 
 ## 3. Cài đặt một lần
 
-1. Cài **Node 18 trở lên** (`node --version`) và Git.
+1. Cài **Node.js 22.12 trở lên** (`node --version`) và Git. Client cũng chạy với Node.js từ 20.19 trong dòng 20.x. Mock và contract checker chạy được từ Node.js 18.
 2. Đặt tên và email sinh viên cho Git. Zip nộp mang theo email trong commit, không mang tài khoản GitHub:
 
    ```sh
