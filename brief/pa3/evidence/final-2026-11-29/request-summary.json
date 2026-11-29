@@ -1,0 +1,110 @@
+[
+  {
+    "file": "c10-main/contracts-requests.log",
+    "requests": 152,
+    "statusCounts": {
+      "GET 200": 33,
+      "POST 200": 10,
+      "POST 400": 23,
+      "POST 401": 3,
+      "GET 401": 7,
+      "PUT 200": 6,
+      "PUT 403": 2,
+      "POST 403": 4,
+      "GET 404": 7,
+      "POST 409": 10,
+      "PUT 400": 14,
+      "GET 403": 12,
+      "PUT 401": 1,
+      "PUT 409": 1,
+      "POST 201": 5,
+      "PATCH 200": 8,
+      "PATCH 400": 2,
+      "PATCH 409": 2,
+      "GET 400": 1
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "c10-main/empty-requests.log",
+    "requests": 3,
+    "statusCounts": {
+      "GET 200": 2
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "c10-main/error-requests.log",
+    "requests": 3,
+    "statusCounts": {
+      "GET 500": 2
+    },
+    "serverErrors": [
+      "GET /api/campaigns 500",
+      "GET /api/interviews 500"
+    ]
+  },
+  {
+    "file": "c10-main/mode-login-requests.log",
+    "requests": 3,
+    "statusCounts": {
+      "GET 200": 1,
+      "POST 200": 1
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "c10-main/normal-requests.log",
+    "requests": 36,
+    "statusCounts": {
+      "GET 200": 26,
+      "PUT 200": 1,
+      "PATCH 200": 1,
+      "POST 200": 3,
+      "POST 201": 4
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "c10-main/retry-normal-requests.log",
+    "requests": 3,
+    "statusCounts": {
+      "GET 200": 2
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "c10-main/slow-requests.log",
+    "requests": 3,
+    "statusCounts": {
+      "GET 200": 2
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "integration/first-attempt-requests.log",
+    "requests": 89,
+    "statusCounts": {
+      "GET 200": 67,
+      "POST 200": 9,
+      "PUT 200": 1,
+      "PATCH 200": 4,
+      "POST 201": 3,
+      "GET 403": 4
+    },
+    "serverErrors": []
+  },
+  {
+    "file": "integration/normal-requests.log",
+    "requests": 55,
+    "statusCounts": {
+      "GET 200": 35,
+      "PUT 200": 1,
+      "PATCH 200": 4,
+      "POST 200": 7,
+      "POST 201": 3,
+      "GET 403": 4
+    },
+    "serverErrors": []
+  }
+]
