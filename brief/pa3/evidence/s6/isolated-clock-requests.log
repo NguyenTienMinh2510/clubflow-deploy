@@ -1,0 +1,17 @@
+ClubFlow mock on http://localhost:3109 (MOCK_MODE=normal)
+GET /api/campaigns 200
+GET /api/executive/campaigns/sab-2026/interview-setup 200
+PUT /api/executive/campaigns/sab-2026/interview-setup 200
+PATCH /api/applications/A12/screening 200
+POST /api/executive/campaigns/sab-2026/close-applications 200
+POST /api/campaigns/sab-2026/schedule/generate 201
+POST /api/campaigns/sab-2026/schedule/confirm 200
+GET /api/interviews/I-A07 200
+GET /api/interviews/I-A07/assessment 200
+POST /api/interviews/I-A07/assessment 409
+GET /api/interviews/I-A07/assessment 200
+GET /api/interviews/I-A07/assessment 200
+POST /api/interviews/I-A07/assessment 201
+GET /api/interviews/I-A07/assessment 200
+POST /api/interviews/I-A07/assessment 409
+GET /api/interviews/I-A07/assessment 200

@@ -45,7 +45,7 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 
 | Path | Role | Steps | Endpoints |
 |---|---|---|---|
-| `/` | anyone | — | none yet |
+| `/`, `/campaign` | anyone | C1 | `GET /api/campaigns` |
 | `/sign-in` | anyone | C2 | `POST /api/auth/login` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |
@@ -58,6 +58,8 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/applicant/applications/:applicationId` | applicant | C6, after C5 or for an existing application | `GET /api/applications/:id`, `GET /api/applications/:id/cv` on request |
 | `/executive/schedule` | executive | C8, after C4 and C7 | `GET /api/campaigns`, `GET /api/executive/campaigns/:campaignId/{interview-setup,interviewers,rooms}`, `GET/PATCH /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/generate` |
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
+| `/interviewer/interviews` | interviewer | C10, after C9 | `GET /api/interviews` |
+| `/interviewer/interviews/:interviewId` | assigned interviewer | C10, after C9 | `GET /api/interviews/:id`, `GET/POST /api/interviews/:id/assessment`, `GET /api/applications/:id/cv` on request |
 | `/executive/interview-setup` | executive | C4 | `GET /api/campaigns` to select the campaign, then the same endpoints as the campaign setup route |
 | `/executive/campaigns/:campaignId/interview-setup` | executive | C4 | `GET /api/campaigns/:campaignId`, `GET /api/executive/campaigns/:campaignId` and `/{interview-setup,interviewers,rooms}` under it, `PUT /api/executive/campaigns/:campaignId/interview-setup` |
 | `/executive/results` | executive | C11, after C9 | `GET /api/campaigns`, `GET/PATCH /api/campaigns/:campaignId/results`, `POST /api/campaigns/:campaignId/results/publish` |
@@ -100,6 +102,5 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- The route table describes main at `a2b3fbd`, including C5/C6 from #79 and C7 from #80. X2 verified C11 results on the separate A01 and A02 application pages and the two Applicant notifications. [X2 report](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071)
-- C1 (#75) and C10 (#81) are approved and awaiting their authors' merges. The combined preview passed C1–C11 through the UI with four demo accounts. The walkthrough on main remains in [#50](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7234718660).
-- X1 and the final submission checks are pending.
+- Main at `282a479` includes C1 (#75), C7 (#80), and C10 (#81). The production preview passed C1–C11 through the UI with four demo accounts and the original mock.
+- X1's runtime checks are complete. The X1 evidence PR, X3 issue update and final submission checks are pending. [X1 report](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X3 #50](https://github.com/NguyenTienMinh2510/clubflow/issues/50)

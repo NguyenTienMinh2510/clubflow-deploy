@@ -1,0 +1,44 @@
+[
+  {
+    "step": "C5",
+    "branchHead": "345812163fe85c7d2db390566ce563086ff21fbd",
+    "firstUICommit": "049e107715889f9b482f53babe2f1df6e46fc609",
+    "contractAndMockPresentInParent": true,
+    "mockRegisteredInParent": true
+  },
+  {
+    "step": "C6 list",
+    "branchHead": "345812163fe85c7d2db390566ce563086ff21fbd",
+    "firstUICommit": "049e107715889f9b482f53babe2f1df6e46fc609",
+    "contractAndMockPresentInParent": true,
+    "mockRegisteredInParent": true
+  },
+  {
+    "step": "C6 detail",
+    "branchHead": "345812163fe85c7d2db390566ce563086ff21fbd",
+    "firstUICommit": "049e107715889f9b482f53babe2f1df6e46fc609",
+    "contractAndMockPresentInParent": true,
+    "mockRegisteredInParent": true
+  },
+  {
+    "step": "C7",
+    "branchHead": "0434e4e3e85279a9845795f40c15468e101aaf8c",
+    "firstUICommit": "390fb1c4df885627c5cd3503d7bfc12d3059749f",
+    "contractAndMockPresentInParent": true,
+    "mockRegisteredInParent": true
+  },
+  {
+    "step": "C10 schedule",
+    "branchHead": "3f94759682a869281ee614cfd66ae8a23d741555",
+    "firstUICommit": "293f4a6acfca967b8ed8084763c6ca453cfe5c47",
+    "contractAndMockPresentInParent": true,
+    "mockRegisteredInParent": true
+  },
+  {
+    "step": "C10 assessment",
+    "branchHead": "3f94759682a869281ee614cfd66ae8a23d741555",
+    "firstUICommit": "293f4a6acfca967b8ed8084763c6ca453cfe5c47",
+    "contractAndMockPresentInParent": true,
+    "mockRegisteredInParent": true
+  }
+]
