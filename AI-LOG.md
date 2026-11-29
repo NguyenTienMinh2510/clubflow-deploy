@@ -1844,6 +1844,17 @@ Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
 **Checks:** Read all 11 rubric pages. Every file in `docs/api/` has `## Changes` (8/8); `client/src` has no 'verified', '©', template footer or lorem text and no absolute `localhost:3001` URL; no '—' remains in the score column. The full grading run was not repeated; the C1–C11 walkthrough on `282a479` still applies because the app is unchanged.
 **Pending:** Anh's approval and merge of #83; final build on main, ZIP `24127014-24127079-24127233_90.zip` and submission before 20:00 on 30/11.
 
+#### P3-24127079-43 · Address Anh's review of the hand-in
+
+**Date:** 2026-11-29 (UTC+7).
+**Tool:** Claude Code (Claude Sonnet 5.5), GitHub CLI, Git, Node.js, curl.
+**Asked for:** Prompt 46: act on Anh's review of #83.
+**Kept:** Anh's P1 finding: rubric page 5, item 4 asks for each route as the browser shows it, with ids the mock starts with, and five *Routes* rows used `:param` or `...` placeholders.
+**Changed:** `FRONTEND.md` → *Routes*: the five rows now give `/executive/campaigns/sab-2026/edit`, `/applicant/apply?campaignId=sab-2026&positionId=p-content`, `/applicant/applications/A01`, `/interviewer/interviews/I-A01` (signed in as `int-content`, still `after C9`) and `/executive/campaigns/sab-2026/interview-setup`, each followed by its route pattern.
+**Rejected:** Nothing from the review. The assistant had not caught the placeholders in its own route check, which only compared patterns with `client/src`.
+**Checks:** `sab-2026`, `p-content` and `A01` exist in `mock/data/`; `I-A01` follows `I-<application id>` in `docs/api/05-schedule.md`. On a fresh mock, the executive campaign, interview setup, applicant campaign and A01 endpoints answered 200; `GET /api/interviews/I-A01` answered 403 before C9, which matches the `after C9` note.
+**Pending:** Anh's re-review and merge of #83; final build on main, ZIP `24127014-24127079-24127233_90.zip` and submission before 20:00 on 30/11.
+
 ### Nguyễn Trường Sơn (24127233)
 
 Entry IDs are `P3-24127233-<n>`; prompts are in `brief/pa3/brief-24127233.md`.
