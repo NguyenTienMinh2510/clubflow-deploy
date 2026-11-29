@@ -1,0 +1,40 @@
+.campaign-public {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.campaign-public > h1 { margin: 0; }
+
+.campaign-overview {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.campaign-club { color: var(--color-text); font-weight: 650; }
+.campaign-copy { white-space: pre-line; }
+.campaign-department { color: var(--color-muted); }
+.campaign-introduction > :last-child { margin-bottom: 0; }
+
+.campaign-dates dl { display: grid; gap: var(--space-4); margin: 0; }
+.campaign-dates dt { color: var(--color-muted); }
+.campaign-dates dd { margin: 0; color: var(--color-text); font-weight: 600; }
+
+.campaign-instructions { max-width: 75ch; }
+.campaign-instructions > :last-child { margin-bottom: 0; }
+.campaign-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.campaign-position-grid { display: grid; gap: var(--space-4); }
+.campaign-position { display: flex; flex-direction: column; min-width: 0; }
+.campaign-position h4 { font-size: var(--text-base); }
+.campaign-position-action { margin-top: auto; padding-top: var(--space-3); }
+.campaign-position-action > :last-child { margin-bottom: 0; }
+.campaign-position-action .btn { max-width: 100%; white-space: normal; }
+
+@media (min-width: 768px) {
+  .campaign-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); }
+  .campaign-position-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .campaign-position-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
