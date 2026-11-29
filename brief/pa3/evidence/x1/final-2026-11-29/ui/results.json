@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "sha": "282a47903ea9536577c99297134c77cf8472c91d",
+  "checks": [
+    {
+      "name": "Full C1-C11 actual-main UI lifecycle with four real demo sign-ins",
+      "status": "PASS"
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Independent C7/C10 cross-check and full UI lifecycle on exact main.",
+    "Full lifecycle uses UI for all data-changing business actions; API reads supply independent assertions.",
+    "400/500 transport probes are explicitly injected client checks, separate from actual mock modes."
+  ],
+  "createdApplication": "A13",
+  "fullUILifecycle": "PASS",
+  "flowServer": "http://127.0.0.1:54121"
+}

@@ -1,0 +1,11 @@
+{
+  "main": "64df2897a0b6131a10a4de291caaac3a3b0be7c3",
+  "firstS4UI": "049e107",
+  "parent": "b7ae7809d1d92d77ebb5c7e5956bbbbb99b8e098",
+  "UIIsAncestorOfMain": true,
+  "filesPresentInParent": {
+    "docs/api/04-applications.md": true,
+    "mock/applications-assessments.mjs": true
+  },
+  "invokedRegistrationInParent": true
+}

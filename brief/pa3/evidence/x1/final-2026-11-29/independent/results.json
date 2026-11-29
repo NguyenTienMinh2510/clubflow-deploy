@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-29",
+  "sha": "282a47903ea9536577c99297134c77cf8472c91d",
+  "checks": [
+    {
+      "name": "C7 note validation/privacy, protected CV, Escape focus, one screening PATCH and A01/A02 independence",
+      "status": "PASS"
+    },
+    {
+      "name": "C7/C10 missing prerequisites and all six wrong-role pairs",
+      "status": "PASS"
+    },
+    {
+      "name": "C7 and C10 real slow mode, counts and Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "C7 and C10 real error mode, counts and Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "C7 and C10 real empty mode, counts and Retry",
+      "status": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "name": "C7 actual resource counts, API-derived statistics, pagination, debounce/filter/sort and CSV",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n5 !== 4\n\n    at C:\\Users\\admin\\AppData\\Local\\Temp\\clubflow-x1-final-29.cjs:63:242\n    at async check (C:\\Users\\admin\\AppData\\Local\\Temp\\clubflow-x1-final-29.cjs:43:145)\n    at async C:\\Users\\admin\\AppData\\Local\\Temp\\clubflow-x1-final-29.cjs:63:1"
+    },
+    {
+      "name": "Full C1-C11 actual-main UI lifecycle with four real demo sign-ins",
+      "error": "locator.fill: Error: Malformed value\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"assignments[2].availability[0].end\"]')\u001b[22m\n\u001b[2m    - locator resolved to <input step=\"1\" type=\"datetime-local\" value=\"2026-11-07T11:00:00\" name=\"assignments[2].availability[0].end\" id=\"setup-assignments-2--availability-0--end\"/>\u001b[22m\n\u001b[2m    - fill(\"2026-11-07T11:20:00\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and editable\u001b[22m\n\n    at C:\\Users\\admin\\AppData\\Local\\Temp\\clubflow-x1-final-29.cjs:68:386\n    at async check (C:\\Users\\admin\\AppData\\Local\\Temp\\clubflow-x1-final-29.cjs:43:145)\n    at async C:\\Users\\admin\\AppData\\Local\\Temp\\clubflow-x1-final-29.cjs:67:1"
+    }
+  ],
+  "limits": [
+    "Independent C7/C10 cross-check and full UI lifecycle on exact main.",
+    "Full lifecycle uses UI for all data-changing business actions; API reads supply independent assertions.",
+    "400/500 transport probes are explicitly injected client checks, separate from actual mock modes."
+  ],
+  "createdApplication": "A13"
+}

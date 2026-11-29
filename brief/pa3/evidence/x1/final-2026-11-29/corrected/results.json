@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-29",
+  "sha": "282a47903ea9536577c99297134c77cf8472c91d",
+  "checks": [
+    {
+      "name": "C7 actual resource counts, API-derived statistics, pagination, debounce/filter/sort and CSV",
+      "status": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "name": "Full C1-C11 actual-main UI lifecycle with four real demo sign-ins",
+      "error": "RangeError: Array buffer allocation failed"
+    }
+  ],
+  "limits": [
+    "Independent C7/C10 cross-check and full UI lifecycle on exact main.",
+    "Full lifecycle uses UI for all data-changing business actions; API reads supply independent assertions.",
+    "400/500 transport probes are explicitly injected client checks, separate from actual mock modes."
+  ],
+  "initialC7Reads": [
+    {
+      "method": "GET",
+      "path": "/api/campaigns",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications?campaignId=sab-2026&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/statistics?campaignId=sab-2026",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/sab-2026/schedule",
+      "status": 200
+    }
+  ],
+  "createdApplication": "A13"
+}

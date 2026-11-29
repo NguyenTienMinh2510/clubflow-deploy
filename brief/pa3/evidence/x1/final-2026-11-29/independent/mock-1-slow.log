@@ -1,0 +1,6 @@
+ClubFlow mock on http://localhost:61389 (MOCK_MODE=slow)
+GET /api/campaigns 200
+GET /api/applications?campaignId=sab-2026&sortBy=submittedAt&sortOrder=asc&page=1&pageSize=10 200
+GET /api/applications/statistics?campaignId=sab-2026 200
+GET /api/campaigns/sab-2026/schedule 200
+GET /api/interviews 200

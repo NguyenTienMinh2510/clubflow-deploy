@@ -39,3 +39,7 @@ For each first UI addition, inspected its parent tree: the relevant contract and
 | Full lifecycle | Start from an explicitly fresh state; screening -> schedule/Close/repair/Confirm -> assessments/results, maintaining independent A01/A02 projections | PENDING |
 
 Copy results into #48 item by item with actual revision, state/mode/width, expected/observed result and evidence. Failures go to the owner to fix with a new PR; do not edit Son-owned source under this task. Keep fixture-only boundary probes separate from the normal main run. Cross-check does not itself authorize merging teammate PRs.
+
+## Runtime completion — 2026-11-29
+
+Main 282a479 includes C1/C5/C6/C7/C10. The dated pending table above is historical preparation. See [X1 completion](X1-completion-24127014.md) for executed checks, actual-main UI lifecycle and provenance; #84 still needs peer approval/merge for the personal records.
