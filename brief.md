@@ -716,6 +716,26 @@ sơn đã approved rồi, chốt đi
 chạy đi
 ```
 
+### Prompt 43 — Push the hand-in, review #85 and refresh the hand-in status
+
+Date: 2026-11-29. Tool: Claude Code (Claude Sonnet 5.5). Context: ClubFlow Draft PR #83 and Son's PR #85; four prompts in one session, in order.
+
+```text
+push đi
+```
+
+```text
+review PR#85 đi
+```
+
+```text
+vậy việc của tôi còn là gì
+```
+
+```text
+làm bước 2 đi
+```
+
 ## Nguyễn Trường Sơn (24127233)
 
 The exact prompts I gave the assistant for PA#3, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).

@@ -1769,6 +1769,17 @@ Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
 **Checks:** `npm run build` passed with the existing bundle-size warning; a fresh mock answered 146/146 contract examples, 33/33 endpoints. The X3 C1–C11 walkthrough on `282a479` stays valid because the app did not change.
 **Pending:** Push to #83, wait for X1 #48, then mark #83 Ready for Anh's review and submit on 30/11.
 
+#### P3-24127079-40 · Push the hand-in, review #85 and refresh the hand-in status
+
+**Date:** 2026-11-29 (UTC+7).
+**Tool:** Claude Code (Claude Sonnet 5.5), GitHub CLI, Git, Node.js.
+**Asked for:** Prompt 43: push #83, review Son's #85, list Minh's remaining work, then refresh `SELF_ASSESSMENT_REPORT.md` and `FRONTEND.md`.
+**Kept:** Push of `0ac9319` to #83 after Minh's permission. Approval of #85 at `83b35a8` (only Son's personal records and evidence; Prompt 30 verbatim; entry 30 complete; four JSON files parse; no tokens or emails in the diff).
+**Changed:** Replaced the stale X3 status in `SELF_ASSESSMENT_REPORT.md` and `FRONTEND.md` → *Not done* with the closed #50 and its comment link, named main `5722030` (app unchanged since `282a479`) and removed a leftover sentence under *Routes*. The 21 paths in `client/src` match the *Routes* table.
+**Rejected:** Filling the 'I claim' scores; Minh chose to leave them for the team to decide before the ZIP.
+**Checks:** `git diff` reviewed for both files; route paths compared with `grep` over `client/src`. Son's note that #83 lacks Anh's entries 37–41 and Prompts 14–15 is correct, but they are only on #84, not on main yet.
+**Pending:** After #84 and #85 merge, merge main into #83 and add Anh's entries 37–41, Prompts 14–15 and Son's entry 30 and Prompt 30; team scores; final build, ZIP and submission on 30/11.
+
 ### Nguyễn Trường Sơn (24127233)
 
 Entry IDs are `P3-24127233-<n>`; prompts are in `brief/pa3/brief-24127233.md`.
