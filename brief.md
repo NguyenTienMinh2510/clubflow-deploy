@@ -157,6 +157,24 @@ Tool: Codex desktop. Execute the accepted plan: merge approved #76, verify on ac
 
 Tool: Codex desktop. Execute the accepted plan: synchronize C1 with main containing S4, verify production Apply/sign-in/submission, request final review, and cross-check merged C5/C6 on exact main while C7/C10 are pending. Preserve ownership, append histories and separate candidate from main evidence.
 
+### Prompt 13 — 2026-11-27, X1 cross-check on merged main
+
+> Ok do it
+
+Tool: Codex desktop. Execute the accepted plan. This independent #48 evidence branch starts from actual main 64df289 and records the available C5/C6 cross-check. C1 synchronization/review evidence is separately committed on #75. C7/C10 remain pending until merged; no teammate implementation changes are authorized by this cross-check.
+
+### Prompt 14 — 2026-11-29, approved C1 merge and remaining X1
+
+> Ok do it
+
+Tool: Codex desktop. Execute the accepted order: recheck approval, merge C1, verify actual main, complete independent C7/C10 cross-check and remaining evidence, update English personal records and hand off final main results. PA4/PA5 preparation follows PA3 submission.
+
+### Prompt 15 — 2026-11-29, review gate and hand-in aggregation audit
+
+> Ok do it
+
+Tool: Codex desktop. Execute the accepted completion plan: recheck #84 feedback/approval, address available work, verify that final personal records reach #83, and leave PA4/PA5 preparation after PA3 submission. Do not bypass peer approval or edit Minh-owned shared hand-in documents.
+
 ## Nguyễn Tiến Minh (24127079)
 
 The exact prompts I gave the assistant for PA#3, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).
@@ -734,6 +752,34 @@ vậy việc của tôi còn là gì
 
 ```text
 làm bước 2 đi
+```
+
+### Prompt 44 — Remind teammates to merge and aggregate the final records once
+
+Date: 2026-11-29. Tool: Claude Code (Claude Sonnet 5.5). Context: ClubFlow Draft PR #83, Son's #85 and Anh's #84; six prompts in one session, in order.
+
+```text
+push đi
+```
+
+```text
+nhắc Sơn merge #85 đi
+```
+
+```text
+nhắc Anh merge #84 luôn
+```
+
+```text
+kiểm tra #84 với #85 merge chưa
+```
+
+```text
+đợi Anh merge đi r gộp 1 lần
+```
+
+```text
+merge r đó, chạy lại r chốt đi
 ```
 
 ## Nguyễn Trường Sơn (24127233)
@@ -4734,6 +4780,150 @@ Include actual commit hashes, PR/review links and verification evidence. Disclos
 
 Complete every feasible remaining action in this session. Only leave tasks unfinished when there is a genuine external dependency, missing authorization or required approval.
 ```
+
+### Prompt 30 — Comprehensive final responsibility audit, 29 November 2026
+
+Tool: Codex. Exact user attachment follows, unchanged.
+
+````text
+# ClubFlow PA3 — Comprehensive Final Audit & Completion (29/11/2026)
+
+Repository: NguyenTienMinh2510/clubflow.
+Assignee: Nguyễn Trường Sơn — TruongSn.
+
+## Context
+
+The previous checkpoint reported:
+- S1–S6 merged and closed.
+- C5/C6/C7/C10 verified on actual main.
+- X2 #49 completed.
+- #82 awaiting documentation approval.
+- X1 #48 awaiting Anh's remaining cross-check.
+
+However, teammates have now explicitly requested:
+- Merge PR #82.
+- Review Anh's PR #84.
+
+This indicates that the previous checkpoint may be incomplete or outdated.
+
+## Objective
+
+Perform a comprehensive audit of all PA3 responsibilities belonging to Sơn, discover any overlooked obligations, and immediately complete every actionable task.
+
+Do not limit the audit to previously known issues or PR numbers.
+
+### 1. Comprehensive responsibility audit
+
+Refresh the actual remote state using authenticated GitHub CLI.
+
+Cross-reference:
+- All open and closed issues assigned to Sơn.
+- All PRs authored by Sơn.
+- All pending review requests assigned to TruongSn.
+- All PRs Sơn is responsible for reviewing according to the team's assignment, even without an explicit reviewer request.
+- Newly created PRs and issues.
+- Review threads, requested changes, unresolved comments and mentions.
+- Team coordination issues, handoff comments and integration requirements.
+- X1, X2, X3 and submission-related responsibilities.
+- Repository instructions, project assignment documents, rubric and deadlines.
+
+Identify any discrepancy between previous completion reports and actual current responsibilities.
+
+Do not assume that a closed issue or previously approved PR eliminates subsequent obligations.
+
+### 2. Merge PR #82
+
+- Verify current HEAD, approval, review threads, mergeability and repository requirements.
+- If already merged, confirm the result.
+- If eligible, merge using Create a merge commit.
+- If valid feedback or conflicts remain, resolve them within Sơn's ownership, verify and push.
+- Obtain renewed approval when required.
+- Confirm all personal brief, AI-LOG and verification evidence are present on main.
+- Do not bypass approval requirements.
+
+### 3. Review PR #84 — Anh
+
+Perform the assigned review properly:
+- Read the issue, PR description, changed files and relevant acceptance criteria.
+- Identify the exact current HEAD.
+- Verify correctness, business rules, integration, regression risks and scope.
+- Run necessary tests and browser checks appropriate to the changes.
+- Inspect previous review findings and verify their resolution if applicable.
+- Publish an official APPROVE, REQUEST_CHANGES or COMMENT verdict based on actual evidence.
+- Provide reproducible findings with severity, expected behavior and actual behavior.
+- Do not approve solely because a teammate requested a review.
+- Do not merge Anh's PR.
+
+### 4. Resolve all remaining obligations
+
+For every additional task discovered:
+
+- Complete outstanding reviews and re-reviews.
+- Fix valid feedback and cross-check findings belonging to Sơn.
+- Resolve owned conflicts.
+- Commit, push and respond to review threads.
+- Merge eligible PRs owned by Sơn.
+- Verify affected features on actual main.
+- Complete any missing personal submission documents or evidence.
+- Check whether Minh needs any additional information for root-document aggregation and final submission.
+- Publish necessary handoff information.
+
+Do not merely list actionable tasks and stop. Execute them.
+
+### 5. Final acceptance
+
+Verify:
+- S1–S6 are still merged and complete.
+- C5/C6/C7/C10 remain operational.
+- X1 findings affecting Sơn are resolved or explicitly assigned.
+- X2 remains valid.
+- All review obligations, including #84, are handled.
+- All required personal documentation is merged or has a genuine external blocker.
+- No assigned task, unresolved feedback or required evidence has been overlooked.
+
+Inspect #59 readiness separately. Do not mix PA4/PA5 implementation into PA3.
+
+### 6. Brief and AI-LOG
+
+Record the actual audit, reviews, fixes, verification and publication activities according to repository requirements.
+
+Preserve all existing history. Do not fabricate or duplicate entries.
+
+Avoid creating unnecessary documentation-only PRs, but do not omit required AI usage records merely to avoid another PR.
+
+## Constraints
+
+- This is a comprehensive responsibility audit, not a full source-code re-audit.
+- Do not unnecessarily repeat previously passed tests or reviews.
+- No GitNexus refresh unless required by the environment.
+- No unauthorized changes to shared files.
+- No direct push main, force push or approval bypass.
+- Do not merge other members' PRs.
+- Use professional English for GitHub communication and verify UTF-8 encoding.
+- Avoid overengineering and minimize token consumption.
+- Disclose inaccessible sources, especially GitHub Projects or external team communications.
+
+## Final Report
+
+| Task/PR | Responsibility | Deadline | Latest status | Actions completed | Verification | Remaining work | Blocker/owner |
+
+Explicitly answer:
+
+1. What tasks were overlooked or newly discovered since the previous checkpoint?
+2. Has #82 been merged?
+3. What is the official review verdict for #84, and what evidence supports it?
+4. Are there any other PRs Sơn still needs to review?
+5. Are there any unresolved feedback, bugs, conflicts or integration obligations belonging to Sơn?
+6. Are all required personal documents and evidence present on main?
+7. Is anything missing before PA3 submission?
+8. Is there any remaining independently actionable work for Sơn?
+9. Is Sơn's PA3 responsibility fully completed?
+10. What external dependencies remain, if any?
+
+Include PR links, review links, commit hashes and actual verification evidence.
+
+Complete every feasible action before stopping. Do not stop merely because previously known tasks are completed. Discover and resolve any overlooked or newly assigned responsibilities.
+````
 
 ## PA#2 — Archived brief
 

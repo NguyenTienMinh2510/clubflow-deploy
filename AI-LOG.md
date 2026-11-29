@@ -1337,6 +1337,48 @@ Kept: existing C1 and real S4 routes; all append histories and published commits
 Tool correction: PowerShell/npm argument forwarding initially prevented preview startup; launched Vite through its installed Node entry point. The initial generic Python executable was absent; used the installed runtime. Neither was a product defect or required repository configuration changes.
 Commit: this evidence commit; final peer approval and post-merge verification remain pending.
 
+#### P3-24127014-37 — X1 C5/C6 on actual merged main
+
+Date: 2026-11-27. Tool: Codex desktop. Asked for: Prompt 13.
+Kept: actual main 64df289, unchanged integrated mock/seed/contracts/lecturer checker and production routes. Added own reproducible browser runner, partial X1 report, raw results/request logs, rendered HTML and W3C browser evidence on an independent issue branch.
+Checks: npm ci/build/lint pass (three existing shared warnings). Fourteen C5/C6 browser groups pass across the main run and targeted corrections: direct routes/reload/three widths, one GET per resource, PDF/word/window boundaries, actual one-POST 201 and byte-identical protected download, duplicate/Close retention, four modes, six wrong-role pairs, real sign-ins, independent C6 privacy/results. W3C browser uploads of three actual rendered screens: zero errors/warnings. Fresh checker: 146/146 examples, coverage 33/33, exit 0.
+Changed after detection: fixed the runner's non-unique checkbox selector, expected edited contact and encoded heading; removed an unsupported empty-detail 404 expectation. The real Confirm 409 exposed an unfinished A12 screening prerequisite in test preparation; completed it through the existing contract API. Saved original run and targeted results; no product source was edited to make tests pass.
+Rejected: no candidate evidence as main acceptance, no teammate source fix, no main push and no invented C7/C10/full-UI PASS. Transport-injected 400/500 probes and API-prepared lifecycle remain explicitly separate from real mock modes and a full UI traversal.
+Commit: this partial X1 evidence commit. Issue #48 stays open for remaining merged screens.
+
+#### P3-24127014-38 — Preserve raw validator snapshots
+
+Date: 2026-11-27. Tool: Codex desktop. Asked for: Prompt 13.
+Checks: final evidence review and node --check of the portable runner passed. git diff whitespace check identified original blank-line whitespace in the three captured rendered HTML documents and an extra runner EOF line. Removed only the runner EOF line. Kept HTML snapshots byte-for-byte as validated; their raw-page whitespace is an intentional evidence exception, not an application source error. No runtime behavior changed or further tests were needed for this formatting cleanup.
+Commit: this runner/log cleanup after 89fd040; no published history rewritten.
+
+#### P3-24127014-39 — Merge approved C1 and verify actual main
+
+Date: 2026-11-29. Tool: Codex desktop. Asked for: Prompt 14.
+Kept: exact approved head 0d34578, Son's approval, clean GitHub merge conditions and author-merge workflow. Merged #75 with a merge commit as 282a479; #31 is closed. Synchronized #48 branch in 835adbe, retaining both sides of own append-only brief/log conflicts; no manual shared-source resolution.
+Checks: fresh detached actual-main npm ci/build/lint pass, three existing lint warnings and bundle-size warning. Actual C1/C5 production Chromium: three widths, controls, real sign-in with IDs, reload, real PDF one-POST 201 and C6, A01/A02 unchanged, roles/Close/four modes/one GET Retry pass. No routing/seed adapter. Machine evidence recorded.
+Changed: current C1 verification now records actual-main acceptance without rewriting old candidate records.
+Rejected: no direct main push, squash, force push, fabricated approval or claim that Minh's X3 is complete. Remaining independent C7/C10/full UI checks are recorded separately when finished.
+Commit: this C1 main verification and personal-record checkpoint.
+
+#### P3-24127014-40 — Complete X1 and actual-main UI lifecycle
+
+Date: 2026-11-29. Tool: Codex desktop. Asked for: Prompt 14.
+Kept: exact main 282a479, real registered routes, unchanged application/API/mock/seed/tools. Independent C7/C10 checks supplement the earlier C5/C6 record. The author-supplied C10 production suite was executed separately and is explicitly attributed.
+Checks: nine own grouped checks pass after documented targeted reruns; existing C10 suite 8/8 including fresh contracts 146/146 and endpoint coverage 33/33. C7 counts/debounce/CSV, note boundaries/retention/privacy, Confirm lock, C10 assignment/badInput/uncertain-save recovery, three widths/modes/roles pass. Six new rendered-state W3C browser checks show zero errors/warnings. Full C1-C11 traversal on fresh actual mock passes with four real UI sign-ins and all business mutations through UI; A01 Pass/A02 Fail, two notifications, one assessment per interviewer and CV bytes verified.
+Changed after detection: corrected harness navigation/request settling, datetime-local fill precision, stale row timing and cleanup ordering. A failed byte assertion used the small PDF template instead of the application's padded seeded CV; corrected the expected bytes to the actual authenticated endpoint and used Buffer.equals. Notification selection now follows article markup. Raw failed runs and passing reruns remain separate; no product edit was made to satisfy them.
+Rejected: no candidate-as-main claim, hidden failed checks, invented full business coverage, teammate source fix, direct main push or automatic approval. Submitted records remain English; team issue/PR updates are Vietnamese. Raw validator HTML is preserved despite its original whitespace.
+Commit: this final X1 evidence/report checkpoint; peer approval/merge of #84 and Minh's X3/hand-in remain pending.
+
+#### P3-24127014-41 — Audit hand-in aggregation while review is pending
+
+Date: 2026-11-29. Tool: Codex desktop and GitHub CLI. Asked for: Prompt 15.
+Checks: fetched current refs; main remains 282a479, #84 has no review and still requests Son, #50 is closed, and #83 is Draft at 5b48bc5. Compared personal log/brief with that draft's personal copies and shared aggregates. Entries 37-40 and Prompt 14 are missing; this new prompt/entry also needs aggregation after #84 merge. FRONTEND/self-assessment still describe the now-closed X3 update as pending. Six shared Markdown files contain no U+FFFD replacement character; terminal punctuation rendering is not a product encoding finding.
+Changed: added a personal read-only hand-in audit with exact revisions, missing-record identifiers, owner actions and approval/merge/submission sequence. Updated only own brief/log/report. No source or shared-file change, new test claim or invented score.
+Kept: complete runtime evidence and current peer-review requirement. No browser/contract rerun was needed for unchanged documentation; all previously reported checks retain their tested SHA.
+Rejected: merging unapproved #84, editing Minh's aggregate files, claiming final ZIP/submission complete, or starting #58 ahead of the explicitly prioritized PA3 submission.
+Commit: this audit/personal-record checkpoint. Review must cover the resulting current head; no old-head approval is assumed.
+
 ### Nguyễn Tiến Minh (24127079)
 
 Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
@@ -1780,6 +1822,17 @@ Entry IDs are `P3-24127079-<n>`; prompts are in `brief/pa3/brief-24127079.md`.
 **Checks:** `git diff` reviewed for both files; route paths compared with `grep` over `client/src`. Son's note that #83 lacks Anh's entries 37–41 and Prompts 14–15 is correct, but they are only on #84, not on main yet.
 **Pending:** After #84 and #85 merge, merge main into #83 and add Anh's entries 37–41, Prompts 14–15 and Son's entry 30 and Prompt 30; team scores; final build, ZIP and submission on 30/11.
 
+#### P3-24127079-41 · Remind teammates to merge and aggregate the final records once
+
+**Date:** 2026-11-29 (UTC+7).
+**Tool:** Claude Code (Claude Sonnet 5.5), GitHub CLI, Git, Node.js, Vite.
+**Asked for:** Prompt 44: push `87202cd`, remind Son to merge #85 and Anh to merge #84, wait for both, then aggregate their records into the hand-in in one pass.
+**Kept:** The push of `87202cd` to #83, one reminder on #85 and a second reminder on #84, each posted only after a live check that the PR was still open, approved and clean.
+**Changed:** Merged main `02ae7d6` (#84 and #85; no change to `client/`, `mock/`, `docs/` or `tools/` since `5722030`) into the hand-in branch without conflicts. Appended Anh's entries P3-24127014-37 to 41 and Prompts 13 (X1), 14 and 15, and Son's entry P3-24127233-30 and Prompt 30, to `AI-LOG.md` and `brief.md` with a script that copies only the text appended to each personal file since `5722030` and fails if a personal file was edited rather than appended. Updated the main commit and the closed X1 status in `SELF_ASSESSMENT_REPORT.md` and `FRONTEND.md`.
+**Rejected:** The first aggregation draft located section ends with a heading pattern; it would have stopped inside Son's Prompt 30, whose fenced prompt contains Markdown headings, and failed at the end of `AI-LOG.md`. It was replaced with exact section-end headings before running.
+**Checks:** The background watch for #84 was stopped by Claude Code under memory pressure and was not restarted; Minh confirmed the merge and `gh` showed #84 MERGED and #48 CLOSED. The added headings were compared against the personal files. `npm run build` passed with the existing bundle-size warning; a fresh mock answered 146/146 contract examples, 0 FAIL.
+**Pending:** Team scores in `SELF_ASSESSMENT_REPORT.md`, #83 review by Anh, final build, ZIP and submission on 30/11.
+
 ### Nguyễn Trường Sơn (24127233)
 
 Entry IDs are `P3-24127233-<n>`; prompts are in `brief/pa3/brief-24127233.md`.
@@ -2204,3 +2257,18 @@ Entry IDs are `P3-24127233-<n>`; prompts are in `brief/pa3/brief-24127233.md`.
 
 
 **Publication follow-up (29 November):** Complete main acceptance, exact Prompt/log 29 and report/evidence committed and normally pushed as 2ba0b62501de713fc27f3b2a03dbcf36fe392559. Updated #82 title/body to the actual C10-main state; exact English UTF-8 bodies were verified in the GitHub responses. Posted X1 handoff https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7248765820 and final M9 handoff https://github.com/NguyenTienMinh2510/clubflow/issues/51#issuecomment-7248766009. Both explicitly distinguish own checks from X1/X3 and actual main from candidate evidence. All unique required new evidence is in the published documentation branch. This publication-only follow-up records these identifiers; request Minh's re-review on the resulting final head and do not merge until he checks it. Main remains 29f53b9, X2 remains closed, and #59 is unstarted.
+
+#### P3-24127233-30 — Comprehensive final responsibility audit and official review
+
+**Date:** 2026-11-29 (UTC+7).
+**Tool:** Codex, PowerShell, Git, authenticated GitHub CLI, Node, existing cached Playwright/Edge and official Nu runtime. Used gitnexus-review guidance for exact-head/source/evidence review; no source symbols changed, no graph/taint coverage or index refresh. No new dependency or delegated agent.
+**Asked for:** Exact Prompt 30: discover all current PA3 responsibilities, merge eligible #82, properly review #84, complete feasible owned obligations, preserve actual evidence/history and publish handoff; inspect #59 separately.
+**Kept:** Original checkout untouched; isolated exact #84 and current-main record worktrees. Refreshed all 84 issue/PR records and all 31 PRs (actual captured list sizes are in audit.json), all assigned/open/closed work, owned PRs, team-review obligations, review requests/mentions, discussions and threads. Prior personal records and historical failed checks remain unchanged. S1-S6 and X2 are complete. #75 has merged, X1 runtime is complete and #50 X3 is closed.
+**Changed:** Merged #82 only after Minh approved exact 63b864c (review 6101291788), CLEAN state/no unresolved threads; Create a merge commit 572203016579ab8d7671b1a5334867ed4233ab80, no self-approval/bypass. All 253 approved blobs match main. Published official #84 APPROVE 6101988420 at exact 8e7593d after full 123-file records/evidence review. No other pending Sơn review or owned runtime finding/feedback/conflict found. Added this exact prompt, entry, responsibility report and unique review verification evidence.
+**Checks:** #84 personal prefixes preserved, all JSON parses, authored text UTF-8, three runner syntax checks. Nine independent PASS groups trace to raw runs, existing C10 suite eight groups attributed separately. Nine exact Git-blob HTML documents replayed through existing official Nu CLI: messages=[], exit 0. Offline npm ci and production build pass with existing bundle warning. Independently replayed both fresh original-mock browser recovery probes: C7 mapped 400 + real Confirm/409/Refresh preserves note/read-only lock; C10 persisted POST/502 + GET/503 preserves draft/submit lock and recovers one assessment. 2/2 PASS; source trees equal actual main. Read mock log and inspected C7 mobile/recovered C10 screenshots. Retained prior three-width/four-mode/full-UI evidence without claiming another duplicate run.
+**Changed after checks / corrections:** An overly broad UTF-8 checker initially rejected preserved raw PDF-response diagnostic bytes and an old failed harness message. Verified these are original raw evidence, then restricted replacement-character rejection to authored text and disclosed the raw files. Initial preview command used repository root rather than client; corrected only its working directory. Neither required a product change.
+**Rejected / limits:** No shared file, teammate record, source, contract/mock/tool, scope change, main push, force push, teammate PR merge or fabricated PASS/submission. Existing credential was retrieved only inside child-process memory after default gh auth and connector access failed. Projects lacks read:project; rules API plan limitation/protection404, Classroom/Facebook/chat unavailable. No automatic approval-review rejection occurred.
+**Handoff:** #83 at 5b48bc5 lacks Son entry29, Anh37-41/Prompts14-15 and current X3 status; include this new entry30/prompt after approval. Anh owns #84 merge/#48 closure and #83 review; Minh owns current-record approval and root aggregation/status/marks/final dist/full-.git ZIP/submission. #59 is inspected, unstarted until PA3 submission; prep due 1 Dec22:00. Full PA3 closure is not claimed while these gates remain.
+**Commit / publication:** Commit only these owned personal files/evidence on docs/49-final-responsibility-audit from actual main5722030, push normally, open the required peer-reviewed documentation follow-up and request Minh. Final content/publication identifiers are reported in the PR and verified GitHub handoff; no self-referential hash or future approval is invented. This mandatory log follow-up is necessary after the independently approved #82 merge.
+
+**Publication follow-up:** Published initial audit content 3c881997734ba5028a3968e1ab8c4f81f7815170 by normal push and opened [PR #85](https://github.com/NguyenTienMinh2510/clubflow/pull/85). Published the author-merge handoff on [#84](https://github.com/NguyenTienMinh2510/clubflow/pull/84#issuecomment-7252847065) and the concrete aggregation/submission handoff on [#51](https://github.com/NguyenTienMinh2510/clubflow/issues/51#issuecomment-7252847295). Both identify the exact merged #82 and official #84 verdict, current #83 gaps, distinct author/reviewer responsibilities and inaccessible sources. This final personal-record follow-up preserves all prior history, records actual publications and still requires Minh's approval of the resulting final head. No additional runtime test or final submission claim is introduced.

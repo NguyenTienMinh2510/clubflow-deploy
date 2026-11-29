@@ -102,5 +102,5 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 
 ## 7. Not done
 
-- Main at `5722030` (app unchanged since `282a479`) includes C1 (#75), C7 (#80), and C10 (#81). The production preview passed C1–C11 through the UI with four demo accounts and the original mock.
-- X1's runtime checks and X3 are complete. The X1 evidence PR and final submission checks are pending. [X1 report](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X3 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7250290932)
+- Main at `02ae7d6` (app unchanged since `282a479`) includes C1 (#75), C7 (#80), and C10 (#81). The production preview passed C1–C11 through the UI with four demo accounts and the original mock.
+- X1 (#48, evidence merged in #84), X2 and X3 are complete. Final submission checks are pending. [X1 report](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X3 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7250290932)

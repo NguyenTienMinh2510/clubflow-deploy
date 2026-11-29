@@ -5,7 +5,7 @@ Submitted by:
 - 24127079 — Nguyễn Tiến Minh
 - 24127233 — Nguyễn Trường Sơn
 
-Draft updated on 29 November 2026. The submission branch uses main at `5722030`, which includes C1, C7 and C10; since `282a479` main only added team records, so the app under test is unchanged. X1's runtime checks, X2 and X3 are complete. [X1 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X2 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071) · [X3 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7250290932)
+Draft updated on 29 November 2026. The submission branch uses main at `02ae7d6`, which includes C1, C7 and C10; since `282a479` main only added team records, so the app under test is unchanged. X1 (#48), X2 (#49) and X3 (#50) are complete and closed. [X1 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X2 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/49#issuecomment-7206912071) · [X3 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7250290932)
 
 Total I claim: pending final scoring / 100. Enter the same total in the submission ZIP name.
 
@@ -24,7 +24,7 @@ Total I claim: pending final scoring / 100. Enter the same total in the submissi
 
 ## What we did not manage
 
-- The complete UI walkthrough passed on main `282a479` and X3 (#50) is closed. The X1 evidence PR (#84) is still open.
+- The complete UI walkthrough passed on main `282a479` and X1, X2 and X3 are closed; the X1 evidence is merged in #84.
 - The score, approval of this hand-in PR, validation of the submission revision and the final ZIP remain pending.
 
 ## What we would do differently
