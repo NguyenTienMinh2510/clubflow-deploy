@@ -1,0 +1,15 @@
+{
+  "kind": "main",
+  "checks": [
+    {
+      "name": "actual main C5/C6 submission, duplicate and independent applications",
+      "status": "PASS"
+    },
+    {
+      "name": "actual main C7 note retention regression and C7 -> C8",
+      "status": "FAIL",
+      "error": "{\"error\":{\"code\":\"CONFLICT\",\"message\":\"Cannot confirm: A13 (Nguyễn Hoài An) is still Pending Review.\"}}\n\n409 !== 200\n"
+    }
+  ],
+  "errors": []
+}

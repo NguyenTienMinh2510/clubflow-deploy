@@ -1,0 +1,7 @@
+ClubFlow mock on http://localhost:3001 (MOCK_MODE=normal)
+GET /api/campaigns 200
+POST /api/auth/login 200
+GET /api/auth/me 200
+GET /api/campaigns 200
+POST /api/executive/campaigns/sab-2026/close-applications 200
+GET /api/campaigns 200

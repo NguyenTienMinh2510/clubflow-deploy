@@ -1,0 +1,34 @@
+{
+  "which": "s6",
+  "results": [
+    {
+      "name": "registered C10 direct detail/list reload at all required widths",
+      "status": "PASS"
+    },
+    {
+      "name": "saved POST response 502 I-A01 reconciles before any second POST",
+      "status": "PASS"
+    },
+    {
+      "name": "saved POST response 201 I-A03 reconciles before any second POST",
+      "status": "PASS"
+    },
+    {
+      "name": "slow production list state and Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "error production list state and Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "empty production list state and Retry",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh original contract traversal",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}
