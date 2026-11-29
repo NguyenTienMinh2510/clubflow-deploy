@@ -1,0 +1,19 @@
+{
+  "from": "a2b3fbdbaea71c504da7a8d66ca969c04f451b04",
+  "to": "29f53b9e62557d38398541ba344b2023ceb26f13",
+  "unchangedPaths": "docs/api, mock, tools and existing C5/C6/C7/results/scheduling source; shared App.jsx adds interviewer routes/navigation",
+  "files": [
+    "client/src/App.jsx",
+    "client/src/pages/InterviewAssessment.jsx",
+    "client/src/pages/InterviewerSchedule.css",
+    "client/src/pages/InterviewerSchedule.jsx",
+    "client/src/pages/interview-assessment.js",
+    "client/src/pages/useInterviewResource.js"
+  ],
+  "rubric": {
+    "path": "docs/pa3/PA3-rubric-react-front-end.pdf",
+    "blob": "928b37bf4df9ea960386f92ceac7f9227240ec6f",
+    "sourceCommit": "e52f61609c8d03df98db7d3e78e17dff8e5abe3c",
+    "extraction": "Read existing local html-criteria.json extraction of unchanged original rubric; no claimed external announcement access."
+  }
+}

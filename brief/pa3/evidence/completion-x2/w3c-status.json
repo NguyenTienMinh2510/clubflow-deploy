@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-27",
+  "validator": "https://validator.w3.org/nu/",
+  "httpStatus": 403,
+  "title": "Just a moment...",
+  "result": "BLOCKED by Cloudflare challenge; no validation result"
+}

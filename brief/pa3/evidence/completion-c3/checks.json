@@ -1,0 +1,10 @@
+{
+  "which": "c3",
+  "results": [
+    {
+      "name": "merged C3 finding: Save Draft then reload retains Close without publishing draft name",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,298 @@
+{
+  "date": "2026-11-27",
+  "commit": "64df2897a0b6131a10a4de291caaac3a3b0be7c3",
+  "build": "original Vite production build",
+  "method": "Playwright evaluates document.documentElement.outerHTML after actual React/API rendering; original DOM is not sanitized",
+  "functionalRetest": false,
+  "previous14Groups": "retained from PR #82; not rerun",
+  "captures": [
+    {
+      "name": "c2-signin",
+      "file": "rendered/c2-signin.html",
+      "url": "http://127.0.0.1:4202/sign-in",
+      "state": "initial form",
+      "role": "signed-out",
+      "h1": "Sign in",
+      "bytes": 1421,
+      "sha256": "f6229726671bac7ebced9f16ae403e5d4cb8dcd2dfbb2f6c5e179f2354ee51bf"
+    },
+    {
+      "name": "c2-signin-errors",
+      "file": "rendered/c2-signin-errors.html",
+      "url": "http://127.0.0.1:4202/sign-in",
+      "state": "required field errors",
+      "role": "signed-out",
+      "h1": "Sign in",
+      "bytes": 1655,
+      "sha256": "6231a65d77181cefd94c8dff14a7ac16c5134a763e3e128d6c6d27b3f7d6ef84"
+    },
+    {
+      "name": "c2-executive-home",
+      "file": "rendered/c2-executive-home.html",
+      "url": "http://127.0.0.1:4202/executive",
+      "state": "authenticated role home",
+      "role": "executive",
+      "h1": "Executive home",
+      "bytes": 1631,
+      "sha256": "b173c2ebf23786501e19cd86e508c702117def6646419a0466bd734513b0a086"
+    },
+    {
+      "name": "c2-applicant-home",
+      "file": "rendered/c2-applicant-home.html",
+      "url": "http://127.0.0.1:4202/applicant",
+      "state": "authenticated role home",
+      "role": "applicant",
+      "h1": "Applicant home",
+      "bytes": 1439,
+      "sha256": "5fae668165f0f5c111e1b7c45fc1f5f3e9a53fef1b1c8528c183f5f229946865"
+    },
+    {
+      "name": "c2-interviewer-home",
+      "file": "rendered/c2-interviewer-home.html",
+      "url": "http://127.0.0.1:4202/interviewer",
+      "state": "authenticated role home",
+      "role": "interviewer",
+      "h1": "Interviewer home",
+      "bytes": 1188,
+      "sha256": "acc49b91101e0e3eb260b9ca8058b1cd6c2e260bd9579cc834168b24702dcb87"
+    },
+    {
+      "name": "c8-no-draft",
+      "file": "rendered/c8-no-draft.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "before C8 generation",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 2483,
+      "sha256": "89b529103467ac4099b5484763529ca49cf89d802402ba87fa99fda61e6dfaa5"
+    },
+    {
+      "name": "c9-no-draft",
+      "file": "rendered/c9-no-draft.html",
+      "url": "http://127.0.0.1:4202/executive/schedule/confirm",
+      "state": "before C8 generation",
+      "role": "executive",
+      "h1": "Confirm interview schedule",
+      "bytes": 1313,
+      "sha256": "0f443bfbc3edcd733c1e753b2f612c13b255d0ebd7cc7a35cd1984af99f75014"
+    },
+    {
+      "name": "c11-no-schedule",
+      "file": "rendered/c11-no-schedule.html",
+      "url": "http://127.0.0.1:4202/executive/results",
+      "state": "before C9 confirmation",
+      "role": "executive",
+      "h1": "Recruitment results",
+      "bytes": 1904,
+      "sha256": "ebd407b595c8c8ac233c59ef97572c5ddb15b2ef2838c341ed026e4f989e5e49"
+    },
+    {
+      "name": "c8-draft",
+      "file": "rendered/c8-draft.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "draft with Proposed/Unassigned rows",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 5683,
+      "sha256": "4f399e75b6c2d78e936b40236f2879a51e9429f226966e7b081fe3d1dd0af098"
+    },
+    {
+      "name": "c8-edit-slot",
+      "file": "rendered/c8-edit-slot.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "A08 slot form with labelled selects",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 6797,
+      "sha256": "d423ceae0ce63bafe3d147c234addf9e4c6a2a47decf7e7ca0201f55804b23ac"
+    },
+    {
+      "name": "c8-conflict",
+      "file": "rendered/c8-conflict.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "A01/A02 same-applicant overlap and A08 Unassigned",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 5852,
+      "sha256": "8fe9f695dac5c93def91b10e71bc6b71bbed456edb4032663d3154a487557ca7"
+    },
+    {
+      "name": "c9-draft-blockers",
+      "file": "rendered/c9-draft-blockers.html",
+      "url": "http://127.0.0.1:4202/executive/schedule/confirm",
+      "state": "draft confirmation with blockers",
+      "role": "executive",
+      "h1": "Confirm interview schedule",
+      "bytes": 5083,
+      "sha256": "0d47e76a26d476cfec4771cde9926f9ccd1342daedd04e86158a3e958d24c6ee"
+    },
+    {
+      "name": "c8-confirmed",
+      "file": "rendered/c8-confirmed.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "confirmed read-only",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 4375,
+      "sha256": "0785e2fc7e0523990eb5b70db2f32c18f928e909b06977d7ba3325057fdd3552"
+    },
+    {
+      "name": "c9-confirmed",
+      "file": "rendered/c9-confirmed.html",
+      "url": "http://127.0.0.1:4202/executive/schedule/confirm",
+      "state": "confirmed read-only",
+      "role": "executive",
+      "h1": "Confirm interview schedule",
+      "bytes": 5067,
+      "sha256": "ccbdac7a1e4e0ef5a9545396b683090b84ee49c821e324967629346b5cced6dd"
+    },
+    {
+      "name": "c11-undecided",
+      "file": "rendered/c11-undecided.html",
+      "url": "http://127.0.0.1:4202/executive/results",
+      "state": "unpublished decisions and assessment warnings",
+      "role": "executive",
+      "h1": "Recruitment results",
+      "bytes": 6207,
+      "sha256": "efa0fe1f865a745a14b8537b1ebe9944802569c31a243548b3cb39cc3ba582aa"
+    },
+    {
+      "name": "c11-published",
+      "file": "rendered/c11-published.html",
+      "url": "http://127.0.0.1:4202/executive/results",
+      "state": "published read-only",
+      "role": "executive",
+      "h1": "Recruitment results",
+      "bytes": 4627,
+      "sha256": "9ebcb69d07a03f1ee07386168cc79c1df0f6abb8b7e6be6b4e4ec02d659f9ef7"
+    },
+    {
+      "name": "c11-notifications-published",
+      "file": "rendered/c11-notifications-published.html",
+      "url": "http://127.0.0.1:4202/applicant/notifications",
+      "state": "two own published notifications",
+      "role": "applicant",
+      "h1": "Notifications",
+      "bytes": 1680,
+      "sha256": "8e925346d91281cafec633bc04afa438aee1950a5864ae2ca2948926fde96245"
+    },
+    {
+      "name": "c6-results-list",
+      "file": "rendered/c6-results-list.html",
+      "url": "http://127.0.0.1:4202/applicant/applications",
+      "state": "supporting C11 to C6 results",
+      "role": "applicant",
+      "h1": "My applications",
+      "bytes": 3512,
+      "sha256": "547465b98e959b11f886e3ae114253bbce13b543e2d222349077bf8e7c3472e0"
+    },
+    {
+      "name": "c6-a01-pass",
+      "file": "rendered/c6-a01-pass.html",
+      "url": "http://127.0.0.1:4202/applicant/applications/A01",
+      "state": "supporting A01 published Pass",
+      "role": "applicant",
+      "h1": "Application details",
+      "bytes": 3014,
+      "sha256": "252b14e267b019dc1fb5e8ccaf6e40218101bd4ebacbbb8928a6497e5c19ab6e"
+    },
+    {
+      "name": "c6-a02-fail",
+      "file": "rendered/c6-a02-fail.html",
+      "url": "http://127.0.0.1:4202/applicant/applications/A02",
+      "state": "supporting A02 published Fail",
+      "role": "applicant",
+      "h1": "Application details",
+      "bytes": 3023,
+      "sha256": "2b351e410cf99724ee05c8d4050b245db08939d09378010b843faf3890eb2e07"
+    },
+    {
+      "name": "c8-empty",
+      "file": "rendered/c8-empty.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "empty rendering",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 1629,
+      "sha256": "1c29b41a4e63162bdd7484e046cf187a1a58c272e9f6172b30dbdabfa1e7e012"
+    },
+    {
+      "name": "c9-empty",
+      "file": "rendered/c9-empty.html",
+      "url": "http://127.0.0.1:4202/executive/schedule/confirm",
+      "state": "empty rendering",
+      "role": "executive",
+      "h1": "Confirm interview schedule",
+      "bytes": 1304,
+      "sha256": "3f20ac14da8e95d2560ccbe30e2ef5ec147fc943eae2ee99ee580ae66a0bb4e5"
+    },
+    {
+      "name": "c11-empty",
+      "file": "rendered/c11-empty.html",
+      "url": "http://127.0.0.1:4202/executive/results",
+      "state": "empty rendering",
+      "role": "executive",
+      "h1": "Recruitment results",
+      "bytes": 1322,
+      "sha256": "1de279813ae6490f2b28668ac433ae87ac2a41244096a0683ea95c9605a5c1bc"
+    },
+    {
+      "name": "c11-notifications-empty",
+      "file": "rendered/c11-notifications-empty.html",
+      "url": "http://127.0.0.1:4202/applicant/notifications",
+      "state": "empty rendering",
+      "role": "applicant",
+      "h1": "Notifications",
+      "bytes": 1400,
+      "sha256": "e02b89a5e9316cd91981a9448fbc14f85df1bb959fccd384ae77295c17869de9"
+    },
+    {
+      "name": "c8-error",
+      "file": "rendered/c8-error.html",
+      "url": "http://127.0.0.1:4202/executive/schedule",
+      "state": "error rendering",
+      "role": "executive",
+      "h1": "Interview scheduling",
+      "bytes": 1354,
+      "sha256": "8d877dbd82d7507a78d97c46a50964e9cda549353fe95709770acb4cc4a8d6df"
+    },
+    {
+      "name": "c9-error",
+      "file": "rendered/c9-error.html",
+      "url": "http://127.0.0.1:4202/executive/schedule/confirm",
+      "state": "error rendering",
+      "role": "executive",
+      "h1": "Confirm interview schedule",
+      "bytes": 1360,
+      "sha256": "89fc1b59b65b4f9c7d870f2d5c59b3384e93a07a799f186656610b313024155c"
+    },
+    {
+      "name": "c11-error",
+      "file": "rendered/c11-error.html",
+      "url": "http://127.0.0.1:4202/executive/results",
+      "state": "error rendering",
+      "role": "executive",
+      "h1": "Recruitment results",
+      "bytes": 1379,
+      "sha256": "60044614413b6fd12974c7052960176269d4bc066022290661ff200d08baf1bf"
+    },
+    {
+      "name": "c11-notifications-error",
+      "file": "rendered/c11-notifications-error.html",
+      "url": "http://127.0.0.1:4202/applicant/notifications",
+      "state": "error rendering",
+      "role": "applicant",
+      "h1": "Notifications",
+      "bytes": 1470,
+      "sha256": "9b2953c90e139cbc57b5f71e4a99757b29819ed51cea47ad6c1c166cf5202370"
+    }
+  ],
+  "pageErrors": [],
+  "discardedCaptures": [
+    {
+      "name": "c11-notifications-empty",
+      "state": "before results publication",
+      "reason": "filename overwritten by separately labelled empty-mode capture; excluded from validation count"
+    }
+  ]
+}

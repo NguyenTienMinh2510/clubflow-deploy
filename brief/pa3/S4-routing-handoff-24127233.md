@@ -1,5 +1,8 @@
 # S4 routing handoff — PR #79
 
+> 27 November update: Minh registered the actual routes; #79 was approved at 3458121 and merged as 64df289. #37 is closed. The candidate/blocker account below is historical. Current production evidence is in evidence/completion-s4 and AI-LOG entry 26.
+
+
 Owner of the pages: Nguyen Truong Son (24127233). Shared integration owner: Nguyen Tien Minh. Date: 26 November 2026 (UTC+7).
 
 The owned C5/C6 implementation and candidate checks are available on `apply/37-application-submission`. **Production integration is BLOCKED** until Minh applies the shared changes below and verifies the actual branch build. The requester explicitly confirmed that Son has no authorization to change shared files. `App.jsx`, `FRONTEND.md`, shared styles, auth, API helpers and package/config files remain untouched by Son.

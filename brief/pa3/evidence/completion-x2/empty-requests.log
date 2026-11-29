@@ -1,0 +1,10 @@
+ClubFlow mock on http://localhost:3001 (MOCK_MODE=empty)
+GET /api/campaigns 200
+POST /api/auth/login 200
+GET /api/campaigns 200
+POST /api/auth/login 200
+GET /api/campaigns 200
+POST /api/auth/login 200
+GET /api/campaigns 200
+POST /api/auth/login 200
+GET /api/notifications 200
