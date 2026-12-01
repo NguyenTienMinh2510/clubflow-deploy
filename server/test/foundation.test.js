@@ -41,8 +41,10 @@ test('seed has the demo accounts, A01–A13, the A01 note and an explicit room s
   assert.deepEqual(users.map((u) => u.id), [
     'u-exec', 'u-int-comms', 'u-int-content', 'u-int-events', 'u-studenta', 'u-studentb',
   ]);
+  // A01 gets the PA#4 note; A12 keeps the note it already had in mock/data.
   const { rows: notes } = await pool.query("SELECT id, note FROM applications WHERE note <> '' ORDER BY id");
-  assert.deepEqual(notes, [{ id: 'A01', note: 'Check portfolio examples at interview.' }]);
+  assert.deepEqual(notes.map((n) => n.id), ['A01', 'A12']);
+  assert.equal(notes[0].note, 'Check portfolio examples at interview.');
   const { rows: b } = await pool.query("SELECT id, position_id, status FROM applications WHERE applicant_id = 'u-studentb'");
   assert.deepEqual(b, [{ id: 'A13', position_id: 'p-events', status: 'submitted' }]);
 });
