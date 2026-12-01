@@ -1,6 +1,6 @@
 # Interview setup — C4
 
-Owner: Pham Nhut Anh, issue #29. Review contract, 2026-11-22; A3 mock not implemented. Sources: PA#3 C4; business description sections 3.1/5 (BR-10/14), FRONTEND Q-02/Q-03, common API error/auth rules. Integration consumers: 02 public campaign, Son's 04 windowIds, Minh's 05 scheduling and PR #52. Keep the existing /executive setup path used by 05; role derives from Bearer token, not path.
+Owner: Pham Nhut Anh. Original contract: issue #29; PA4 contract checkpoint: issue #94, 2026-12-01. The PA3 mock is implemented; acceptance of a database-backed PA4 server is recorded separately. Sources: PA#3 C4; business description sections 3.1/5 (BR-10/14), FRONTEND Q-02/Q-03, common API error/auth rules. Integration consumers: 02 public campaign, Son's 04 windowIds, Minh's 05 scheduling and PR #52. Keep the existing /executive setup path used by 05; role derives from Bearer token, not path.
 
 ## Endpoints
 
@@ -11,7 +11,7 @@ Owner: Pham Nhut Anh, issue #29. Review contract, 2026-11-22; A3 mock not implem
 | GET | /api/executive/campaigns/:campaignId/rooms | executive | 200 {rooms: Room[]} |
 | PUT | /api/executive/campaigns/:campaignId/interview-setup | executive | 200 {setup: InterviewSetup} |
 
-No room creation, schedule generation, assessment or Confirmed-interview read endpoint. Those read relations belong to 05/06. Qualification for a position never grants access to applicant CVs: the canonical Confirmed assignment must authorize that access independently. Shared index registration belongs to Minh and is required before merge.
+No room creation, schedule generation, assessment or Confirmed-interview read endpoint. Those read relations belong to 05/06. Qualification for a position never grants access to applicant CVs: the canonical Confirmed assignment must authorize that access independently. The existing endpoints are registered in the shared index owned by Minh; future endpoint changes require consumer review before implementation.
 
 ## Types and mapping
 
@@ -27,7 +27,7 @@ C4 is the ONLY writer for persisted interviewDate/interviewWindows/slotMinutes/r
 
 For the current mock integration, canonical date/windows/slotMinutes/roomIds reside on the campaign record, and canonical assignments/availability use db.interviewers records keyed by campaignId + userId. The API maps userId to interviewerId at the boundary. These are the underlying parts of ONE setup adaptor, not per-screen snapshots. A working campaign draft must not persist competing setup values. Successful PUT updates canonical configuration atomically and all subsequent projections read it, including public published campaigns; C3 content remains unchanged. Date/window changes still require no applications and no protected draft state.
 
-On fresh initialization only, the existing seed's absent roomIds is normalized to all current room catalogue IDs to preserve the baseline scenario. Persist that explicit selection. Once saved, [] means NO selected rooms, never "use all rooms". Do not use a falsy/empty fallback during reads or generation. GET rooms always returns the full safe catalogue independent of selection; GET setup returns the selected IDs. A3 owns persistence of this selection; Minh owns consuming it in Generate/PATCH (#54).
+On fresh initialization only, the existing seed's absent roomIds is normalized to all current room catalogue IDs to preserve the baseline scenario. Persist that explicit selection. Once saved, [] means NO selected rooms, never "use all rooms". Do not use a falsy/empty fallback during reads or generation. GET rooms always returns the full safe catalogue independent of selection; GET setup returns the selected IDs. The PA3 mock persists this selection in memory; PA4 route #97 must persist it in the database. Minh owns consuming it in Generate/PATCH.
 
 Generate may try only room IDs in the saved selection; with [] it assigns no room and reports Unassigned. A schedule edit choosing a catalogue room outside selection is 400 VALIDATION_ERROR at rows[i].roomId, with no partial schedule mutation. A room ID absent from the catalogue is also invalid. Never delete/filter db.rooms itself to represent selection, because that would change the shared catalogue rather than the campaign configuration.
 
@@ -64,9 +64,17 @@ A08 has chosen 11:00–12:00, while u-int-events is initially free only until 11
 
 Authenticate/role -> resolve campaign -> Confirmed lock -> JSON/type/field validation -> application/draft locks -> atomic save. Missing/invalid token 401 UNAUTHENTICATED; wrong role 403 FORBIDDEN; unknown campaign 404 NOT_FOUND; invalid fields 400 VALIDATION_ERROR with fields; locked state 409 CONFLICT without fields. Unexpected failure 500 SERVER_ERROR, shared error mode overrides matched routes as documented. Only 400 has fields. GETs never mutate data. The success body returns the complete canonical setup; frontend updates from it and does not reload.
 
+## PA4 persistence and fresh-seed boundary
+
+The mock-specific record layout above explains the PA3 adapter, not a required PA4 database layout. Minh owns schema/seed representation (#115). PA4 route #97 must persist one canonical setup and project it into 02, rather than storing competing C3/C4 copies. Persist selected room IDs separately from the room catalogue: a saved empty selection must remain empty after a server restart without reseeding. The legacy mock initialization fallback for absent `roomIds` is not permission to refill an explicitly empty selection during PA4 reads, saves or schedule generation. Seed the initial selection explicitly.
+
+Run this file independently from a fresh seed; do not run 02 first. The initial setup supplies the existing windows, three catalogue rooms, three interviewer assignments and availability shown below, with applications already present and no confirmed schedule. This file reads its own catalogues, saves setup, verifies one-room and empty selections, checks the unchanged catalogue, and restores the baseline selection. It does not rely on an earlier campaign draft save or schedule mutation. The checker's existing authentication bootstrap resolves `{{token:exec}}` from the target server.
+
+The extra PA4 `studentB` application does not change any application/interview ID asserted here: there are no such assertions in this sequence. Application presence still activates the same date/window locks. Check the actual #115 seed and shared clock before declaring PA4 backend acceptance; the current mock remains the independently runnable baseline. No reset, fixture or time-changing endpoint is added.
+
 ## Executable examples
 
-On a fresh implemented mock after 02. This sequence deliberately keeps the seed resources and the initial u-int-events availability unchanged so 04/05 retain their expected inputs. Expected-response ellipses are checker wildcards. Static parsing is not runtime PASS.
+On a fresh normal mock, independently of 02. This sequence deliberately keeps the seed resources and the initial u-int-events availability unchanged so 04/05 retain their expected inputs. Expected-response ellipses are checker wildcards. For the PA4 backend, reseed before this file and verify the preconditions above; static parsing or mock success alone is not PA4 acceptance.
 
 ### 01 Read setup
 
@@ -544,6 +552,8 @@ The second successful PUT is the existing example in 05: it submits the same ful
 After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is read-only."; check on that phase or an isolated run. Before-first-application date/window edits and 15/30 duration success should be tested on an explicitly coordinated initial-state scenario, not by deleting existing application references. A3 must test empty/slow/error and actual interval/submission lock behavior; no API PASS is claimed here.
 
 ## Changes
+
+- 2026-12-01: PA4 #94: document independent fresh-seed execution, canonical setup/draft persistence and the mock-to-database boundary; remove obsolete pre-implementation status. Existing HTTP examples, IDs, validation and endpoint shapes are unchanged. `studentB` adds no asserted allocated ID in this file. PA4 seed/server acceptance remains separate from the mock baseline.
 
 - 2026-11-24: align with A1 PR #56 reference-integrity correction: select published positions (persisted draft only before initial publication), reject draft-only IDs, and require explicit C4 unassignment before C3 removes referenced catalogue positions.
 
