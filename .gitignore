@@ -15,3 +15,6 @@ node_modules/
 
 # PA#3: the build goes into the hand-in zip, not into Git
 client/dist/
+
+# PA#4: uploaded CVs stay on the server machine
+server/uploads/
