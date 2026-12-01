@@ -50,8 +50,13 @@ export function nextSteps(me, prs) {
     if (!mine) continue;
     if (ci === 'red') {
       lines.push(`- ${tag}: CI ĐỎ (lỗi, bị huỷ hoặc cần thao tác). Sửa gate trước, không merge. \`gh pr checks ${pr.number}\`.`);
+    } else if (pr.reviewDecision === 'CHANGES_REQUESTED' && pr.reviewRequests.length) {
+      // The author re-requested review after the fix: the next move is the reviewer's.
+      const who = pr.reviewRequests.map((r) => r.login ?? r.name).join(', ');
+      lines.push(`- ${tag}: CHỜ REVIEW LẠI (${who}). Đã sửa và yêu cầu review lại; chưa merge.`);
     } else if (pr.reviewDecision === 'CHANGES_REQUESTED') {
-      lines.push(`- ${tag}: SỬA THEO REVIEW. \`gh pr view ${pr.number} --comments\`, sửa, push, trả lời từng comment.`);
+      const again = reviewer ? ` rồi \`gh pr edit ${pr.number} --add-reviewer ${reviewer}\` để xin review lại` : '';
+      lines.push(`- ${tag}: SỬA THEO REVIEW. \`gh pr view ${pr.number} --comments\`, sửa, push, trả lời từng comment${again}.`);
     } else if (pr.reviewDecision === 'APPROVED' && pr.mergeable === 'MERGEABLE') {
       if (ci === 'green') lines.push(`- ${tag}: MERGE. \`gh pr merge ${pr.number} --merge --delete-branch\`.`);
       else if (ci === 'pending') lines.push(`- ${tag}: CHỜ CI chạy xong rồi mới merge. \`gh pr checks ${pr.number} --watch\`.`);
