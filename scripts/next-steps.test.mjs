@@ -53,3 +53,11 @@ test('no check at all is not green: ask to bring in the CI workflow', () => {
   assert.doesNotMatch(approved([]), /: MERGE/);
   assert.match(approved([]), /CHƯA CÓ CI/);
 });
+
+// After fixing, the author re-requests the reviewer: wait for the re-review, do not fix again.
+test('changes requested and reviewer re-requested waits for re-review', () => {
+  const p = { author: { login: 'NguyenTienMinh2510' }, reviewDecision: 'CHANGES_REQUESTED' };
+  assert.match(act('NguyenTienMinh2510', { ...p, reviewRequests: [{ login: 'AnhPham2710apg' }] }), /CHỜ REVIEW LẠI/);
+  assert.doesNotMatch(act('NguyenTienMinh2510', { ...p, reviewRequests: [{ login: 'AnhPham2710apg' }] }), /SỬA THEO REVIEW/);
+  assert.match(act('NguyenTienMinh2510', p), /SỬA THEO REVIEW.*--add-reviewer AnhPham2710apg/);
+});
