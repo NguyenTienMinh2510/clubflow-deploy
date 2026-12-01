@@ -1,0 +1,49 @@
+#!/bin/sh
+# ClubFlow team pre-commit hook. Enable once per clone:
+#   git config core.hooksPath .githooks
+# Each check below is a rule from CLAUDE.md turned into code.
+
+fail() {
+  printf '\n[clubflow-hook] %s\n' "$@" >&2
+  exit 1
+}
+
+is_agent() {
+  [ -n "$CLAUDECODE" ] || [ -n "$AI_AGENT" ] || [ -n "$CODEX_SANDBOX" ] ||
+  [ -n "$CODEX_THREAD_ID" ] || [ -n "$ANTIGRAVITY_AGENT" ] || [ -n "$ORCA_AGENT_LAUNCH" ]
+}
+
+# 1. No commit straight to main (CLAUDE.md → Git).
+[ "$(git symbolic-ref --short -q HEAD)" = "main" ] && fail \
+  "Không commit thẳng lên main." \
+  "Tạo nhánh từ main mới nhất: git switch -c <scope>/<số issue>-<mô tả> rồi mở PR."
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# 2. No real .env file. Template files are allowed.
+envfiles=$(printf '%s\n' "$staged" | grep -E '(^|/)\.env(\.[^/]*)?$' | grep -vE '\.(example|sample|template)$')
+[ -n "$envfiles" ] && fail "Không commit file .env:" "$envfiles" \
+  "Giá trị mẫu để trong .env.example. Bỏ khỏi stage: git restore --staged <file>"
+
+# 3. No installed packages or build output.
+built=$(printf '%s\n' "$staged" | grep -E '(^|/)node_modules/|^client/dist/' | head -5)
+[ -n "$built" ] && fail "Không commit node_modules/ hay client/dist/:" "$built" \
+  "Bỏ khỏi stage: git restore --staged <thư mục>. client/dist/ chỉ đưa vào zip nộp."
+
+# 4. No string that looks like a real API key or token in added lines.
+secrets=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -v '^+++' | grep -nE \
+  '(^|[^A-Za-z0-9_-])sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|postgres(ql)?://[^:/ ]+:[^@/ ]+@' \
+  | grep -v 'EXAMPLE' | cut -c1-120)
+[ -n "$secrets" ] && fail "Có chuỗi giống key, token hoặc mật khẩu DB:" "$secrets" \
+  "Chuyển vào .env (đã gitignore), trong code đọc từ process.env."
+
+# 5. An assistant creates Markdown only where the project keeps it.
+if is_agent && [ "$(git config --bool hooks.allowAgentMarkdown)" != "true" ]; then
+  newmd=$(git diff --cached --name-only --diff-filter=A | grep -iE '\.md$' | grep -viE \
+    '^(brief|ai-log|docs|tasks|results|checks|\.claude|\.agents)/|(^|/)README\.md$|^(CLAUDE|AGENTS|FRONTEND|BACKEND|HARNESS|AI-LOG|SELF_ASSESSMENT_REPORT|brief)\.md$')
+  [ -n "$newmd" ] && fail "Assistant không được tạo file Markdown ở đây:" "$newmd" \
+    "Chỗ cho phép: brief/, ai-log/, docs/, tasks/, results/, checks/ và các file nộp ở gốc." \
+    "Ghi chú nội bộ để trong task_plan.md, findings.md, progress.md (Git bỏ qua)."
+fi
+
+exit 0
