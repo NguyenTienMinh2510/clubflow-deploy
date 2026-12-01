@@ -47,7 +47,10 @@ export const authHeader = (token) => ({ Authorization: `Bearer ${token}` });
 export async function send(srv, method, path, { token, body } = {}) {
   const res = await fetch(`${srv.url}${path}`, {
     method,
-    headers: { ...(token ? authHeader(token) : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
+    headers: {
+      ...(token ? authHeader(token) : {}),
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
     body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
   });
   const text = await res.text();
