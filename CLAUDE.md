@@ -101,6 +101,29 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
   - ví dụ: `docs(api): add GET /api/applications with filters`, `feat(mock): answer GET /api/applications`, `feat(review): application list with filters (C7)`.
 - Không bao giờ ghi message kiểu "update".
 
+### Việc tiếp theo (assistant tự báo)
+
+Đầu mỗi phiên và sau mỗi lần push hoặc mở PR, assistant chạy các lệnh dưới đây rồi in mục **Việc tiếp theo** (mỗi dòng: số PR, việc cần làm, lệnh). Không có việc thì ghi "Không có PR chờ bạn".
+
+| Login GitHub | Người | Review PR của |
+|---|---|---|
+| `AnhPham2710apg` | Anh | `NguyenTienMinh2510` (Minh) |
+| `TruongSn` | Sơn | `AnhPham2710apg` (Anh) |
+| `NguyenTienMinh2510` | Minh | `TruongSn` (Sơn) |
+
+```sh
+gh api user --jq .login                                   # biết mình là ai
+gh pr list --author <người mình review> --json number,title,reviewDecision,isDraft   # PR mình phải review
+gh pr list --search "review-requested:@me"                # PR khác nhờ mình review (vd. đổi docs/api/)
+gh pr list --author @me --json number,title,reviewDecision,mergeable,statusCheckRollup  # PR của mình
+```
+
+- PR cần mình review, chưa có review của mình: **review** (`gh pr diff <số>`, rồi `gh pr review <số> --approve` hoặc `--request-changes -b "<lý do>"`).
+- PR của mình `CHANGES_REQUESTED` hoặc có comment chưa trả lời (`gh pr view <số> --comments`): **sửa theo review**, push, trả lời từng comment.
+- PR của mình `APPROVED`, `MERGEABLE`, CI xanh: **merge** (`gh pr merge <số> --merge --delete-branch`).
+- PR của mình CI đỏ: **sửa gate trước**, không merge.
+- PR của mình chưa có reviewer: gán đúng người theo bảng (`gh pr edit <số> --add-reviewer <login>`). Mở PR mới luôn có `--reviewer <login>`.
+
 ## Thiết kế và animation trong `client/`
 
 - Skill thiết kế, nếu máy có:
