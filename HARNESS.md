@@ -15,10 +15,10 @@ The rules, gates and human checks around the AI assistants we used to build Club
 | Gate | Checks | Tool | Command | Runs where | Added in | Red run / commit |
 |---|---|---|---|---|---|---|
 | Formatter | TODO | `prettier` | `npm run format:check` | TODO | TODO | TODO |
-| Linter (client) | JS/JSX errors | `oxlint` | `npm run lint` (in `client/`) | Local; CI | `000b6bd` (PR #89) | TODO |
+| Linter (client) | JS/JSX errors | `oxlint` | `npm run lint` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | TODO |
 | Linter (server) | TODO | `oxlint` | `npm run lint` (in `server/`) | TODO | TODO | TODO |
 | Test | Business rules R1–R8, S1–S5 over real HTTP | `node:test` | `npm test` (in `server/`) | TODO | TODO | TODO |
-| Build | Client compiles | Vite | `npm run build` (in `client/`) | Local; CI | `000b6bd` (PR #89) | TODO |
+| Build | Client compiles | Vite | `npm run build` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | TODO |
 | Pre-commit hook | No commit on `main`, no `.env`, `node_modules/`, `client/dist/`, key-like strings, stray assistant Markdown | `.githooks/pre-commit` | `git config core.hooksPath .githooks` once, then every `git commit` | Local | `856e2e4` (PR #127) | TODO |
 
 CI: `.github/workflows/ci.yml` (PR #89) runs `npm ci`, `npm run lint`, `npm run build` in `client/` on every push and pull request. First runs: 2026-12-01, during PA#4, so there is no PA#3 run. Actions page: https://github.com/NguyenTienMinh2510/clubflow/actions
@@ -68,7 +68,7 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 ### Incident 1 — PA#3: wrong page after switching accounts
 
 - **What the assistant got wrong:** `953fa40` (C2 sign-in) kept the previous page after sign-out. An Executive signed out, an Applicant signed in, and the Applicant landed on `/executive` ("Not available for your role").
-- **Check that caught it:** human reviewer in a browser. Anh reproduced it while reviewing PR #55 (`ai-log/pa3/AI-LOG-24127014.md`).
+- **Check that caught it:** PR review with AI-assisted browser automation. While reviewing PR #55, Anh had Codex desktop drive headless Chromium/Playwright through sign-out and sign-in; the run reproduced the wrong page (`ai-log/pa3/AI-LOG-24127014.md`, P3-24127014-03). Not a maintained automated gate.
 - **Fix:** `ae160ae` (go to the new account's home after sign-out), then `184d15f` (redirect a wrong role to its own home). Playwright check: six wrong-role pairs at 360/768/1280 (`ai-log/pa3/AI-LOG-24127079.md`, P3-24127079-17).
 - **Rule added:** TODO (rule or test, or why none is needed).
 
