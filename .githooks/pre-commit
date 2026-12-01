@@ -31,10 +31,23 @@ built=$(printf '%s\n' "$staged" | grep -E '(^|/)node_modules/|^client/dist/' | h
   "Bỏ khỏi stage: git restore --staged <thư mục>. client/dist/ chỉ đưa vào zip nộp."
 
 # 4. No string that looks like a real API key or token in added lines.
-secrets=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -v '^+++' | grep -nE \
-  '(^|[^A-Za-z0-9_-])sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|postgres(ql)?://[^:/ ]+:[^@/ ]+@' \
-  | grep -v 'EXAMPLE' | cut -c1-120)
-[ -n "$secrets" ] && fail "Có chuỗi giống key, token hoặc mật khẩu DB:" "$secrets" \
+# Report file:line and the kind only; never print the value itself.
+secrets=$(git diff --cached -U0 --diff-filter=ACMR | awk '
+  /^\+\+\+ / { file = substr($0, 7); next }
+  /^@@/ { split($3, p, ","); line = substr(p[1], 2) - 1; next }
+  /^\+/ {
+    line++
+    if ($0 ~ /EXAMPLE/) next
+    kind = ""
+    if ($0 ~ /(^|[^A-Za-z0-9_-])sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}/) kind = "API key (sk-)"
+    else if ($0 ~ /ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}/) kind = "GitHub token"
+    else if ($0 ~ /AKIA[0-9A-Z]{16}/) kind = "AWS access key"
+    else if ($0 ~ /AIza[0-9A-Za-z_-]{35}/) kind = "Google API key"
+    else if ($0 ~ /-----BEGIN [A-Z ]*PRIVATE KEY-----/) kind = "private key"
+    else if ($0 ~ /postgres(ql)?:\/\/[^:\/ ]+:[^@\/ ]+@/) kind = "DB URL with password"
+    if (kind != "") print file ":" line ": " kind
+  }')
+[ -n "$secrets" ] && fail "Có chuỗi giống key, token hoặc mật khẩu DB (giá trị không in ra):" "$secrets" \
   "Chuyển vào .env (đã gitignore), trong code đọc từ process.env."
 
 # 5. An assistant creates Markdown only where the project keeps it.
