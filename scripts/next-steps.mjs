@@ -17,6 +17,23 @@ const REVIEWS = {
 const gh = (...args) =>
   execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 10000 }).trim();
 
+// statusCheckRollup mixes CheckRun ({status, conclusion}) and legacy
+// StatusContext ({state}). Only these completed results count as green.
+const GREEN = new Set(['SUCCESS', 'NEUTRAL', 'SKIPPED']);
+const WAITING = new Set(['PENDING', 'EXPECTED', 'QUEUED', 'IN_PROGRESS', 'WAITING', 'REQUESTED']);
+
+// 'none' (no check reported), 'pending', 'red' (any failed, cancelled, ...) or 'green'.
+export function ciState(rollup) {
+  if (!rollup.length) return 'none';
+  let pending = false;
+  for (const c of rollup) {
+    const result = c.status && c.status !== 'COMPLETED' ? 'IN_PROGRESS' : (c.conclusion ?? c.state);
+    if (WAITING.has(result)) pending = true;
+    else if (!GREEN.has(result)) return 'red';
+  }
+  return pending ? 'pending' : 'green';
+}
+
 export function nextSteps(me, prs) {
   const lines = [];
   const reviewer = Object.keys(REVIEWS).find((k) => REVIEWS[k] === me);
@@ -26,17 +43,20 @@ export function nextSteps(me, prs) {
     const mine = pr.author.login === me;
     const myReview = pr.latestReviews.find((r) => r.author.login === me);
     const asked = pr.reviewRequests.some((r) => r.login === me);
-    const ci = pr.statusCheckRollup.map((c) => c.conclusion || c.state);
+    const ci = ciState(pr.statusCheckRollup);
     if (!mine && (pr.author.login === REVIEWS[me] || asked) && (!myReview || asked)) {
       lines.push(`- ${tag}: REVIEW. \`gh pr diff ${pr.number}\`, rồi \`gh pr review ${pr.number} --approve\` hoặc \`--request-changes -b "<lý do>"\`.`);
     }
     if (!mine) continue;
-    if (ci.some((c) => ['FAILURE', 'ERROR', 'TIMED_OUT'].includes(c))) {
-      lines.push(`- ${tag}: CI ĐỎ. Sửa gate trước, không merge. \`gh pr checks ${pr.number}\`.`);
+    if (ci === 'red') {
+      lines.push(`- ${tag}: CI ĐỎ (lỗi, bị huỷ hoặc cần thao tác). Sửa gate trước, không merge. \`gh pr checks ${pr.number}\`.`);
     } else if (pr.reviewDecision === 'CHANGES_REQUESTED') {
       lines.push(`- ${tag}: SỬA THEO REVIEW. \`gh pr view ${pr.number} --comments\`, sửa, push, trả lời từng comment.`);
     } else if (pr.reviewDecision === 'APPROVED' && pr.mergeable === 'MERGEABLE') {
-      lines.push(`- ${tag}: MERGE. \`gh pr merge ${pr.number} --merge --delete-branch\`.`);
+      if (ci === 'green') lines.push(`- ${tag}: MERGE. \`gh pr merge ${pr.number} --merge --delete-branch\`.`);
+      else if (ci === 'pending') lines.push(`- ${tag}: CHỜ CI chạy xong rồi mới merge. \`gh pr checks ${pr.number} --watch\`.`);
+      // No check at all: the branch predates .github/workflows/ci.yml, so CI never ran on it.
+      else lines.push(`- ${tag}: CHƯA CÓ CI, chưa merge. \`git merge origin/main\` trên nhánh rồi push để CI chạy.`);
     } else if (!pr.reviewRequests.length && !pr.latestReviews.length && reviewer) {
       lines.push(`- ${tag}: CHƯA CÓ REVIEWER. \`gh pr edit ${pr.number} --add-reviewer ${reviewer}\`.`);
     } else if (pr.mergeable === 'CONFLICTING') {
