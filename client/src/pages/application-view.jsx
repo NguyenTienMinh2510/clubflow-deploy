@@ -1,7 +1,9 @@
 import StatusBadge from '../components/StatusBadge.jsx'
 
 const timestamp = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium', timeStyle: 'short',
+  timeZone: 'Asia/Ho_Chi_Minh',
+  dateStyle: 'medium',
+  timeStyle: 'short',
 })
 
 export function ApplicationTime({ value }) {
@@ -13,14 +15,23 @@ export function ScreeningStatus({ status }) {
 }
 
 export function InterviewSummary({ interview }) {
-  return interview ? <div className="application-interview">
-    <StatusBadge status="confirmed" />
-    <span><ApplicationTime value={interview.start} /> – <ApplicationTime value={interview.end} /></span>
-    <span>{interview.room.name} · Vietnam time</span>
-  </div> : <span>No confirmed interview</span>
+  return interview ? (
+    <div className="application-interview">
+      <StatusBadge status="confirmed" />
+      <span>
+        <ApplicationTime value={interview.start} /> – <ApplicationTime value={interview.end} />
+      </span>
+      <span>{interview.room.name} · Vietnam time</span>
+    </div>
+  ) : (
+    <span>No confirmed interview</span>
+  )
 }
 
 export function ApplicationResult({ application }) {
-  return application.result ? <StatusBadge status={application.result} />
-    : <span>{application.status === 'rejected' ? 'Not applicable after CV rejection' : 'Not published'}</span>
+  return application.result ? (
+    <StatusBadge status={application.result} />
+  ) : (
+    <span>{application.status === 'rejected' ? 'Not applicable after CV rejection' : 'Not published'}</span>
+  )
 }

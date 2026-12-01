@@ -12,13 +12,23 @@ export function useScreeningResource(path) {
     if (!path) return
     const controller = new AbortController()
     api(path, { token, signal: controller.signal }).then(
-      data => { if (!controller.signal.aborted) setState({ path, token, attempt, data }) },
-      error => { if (!controller.signal.aborted) setState({ path, token, attempt, error }) },
+      (data) => {
+        if (!controller.signal.aborted) setState({ path, token, attempt, data })
+      },
+      (error) => {
+        if (!controller.signal.aborted) setState({ path, token, attempt, error })
+      },
     )
     return () => controller.abort()
   }, [path, token, attempt])
-  const reload = useCallback(() => setAttempt(value => value + 1), [])
+  const reload = useCallback(() => setAttempt((value) => value + 1), [])
   const setData = (data) => setState({ path, token, attempt, data })
   const current = path === state.path && token === state.token && attempt === state.attempt
-  return { data: current ? state.data : null, error: current ? state.error : null, loading: Boolean(path) && !current, reload, setData }
+  return {
+    data: current ? state.data : null,
+    error: current ? state.error : null,
+    loading: Boolean(path) && !current,
+    reload,
+    setData,
+  }
 }
