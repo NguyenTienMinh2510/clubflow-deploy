@@ -103,7 +103,7 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
 
 ### Việc tiếp theo (assistant tự báo)
 
-Đầu mỗi phiên và sau mỗi lần push hoặc mở PR, assistant chạy các lệnh dưới đây rồi in mục **Việc tiếp theo** (mỗi dòng: số PR, việc cần làm, lệnh). Không có việc thì ghi "Không có PR chờ bạn".
+Hook tự chạy `scripts/next-steps.mjs` đầu mỗi phiên và sau mỗi `git push` / `gh pr …`: Claude Code qua `.claude/settings.json`, Codex qua `.codex/hooks.json` (lần đầu Codex hỏi tin hook, chọn tin). Assistant nhắc lại danh sách **Việc tiếp theo** hook in ra (mỗi dòng: số PR, việc cần làm, lệnh). Chạy tay: `node scripts/next-steps.mjs`. Cần `gh` đã đăng nhập; không có thì hook im lặng, khi đó assistant tự chạy các lệnh dưới đây. Đổi cặp review thì sửa cả bảng này và `REVIEWS` trong script.
 
 | Login GitHub | Người | Review PR của |
 |---|---|---|
