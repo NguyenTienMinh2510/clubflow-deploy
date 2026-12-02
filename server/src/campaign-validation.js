@@ -105,7 +105,7 @@ function validateContent(c, body, fields, publish) {
   });
 }
 
-export { instant, localDate };
+export { instant, localDate, date, object, windows };
 export const contentKeys = ['club', 'name', 'description', 'instructions', 'opensAt', 'closesAt', 'positions'];
 export const writeKeys = [...contentKeys, 'interviewDate', 'interviewWindows'];
 export function validateCampaign(c, body, publish) {
