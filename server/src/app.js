@@ -1,0 +1,15 @@
+// createApp() builds the Express app without listening, so tests can listen on port 0.
+import express from 'express';
+import { errorHandler, notFoundHandler } from './errors.js';
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '100kb' }));
+
+  // Resource routers are mounted here, one per docs/api file (01-auth … 07-results).
+
+  app.use('/api', notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}
