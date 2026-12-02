@@ -117,7 +117,11 @@ export async function seed() {
     }
     for (const iv of interviewers) {
       for (const positionId of iv.positionIds) {
-        await insert('interviewer_positions', { campaign_id: iv.campaignId, user_id: iv.userId, position_id: positionId });
+        await insert('interviewer_positions', {
+          campaign_id: iv.campaignId,
+          user_id: iv.userId,
+          position_id: positionId,
+        });
       }
       for (const a of iv.availability) {
         await insert('interviewer_availability', {

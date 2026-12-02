@@ -6,14 +6,29 @@ import { seed } from '../src/seed.js';
 import { startTestServer, login, send } from './helpers.js';
 
 const TABLES = [
-  'users', 'campaigns', 'positions', 'interview_windows', 'rooms', 'campaign_rooms', 'interviewer_positions',
-  'interviewer_availability', 'applications', 'application_windows', 'schedules', 'interviews', 'assessments',
-  'results', 'result_decisions', 'notifications',
+  'users',
+  'campaigns',
+  'positions',
+  'interview_windows',
+  'rooms',
+  'campaign_rooms',
+  'interviewer_positions',
+  'interviewer_availability',
+  'applications',
+  'application_windows',
+  'schedules',
+  'interviews',
+  'assessments',
+  'results',
+  'result_decisions',
+  'notifications',
 ];
 // Table names come from the constant above, never from input.
 const counts = async () =>
   Object.fromEntries(
-    await Promise.all(TABLES.map(async (t) => [t, (await pool.query(`SELECT count(*)::int AS n FROM ${t}`)).rows[0].n])),
+    await Promise.all(
+      TABLES.map(async (t) => [t, (await pool.query(`SELECT count(*)::int AS n FROM ${t}`)).rows[0].n]),
+    ),
   );
 
 let srv;
@@ -35,17 +50,21 @@ test('seed has the demo accounts, A01–A13, the A01 note and an explicit room s
   const c = await counts();
   assert.equal(c.applications, 13);
   assert.equal(c.campaign_rooms, 3);
-  const { rows: users } = await pool.query(
-    "SELECT id FROM users WHERE password_hash IS NOT NULL ORDER BY id",
+  const { rows: users } = await pool.query('SELECT id FROM users WHERE password_hash IS NOT NULL ORDER BY id');
+  assert.deepEqual(
+    users.map((u) => u.id),
+    ['u-exec', 'u-int-comms', 'u-int-content', 'u-int-events', 'u-studenta', 'u-studentb'],
   );
-  assert.deepEqual(users.map((u) => u.id), [
-    'u-exec', 'u-int-comms', 'u-int-content', 'u-int-events', 'u-studenta', 'u-studentb',
-  ]);
   // A01 gets the PA#4 note; A12 keeps the note it already had in mock/data.
   const { rows: notes } = await pool.query("SELECT id, note FROM applications WHERE note <> '' ORDER BY id");
-  assert.deepEqual(notes.map((n) => n.id), ['A01', 'A12']);
+  assert.deepEqual(
+    notes.map((n) => n.id),
+    ['A01', 'A12'],
+  );
   assert.equal(notes[0].note, 'Check portfolio examples at interview.');
-  const { rows: b } = await pool.query("SELECT id, position_id, status FROM applications WHERE applicant_id = 'u-studentb'");
+  const { rows: b } = await pool.query(
+    "SELECT id, position_id, status FROM applications WHERE applicant_id = 'u-studentb'",
+  );
   assert.deepEqual(b, [{ id: 'A13', position_id: 'p-events', status: 'submitted' }]);
 });
 

@@ -6,7 +6,9 @@ import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 
 const timeInVietnam = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit',
+  timeZone: 'Asia/Ho_Chi_Minh',
+  hour: '2-digit',
+  minute: '2-digit',
 })
 
 export default function ConfirmSchedule() {
@@ -16,10 +18,17 @@ export default function ConfirmSchedule() {
   return (
     <section className="page form">
       <h1>Confirm interview schedule</h1>
-      {loading ? <Loading label="Loading campaigns" />
-        : error ? <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
-        : campaign ? <ScheduleReview campaign={campaign} />
-        : <EmptyState title="No published campaign"><p>Publish a campaign before reviewing its schedule.</p></EmptyState>}
+      {loading ? (
+        <Loading label="Loading campaigns" />
+      ) : error ? (
+        <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
+      ) : campaign ? (
+        <ScheduleReview campaign={campaign} />
+      ) : (
+        <EmptyState title="No published campaign">
+          <p>Publish a campaign before reviewing its schedule.</p>
+        </EmptyState>
+      )}
     </section>
   )
 }
@@ -48,7 +57,11 @@ function ScheduleReview({ campaign }) {
 
   const { status, rows, params } = data.schedule
   if (status === 'none') {
-    return <EmptyState title="No schedule draft"><p>Generate a draft in Interview Scheduling before confirming it.</p></EmptyState>
+    return (
+      <EmptyState title="No schedule draft">
+        <p>Generate a draft in Interview Scheduling before confirming it.</p>
+      </EmptyState>
+    )
   }
 
   const confirmed = status === 'confirmed'
@@ -58,10 +71,18 @@ function ScheduleReview({ campaign }) {
     <>
       <div className="card">
         <h2>{campaign.name}</h2>
-        <p><StatusBadge status={status} /></p>
-        {params?.date && <p>Interview date <time dateTime={params.date}>{params.date}</time> (Vietnam time)</p>}
+        <p>
+          <StatusBadge status={status} />
+        </p>
+        {params?.date && (
+          <p>
+            Interview date <time dateTime={params.date}>{params.date}</time> (Vietnam time)
+          </p>
+        )}
         <div className="btn-row" role="group" aria-label="Schedule summary">
-          {confirmed ? <strong>{rows.length} confirmed interviews</strong> : (
+          {confirmed ? (
+            <strong>{rows.length} confirmed interviews</strong>
+          ) : (
             <>
               <StatusBadge status="proposed" label={`${count('proposed')} Proposed`} />
               <StatusBadge status="conflict" label={`${count('conflict')} Conflict`} />
@@ -75,22 +96,55 @@ function ScheduleReview({ campaign }) {
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Interview schedule">
           <table>
             <caption className="visually-hidden">Interview schedule by application</caption>
-            <thead><tr>
-              <th scope="col">Application</th><th scope="col">Time</th><th scope="col">Interviewer and room</th><th scope="col">Status</th>
-            </tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Application</th>
+                <th scope="col">Time</th>
+                <th scope="col">Interviewer and room</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.applicationId}>
-                  <th scope="row">{row.applicantName}<br />{row.applicationId} · {row.positionTitle}</th>
-                  <td>{row.start ? <><time dateTime={row.start}>{timeInVietnam.format(new Date(row.start))}</time>–<time dateTime={row.end}>{timeInVietnam.format(new Date(row.end))}</time></> : '—'}</td>
-                  <td>{row.interviewerName || '—'}{row.roomName && <><br />{row.roomName}</>}</td>
-                  <td><StatusBadge status={confirmed ? 'confirmed' : row.status} />{row.reason && <div>{row.reason}</div>}</td>
+                  <th scope="row">
+                    {row.applicantName}
+                    <br />
+                    {row.applicationId} · {row.positionTitle}
+                  </th>
+                  <td>
+                    {row.start ? (
+                      <>
+                        <time dateTime={row.start}>{timeInVietnam.format(new Date(row.start))}</time>–
+                        <time dateTime={row.end}>{timeInVietnam.format(new Date(row.end))}</time>
+                      </>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                  <td>
+                    {row.interviewerName || '—'}
+                    {row.roomName && (
+                      <>
+                        <br />
+                        {row.roomName}
+                      </>
+                    )}
+                  </td>
+                  <td>
+                    <StatusBadge status={confirmed ? 'confirmed' : row.status} />
+                    {row.reason && <div>{row.reason}</div>}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      ) : <EmptyState title="No interview rows"><p>There are no interviews to show.</p></EmptyState>}
+      ) : (
+        <EmptyState title="No interview rows">
+          <p>There are no interviews to show.</p>
+        </EmptyState>
+      )}
       {confirmError && <ErrorState error={confirmError} title="The schedule could not be confirmed" />}
       {status === 'draft' && rows.length > 0 && (
         <div className="btn-row">
