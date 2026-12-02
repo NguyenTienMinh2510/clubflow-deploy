@@ -44,7 +44,7 @@ test('R7 confirm is refused with 409 naming the applications while applications 
   assert.equal(
     res.body.error.message,
     'Cannot confirm: the campaign still accepts applications; A12 (Mai Phương Thảo) is still Pending Review; ' +
-      'A13 (Nguyễn Hoài An) is still Pending Review; A08 (Hoàng Thảo Vy) is Unassigned.',
+      'A13 (Lý Gia Hân) is still Pending Review; A08 (Hoàng Thảo Vy) is Unassigned.',
   );
   // Nothing changed: the draft stays a draft.
   const after = await send(srv, 'GET', PATH, { token: exec });
