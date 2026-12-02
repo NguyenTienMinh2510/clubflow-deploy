@@ -12,19 +12,26 @@ export function Loading({ label = 'Loading', lines = 4 }) {
     <motion.div className="state" role="status" aria-live="polite" {...fade}>
       <span className="visually-hidden">{label}…</span>
       <div className="skeleton" aria-hidden="true">
-        {Array.from({ length: lines }, (_, i) => <span key={i} className="skeleton-line" />)}
+        {Array.from({ length: lines }, (_, i) => (
+          <span key={i} className="skeleton-line" />
+        ))}
       </div>
     </motion.div>
   )
 }
 
 export function ErrorState({ error, onRetry, title = 'This could not be loaded' }) {
-  const reason = error?.status === 0 ? 'The server could not be reached. Check that the mock is running.' : error?.message
+  const reason =
+    error?.status === 0 ? 'The server could not be reached. Check that the mock is running.' : error?.message
   return (
     <div className="state state-error" role="alert">
       <h2>{title}</h2>
       {reason && <p>{reason}</p>}
-      {onRetry && <button className="btn" type="button" onClick={onRetry}>Retry</button>}
+      {onRetry && (
+        <button className="btn" type="button" onClick={onRetry}>
+          Retry
+        </button>
+      )}
     </div>
   )
 }

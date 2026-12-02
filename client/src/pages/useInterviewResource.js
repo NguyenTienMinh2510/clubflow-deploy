@@ -11,10 +11,18 @@ export function useInterviewResource(path) {
   useEffect(() => {
     const controller = new AbortController()
     api(path, { token, signal: controller.signal }).then(
-      data => { if (!controller.signal.aborted) setState({ key, data }) },
-      error => { if (!controller.signal.aborted) setState({ key, error }) },
+      (data) => {
+        if (!controller.signal.aborted) setState({ key, data })
+      },
+      (error) => {
+        if (!controller.signal.aborted) setState({ key, error })
+      },
     )
     return () => controller.abort()
   }, [path, token, key])
-  return { ...(state.key === key ? state : {}), loading: state.key !== key, reload: () => setVersion(value => value + 1) }
+  return {
+    ...(state.key === key ? state : {}),
+    loading: state.key !== key,
+    reload: () => setVersion((value) => value + 1),
+  }
 }

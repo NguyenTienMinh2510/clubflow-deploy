@@ -1,10 +1,23 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { codePoints, normalizeSearch, readScreeningQuery, screeningPath, validateNote, validateReason } from '../src/pages/screening-query.mjs'
+import {
+  codePoints,
+  normalizeSearch,
+  readScreeningQuery,
+  screeningPath,
+  validateNote,
+  validateReason,
+} from '../src/pages/screening-query.mjs'
 
 test('list, statistics and CSV share exact filters; only list carries pagination', () => {
-  const query = readScreeningQuery(new URLSearchParams('q=Nguyễn+An&positionId=p-content&status=submitted&sortBy=applicantName&sortOrder=desc&page=2&pageSize=25&applicationId=A01'))
-  const paths = ['list', 'statistics', 'export.csv'].map(kind => new URL(screeningPath(kind, query, 'campaign & one'), 'http://test'))
+  const query = readScreeningQuery(
+    new URLSearchParams(
+      'q=Nguyễn+An&positionId=p-content&status=submitted&sortBy=applicantName&sortOrder=desc&page=2&pageSize=25&applicationId=A01',
+    ),
+  )
+  const paths = ['list', 'statistics', 'export.csv'].map(
+    (kind) => new URL(screeningPath(kind, query, 'campaign & one'), 'http://test'),
+  )
   for (const path of paths) {
     assert.equal(path.searchParams.get('campaignId'), 'campaign & one')
     assert.equal(path.searchParams.get('q'), 'Nguyễn An')
@@ -21,7 +34,9 @@ test('list, statistics and CSV share exact filters; only list carries pagination
 })
 
 test('direct URL paging and sorting use supported values without losing opaque IDs', () => {
-  const query = readScreeningQuery(new URLSearchParams('campaignId=opaque&applicationId=A%2F01&page=01&pageSize=101&sortBy=note&sortOrder=invalid'))
+  const query = readScreeningQuery(
+    new URLSearchParams('campaignId=opaque&applicationId=A%2F01&page=01&pageSize=101&sortBy=note&sortOrder=invalid'),
+  )
   assert.equal(query.page, 1)
   assert.equal(query.pageSize, 10)
   assert.equal(query.sortBy, 'submittedAt')

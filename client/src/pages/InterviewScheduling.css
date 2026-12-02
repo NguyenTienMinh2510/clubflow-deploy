@@ -20,6 +20,6 @@
   outline-offset: 2px;
 }
 
-.schedule-slots .field select[aria-invalid="true"] {
+.schedule-slots .field select[aria-invalid='true'] {
   border-color: var(--status-danger-text);
 }

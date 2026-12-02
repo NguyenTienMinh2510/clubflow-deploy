@@ -44,10 +44,18 @@ h1 {
   letter-spacing: -0.025em;
 }
 
-h1 { font-size: var(--text-2xl); }
-h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-lg); }
-h4 { font-size: var(--text-base); }
+h1 {
+  font-size: var(--text-2xl);
+}
+h2 {
+  font-size: var(--text-xl);
+}
+h3 {
+  font-size: var(--text-lg);
+}
+h4 {
+  font-size: var(--text-base);
+}
 
 p,
 ul,
@@ -211,7 +219,7 @@ input:focus-visible {
   font: inherit;
 }
 
-.field input[aria-invalid="true"] {
+.field input[aria-invalid='true'] {
   border-color: var(--status-danger-text);
 }
 
@@ -358,8 +366,23 @@ input:focus-visible {
   white-space: nowrap;
 }
 
-.badge-success { color: var(--status-success-text); background: var(--status-success-bg); }
-.badge-warning { color: var(--status-warning-text); background: var(--status-warning-bg); }
-.badge-danger  { color: var(--status-danger-text);  background: var(--status-danger-bg); }
-.badge-info    { color: var(--status-info-text);    background: var(--status-info-bg); }
-.badge-neutral { color: var(--status-neutral-text); background: var(--status-neutral-bg); }
+.badge-success {
+  color: var(--status-success-text);
+  background: var(--status-success-bg);
+}
+.badge-warning {
+  color: var(--status-warning-text);
+  background: var(--status-warning-bg);
+}
+.badge-danger {
+  color: var(--status-danger-text);
+  background: var(--status-danger-bg);
+}
+.badge-info {
+  color: var(--status-info-text);
+  background: var(--status-info-bg);
+}
+.badge-neutral {
+  color: var(--status-neutral-text);
+  background: var(--status-neutral-bg);
+}

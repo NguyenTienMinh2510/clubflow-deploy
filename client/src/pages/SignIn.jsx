@@ -39,7 +39,10 @@ export default function SignIn() {
     if (Object.keys(found).length) return
     setSending(true)
     try {
-      const { token, user } = await api('/api/auth/login', { method: 'POST', body: { email: values.email.trim(), password: values.password } })
+      const { token, user } = await api('/api/auth/login', {
+        method: 'POST',
+        body: { email: values.email.trim(), password: values.password },
+      })
       signIn(token, user)
       // Go back only to a page of this role: after Sign out, `from` can still hold the previous account's page.
       const home = HOME[user.role]
@@ -56,10 +59,20 @@ export default function SignIn() {
     <div className="field">
       <label htmlFor={name}>{label}</label>
       <input
-        id={name} name={name} type={type} autoComplete={autoComplete} value={values[name]} onChange={change}
-        aria-invalid={errors[name] ? true : undefined} aria-describedby={errors[name] ? `${name}-error` : undefined}
+        id={name}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        value={values[name]}
+        onChange={change}
+        aria-invalid={errors[name] ? true : undefined}
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
       />
-      {errors[name] && <p className="field-error" id={`${name}-error`}>{errors[name]}</p>}
+      {errors[name] && (
+        <p className="field-error" id={`${name}-error`}>
+          {errors[name]}
+        </p>
+      )}
     </div>
   )
 
@@ -68,7 +81,11 @@ export default function SignIn() {
       <h1>Sign in</h1>
       <p>Use your ClubFlow account. Each role opens its own home page.</p>
       <form className="card form" onSubmit={submit} noValidate>
-        {message && <p className="alert" role="alert">{message}</p>}
+        {message && (
+          <p className="alert" role="alert">
+            {message}
+          </p>
+        )}
         {field('email', 'E-mail', 'email', 'username')}
         {field('password', 'Password', 'password', 'current-password')}
         <button className="btn btn-primary" type="submit" disabled={sending}>
