@@ -1,0 +1,101 @@
+# ClubFlow — Harness
+
+The rules, gates and human checks around the AI assistants we used to build ClubFlow. Every claim below points to a commit, a CI run or an AI log entry. If this file and the Git history disagree, the history is right.
+
+## 1. Team
+
+| Name | Student ID | Built | Harness work |
+|---|---|---|---|
+| Phạm Nhựt Anh | 24127014 | TODO | TODO |
+| Nguyễn Trường Sơn | 24127233 | TODO | TODO |
+| Nguyễn Tiến Minh | 24127079 | TODO | Rules file, CI, this file |
+
+## 2. The gates
+
+| Gate | Checks | Tool | Command | Runs where | Added in | Red run / commit |
+|---|---|---|---|---|---|---|
+| Formatter | TODO | `prettier` | `npm run format:check` | TODO | TODO | TODO |
+| Linter (client) | JS/JSX errors | `oxlint` | `npm run lint` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | TODO |
+| Linter (server) | TODO | `oxlint` | `npm run lint` (in `server/`) | TODO | TODO | TODO |
+| Test | Business rules R1–R8, S1–S5 over real HTTP | `node:test` | `npm test` (in `server/`) | TODO | TODO | TODO |
+| Build | Client compiles | Vite | `npm run build` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | TODO |
+| Pre-commit hook | No commit on `main`, no `.env`, `node_modules/`, `client/dist/`, key-like strings, stray assistant Markdown | `.githooks/pre-commit` | `git config core.hooksPath .githooks` once, then every `git commit` | Local | `856e2e4` (PR #127) | TODO |
+
+CI: `.github/workflows/ci.yml` (PR #89) runs `npm ci`, `npm run lint`, `npm run build` in `client/` on every push and pull request. First runs: 2026-12-01, during PA#4, so there is no PA#3 run. Actions page: https://github.com/NguyenTienMinh2510/clubflow/actions
+
+Weakened gates: none. TODO: if a gate is ever loosened (skipped test, disabled rule), record the reason and commit here.
+
+## 3. How to run them
+
+From a clean clone:
+
+```sh
+# TODO: confirm once server/ exists
+cd client && npm ci && npm run lint && npm run build
+cd ../server && npm ci --ignore-scripts && npm run seed && npm run format:check && npm run lint && npm test
+```
+
+Database: TODO. Environment variables: TODO (see `.env.example`). Output of these commands on tag `final`: `checks/gates-final.txt`. CI runs: `checks/ci-runs.png`.
+
+## 4. Rules file timeline
+
+Rules file: `CLAUDE.md` (`AGENTS.md` points tools to it). List: `git log --follow --format='%h %ad %s' --date=short -- CLAUDE.md`.
+
+| Date | Commit | Change | Why |
+|---|---|---|---|
+| 2026-10-30 | `8563eed` | First rules file | PA#2 started; logged in `AI-LOG.md` (Commit: `8563eed`) |
+| 2026-10-30 | `4b17053` | Full rules, per-member brief/log folders | TODO |
+| 2026-10-30 | `292bf18` | Meeting decisions, shared sample data | Team meeting decision |
+| 2026-10-30 | `ed53e39` | Git identity uses student email | TODO |
+| 2026-11-05 | `8fc9c2b` | Rules rewritten for the ClubFlow topic | Topic change; TODO link AI log entry |
+| 2026-11-05 | `b849024` | Project board and roadmap links | TODO |
+| 2026-11-05 | `e19f620` | Inter font and minimal style | TODO |
+| 2026-11-09 | `ae8c130` | Lecturer's 07/11 notice; keep static design | Lecturer notice; `AI-LOG.md` decision dated 2026-11-07 |
+| 2026-11-18 | `1d2404f` | Design skills and motion rules for `client/` | TODO |
+| 2026-11-18 | `d027dac` | Rewritten for PA#3 (React, contract first, mock) | New milestone (PA#3 rubric) |
+| 2026-11-18 | `d57a5c7` | PA#3 meeting prep reference | TODO |
+| 2026-11-18 | `2f4380f` | Project-wide rules, PA#2 instructions dropped | TODO |
+| 2026-11-18 | `073c99a` | Team-facing docs in Vietnamese | TODO |
+| 2026-11-18 | `7c2ba45` | Product owner answers, business description v1.1 | Product owner answers |
+| 2026-11-21 | `ecdb84f` | Branch + approved PR for every change to `main` | `AI-LOG.md` entry (one branch and one PR per issue) |
+| 2026-11-21 | `6ef997d` | Cross-check by a different member, alongside PR review | TODO |
+| 2026-11-25 | `f9eaf83` | PA#3 hand-in and rubric evidence | TODO |
+
+TODO: at least two rows must come from an incident in section 5 or an AI log entry.
+
+## 5. Self-review
+
+### Incident 1 — PA#3: wrong page after switching accounts
+
+- **What the assistant got wrong:** `953fa40` (C2 sign-in) kept the previous page after sign-out. An Executive signed out, an Applicant signed in, and the Applicant landed on `/executive` ("Not available for your role").
+- **Check that caught it:** PR review with AI-assisted browser automation. While reviewing PR #55, Anh had Codex desktop drive headless Chromium/Playwright through sign-out and sign-in; the run reproduced the wrong page (`ai-log/pa3/AI-LOG-24127014.md`, P3-24127014-03). Not a maintained automated gate.
+- **Fix:** `ae160ae` (go to the new account's home after sign-out), then `184d15f` (redirect a wrong role to its own home). Playwright check: six wrong-role pairs at 360/768/1280 (`ai-log/pa3/AI-LOG-24127079.md`, P3-24127079-17).
+- **Rule added:** TODO (rule or test, or why none is needed).
+
+### Incident 2 — PA#2: personal AI log deleted
+
+- **What the assistant got wrong:** in `85b1129` it deleted Minh's `PA2-AI-LOG.md` as a duplicate without comparing the files. One entry was lost and three entries had wrong tool/date fields.
+- **Check that caught it:** human. Minh's next request exposed the missing file (`ai-log/pa2/AI-LOG-24127079.md`).
+- **Fix:** recovered with `git show a543465:PA2-AI-LOG.md` and merged. TODO: fix commit hash.
+- **Rule added:** TODO.
+
+### Incident 3 — TODO (must be caught by an automatic gate)
+
+- **What the assistant got wrong:** TODO
+- **Check that caught it:** TODO (gate or CI run link)
+- **Fix:** TODO
+- **Rule added:** TODO
+
+## 6. Human gates
+
+| Step that one command cannot undo | Who | Where it is recorded |
+|---|---|---|
+| Merge into `main` | The PR author, after one approval from another member | GitHub PR; merge commits only (repository settings) |
+| TODO (reset/seed DB, `schema.sql` change) | TODO | TODO |
+| TODO (tag `final`, zip, submit) | TODO | TODO |
+
+Work we did not give the assistant: TODO (what, why, matching `Tool: none` or Rejected log entry).
+
+## 7. What we would change
+
+TODO

@@ -89,6 +89,7 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
 ## Git
 
 - Đặt danh tính một lần: `git config --global user.name "<họ tên>"`, `git config --global user.email "<MSSV>@student.hcmus.edu.vn"`. Zip nộp mang theo thông tin này, không mang tài khoản GitHub.
+- Bật hook chung một lần mỗi clone: `git config core.hooksPath .githooks`. `.githooks/pre-commit` chặn commit thẳng `main`, file `.env`, `node_modules/`, `client/dist/`, chuỗi giống key/token/mật khẩu DB, và file Markdown mới do assistant tạo ngoài `brief/`, `ai-log/`, `docs/`, `tasks/`, `results/`, `checks/` và file nộp ở gốc. Hook chặn thì sửa theo thông báo của nó; không bao giờ `--no-verify`.
 - **Không commit hay push thẳng lên `main`** (kể cả Minh). Mỗi issue một nhánh tạo từ `main` mới nhất, tên `<scope>/<số issue>-<mô tả ngắn>` (ví dụ `review/42-application-list`), mở Pull Request vào `main`.
 - PR: tiêu đề theo Conventional Commits, mô tả có `Closes #<số>` và các kiểm tra đã chạy. Cần **1 người khác approve** mới merge. Người review PR: Sơn review Anh, Minh review Sơn, Anh review Minh; PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
 - Ngoài review PR còn **cross-check**, do người còn lại làm, để phần của ai cũng được cả hai người kia xem: Anh cross-check Sơn (X1), Sơn cross-check Minh (X2), Minh cross-check Anh (X3). Review PR là đọc diff trước khi merge; cross-check là chạy app thật trên `main` sau khi merge, đi các bước của người kia theo `docs/pa3/PA3-meeting-prep.md` → Phụ lục A, comment kết quả từng mục vào issue X. Lỗi tìm được sửa bằng PR mới.
@@ -100,6 +101,29 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
   - scope: `api` (contract), `mock`, `client`, `auth`, `campaign`, `apply`, `review`, `schedule`, `interview`, `results`, `brief`, `log`, `frontend`.
   - ví dụ: `docs(api): add GET /api/applications with filters`, `feat(mock): answer GET /api/applications`, `feat(review): application list with filters (C7)`.
 - Không bao giờ ghi message kiểu "update".
+
+### Việc tiếp theo (assistant tự báo)
+
+Hook tự chạy `scripts/next-steps.mjs` đầu mỗi phiên và sau mỗi `git push` / `gh pr …`: Claude Code qua `.claude/settings.json`, Codex qua `.codex/hooks.json` (lần đầu Codex hỏi tin hook, chọn tin). Assistant nhắc lại danh sách **Việc tiếp theo** hook in ra (mỗi dòng: số PR, việc cần làm, lệnh). Chạy tay: `node scripts/next-steps.mjs`. Cần `gh` đã đăng nhập; không có thì hook im lặng, khi đó assistant tự chạy các lệnh dưới đây. Đổi cặp review thì sửa cả bảng này và `REVIEWS` trong script.
+
+| Login GitHub | Người | Review PR của |
+|---|---|---|
+| `AnhPham2710apg` | Anh | `NguyenTienMinh2510` (Minh) |
+| `TruongSn` | Sơn | `AnhPham2710apg` (Anh) |
+| `NguyenTienMinh2510` | Minh | `TruongSn` (Sơn) |
+
+```sh
+gh api user --jq .login                                   # biết mình là ai
+gh pr list --author <người mình review> --json number,title,reviewDecision,isDraft   # PR mình phải review
+gh pr list --search "review-requested:@me"                # PR khác nhờ mình review (vd. đổi docs/api/)
+gh pr list --author @me --json number,title,reviewDecision,mergeable,statusCheckRollup  # PR của mình
+```
+
+- PR cần mình review, chưa có review của mình: **review** (`gh pr diff <số>`, rồi `gh pr review <số> --approve` hoặc `--request-changes -b "<lý do>"`).
+- PR của mình `CHANGES_REQUESTED` hoặc có comment chưa trả lời (`gh pr view <số> --comments`): **sửa theo review**, push, trả lời từng comment.
+- PR của mình `APPROVED`, `MERGEABLE`, CI xanh: **merge** (`gh pr merge <số> --merge --delete-branch`).
+- PR của mình CI đỏ: **sửa gate trước**, không merge.
+- PR của mình chưa có reviewer: gán đúng người theo bảng (`gh pr edit <số> --add-reviewer <login>`). Mở PR mới luôn có `--reviewer <login>`.
 
 ## Thiết kế và animation trong `client/`
 
