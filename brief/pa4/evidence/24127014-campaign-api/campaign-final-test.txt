@@ -1,0 +1,176 @@
+
+> clubflow-server@0.0.0 test
+> node --test --test-concurrency=1 "test/**/*.test.js"
+
+TAP version 13
+# Subtest: sign-in with a demo account returns a token and the user object
+ok 1 - sign-in with a demo account returns a token and the user object
+  ---
+  duration_ms: 6417.0772
+  type: 'test'
+  ...
+# Subtest: GET /api/auth/me returns the executive without applicant fields
+ok 2 - GET /api/auth/me returns the executive without applicant fields
+  ---
+  duration_ms: 542.9603
+  type: 'test'
+  ...
+# Subtest: no token returns 401
+ok 3 - no token returns 401
+  ---
+  duration_ms: 19.2549
+  type: 'test'
+  ...
+# Subtest: a token signed with another secret returns 401
+ok 4 - a token signed with another secret returns 401
+  ---
+  duration_ms: 690.1947
+  type: 'test'
+  ...
+# Subtest: a token with alg none returns 401
+ok 5 - a token with alg none returns 401
+  ---
+  duration_ms: 578.006
+  type: 'test'
+  ...
+# Subtest: an expired token returns 401
+ok 6 - an expired token returns 401
+  ---
+  duration_ms: 460.3669
+  type: 'test'
+  ...
+# Subtest: a token whose payload was edited returns 401
+ok 7 - a token whose payload was edited returns 401
+  ---
+  duration_ms: 996.137
+  type: 'test'
+  ...
+# Subtest: a valid token for an account that does not exist returns 401
+ok 8 - a valid token for an account that does not exist returns 401
+  ---
+  duration_ms: 466.0734
+  type: 'test'
+  ...
+# Subtest: a wrong password and an unknown e-mail get the same answer
+ok 9 - a wrong password and an unknown e-mail get the same answer
+  ---
+  duration_ms: 1422.1835
+  type: 'test'
+  ...
+# Subtest: a role in the sign-in body is ignored
+ok 10 - a role in the sign-in body is ignored
+  ---
+  duration_ms: 522.7502
+  type: 'test'
+  ...
+# Subtest: a missing or empty e-mail or password returns 400 naming each field
+ok 11 - a missing or empty e-mail or password returns 400 naming each field
+  ---
+  duration_ms: 567.5106
+  type: 'test'
+  ...
+# Subtest: S1 sign-in with ' OR '1'='1 fails
+ok 12 - S1 sign-in with ' OR '1'='1 fails
+  ---
+  duration_ms: 2253.4446
+  type: 'test'
+  ...
+# Subtest: S2 the server refuses to start without JWT_SECRET
+ok 13 - S2 the server refuses to start without JWT_SECRET
+  ---
+  duration_ms: 2161.8906
+  type: 'test'
+  ...
+# Subtest: S3 an unknown origin gets no CORS header
+ok 14 - S3 an unknown origin gets no CORS header
+  ---
+  duration_ms: 594.1817
+  type: 'test'
+  ...
+# Subtest: campaign draft and preview keep the public version unchanged
+ok 15 - campaign draft and preview keep the public version unchanged
+  ---
+  duration_ms: 10573.7266
+  type: 'test'
+  ...
+# Subtest: saved working draft and its position IDs survive a separate Node server process
+ok 16 - saved working draft and its position IDs survive a separate Node server process
+  ---
+  duration_ms: 13487.5442
+  type: 'test'
+  ...
+# Subtest: Close is idempotent and preserves deadlines and applications
+ok 17 - Close is idempotent and preserves deadlines and applications
+  ---
+  duration_ms: 7591.3187
+  type: 'test'
+  ...
+# Subtest: Close refuses a non-JSON payload without closing intake
+ok 18 - Close refuses a non-JSON payload without closing intake
+  ---
+  duration_ms: 6167.4169
+  type: 'test'
+  ...
+# Subtest: seed run twice gives the same state
+ok 19 - seed run twice gives the same state
+  ---
+  duration_ms: 6900.9634
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 20 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 55.9061
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 21 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 6.2703
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 22 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 232.1293
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400, not 500
+ok 23 - a malformed JSON body answers 400, not 500
+  ---
+  duration_ms: 131.7234
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 24 - the test helper token carries the seeded role
+  ---
+  duration_ms: 28.2018
+  type: 'test'
+  ...
+# Subtest: R1 publish with a missing title returns 400 and the campaign stays draft
+ok 25 - R1 publish with a missing title returns 400 and the campaign stays draft
+  ---
+  duration_ms: 6607.0925
+  type: 'test'
+  ...
+# Subtest: R1 closing date before opening date returns 400
+ok 26 - R1 closing date before opening date returns 400
+  ---
+  duration_ms: 3530.3089
+  type: 'test'
+  ...
+# Subtest: R1 position with no quota returns 400
+ok 27 - R1 position with no quota returns 400
+  ---
+  duration_ms: 3247.38
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89906.1996
