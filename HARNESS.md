@@ -6,7 +6,7 @@ The rules, gates and human checks around the AI assistants we used to build Club
 
 | Name | Student ID | Built | Harness work |
 |---|---|---|---|
-| Phạm Nhựt Anh | 24127014 | TODO | TODO |
+| Phạm Nhựt Anh | 24127014 | PA3 C1/C3/C4; PA4 campaign/setup work in progress | Contracts 02/03, assigned gate reviews, incidents 4/5; R1 evidence in progress |
 | Nguyễn Trường Sơn | 24127233 | TODO | TODO |
 | Nguyễn Tiến Minh | 24127079 | TODO | Rules file, CI, this file |
 
@@ -86,6 +86,20 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** TODO
 - **Rule added:** TODO
 
+### Incident 4 — PA#3: Close Applications disappeared after saving a working draft
+
+- **What the assistant got wrong:** `a0a3c75` made the C3 Close section depend on the editable campaign's published status. Saving a working draft made Executive detail report draft status even while the public campaign still accepted applications, so Close disappeared after Save and reload.
+- **Check that caught it:** Minh/Son first reported the behavior; the automatic browser regression committed in `d13978a` then reproduced it before the fix. `brief/pa3/evidence/c3/close-after-draft.cjs` asserted one Close control after Save and after reload and exited 1 with actual counts `[0,0]` instead of `[1,1]`. It used the built registered routes, actual sign-in/API and a fresh standard mock, without a route adapter or altered seed. This was a local automated regression, not a CI run. Provenance: `ai-log/pa3/AI-LOG-24127014.md`, P3-24127014-30.
+- **Fix:** `3ddd97b` changed the Close eligibility check to the server's `acceptingApplications`, independently of working-draft status. The same regression then passed, including preservation of unpublished/public names and existing application data. Provenance: P3-24127014-31 and `brief/pa3/C3-verification-24127014.md`. This dossier entry verifies historical source/log records; it does not claim a new historical replay.
+- **Rule added or why none:** no new shared rule was needed: `CLAUDE.md` already required server-derived lifecycle state. The concrete follow-up was the committed Save Draft/reload/Close regression. Keep it when changing campaign lifecycle behavior; do not force Publish merely to make Close available.
+
+### Incident 5 — PA#2: native date fields lost their keyboard focus outline
+
+- **What the assistant got wrong:** the campaign page introduced in `657a9bd` relied on the general focus styling, but keyboard focus inside native date segments did not always match the input's focus-visible state. At 360 px, two date-input tab stops had no computed outline.
+- **Check that caught it:** the Codex-assisted B3 keyboard traversal in Edge/Playwright inspected focused controls at 360/768/1280. The two missing outlines were found during that automated accessibility check, not a claimed manual student DevTools inspection. Source: `ai-log/pa2/AI-LOG-24127014.md`, historical P4-24127014-01, titled B3 navigation fix and responsive pass. Its P4 prefix is the historical entry label inside the PA2 log, not evidence that this happened in course milestone PA4.
+- **Fix:** `3216e7c` added a page-scoped `input[type="date"]:focus-within` outline in `css/index.css`. The recorded follow-up traversal reached 32/32 controls with no missing focus ring. A trial scroll-margin change did not fix native scrolling and was removed. The source diff and original log were inspected for this dossier; no new historical browser replay is claimed.
+- **Rule added or why none:** existing keyboard/focus accessibility checks already covered this requirement. Retain the full keyboard traversal for native control segments at narrow widths; a general selector or a mouse click alone is insufficient evidence. No shared rules file was retrospectively edited.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
@@ -93,6 +107,7 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 | Merge into `main` | The PR author, after one approval from another member | GitHub PR; merge commits only (repository settings) |
 | TODO (reset/seed DB, `schema.sql` change) | TODO | TODO |
 | TODO (tag `final`, zip, submit) | TODO | TODO |
+| Early Close Applications on shared demo/release data | Anh owns the C3 check; the Executive must explicitly confirm the target campaign and intention to stop intake | C3 confirmation flow and campaign contract 02. Student-run walkthrough/evidence still pending; no manual completion is claimed here. |
 
 Work we did not give the assistant: TODO (what, why, matching `Tool: none` or Rejected log entry).
 
