@@ -6,7 +6,7 @@ The rules, gates and human checks around the AI assistants we used to build Club
 
 | Name | Student ID | Built | Harness work |
 |---|---|---|---|
-| Phạm Nhựt Anh | 24127014 | PA3 C1/C3/C4; PA4 campaign/setup work in progress | Contracts 02/03, assigned gate reviews, incidents 4/5; R1 evidence in progress |
+| Phạm Nhựt Anh | 24127014 | PA3 C1/C3/C4; PA4 campaign/setup work in progress | Contracts 02/03, assigned gate reviews, incidents 3/4/5; R1 contribution prepared |
 | Nguyễn Trường Sơn | 24127233 | TODO | TODO |
 | Nguyễn Tiến Minh | 24127079 | TODO | Rules file, CI, this file |
 
@@ -79,12 +79,12 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** recovered with `git show a543465:PA2-AI-LOG.md` and merged. TODO: fix commit hash.
 - **Rule added:** TODO.
 
-### Incident 3 — TODO (must be caught by an automatic gate)
+### Incident 3 — PA#4: an inconsistent setup-lock test fixture
 
-- **What the assistant got wrong:** TODO
-- **Check that caught it:** TODO (gate or CI run link)
-- **Fix:** TODO
-- **Rule added:** TODO
+- **What the assistant got wrong:** the test written in `5dc7cc9` moved the interview date and offered windows to the next day but left interviewer availability on the previous day. It expected the application lock's 409, although field validation correctly rejected that inconsistent request with 400 first. The error was in the assistant-written test fixture, not a missing API lock.
+- **Automatic gate that caught it:** the maintained project `npm test` gate on the implemented candidate `af6af47` unexpectedly reported 31/32 passing. Raw output is `brief/pa4/evidence/24127014-setup-api/setup-final-test.txt`, at `setup refuses valid date/window changes after applications without partial mutation`: actual 400, expected 409. This was a local automatic test run, not a claimed CI run or the deliberate pre-implementation 404 baseline.
+- **Fix:** `b99ac36` moved the fixture's interviewer availability to the new date too. Every status, state-preservation and successful-control assertion stayed unchanged. The corrected complete run passed 32/32 (`setup-corrected-test.txt`). The original mistaken fixture remains in Git history; it was not rewritten or hidden.
+- **Rule added or why none:** existing rules already prohibit weakening tests and define field validation before the application lock. No retrospective CLAUDE amendment was needed. The concrete correction makes a request structurally valid when testing a later state guard, while retaining both the negative assertion and valid control. See AI log P4-24127014-12; this dossier identifies a real assistant error caught by the existing test gate, not a manufactured red run.
 
 ### Incident 4 — PA#3: Close Applications disappeared after saving a working draft
 
@@ -109,7 +109,7 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 | TODO (tag `final`, zip, submit) | TODO | TODO |
 | Early Close Applications on shared demo/release data | Anh owns the C3 check; the Executive must explicitly confirm the target campaign and intention to stop intake | C3 confirmation flow and campaign contract 02. Student-run walkthrough/evidence still pending; no manual completion is claimed here. |
 
-Work we did not give the assistant: TODO (what, why, matching `Tool: none` or Rejected log entry).
+Work we did not give the assistant: Pham Nhut Anh authored the assertion `assert.equal(injected.status, 404);` and its explanation in chat on 2026-12-03 (Prompt 6; AI log P4-24127014-14). The assertion is copied verbatim into `server/test/s1-campaign-setup.test.js`. Codex wrote the surrounding harness, inserted the supplied line and ran it; only the assertion/explanation authoring is the non-delegated contribution. No manual browser check or authorship of the entire test is claimed.
 
 ## 7. What we would change
 
