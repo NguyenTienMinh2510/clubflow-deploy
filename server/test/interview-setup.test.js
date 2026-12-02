@@ -111,6 +111,15 @@ test('setup refuses valid date/window changes after applications without partial
     start: new Date(Date.parse(w.start) + 86400000).toISOString(),
     end: new Date(Date.parse(w.end) + 86400000).toISOString(),
   }));
+  // Move interviewer availability too: the request must be structurally valid before
+  // the existing-application lock is tested. Keep the 409/state/control assertions.
+  changed.assignments = changed.assignments.map((assignment) => ({
+    ...assignment,
+    availability: assignment.availability.map((range) => ({
+      start: new Date(Date.parse(range.start) + 86400000).toISOString(),
+      end: new Date(Date.parse(range.end) + 86400000).toISOString(),
+    })),
+  }));
   const bad = await save(changed);
   const after = await read();
   const control = await save(writeBody(old));
