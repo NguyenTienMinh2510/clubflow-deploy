@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: Minh reviews a PR by Sơn not yet reviewed by Minh
+ok 1 - Minh reviews a PR by Sơn not yet reviewed by Minh
+  ---
+  duration_ms: 1.4134
+  type: 'test'
+  ...
+# Subtest: Minh does not review a PR by Anh unless asked
+ok 2 - Minh does not review a PR by Anh unless asked
+  ---
+  duration_ms: 0.1703
+  type: 'test'
+  ...
+# Subtest: own PR: approved merges, changes requested fixes, red CI blocks merge
+ok 3 - own PR: approved merges, changes requested fixes, red CI blocks merge
+  ---
+  duration_ms: 0.2283
+  type: 'test'
+  ...
+# Subtest: own PR with no reviewer names the right reviewer
+ok 4 - own PR with no reviewer names the right reviewer
+  ---
+  duration_ms: 0.1031
+  type: 'test'
+  ...
+# Subtest: MERGE only when every CheckRun and StatusContext finished green
+ok 5 - MERGE only when every CheckRun and StatusContext finished green
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+# Subtest: pending checks wait instead of MERGE
+ok 6 - pending checks wait instead of MERGE
+  ---
+  duration_ms: 0.1955
+  type: 'test'
+  ...
+# Subtest: cancelled, action required, startup failure and error block MERGE as red CI
+ok 7 - cancelled, action required, startup failure and error block MERGE as red CI
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: no check at all is not green: ask to bring in the CI workflow
+ok 8 - no check at all is not green: ask to bring in the CI workflow
+  ---
+  duration_ms: 0.0945
+  type: 'test'
+  ...
+# Subtest: changes requested and reviewer re-requested waits for re-review
+ok 9 - changes requested and reviewer re-requested waits for re-review
+  ---
+  duration_ms: 0.3346
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.6863

@@ -1,0 +1,40 @@
+[
+  {
+    "command": "npm.cmd run format:check",
+    "exit": 0,
+    "tail": [
+      "",
+      "> clubflow-server@0.0.0 format:check",
+      "> prettier --check .",
+      "",
+      "Checking formatting...",
+      "All matched files use Prettier code style!"
+    ]
+  },
+  {
+    "command": "npm.cmd run lint",
+    "exit": 0,
+    "tail": [
+      "",
+      "> clubflow-server@0.0.0 lint",
+      "> oxlint",
+      ""
+    ]
+  },
+  {
+    "command": "npm.cmd test",
+    "exit": 1,
+    "tail": [
+      "  ...",
+      "1..9",
+      "# tests 9",
+      "# suites 0",
+      "# pass 6",
+      "# fail 3",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 8400.4425"
+    ]
+  }
+]

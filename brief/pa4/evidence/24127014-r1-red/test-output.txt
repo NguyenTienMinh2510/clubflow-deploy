@@ -1,0 +1,122 @@
+
+> clubflow-server@0.0.0 test
+> node --test --test-concurrency=1 "test/**/*.test.js"
+
+TAP version 13
+# Subtest: seed run twice gives the same state
+ok 1 - seed run twice gives the same state
+  ---
+  duration_ms: 2101.6441
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 2 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 19.1171
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 3 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 2.4088
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 4 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 71.0776
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400, not 500
+ok 5 - a malformed JSON body answers 400, not 500
+  ---
+  duration_ms: 46.1392
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 6 - the test helper token carries the seeded role
+  ---
+  duration_ms: 6.9036
+  type: 'test'
+  ...
+# Subtest: R1 publish with a missing title returns 400 and the campaign stays draft
+not ok 7 - R1 publish with a missing title returns 400 and the campaign stays draft
+  ---
+  duration_ms: 2289.889
+  type: 'test'
+  location: 'C:\\Users\\admin\\Downloads\\PTUDW\\clubflow\\server\\test\\r1-campaign-publish.test.js:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    R1 invalid publish must return 400
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    checkRefusalAndValidControl (file:///C:/Users/admin/Downloads/PTUDW/clubflow/server/test/r1-campaign-publish.test.js:57:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///C:/Users/admin/Downloads/PTUDW/clubflow/server/test/r1-campaign-publish.test.js:76:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R1 closing date before opening date returns 400
+not ok 8 - R1 closing date before opening date returns 400
+  ---
+  duration_ms: 1324.7379
+  type: 'test'
+  location: 'C:\\Users\\admin\\Downloads\\PTUDW\\clubflow\\server\\test\\r1-campaign-publish.test.js:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    R1 invalid publish must return 400
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    checkRefusalAndValidControl (file:///C:/Users/admin/Downloads/PTUDW/clubflow/server/test/r1-campaign-publish.test.js:57:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///C:/Users/admin/Downloads/PTUDW/clubflow/server/test/r1-campaign-publish.test.js:82:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 position with no quota returns 400
+not ok 9 - R1 position with no quota returns 400
+  ---
+  duration_ms: 1440.0807
+  type: 'test'
+  location: 'C:\\Users\\admin\\Downloads\\PTUDW\\clubflow\\server\\test\\r1-campaign-publish.test.js:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    R1 invalid publish must return 400
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    checkRefusalAndValidControl (file:///C:/Users/admin/Downloads/PTUDW/clubflow/server/test/r1-campaign-publish.test.js:57:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///C:/Users/admin/Downloads/PTUDW/clubflow/server/test/r1-campaign-publish.test.js:88:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8400.4425
