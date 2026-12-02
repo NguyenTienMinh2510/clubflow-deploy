@@ -10,17 +10,30 @@ const campaign = JSON.parse(readFileSync(new URL('../../mock/data/campaigns.json
   (row) => row.id === 'sab-2026',
 );
 const WRITE_KEYS = [
-  'club', 'name', 'description', 'instructions', 'opensAt', 'closesAt',
-  'interviewDate', 'interviewWindows', 'positions',
+  'club',
+  'name',
+  'description',
+  'instructions',
+  'opensAt',
+  'closesAt',
+  'interviewDate',
+  'interviewWindows',
+  'positions',
 ];
 const basePath = '/api/executive/campaigns/sab-2026';
 const publicPath = '/api/campaigns/sab-2026';
 const validBody = () => Object.fromEntries(WRITE_KEYS.map((key) => [key, structuredClone(campaign[key])]));
 
 let srv;
-before(async () => { srv = await startTestServer(); });
-beforeEach(async () => { await seed(); });
-after(async () => { if (srv) await srv.close(); });
+before(async () => {
+  srv = await startTestServer();
+});
+beforeEach(async () => {
+  await seed();
+});
+after(async () => {
+  if (srv) await srv.close();
+});
 
 async function checkRefusalAndValidControl(makeInvalid, field) {
   const token = await login(srv, 'exec');
@@ -37,7 +50,8 @@ async function checkRefusalAndValidControl(makeInvalid, field) {
   // Send the positive control even on the initial route-less foundation.
   // A blanket error response can never make this test pass.
   const valid = await send(srv, 'POST', `${basePath}/publish`, {
-    token, body: { ...validBody(), name: 'R1 valid publication control' },
+    token,
+    body: { ...validBody(), name: 'R1 valid publication control' },
   });
 
   assert.equal(refused.status, 400, 'R1 invalid publish must return 400');
@@ -59,7 +73,9 @@ async function checkRefusalAndValidControl(makeInvalid, field) {
 }
 
 test('R1 publish with a missing title returns 400 and the campaign stays draft', async () => {
-  await checkRefusalAndValidControl((body) => { delete body.name; }, 'name');
+  await checkRefusalAndValidControl((body) => {
+    delete body.name;
+  }, 'name');
 });
 
 test('R1 closing date before opening date returns 400', async () => {
@@ -69,5 +85,7 @@ test('R1 closing date before opening date returns 400', async () => {
 });
 
 test('R1 position with no quota returns 400', async () => {
-  await checkRefusalAndValidControl((body) => { delete body.positions[0].quota; }, 'positions[0].quota');
+  await checkRefusalAndValidControl((body) => {
+    delete body.positions[0].quota;
+  }, 'positions[0].quota');
 });
