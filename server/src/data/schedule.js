@@ -3,19 +3,20 @@ import { conflict, notFound } from '../errors.js';
 
 const ms = (date) => (date == null ? null : date.getTime());
 
-// Everything the scheduling rules need, in one consistent read. Locks the schedule row so two
-// Executives saving at once are applied one after the other.
+// Everything the scheduling rules need, in one consistent read. Locks the schedule row FIRST, then
+// reads: a write of 02/03/04 holds that row too (assertNotConfirmed), so every query below sees its
+// committed result, never a campaign read before the wait. Lock order everywhere: schedules, then the rest.
 export async function loadContext(db, campaignId) {
+  const { rows: schedules } = await db.query(
+    'SELECT status, params, confirmed_at FROM schedules WHERE campaign_id = $1 FOR UPDATE',
+    [campaignId],
+  );
   const { rows: campaigns } = await db.query(
     `SELECT id, status, opens_at, closes_at, closed_early_at, to_char(interview_date, 'YYYY-MM-DD') AS interview_date,
             slot_minutes FROM campaigns WHERE id = $1`,
     [campaignId],
   );
-  if (!campaigns[0]) throw notFound(`No campaign ${campaignId}.`);
-  const { rows: schedules } = await db.query(
-    'SELECT status, params, confirmed_at FROM schedules WHERE campaign_id = $1 FOR UPDATE',
-    [campaignId],
-  );
+  if (!campaigns[0] || !schedules[0]) throw notFound(`No campaign ${campaignId}.`);
   // One after the other: a transaction client runs one query at a time.
   const q = async (text, params = [campaignId]) => (await db.query(text, params)).rows;
   const positions = await q('SELECT id, title, short_name FROM positions WHERE campaign_id = $1');
