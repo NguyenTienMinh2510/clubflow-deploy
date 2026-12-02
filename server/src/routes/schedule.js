@@ -1,12 +1,21 @@
-// 05-schedule.md: GET, POST generate, PATCH (Save Changes). Confirm comes with R7 (M-5).
+// 05-schedule.md: GET, POST generate, PATCH (Save Changes), POST confirm.
 import { Router } from 'express';
+import { config } from '../config.js';
 import { withTransaction } from '../db.js';
 import { badRequest, conflict } from '../errors.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
-import { loadContext, saveDraft } from '../data/schedule.js';
-import { generateRows, hhmm, markConflicts, presentRow, slotOf, slotProblems, toVN } from '../schedule.js';
+import { confirmSchedule, loadContext, READ_ONLY, saveDraft } from '../data/schedule.js';
+import {
+  confirmProblems,
+  generateRows,
+  hhmm,
+  markConflicts,
+  presentRow,
+  slotOf,
+  slotProblems,
+  toVN,
+} from '../schedule.js';
 
-const READ_ONLY = 'The schedule is confirmed and read-only.';
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const scheduleRouter = Router();
@@ -107,4 +116,22 @@ scheduleRouter.patch('/:campaignId/schedule', async (req, res) => {
     return scheduleBody(ctx);
   });
   res.json(body);
+});
+
+// Approve & Confirm Schedule (BR-13). The schedule row is locked by loadContext, so the check and the
+// update see the same state; assertNotConfirmed in other routes waits for this transaction.
+scheduleRouter.post('/:campaignId/schedule/confirm', async (req, res) => {
+  res.json(
+    await withTransaction(async (db) => {
+      const ctx = await loadContext(db, req.params.campaignId);
+      if (ctx.schedule.status === 'none') throw conflict('Generate a draft first.');
+      if (ctx.schedule.status === 'confirmed') throw conflict('The schedule is already confirmed.');
+      markConflicts(ctx, ctx.rows);
+      const problems = confirmProblems(ctx, Date.parse(config.appToday));
+      if (problems.length) throw conflict(`Cannot confirm: ${problems.join('; ')}.`);
+      const confirmedAt = await confirmSchedule(db, ctx.campaign.id);
+      ctx.schedule = { ...ctx.schedule, status: 'confirmed', confirmed_at: confirmedAt };
+      return scheduleBody(ctx);
+    }),
+  );
 });

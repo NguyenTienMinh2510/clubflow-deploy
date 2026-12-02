@@ -1,5 +1,5 @@
 // Reads and writes the schedule of one campaign (schedules + interviews). Call inside withTransaction.
-import { notFound } from '../errors.js';
+import { conflict, notFound } from '../errors.js';
 
 const ms = (date) => (date == null ? null : date.getTime());
 
@@ -7,7 +7,8 @@ const ms = (date) => (date == null ? null : date.getTime());
 // Executives saving at once are applied one after the other.
 export async function loadContext(db, campaignId) {
   const { rows: campaigns } = await db.query(
-    "SELECT id, to_char(interview_date, 'YYYY-MM-DD') AS interview_date, slot_minutes FROM campaigns WHERE id = $1",
+    `SELECT id, status, opens_at, closes_at, closed_early_at, to_char(interview_date, 'YYYY-MM-DD') AS interview_date,
+            slot_minutes FROM campaigns WHERE id = $1`,
     [campaignId],
   );
   if (!campaigns[0]) throw notFound(`No campaign ${campaignId}.`);
@@ -53,6 +54,10 @@ export async function loadContext(db, campaignId) {
       id: campaigns[0].id,
       interviewDate: campaigns[0].interview_date,
       slotMinutes: campaigns[0].slot_minutes,
+      status: campaigns[0].status,
+      opensAt: ms(campaigns[0].opens_at),
+      closesAt: ms(campaigns[0].closes_at),
+      closedEarlyAt: ms(campaigns[0].closed_early_at),
       positions: new Map(positions.map((p) => [p.id, { title: p.title, shortName: p.short_name }])),
     },
     schedule: schedules[0],
@@ -107,4 +112,21 @@ export async function saveDraft(db, campaignId, params, rows) {
     );
   }
   await db.query("UPDATE schedules SET status = 'draft', params = $2 WHERE campaign_id = $1", [campaignId, params]);
+}
+
+export async function confirmSchedule(db, campaignId) {
+  const { rows } = await db.query(
+    "UPDATE schedules SET status = 'confirmed', confirmed_at = now() WHERE campaign_id = $1 RETURNING confirmed_at",
+    [campaignId],
+  );
+  return rows[0].confirmed_at;
+}
+
+export const READ_ONLY = 'The schedule is confirmed and read-only.';
+
+// R7 lock: every write to a campaign, its interview setup, its applications or its schedule calls this
+// first, inside the same transaction. FOR SHARE waits for a Confirm in progress, so no write slips in after it.
+export async function assertNotConfirmed(db, campaignId) {
+  const { rows } = await db.query('SELECT status FROM schedules WHERE campaign_id = $1 FOR SHARE', [campaignId]);
+  if (rows[0]?.status === 'confirmed') throw conflict(READ_ONLY);
 }
