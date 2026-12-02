@@ -1,0 +1,50 @@
+
+> clubflow-server@0.0.0 test
+> node --test --test-concurrency=1 "test/**/*.test.js"
+
+TAP version 13
+# Subtest: seed run twice gives the same state
+ok 1 - seed run twice gives the same state
+  ---
+  duration_ms: 14058.2746
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 2 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 165.7979
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 3 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 30.7349
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 4 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 636.8098
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400, not 500
+ok 5 - a malformed JSON body answers 400, not 500
+  ---
+  duration_ms: 746.0484
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 6 - the test helper token carries the seeded role
+  ---
+  duration_ms: 50.2109
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22458.3496
