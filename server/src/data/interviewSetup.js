@@ -1,5 +1,6 @@
 // Contract 03: one persisted setup; no catalogue fallback for an empty saved selection.
 import { withTransaction } from '../db.js';
+import { assertNotConfirmed } from './schedule.js';
 import { badRequest, conflict } from '../errors.js';
 import { loadCampaign, editableView, timestamp } from './campaigns.js';
 import { date, object, windows, instant, localDate, sameWindows } from '../campaign-validation.js';
@@ -188,8 +189,8 @@ function guards(c, body) {
 export async function writeSetup(id, body, json = true) {
   return withTransaction(async (db) => {
     const c = await context(db, id, true);
-    // #98 integrates the common M-5 helper after its reviewed dependency is available.
-    if (c.scheduleStatus === 'confirmed') throw conflict('The confirmed campaign is read-only.');
+    // context() already holds the exclusive schedule lock, matching Confirm's lock order.
+    await assertNotConfirmed(db, id);
     if (!json) throw badRequest({}, 'Send a JSON object.');
     validate(c, body);
     guards(c, body);

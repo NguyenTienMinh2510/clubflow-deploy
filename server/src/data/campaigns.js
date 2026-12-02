@@ -2,6 +2,7 @@
 // Schedule row first, campaign row second: shared serialization boundary for 02/03/05.
 import { randomUUID } from 'node:crypto';
 import { withTransaction } from '../db.js';
+import { assertNotConfirmed } from './schedule.js';
 import { config } from '../config.js';
 import { badRequest, conflict, notFound } from '../errors.js';
 import { contentKeys, instant, sameWindows, validateCampaign } from '../campaign-validation.js';
@@ -114,8 +115,6 @@ export async function listCampaigns() {
   });
 }
 function writable(c) {
-  // #98 will integrate Minh's shared assertNotConfirmed once M-5 is available.
-  if (c.scheduleStatus === 'confirmed') throw conflict('The confirmed campaign is read-only.');
   if (c.status === 'published' && (c.closedEarlyAt || instant(config.appToday) >= instant(c.closesAt)))
     throw conflict('Campaign configuration cannot change after acceptance has ended.');
 }
@@ -169,6 +168,8 @@ async function replacePositions(db, id, positions) {
 export async function writeCampaign(id, body, operation, json = true) {
   return withTransaction(async (db) => {
     const c = await loadCampaign(db, id, true);
+    // Keep the existing exclusive schedule lock before the shared check: no SHARE->UPDATE upgrade.
+    await assertNotConfirmed(db, id);
     writable(c);
     if (!json) throw badRequest({}, 'Send a JSON object.');
     validateCampaign(c, body, operation === 'publish');
@@ -190,7 +191,7 @@ export async function writeCampaign(id, body, operation, json = true) {
 export async function closeCampaign(id, body, json = true) {
   return withTransaction(async (db) => {
     const c = await loadCampaign(db, id, true);
-    if (c.scheduleStatus === 'confirmed') throw conflict('The confirmed campaign is read-only.');
+    await assertNotConfirmed(db, id);
     if (!json || body === null || typeof body !== 'object' || Array.isArray(body))
       throw badRequest({}, 'Send a JSON object.');
     const fields = Object.fromEntries(Object.keys(body).map((key) => [key, 'This field is not accepted.']));
