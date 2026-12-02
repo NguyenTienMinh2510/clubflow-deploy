@@ -275,3 +275,46 @@ test('Save Changes before any draft returns 409', async () => {
   assert.equal(res.status, 409);
   assert.equal(res.body.error.code, 'CONFLICT');
 });
+
+// Waits until some session of this database waits on a row lock, so the race below is reproduced, not hoped for.
+async function untilSomeoneWaitsOnALock() {
+  for (let i = 0; i < 100; i++) {
+    const { rows } = await db(
+      "SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'",
+    );
+    if (rows[0].n > 0) return;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  assert.fail('generate never waited for the schedule lock');
+}
+
+test('R5 generate waits for a setup save in progress, then checks the current slot length', async () => {
+  // A setup save (03) holds the schedule row, as assertNotConfirmed does, and changes the slot length to 30.
+  const setup = await pool.connect();
+  let res;
+  try {
+    await setup.query('BEGIN');
+    await setup.query("SELECT status FROM schedules WHERE campaign_id = 'sab-2026' FOR SHARE");
+    const pending = generate(); // still asks for 20 minutes
+    await untilSomeoneWaitsOnALock();
+    await setup.query("UPDATE campaigns SET slot_minutes = 30 WHERE id = 'sab-2026'");
+    await setup.query('COMMIT');
+    res = await pending;
+  } finally {
+    setup.release();
+  }
+  assert.equal(res.status, 400);
+  assert.equal(res.body.error.fields.slotMinutes, 'The interview setup uses 30 minutes.');
+  assert.equal((await send(srv, 'GET', PATH, { token: exec })).body.schedule.status, 'none');
+
+  // Control: a request for the current 30 minutes is generated against that setup. The 20-minute windows
+  // are too short for it, so every row is Unassigned with that reason.
+  const ok = await generate({ ...PARAMS, slotMinutes: 30 });
+  assert.equal(ok.status, 201);
+  assert.deepEqual(ok.body.schedule.params, { ...PARAMS, slotMinutes: 30 });
+  assert.ok(ok.body.schedule.rows.length > 0);
+  for (const row of ok.body.schedule.rows) {
+    assert.equal(row.status, 'unassigned');
+    assert.match(row.reason, /long enough for a 30-minute interview/);
+  }
+});
