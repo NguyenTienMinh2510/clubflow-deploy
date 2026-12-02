@@ -37,7 +37,7 @@ When the campaign has a published version, assignments[].positionIds must resolv
 
 C3 cannot remove a catalogue position still referenced by this setup: Publish (or initial-unpublished PUT draft) returns 409 without changing public data, the working draft or setup. Only an explicit PUT setup may remove the assignment; then C3 can retry, subject to independent application/Confirmed locks. Assignment validation and catalogue replacement are atomic relative to each other. See 02-campaigns.md, Position catalogue and setup references, for the exact error and precedence. This contract does not permit automatic removal of assignments or selection from an obsolete draft.
 
-Isolated A3 checks (planned, not runtime PASS): save a new draft-only row on a published campaign, try assigning its returned ID -> 400 indexed position error and unchanged setup; publish it -> 200, then assign it -> 200. Also use brief/pa3/fixtures/C3-C4-position-reference-24127014.json from A1 to check a zero-application assigned position cannot be published away; after explicit unassignment the same Publish succeeds. These fixtures are separate from the default 01–07 seed traversal.
+Isolated reference-integrity scenarios (the PA3 run is recorded in brief/pa3/C4-verification-24127014.md; repeat against the PA4 backend): save a new draft-only row on a published campaign, try assigning its returned ID -> 400 indexed position error and unchanged setup; publish it -> 200, then assign it -> 200. Also use brief/pa3/fixtures/C3-C4-position-reference-24127014.json from A1 to check a zero-application assigned position cannot be published away; after explicit unassignment the same Publish succeeds. These fixtures are separate from the default 01–07 seed traversal.
 
 ## Time and validation
 
@@ -549,9 +549,11 @@ Content-Type: application/json
 
 The second successful PUT is the existing example in 05: it submits the same full setup with u-int-events availability extended from 11:00 to 11:20, expects 200 {setup:{…}}, and must not reset other interviewer records or the schedule. Keeping that mutation out of 03 is deliberate: otherwise 05's initial A08 Unassigned example would be false. Coordinator endpoint coverage must include this cross-file example.
 
-After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is read-only."; check on that phase or an isolated run. Before-first-application date/window edits and 15/30 duration success should be tested on an explicitly coordinated initial-state scenario, not by deleting existing application references. A3 must test empty/slow/error and actual interval/submission lock behavior; no API PASS is claimed here.
+After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is read-only."; check on that phase or an isolated run. Before-first-application date/window edits and 15/30 duration success should be tested on an explicitly coordinated initial-state scenario, not by deleting existing application references. PA3 mock-mode and interval/submission-lock checks are recorded in brief/pa3/C4-verification-24127014.md. Repeat the applicable checks against the real PA4 server; historical mock results are not PA4 acceptance.
 
 ## Changes
+
+- 2026-12-02: address consumer review #131: replace remaining obsolete registration/A3 status wording with current registration and historical PA3 evidence references; preserve all HTTP examples and PA4 revalidation requirements.
 
 - 2026-12-01: PA4 #94: document independent fresh-seed execution, canonical setup/draft persistence and the mock-to-database boundary; remove obsolete pre-implementation status. Existing HTTP examples, IDs, validation and endpoint shapes are unchanged. `studentB` adds no asserted allocated ID in this file. PA4 seed/server acceptance remains separate from the mock baseline.
 
