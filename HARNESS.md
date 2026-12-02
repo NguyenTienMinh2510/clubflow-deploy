@@ -79,12 +79,12 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** recovered with `git show a543465:PA2-AI-LOG.md` and merged. TODO: fix commit hash.
 - **Rule added:** TODO.
 
-### Incident 3 — TODO (must be caught by an automatic gate)
+### Incident 3 — PA#3: Close Applications disappeared after saving a working draft
 
-- **What the assistant got wrong:** TODO
-- **Check that caught it:** TODO (gate or CI run link)
-- **Fix:** TODO
-- **Rule added:** TODO
+- **What the assistant got wrong:** `a0a3c75` made the C3 Close section depend on the editable campaign's published status. Saving a working draft made Executive detail report draft status even while the public campaign still accepted applications, so Close disappeared after Save and reload.
+- **Check that caught it:** Minh/Son first reported the behavior; the automatic browser regression committed in `d13978a` then reproduced it before the fix. `brief/pa3/evidence/c3/close-after-draft.cjs` asserted one Close control after Save and after reload and exited 1 with actual counts `[0,0]` instead of `[1,1]`. It used the built registered routes, actual sign-in/API and a fresh standard mock, without a route adapter or altered seed. This was a local automated regression, not a CI run. Provenance: `ai-log/pa3/AI-LOG-24127014.md`, P3-24127014-30.
+- **Fix:** `3ddd97b` changed the Close eligibility check to the server's `acceptingApplications`, independently of working-draft status. The same regression then passed, including preservation of unpublished/public names and existing application data. Provenance: P3-24127014-31 and `brief/pa3/C3-verification-24127014.md`. This dossier entry verifies historical source/log records; it does not claim a new historical replay.
+- **Rule added or why none:** no new shared rule was needed: `CLAUDE.md` already required server-derived lifecycle state. The concrete follow-up was the committed Save Draft/reload/Close regression. Keep it when changing campaign lifecycle behavior; do not force Publish merely to make Close available.
 
 ## 6. Human gates
 
