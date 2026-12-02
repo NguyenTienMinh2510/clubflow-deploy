@@ -371,14 +371,14 @@ Trả lời ngay trên issue của mình bốn mục: **(1)** route/rule của m
 
 | Quyết định | Kết luận | Người làm / hạn |
 |---|---|---|
-| Stack: DB, thư viện, test runner, formatter | Chưa chốt | — |
-| Trạng thái seed, `APP_TODAY`, demo accounts gồm `studentB` | Chưa chốt | — |
-| Owner schema và cột từ A-0/S-0 | Chưa chốt | — |
-| Owner R1–R8/S1–S5, reviewer, cross-check (mục 6.4) | Chưa chốt | — |
-| Điểm giao G3 và giờ | Chưa chốt | — |
-| Gate, lệnh, CI và bằng chứng PA5 đã có/thiếu | Chưa chốt | — |
-| Human gates và việc không giao assistant | Chưa chốt | — |
-| Ngày các cổng G2–G6, hạn nộp nội bộ, cách làm hai zip | Chưa chốt | — |
+| Stack: DB, thư viện, test runner, formatter | Chốt theo đề xuất: PostgreSQL 17 qua `pg`; `express`, `jsonwebtoken`, `multer`, `bcryptjs`; `node:test` chạy tuần tự; `prettier` + `oxlint` (mục 4, G2, 8.1) | Minh, M-1 #115, M-2 #116 · 02/12 |
+| Trạng thái seed, `APP_TODAY`, demo accounts gồm `studentB` | Chốt theo đề xuất: seed theo G2 bước 2, chiến dịch đang mở; `APP_TODAY` nằm trong `.env.example`; thêm `studentB` có một đơn; mỗi file contract tự đứng từ seed mới | Minh, M-1 #115 · 02/12 |
+| Owner schema và cột từ A-0/S-0 | Chốt theo đề xuất: Minh giữ `schema.sql` và seed; Anh gửi A-0 (#93), Sơn gửi S-0 (#103) | Anh, Sơn · 01–02/12; Minh · 02/12 |
+| Owner R1–R8/S1–S5, reviewer, cross-check (mục 6.4) | Chốt theo đề xuất: bảng mục 6.4; reviewer PR theo `CLAUDE.md` → *Git* | Theo issue #93–#125 |
+| Điểm giao G3 và giờ | Chốt theo đề xuất: helper test M-1 xong trước để Anh, Sơn viết test đỏ; mọi task G3 theo vòng mục 7 | Cả nhóm · 02–04/12 |
+| Gate, lệnh, CI và bằng chứng PA5 đã có/thiếu | Chốt theo đề xuất: bảng mục 8.1; CI client chạy từ 01/12 (#89); thêm `format:check` và job server ở M-2 | Minh, M-2 #116 · 02/12 |
+| Human gates và việc không giao assistant | Chốt theo đề xuất: bảng mục 8.4; mỗi người tự viết assertion của ít nhất một test R/S và ghi `Tool: none` nếu thật sự làm | Cả nhóm: A-9 #102, S-11 #114, M-11 #125 |
+| Ngày các cổng G2–G6, hạn nộp nội bộ, cách làm hai zip | Chốt theo đề xuất: bảng mục 5 (G6 nộp trước 18:00 ngày 07/12); hai zip theo mục 3 (tag `pa4`, rồi tag `final`) | Minh, M-10 #124 · 07/12 |
 
 Sau họp Minh tạo issue triển khai theo mã ở mục 6 (assignee, milestone, hạn, phụ thuộc, reviewer, tiêu chí xong). Không dùng issue prep để đánh dấu xong phần triển khai.
 
