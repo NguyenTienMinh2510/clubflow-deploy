@@ -100,6 +100,13 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** `3216e7c` added a page-scoped `input[type="date"]:focus-within` outline in `css/index.css`. The recorded follow-up traversal reached 32/32 controls with no missing focus ring. A trial scroll-margin change did not fix native scrolling and was removed. The source diff and original log were inspected for this dossier; no new historical browser replay is claimed.
 - **Rule added or why none:** existing keyboard/focus accessibility checks already covered this requirement. Retain the full keyboard traversal for native control segments at narrow widths; a general selector or a mouse click alone is insufficient evidence. No shared rules file was retrospectively edited.
 
+### Incident 6 — PA#4: a results decision sent as an array crashed the server
+
+- **What the assistant got wrong:** in `73d04ef` (route 07, M-6) Claude Code checked a decision with `Object.hasOwn(LABEL, String(item?.decision))`. `String(["pass"])` is `"pass"`, so `{"decision": ["pass"]}` passed validation; `pg` then sent the array as an SQL array literal, the `result_decisions` CHECK constraint refused it and the API answered `500 SERVER_ERROR` instead of the contract's indexed `400`.
+- **Check that caught it:** human PR review. Anh's review of PR #150 reproduced it on the real Express/PostgreSQL server (valid PATCH 200, array PATCH 500, earlier decision kept by the rollback). The assistant's own R8 tests had only tried the wrong string `"maybe"`.
+- **Fix:** regression test `3a36a79` committed red first (arrays, nested arrays, an object, a number, `null`, `"Pass"`, `"toString"` must all give 400 `rows[0].decision`, with a valid control and the earlier decision unchanged), then `19b88a5` accepts only `typeof decision === 'string'` with an allowed value. `npm test` 45/45. AI log P4-24127079-19.
+- **Rule added or why none:** none in `CLAUDE.md` yet: one occurrence. The regression test stays. If a second route converts input with `String()` before checking it, add a lint rule or a shared validator rather than another sentence in the rules file.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
