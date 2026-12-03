@@ -80,11 +80,23 @@ test('an unknown /api path answers 404 in the error shape', async () => {
   assert.equal(typeof res.body.error.message, 'string');
 });
 
-test('a malformed JSON body answers 400, not 500', async () => {
+// The contracts (02, 03, 04, 06) and the mock answer with these exact messages.
+test('a malformed JSON body answers 400 with the contract message, not 500', async () => {
   const res = await send(srv, 'POST', '/api/no-such-thing', { body: '{"broken": ' });
   assert.equal(res.status, 400);
-  assert.equal(res.body.error.code, 'VALIDATION_ERROR');
-  assert.ok(res.body.error.fields.body);
+  assert.deepEqual(res.body, {
+    error: { code: 'VALIDATION_ERROR', message: 'The body is not valid JSON.', fields: {} },
+  });
+});
+
+test('no token answers 401 and a wrong role 403 with the contract messages', async () => {
+  const path = '/api/campaigns/sab-2026/schedule';
+  const none = await send(srv, 'GET', path);
+  assert.equal(none.status, 401);
+  assert.deepEqual(none.body, { error: { code: 'UNAUTHENTICATED', message: 'Sign in first.' } });
+  const applicant = await send(srv, 'GET', path, { token: await login(srv, 'studentA') });
+  assert.equal(applicant.status, 403);
+  assert.deepEqual(applicant.body, { error: { code: 'FORBIDDEN', message: 'Your role may not do this.' } });
 });
 
 test('the test helper token carries the seeded role', async () => {
