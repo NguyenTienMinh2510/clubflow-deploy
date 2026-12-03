@@ -91,7 +91,107 @@ Errors: `401 UNAUTHENTICATED`; `403 FORBIDDEN` (not an applicant).
 
 ## Examples
 
-They run in this order on a fresh mock, after the examples of `01`–`06`. They expect what those files leave behind: the schedule confirmed with nine interviews (A01–A08 and A12) and the mock's time after the interview day.
+Run this file alone, from top to bottom, on a freshly seeded server (`npm run seed`, then `npm start`) with the `APP_TODAY` of `server/.env.example`. The seed has no schedule, so the six preparation requests below build one through the API: A12 Shortlisted and A13 Rejected (`04`), applications closed (`02`), the Event Operations interviewer available until 11:20 (`03`), then a draft with nine Proposed rows (A01–A08 and A12) generated and confirmed (`05`). No assessment is sent, so every row has `hasAssessment: false`.
+
+Preparation — shortlist A12 (`04-applications.md`):
+
+```http
+PATCH /api/applications/A12/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A12", "status": "shortlisted", "rejectionReason": null}}
+```
+
+Preparation — reject A13, studentB's application (`04-applications.md`):
+
+```http
+PATCH /api/applications/A13/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A13", "status": "rejected", "rejectionReason": null}}
+```
+
+Preparation — close applications (`02-campaigns.md`):
+
+```http
+POST /api/executive/campaigns/sab-2026/close-applications
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"campaign": {"id": "sab-2026", "acceptingApplications": false, …}}
+```
+
+Preparation — the Event Operations interviewer is available until 11:20 (`03-interview-setup.md`):
+
+```http
+PUT /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-10-20T10:00:00+07:00"}], "slotMinutes": 20, "roomIds": ["r-a", "r-b", "r-c"], "assignments": [{"interviewerId": "u-int-content", "positionIds": ["p-content"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:40:00+07:00"}]}, {"interviewerId": "u-int-comms", "positionIds": ["p-comms"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T10:00:00+07:00"}]}, {"interviewerId": "u-int-events", "positionIds": ["p-events"], "availability": [{"start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}]}]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup": {…}}
+```
+
+Preparation — generate the draft: nine Proposed rows (`05-schedule.md`):
+
+```http
+POST /api/campaigns/sab-2026/schedule/generate
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"date": "2026-11-07", "start": "09:00", "end": "12:00", "slotMinutes": 20}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"schedule": {"campaignId": "sab-2026", "status": "draft", …}}
+```
+
+Preparation — Approve & Confirm Schedule (`05-schedule.md`):
+
+```http
+POST /api/campaigns/sab-2026/schedule/confirm
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule": {"campaignId": "sab-2026", "status": "confirmed", …}}
+```
+
 
 Example — the results before any decision:
 
@@ -211,7 +311,7 @@ Authorization: Bearer {{token:exec}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"results": {"campaignId": "sab-2026", "status": "published", "publishedAt": "2026-11-07T12:00:00+07:00", "rows": […]}}
+{"results": {"campaignId": "sab-2026", "status": "published", "publishedAt": "2026-10-20T10:00:00+07:00", "rows": […]}}
 ```
 
 Example — Student A's notifications, one per application:
@@ -225,7 +325,7 @@ Authorization: Bearer {{token:studentA}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"notifications": [{"id": "N-A01", "applicationId": "A01", "message": "Your result for Content Team Specialist (A01): Pass.", "createdAt": "2026-11-07T12:00:00+07:00"}, {"id": "N-A02", "applicationId": "A02", "message": "Your result for Communications Officer (A02): Fail.", "createdAt": "2026-11-07T12:00:00+07:00"}]}
+{"notifications": [{"id": "N-A01", "applicationId": "A01", "message": "Your result for Content Team Specialist (A01): Pass.", "createdAt": "2026-10-20T10:00:00+07:00"}, {"id": "N-A02", "applicationId": "A02", "message": "Your result for Communications Officer (A02): Fail.", "createdAt": "2026-10-20T10:00:00+07:00"}]}
 ```
 
 Example — the Executive has no notifications endpoint:
@@ -276,3 +376,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-22: first version.
+- 2026-12-03: this file runs alone on a fresh seed (PA#4 rubric, how we mark, step 5). It starts with six preparation requests through `04`, `02`, `03` and `05` that build the confirmed nine-row schedule. `publishedAt` and `createdAt` in the examples are the server's `APP_TODAY` (2026-10-20T10:00:00+07:00), not a time after the interview day. No endpoint, field or status changed.
