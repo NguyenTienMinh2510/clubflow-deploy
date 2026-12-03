@@ -1,6 +1,6 @@
 # Campaigns — C1 and C3
 
-Owner: Pham Nhut Anh, issue #28. Contract proposed for review, 2026-11-22; no campaign mock implementation is claimed. Sources: business description v1.1 BR-01–04/14; FRONTEND.md Q-02/Q-03; shared API conventions. Resource lists use named keys. Executive paths are retained from prep #27 because PR #52 already calls Close Applications; permission always comes from the token, never the path spelling.
+Owner: Pham Nhut Anh. Original contract: issue #28; PA4 contract checkpoint: issue #94, 2026-12-01. The PA3 mock is implemented; acceptance of a database-backed PA4 server is recorded separately. Sources: business description v1.1 BR-01–04/14; FRONTEND.md Q-02/Q-03; shared API conventions. Resource lists use named keys. Executive paths are retained from prep #27 because PR #52 already calls Close Applications; permission always comes from the token, never the path spelling.
 
 ## Endpoints
 
@@ -14,7 +14,7 @@ Owner: Pham Nhut Anh, issue #28. Contract proposed for review, 2026-11-22; no ca
 | POST | /api/executive/campaigns/:campaignId/publish | executive | 200 {campaign: CampaignEditable} |
 | POST | /api/executive/campaigns/:campaignId/close-applications | executive | 200 {campaign: CampaignPublic} |
 
-There is one campaign. These endpoints do not introduce multi-club management or concurrent campaigns. No frontend call is permitted until this contract is reviewed/registered and its mock exists. The table in docs/api/README.md is coordinator-owned; registration is a merge prerequisite, not a completed task in this PR.
+There is one campaign. These endpoints do not introduce multi-club management or concurrent campaigns. The existing endpoints are registered in the coordinator-owned docs/api/README.md and consumed by the PA3 client. Any future endpoint change still needs contract review and consumer coordination before implementation.
 
 ## Schemas
 
@@ -79,11 +79,19 @@ Error body is exactly the shared {error:{code,message,fields?}}; only 400 carrie
 
 POST close-applications accepts no body or {}. It requires Executive and a published campaign. Unknown input fields are 400. If currently accepting, set closedEarlyAt=now() and return acceptingApplications=false, preserving configured closesAt and all existing applications. Before opening/draft -> 409; naturally closed or already closed early -> 200 without changing the original timestamp; confirmed -> 409. No reopen endpoint. This is an explicit user action; UI asks confirmation and does not trigger it merely by reading a page.
 
-The successful Close example is executed in 05-schedule.md AFTER 04's successful application examples, following the integration change proposed in PR #52. Do not add a successful early Close in 02: all files run on ONE mock, so doing so would invalidate file 04. This deliberately supersedes the older placement sentence in issue #28 and requires coordinator acceptance before merge. 02 includes unauthorized/invalid close examples that do not close the campaign; 05 covers the successful endpoint and read-only lifecycle errors.
+The successful Close example is executed in 05-schedule.md AFTER 04's successful application examples, following the integration change proposed in PR #52. Do not add a successful early Close in 02: all files run on ONE mock, so doing so would invalidate file 04. This is the integrated PA3 placement and supersedes the older placement sentence in issue #28. 02 includes unauthorized/invalid close examples that do not close the campaign; 05 covers the successful endpoint and read-only lifecycle errors.
+
+## PA4 persistence and fresh-seed boundary
+
+The wire contract stays the same when moving from the PA3 in-memory mock to the PA4 Express server. Minh owns the database schema, seed, authentication and clock configuration (#115); this file does not prescribe SQL column names or add a reset/clock-control endpoint. Public campaign content, the independent saved working draft, stable position identities and the canonical setup must survive a server restart without reseeding. Preview remains non-persistent. A failed save/publication must preserve both saved versions and setup, including when requests run concurrently.
+
+For this file's standalone sequence, start from the published `sab-2026` scenario with its existing position/window IDs, an open intake according to the shared server clock, existing applications that activate the date/window locks, and an unconfirmed schedule. The sequence saves its own working draft and performs its own valid publication; it does not depend on running 03 or any other resource sequence first. `{{token:exec}}` is resolved through the checker's existing authentication bootstrap. Tokens come from the target server's sign-in response; the PA3 mock's token spelling is not a PA4 JWT specification.
+
+The added PA4 `studentB` application does not require renumbering examples here: this file neither creates an application nor asserts a newly allocated application ID. Keep the established campaign, position and window identities. Confirm these preconditions against the actual #115 seed before claiming PA4 backend acceptance; a passing PA3 mock check is only the contract baseline.
 
 ## Executable examples
 
-Run in file order on a fresh implemented mock. Ellipsis wildcards are used only in expected responses. These examples do not claim runtime PASS before A3. The existing published seed retains its exact position/window IDs and dates through the normal sequence. Additional fresh-state boundaries are listed after the sequence.
+Run in file order on a fresh normal mock, independently of other resource sequences. Ellipsis wildcards are used only in expected responses. The existing published seed retains its exact position/window IDs and dates through the normal sequence. Additional fresh-state boundaries are listed after the sequence. For the PA4 backend, reseed before this file and verify the preconditions above.
 
 ### 01 Public collection
 
@@ -578,13 +586,17 @@ Content-Type: application/json
 {"error":{"code":"VALIDATION_ERROR","message":"The body is not valid JSON.","fields":{}}}
 ```
 
-After file 05 has confirmed the schedule, the following request is expected to return 409. It is shown as an isolated phase check, not an http block in 02's executable sequence: POST /api/executive/campaigns/sab-2026/close-applications with token exec -> {error:{code:CONFLICT,message:"The confirmed campaign is read-only."}}. Likewise PUT draft, POST preview and POST publish are refused after confirmation without modifying data. Runtime boundary checks are A3 work; this contract PR does not assert API PASS.
+After file 05 has confirmed the schedule, the following request is expected to return 409. It is shown as an isolated phase check, not an http block in 02's executable sequence: POST /api/executive/campaigns/sab-2026/close-applications with token exec -> {error:{code:CONFLICT,message:"The confirmed campaign is read-only."}}. Likewise PUT draft, POST preview and POST publish are refused after confirmation without modifying data. The PA3 boundary evidence is recorded in brief/pa3/C3-verification-24127014.md and brief/pa3/C4-verification-24127014.md. Re-run these boundaries against the PA4 database-backed routes; historical mock acceptance does not establish PA4 acceptance.
 
 The Executive can save incomplete initial data as a working draft and Publish it later under the schemas above. The default seed is published already; replaying initial publication from that seed must not destroy 04's applications. A separate coordinated initial-state fixture is needed to demonstrate that transition independently; it is not an extra campaign endpoint.
 
-Minh must register the seven endpoint rows above in docs/api/README.md in the same reviewed checkpoint. This branch does not override shared-file ownership. The 02 sequence leaves the campaign published/open with original IDs so 03/04 can run.
+The seven endpoint rows are registered in docs/api/README.md. Minh retains ownership of that shared index; coordinate any future endpoint change with him and its consumers. The 02 sequence leaves the campaign published/open with original IDs so 03/04 can run.
 
 ## Changes
+
+- 2026-12-02: address consumer review #131: replace remaining obsolete registration/A3 status wording with current registration and historical PA3 evidence references; preserve all HTTP examples and PA4 revalidation requirements.
+
+- 2026-12-01: PA4 #94: document independent fresh-seed execution, canonical setup/draft persistence and the mock-to-database boundary; remove obsolete pre-implementation status. Existing HTTP examples, IDs, validation and endpoint shapes are unchanged. `studentB` adds no asserted allocated ID in this file. PA4 seed/server acceptance remains separate from the mock baseline.
 
 - 2026-11-24: address PR #56 reference-integrity feedback: define the C4 position catalogue, reject deletion of assigned positions when replacing it, preserve all state on conflict, and add an isolated zero-application regression fixture.
 

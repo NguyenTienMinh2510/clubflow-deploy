@@ -29,6 +29,8 @@ Mốc hiện tại: **PA#3 — Front end in React**, hạn 30/11/2026, 22:00 (`d
 - `mock/server.mjs`: chỉ module có sẵn của Node (`node:http`, `node:fs`, `node:path`, `node:url`), không `npm install`. Chạy ở cổng `PORT` (mặc định 3001), chế độ theo `MOCK_MODE` (`normal`, `slow`, `error`, `empty`), dữ liệu từ `mock/data/`, mọi thay đổi giữ trong bộ nhớ, mỗi request in một dòng log (method, path, status).
 - `docs/api/`: contract. `README.md` (base path `/api`, `Authorization: Bearer <token>`, một dạng lỗi chung, các status code, bảng endpoint) và mỗi resource một file có số thứ tự (`01-auth.md`, `02-…`). Ví dụ là các khối `http` mà `tools/contract-check.mjs` gửi theo thứ tự file vào một mock vừa khởi động.
 - Client cần Node.js từ 22.12 hoặc từ 20.19 trong dòng 20.x. Mock và contract checker chạy được từ Node.js 18. Lệnh: `node mock/server.mjs`; trong `client/`: `npm ci`, `npm run dev`, `npm run build`, `npx vite preview`; contract: `node tools/contract-check.mjs --base http://localhost:3001` (restart mock trước).
+- `server/` (PA#4): Express 5, PostgreSQL 17 qua `pg`, `jsonwebtoken` (HS256, 8 giờ), `bcryptjs`, `multer`; test `node:test` gửi HTTP thật, chạy tuần tự. `src/config.js` là chỗ **duy nhất** đọc env; `src/app.js` (`createApp()`), `src/db.js` (`query`, `withTransaction`), `src/errors.js` (error shape), `src/middleware/auth.js`; schema chỉ ở `db/schema.sql`; `src/seed.js` lấy `mock/data/` cộng `studentB` (A13) và note của A01. Lệnh trong `server/`: `npm ci --ignore-scripts`, `npm run seed`, `npm start`, `npm test`, `npm run lint`. Test dùng `test/helpers.js` (`startTestServer`, `login`, `send`).
+- Server không bao giờ: commit `.env` hay secret mặc định trong code; `cors()` không có danh sách origin; ghép chuỗi vào SQL (luôn `$1`); đổi schema ngoài `db/schema.sql`; sửa, skip hay nới test để pass; đọc giờ máy cho luật nghiệp vụ (dùng `config.appToday`); dùng gói cần script cài đặt; đưa CV hay dữ liệu sinh viên thật vào prompt hoặc seed.
 - Dữ liệu mẫu: chỉ trong `mock/data/`. Theo ví dụ của brief (mục 3.4): Student A nộp Content và Communications, tạo thành A01 và A02. Một chiến dịch và một mốc thời gian trên mọi màn hình. Nghiệp vụ chi tiết theo đặc tả của product owner (`docs/clubflow/ClubFlow_Business_Description-v1.1.docx`) và các câu trả lời trong `FRONTEND.md` → *Product owner decisions*.
 
 ## Contract đi trước
@@ -89,6 +91,7 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
 ## Git
 
 - Đặt danh tính một lần: `git config --global user.name "<họ tên>"`, `git config --global user.email "<MSSV>@student.hcmus.edu.vn"`. Zip nộp mang theo thông tin này, không mang tài khoản GitHub.
+- Bật hook chung một lần mỗi clone: `git config core.hooksPath .githooks`. `.githooks/pre-commit` chặn commit thẳng `main`, file `.env`, `node_modules/`, `client/dist/`, chuỗi giống key/token/mật khẩu DB, và file Markdown mới do assistant tạo ngoài `brief/`, `ai-log/`, `docs/`, `tasks/`, `results/`, `checks/` và file nộp ở gốc. Hook chặn thì sửa theo thông báo của nó; không bao giờ `--no-verify`.
 - **Không commit hay push thẳng lên `main`** (kể cả Minh). Mỗi issue một nhánh tạo từ `main` mới nhất, tên `<scope>/<số issue>-<mô tả ngắn>` (ví dụ `review/42-application-list`), mở Pull Request vào `main`.
 - PR: tiêu đề theo Conventional Commits, mô tả có `Closes #<số>` và các kiểm tra đã chạy. Cần **1 người khác approve** mới merge. Người review PR: Sơn review Anh, Minh review Sơn, Anh review Minh; PR đổi `docs/api/` thì thêm người có màn hình gọi endpoint đó.
 - Ngoài review PR còn **cross-check**, do người còn lại làm, để phần của ai cũng được cả hai người kia xem: Anh cross-check Sơn (X1), Sơn cross-check Minh (X2), Minh cross-check Anh (X3). Review PR là đọc diff trước khi merge; cross-check là chạy app thật trên `main` sau khi merge, đi các bước của người kia theo `docs/pa3/PA3-meeting-prep.md` → Phụ lục A, comment kết quả từng mục vào issue X. Lỗi tìm được sửa bằng PR mới.
@@ -100,6 +103,29 @@ Câu hỏi đặt dưới bài "ClubFlow — questions for the product owners" t
   - scope: `api` (contract), `mock`, `client`, `auth`, `campaign`, `apply`, `review`, `schedule`, `interview`, `results`, `brief`, `log`, `frontend`.
   - ví dụ: `docs(api): add GET /api/applications with filters`, `feat(mock): answer GET /api/applications`, `feat(review): application list with filters (C7)`.
 - Không bao giờ ghi message kiểu "update".
+
+### Việc tiếp theo (assistant tự báo)
+
+Hook tự chạy `scripts/next-steps.mjs` đầu mỗi phiên và sau mỗi `git push` / `gh pr …`: Claude Code qua `.claude/settings.json`, Codex qua `.codex/hooks.json` (lần đầu Codex hỏi tin hook, chọn tin). Assistant nhắc lại danh sách **Việc tiếp theo** hook in ra (mỗi dòng: số PR, việc cần làm, lệnh). Chạy tay: `node scripts/next-steps.mjs`. Cần `gh` đã đăng nhập; không có thì hook im lặng, khi đó assistant tự chạy các lệnh dưới đây. Đổi cặp review thì sửa cả bảng này và `REVIEWS` trong script.
+
+| Login GitHub | Người | Review PR của |
+|---|---|---|
+| `AnhPham2710apg` | Anh | `NguyenTienMinh2510` (Minh) |
+| `TruongSn` | Sơn | `AnhPham2710apg` (Anh) |
+| `NguyenTienMinh2510` | Minh | `TruongSn` (Sơn) |
+
+```sh
+gh api user --jq .login                                   # biết mình là ai
+gh pr list --author <người mình review> --json number,title,reviewDecision,isDraft   # PR mình phải review
+gh pr list --search "review-requested:@me"                # PR khác nhờ mình review (vd. đổi docs/api/)
+gh pr list --author @me --json number,title,reviewDecision,mergeable,statusCheckRollup  # PR của mình
+```
+
+- PR cần mình review, chưa có review của mình: **review** (`gh pr diff <số>`, rồi `gh pr review <số> --approve` hoặc `--request-changes -b "<lý do>"`).
+- PR của mình `CHANGES_REQUESTED` hoặc có comment chưa trả lời (`gh pr view <số> --comments`): **sửa theo review**, push, trả lời từng comment.
+- PR của mình `APPROVED`, `MERGEABLE`, CI xanh: **merge** (`gh pr merge <số> --merge --delete-branch`).
+- PR của mình CI đỏ: **sửa gate trước**, không merge.
+- PR của mình chưa có reviewer: gán đúng người theo bảng (`gh pr edit <số> --add-reviewer <login>`). Mở PR mới luôn có `--reviewer <login>`.
 
 ## Thiết kế và animation trong `client/`
 

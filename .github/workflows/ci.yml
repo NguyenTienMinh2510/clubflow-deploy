@@ -1,0 +1,59 @@
+name: CI
+
+# The same commands as on a developer machine (HARNESS.md → How to run them).
+on:
+  push:
+  pull_request:
+
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run build
+
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: clubflow
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: clubflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clubflow"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://clubflow:ci-only@localhost:5432/clubflow # EXAMPLE: throwaway CI database
+      JWT_SECRET: ci-only-not-a-secret # EXAMPLE
+      APP_TODAY: 2026-10-20T10:00:00+07:00
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm test

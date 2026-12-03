@@ -86,6 +86,13 @@ Kế hoạch, timeline và task của PA#3: **`docs/pa3/PA3-meeting-prep.md`**.
    ```
 
    Mock **không** cần `npm install`.
+4. Bật hook chung của nhóm (trong thư mục `clubflow`):
+
+   ```sh
+   git config core.hooksPath .githooks
+   ```
+
+   Hook chặn commit thẳng `main`, file `.env`, `node_modules/`, `client/dist/`, chuỗi giống key hoặc mật khẩu, và file Markdown do assistant tạo sai chỗ. Bị chặn thì đọc thông báo và sửa, không dùng `--no-verify`.
 
 ## 4. Chạy dự án
 
