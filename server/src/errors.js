@@ -10,8 +10,8 @@ export class ApiError extends Error {
 
 export const badRequest = (fields, message = 'Some fields are not valid.') =>
   new ApiError(400, 'VALIDATION_ERROR', message, fields);
-export const unauthenticated = (message = 'Sign in to continue.') => new ApiError(401, 'UNAUTHENTICATED', message);
-export const forbidden = (message = 'You are not allowed to do this.') => new ApiError(403, 'FORBIDDEN', message);
+export const unauthenticated = (message = 'Sign in first.') => new ApiError(401, 'UNAUTHENTICATED', message);
+export const forbidden = (message = 'Your role may not do this.') => new ApiError(403, 'FORBIDDEN', message);
 export const notFound = (message = 'Not found.') => new ApiError(404, 'NOT_FOUND', message);
 export const conflict = (message) => new ApiError(409, 'CONFLICT', message);
 
@@ -23,7 +23,7 @@ export function notFoundHandler(req, res, next) {
 // Express recognises an error handler by its four parameters, so _next stays.
 export function errorHandler(err, req, res, _next) {
   if (err.type === 'entity.parse.failed') {
-    err = badRequest({ body: 'Send a valid JSON body.' }, 'The request body is not valid JSON.');
+    err = badRequest({}, 'The body is not valid JSON.');
   } else if (err.type === 'entity.too.large') {
     err = badRequest({ body: 'The request body is too large.' });
   }
