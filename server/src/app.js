@@ -4,6 +4,7 @@ import { interviewSetupRouter } from './routes/interviewSetup.js';
 import { campaignsRouter } from './routes/campaigns.js';
 import { errorHandler, notFoundHandler } from './errors.js';
 import { authRouter } from './routes/auth.js';
+import { scheduleRouter } from './routes/schedule.js';
 
 export function createApp() {
   const app = express();
@@ -12,6 +13,7 @@ export function createApp() {
 
   // Resource routers are mounted here, one per docs/api file (01-auth … 07-results).
   app.use('/api/auth', authRouter);
+  app.use('/api/campaigns', scheduleRouter);
 
   app.use('/api', campaignsRouter);
   app.use('/api', interviewSetupRouter);
