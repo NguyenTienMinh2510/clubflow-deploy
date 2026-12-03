@@ -15,11 +15,11 @@ function check({ email, password }) {
 export default function SignIn() {
   const { user, signIn } = useAuth()
   const navigate = useNavigate()
-  const from = useLocation().state?.from
+  const { from, message: signedOutReason } = useLocation().state ?? {}
   const [values, setValues] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [tried, setTried] = useState(false)
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(signedOutReason ?? '')
   const [sending, setSending] = useState(false)
 
   if (user && !sending) return <Navigate to={HOME[user.role]} replace />

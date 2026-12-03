@@ -2,6 +2,13 @@
 // Relative /api paths only; adds the Bearer token; turns every error answer
 // into an ApiError with the contract's { code, message, fields }.
 
+// AuthProvider sets this. A 401 on a request that carried a token means the session ended
+// (expired, or signed with an old secret): sign out and show the server's reason on sign-in.
+let onSessionEnded = () => {}
+export const setSessionEndedHandler = (handler) => {
+  onSessionEnded = handler
+}
+
 export class ApiError extends Error {
   constructor(status, code, message, fields = {}) {
     super(message)
@@ -45,6 +52,7 @@ export async function api(path, { method = 'GET', body, token, signal } = {}) {
   const data = isJson ? await res.json() : res.status === 204 ? null : await res.blob()
   if (!res.ok) {
     const e = (isJson && data?.error) || {}
+    if (res.status === 401 && token) onSessionEnded(e.message || 'Your session has ended. Sign in again.')
     throw new ApiError(res.status, e.code || 'SERVER_ERROR', e.message || `Request failed (${res.status}).`, e.fields)
   }
   return data
