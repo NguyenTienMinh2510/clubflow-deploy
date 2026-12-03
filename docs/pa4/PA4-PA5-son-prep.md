@@ -62,3 +62,25 @@ Thiếu:
 4. **Đồng hồ:** `06` dùng mock clock (trước Confirm 2026-10-20, sau Confirm 2026-11-07T12:00). Server thật dùng `APP_TODAY` thế nào để assessment "sau giờ kết thúc" test được?
 5. **Lưu CV:** `UPLOAD_DIR` trên đĩa (như đề xuất) hay cột `bytea`? Ảnh hưởng zip nộp (không chứa CV đã upload) và restart.
 6. **Phân vùng S4:** mỗi owner tự rà quyền ở route của mình, Sơn viết ma trận chung. Chốt hạn Sơn cần Confirm của Minh (đề xuất 03/12).
+
+## 6. Cập nhật sau prep — 03/12/2026 (P1, PR #88)
+
+Mục 1–5 phía trên giữ nguyên bản prep tại `66db0da` ngày 30/11; không phải trạng thái backend hiện tại. Phần này đối chiếu phản hồi Minh tại review `6117790824` và `origin/main` ở `ec54776`, không triển khai hay đóng #103–#114.
+
+### Phản hồi reviewer và phân biệt thời điểm
+
+- **R4/private note:** ở thời điểm prep, mock seed A01 có note rỗng; điều kiện “A01 có private note trong seed” ở bảng test là đề xuất phụ thuộc câu hỏi 2, chưa phải sự thật đã có. Sau đó `server/src/seed.js` (M-1 #115, PR #133) đã thêm `Check portfolio examples at interview.` cho A01. Không sửa seed hay viết test R4 trong PR này.
+- **Sort validation:** tên test `S1 an unknown sort is refused with 400` vẫn là yêu cầu dự kiến. Contract 04 liệt kê `sortBy`/`sortOrder` hợp lệ nhưng chưa ghi rõ phản hồi khi giá trị lạ; phải làm rõ và ghi `## Changes` ở S-1 #104 trước test/code S-7 #110. PR prep không đổi contract, không tuyên bố ca này đã pass.
+- **Email commit:** giữ nguyên email và SHA của commit đã push `66db0da`. Preflight P1 đọc cấu hình hiệu lực `Nguyen Truong Son <24127233@student.hcmus.edu.vn>`; dùng cấu hình này cho commit mới, không sửa lịch sử.
+- **Model attribution:** Prompt 1/entry P4-24127233-01 chỉ lưu Claude Code, không có bằng chứng tên model cụ thể. Không đoán hoặc sửa entry cũ; phần đính chính có ngày trong AI log ghi rõ thiếu thông tin. Phiên Phase 0/P1 dùng Codex; exact served model identifier không được cung cấp.
+
+### Quyết định và bằng chứng xuất hiện sau prep
+
+- Mục 10 của `PA4-PA5-meeting-prep.md` đã chốt PostgreSQL 17/pg, Express/JWT/bcryptjs/multer, node:test tuần tự, Prettier/oxlint và ownership. Đây là nguồn quyết định thay cho các câu hỏi/đề xuất ban đầu; README/CLAUDE còn nhãn mốc PA3 cũ không phủ nhận biên bản này.
+- M-1/M-2/M-3 có file trên main: schema/seed/helper, formatter/CI, auth. StudentB là `u-studentb`, có A13; đơn mới của studentA cần được đối chiếu sang A14 ở #104. Schema dùng `rejection_reason`, `note`, `cv_path`; applicationId của assessment suy ra qua interview. Đây là các điểm S-0 #103 phải xác nhận với Minh, không phải xác nhận schema đã nghiệm thu.
+- Seed lịch là `none`, chưa có interviews. Canonical ID là `I-<applicationId>` trong data schedule; Confirm/helper có trên main sau #138/#139 nhưng #118/#119 còn mở. Chữ ký thật là `assertNotConfirmed(db, campaignId)` trong transaction. Route 04/06 chưa có trên main.
+- Server dùng `config.appToday`; không giả định Confirm tự đổi clock như mock. Chuẩn bị trạng thái độc lập cho contract 06, thời gian assessment và quyền CV vẫn thuộc #104/#111. Upload dùng UPLOAD_DIR theo quyết định; triển khai an toàn vẫn là #107/#109.
+- Phase 0 xác minh Actions có 60 run, bắt đầu 01/12 (run 46568310707, commit `000b6bd`), chưa có run PA3; format/lint/test server và format/lint/build client đã có. Hai run đỏ 46800747224/46800833343 thuộc R1 RED-only #136; #140 mang test history và CI xanh. Không gọi RED do thiếu route là lỗi assistant đã được validation test bắt; không merge checkpoint đỏ độc lập.
+- Evidence thật của Sơn: `brief/pa3/evidence/p9-s6/before-fix.json` và fix `4b92361` cho numeric input C10; entry P3-24127233-29 ghi lỗi assertion `application.result.decision` là lỗi harness. Đây là bằng chứng PA3, không phải code PA4 mới. Chưa có Tool: none PA4 của Sơn; không biến đề xuất tự viết assertion thành việc đã làm.
+
+Prep #59 đã đóng sau comment của Sơn và xác nhận họp của Minh. BACKEND.md, hồ sơ final/checks và phần HARNESS của Sơn còn thiếu trên main ở snapshot này. Việc tiếp theo được xử lý bằng issue/PR riêng; P1 chỉ bảo toàn prep và làm rõ review. Sau push cần CI của HEAD mới và Minh review lại; approval cũ tại `66db0da` không được coi là approval cho phần cập nhật local.
