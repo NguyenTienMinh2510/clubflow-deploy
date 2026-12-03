@@ -109,11 +109,9 @@ Run this file alone after fresh PA4 seed/start; do not execute 04 or 05 first. T
 | I-A12 | A12 | u-int-events | 09:40–10:00 | r-c |
 | I-A08 | A08 | u-int-events | 11:00–11:20 | r-a |
 
-**BLOCKED — PA4 clock decision:** sample APP_TODAY is 2026-10-20T10:00:00+07:00 and the current Confirm route does not advance config.appToday. The PA3 mock alone moves to 2026-11-07T12:00:00+07:00 after Confirm. Therefore the successful POSTs T17/T22 and dependent T18/T19/T20/T25 expectations below cannot be claimed executable on the default PA4 clock yet. All expected statuses, assignment checks and the now >= interview end rule are retained; no 201 is changed to 409 to hide the missing strategy.
+PA4 clock decision (#104, 2026-12-03): run this file against its own freshly seeded server with APP_TODAY=2026-11-07T12:00:00+07:00. Confirm does not advance time. Keep now >= interview end and all existing expected statuses. Full acceptance still requires the unimplemented 04/06 routes.
 
-Minh must agree a shared authoritative-clock strategy and a reproducible per-file startup procedure compatible with PA4 marking. Do not change the sample clock, add a clock/reset endpoint, reseed midway, or assume Confirm advances time. T16 remains an isolated clock-boundary case, not a workaround for the normal sequence. The preparation below removes the dependency on executing other contract files, but full --only 06 acceptance remains BLOCKED on this decision and unimplemented 04/06 routes.
-
-Responses to `/cv` and `export.csv` are binary/CSV. `contract-check` compares JSON bodies only, so under `--strict-values` these three lines report "the example shows no body"; status and headers are the contract.
+This file has one body-less PDF response: T10, GET /api/applications/A01/cv. Under --strict-values, contract-check reports "the example shows no body" for that response. Verify PDF bytes and protected response headers separately; this file has no CSV response.
 The existing T10 PDF response stays body-less; its bytes and headers need separate protected-transport verification.
 
 Start with no assessments. T17 creates the comment-only assessment for I-A01; T18 rejects a duplicate without overwriting it; T22 creates I-A02 with optional scores/recommendation. Every failure leaves assessment state unchanged. End with exactly those two assessments: assessmentSubmitted is true only for I-A01/I-A02; the results projection in 07 derives hasAssessment by the same interviewId/applicationId relation (true for A01/A02, false for A03 and all other rows). A03 remains the first schedule/results row with hasAssessment false. Do not create an A03 assessment in this traversal.
@@ -122,7 +120,17 @@ Assessment recommendation is internal and never writes a final decision. In 07 t
 
 ## Executable examples
 
-PA4 requires a fresh seed for this file. P01–P07 prepare state using documented APIs; T01 onward retain their original wire expectations, with the successful-assessment portion explicitly blocked as stated above. Do not run the unchanged whole 01–07 traversal against this per-file preparation.
+Use a dedicated isolated DATABASE_URL and UPLOAD_DIR; stop any earlier server for this file first. From server/ in PowerShell (with JWT_SECRET already configured):
+
+```powershell
+$env:APP_TODAY = "2026-11-07T12:00:00+07:00"
+npm.cmd run seed
+npm.cmd start
+```
+
+In a second terminal run `node tools/contract-check.mjs --base http://localhost:3001 --only 06-assessments.md`. File 04 uses a separate fresh seed/server with its default October 20 clock. No reseed midway or clock endpoint is used.
+
+PA4 requires a fresh seed for this file. P01–P07 prepare state using documented APIs; T01 onward retain their original wire expectations, with the dedicated startup clock described below. Do not run the unchanged whole 01–07 traversal against this per-file preparation.
 
 ### P01 Shortlist A12 from the fresh seed
 
@@ -538,7 +546,7 @@ These cases use controlled server state and are not executable http fences in th
 
 ### T16 Confirmed interview before its end
 
-Prepare the same canonical Confirmed schedule (status confirmed, confirmedAt set), actual I-A07 assignment to u-int-content, linked A07 and no assessment for I-A07. Override only the authoritative clock in an isolated S3 test to 2026-11-07T09:59:59+07:00; I-A07 ends at 10:00. Keep authorization and validation satisfied so this exercises the time guard. This controlled clock override is separate from the PA3 post-Confirm clock; a PA4 normal-sequence clock strategy is still blocked above.
+Prepare the same canonical Confirmed schedule (status confirmed, confirmedAt set), actual I-A07 assignment to u-int-content, linked A07 and no assessment for I-A07. Override only the authoritative clock in an isolated S3 test to 2026-11-07T09:59:59+07:00; I-A07 ends at 10:00. Keep authorization and validation satisfied so this exercises the time guard. This controlled clock override is separate from the PA3 post-Confirm clock; the normal PA4 sequence uses the separate startup clock documented above.
 
 ```text
 POST /api/interviews/I-A07/assessment
@@ -575,3 +583,5 @@ At exactly 2026-11-07T10:00:00+07:00, the same valid initial request returns 201
 - 2026-12-03 (#104): add fresh-seed preparation P01–P07 through existing 04/02/03/05 signatures; handle seeded studentB A13, no new application/A14, preserve canonical I-<applicationId> linkage and the nine-row mapping. Each PA4 file now specifies its own state preparation instead of relying on a preceding 04/05 traversal.
 - 2026-12-03 (#104): explicitly block PA4 successful-assessment execution and dependent examples pending Minh's clock decision; keep the now >= interview-end guard, HTTP statuses, privacy and wire examples unchanged. Confirm does not imply time advancement; no reset/clock endpoint introduced.
 - 2026-12-03 (#104): record Minh's binary PDF/CSV strict-checker limitation, retain body-less PDF example and require independent bytes/header checks; distinguish PA3 mock behavior from unimplemented/default-clock PA4 runtime acceptance.
+
+- 2026-12-03 (#104, P5): apply Minh's per-file fresh-seed startup clock (2026-11-07T12:00:00+07:00), remove clock blocker and stale T16 wording, and scope the binary-checker note to this file's single T10 PDF. HTTP examples, statuses and interview-end guard are preserved.

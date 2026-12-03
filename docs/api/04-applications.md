@@ -276,7 +276,7 @@ locks all application/note/screening edits, including same-target retries, with
 409 and no mutation. Intake closure alone does not lock screening. Reads and
 later interview assessments/final decisions remain separate operations.
 
-### PA4 upload fixtures and 400/413 boundary
+### PA4 upload fixtures and oversized-CV errors
 
 For a field-level PDF/size/statement/window violation, retain the existing
 400 VALIDATION_ERROR envelope and named fields, including a CV of 5,242,881
@@ -289,11 +289,7 @@ The checker consumes `sh` curl examples and generates bytes for
 checker syntax, not shell expansion: for manual curl use a real synthetic PDF
 path of the stated size. The generated PDF stand-in is not a real student CV.
 
-Issue #104 also requests a 413 example, but the shared status/error table and
-the finalized validation requirement currently specify 400 for broken field
-limits. No shared 413 error code, request-size threshold or override has been
-agreed. A transport-level 413 example is BLOCKED pending Minh's decision; do
-not invent a code/body or replace the established field-level 400.
+Minh confirmed in #104 on 2026-12-03 that oversized CVs, including 5 MB + 1 byte, return 400 VALIDATION_ERROR with fields.cv. Map the Multer file-size error to this field-level shape; do not return 413.
 
 Responses to `/cv` and `export.csv` are binary/CSV. `contract-check` compares JSON bodies only, so under `--strict-values` these three lines report "the example shows no body"; status and headers are the contract.
 Keep the two PDF/CSV response examples body-less and test actual Content-Type,
@@ -977,3 +973,5 @@ claim that the nonduplicate closed-intake error was exercised.
 - 2026-12-03 (#104): explicitly reject unsupported sortBy/sortOrder with 400 and named fields; added negative examples without changing endpoint signatures.
 - 2026-12-03 (#104): use checker-generated 200KB fixtures for valid small upload parts; retain exact 5MB acceptance/6MB refusal and add 5MB+1 byte 400. Document unresolved 413 transport policy instead of inventing a shared error code.
 - 2026-12-03 (#104): distinguish PA4 config.appToday from PA3 mock clock, update stale auth-profile prerequisite, overwrite/clear/restore A01 seed note, flag the unresolved seed PDF metadata/byte-size mismatch, and document Minh's PDF/CSV strict-checker limitation plus separate transport checks.
+
+- 2026-12-03 (#104, P5): apply Minh's oversized-CV decision: 400 fields.cv, including 5 MB + 1 byte; remove the pending 413 blocker. Seed CV examples remain unchanged because the published seed still copies a.cv.sizeBytes rather than the actual PDF length.
