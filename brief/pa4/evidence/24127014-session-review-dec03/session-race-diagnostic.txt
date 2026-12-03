@@ -1,0 +1,10 @@
+initial API ready
+positive checks ready
+first login ready
+rotated API ready
+holding preview
+preview clicked
+preview status 401
+401 held
+new login ready http://127.0.0.1:63123/executive/campaigns/sab-2026/edit
+{"checks":3,"findings":[{"case":"late 401 for old token after successful new login","actualRoute":"/sign-in","hadNewSession":true,"clearedNewSession":true,"expected":"The current valid session must remain signed in","realResponseStatus":401}],"pageErrors":[]}

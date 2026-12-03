@@ -1,0 +1,45 @@
+{
+  "head": "7f2b887cc16672f8dcd774dc6f947d242bc08a7e",
+  "backendHead": "60ebf88c0038deb1e313a9802f96343df0b777c8",
+  "buildIndexSha256": "0554a576acac9f53fdcfde8dc92f59e541b4b62ad6b0e49d4460dcca4f93548d",
+  "checks": [
+    {
+      "width": 360,
+      "cleared": true,
+      "serverMessage": true,
+      "wrongPasswordStatus": 401,
+      "returnedTo": "/executive/campaigns/sab-2026/edit",
+      "scrollWidth": 360,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "cleared": true,
+      "serverMessage": true,
+      "wrongPasswordStatus": 401,
+      "returnedTo": "/executive/campaigns/sab-2026/edit",
+      "scrollWidth": 768,
+      "h1": 1
+    },
+    {
+      "width": 1280,
+      "cleared": true,
+      "serverMessage": true,
+      "wrongPasswordStatus": 401,
+      "returnedTo": "/executive/campaigns/sab-2026/edit",
+      "scrollWidth": 1280,
+      "h1": 1
+    }
+  ],
+  "findings": [
+    {
+      "case": "late 401 for old token after successful new login",
+      "actualRoute": "/sign-in",
+      "hadNewSession": true,
+      "clearedNewSession": true,
+      "expected": "The current valid session must remain signed in",
+      "realResponseStatus": 401
+    }
+  ],
+  "pageErrors": []
+}
