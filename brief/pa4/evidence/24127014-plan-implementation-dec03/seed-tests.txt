@@ -1,0 +1,61 @@
+> clubflow-server@0.0.0 lint
+> oxlint
+
+TAP version 13
+# Subtest: seed run twice gives the same state
+ok 1 - seed run twice gives the same state
+  ---
+  duration_ms: 7823.6073
+  type: 'test'
+  ...
+# Subtest: seed records the real size of the shared CV file on every application (\#104)
+ok 2 - seed records the real size of the shared CV file on every application (\#104)
+  ---
+  duration_ms: 8.272
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 3 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 56.8615
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 4 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 10.2997
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 5 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 244.0786
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400 with the contract message, not 500
+ok 6 - a malformed JSON body answers 400 with the contract message, not 500
+  ---
+  duration_ms: 244.0859
+  type: 'test'
+  ...
+# Subtest: no token answers 401 and a wrong role 403 with the contract messages
+ok 7 - no token answers 401 and a wrong role 403 with the contract messages
+  ---
+  duration_ms: 74.2582
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 8 - the test helper token carries the seeded role
+  ---
+  duration_ms: 12.5332
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16409.1795
