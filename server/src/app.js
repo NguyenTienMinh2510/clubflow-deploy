@@ -2,6 +2,7 @@
 import express from 'express';
 import { errorHandler, notFoundHandler } from './errors.js';
 import { authRouter } from './routes/auth.js';
+import { notificationsRouter, resultsRouter } from './routes/results.js';
 import { scheduleRouter } from './routes/schedule.js';
 
 export function createApp() {
@@ -12,6 +13,8 @@ export function createApp() {
   // Resource routers are mounted here, one per docs/api file (01-auth … 07-results).
   app.use('/api/auth', authRouter);
   app.use('/api/campaigns', scheduleRouter);
+  app.use('/api/campaigns', resultsRouter);
+  app.use('/api/notifications', notificationsRouter);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);
