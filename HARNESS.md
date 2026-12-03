@@ -107,6 +107,13 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** regression test `3a36a79` committed red first (arrays, nested arrays, an object, a number, `null`, `"Pass"`, `"toString"` must all give 400 `rows[0].decision`, with a valid control and the earlier decision unchanged), then `19b88a5` accepts only `typeof decision === 'string'` with an allowed value. `npm test` 45/45. AI log P4-24127079-19.
 - **Rule added or why none:** none in `CLAUDE.md` yet: one occurrence. The regression test stays. If a second route converts input with `String()` before checking it, add a lint rule or a shared validator rather than another sentence in the rules file.
 
+### Incident 7 — PA#4: a late 401 from an old token signed out the new session
+
+- **What the assistant got wrong:** in `7f2b887` (M-7) Claude Code made `api()` call the global sign-out handler for every 401 on a request that carried a token. It did not check that the token was still the one in use, so a slow 401 from before a new sign-in erased the newer, valid session and sent the user back to `/sign-in`.
+- **Check that caught it:** human PR review. Anh's review of PR #151 reproduced it on the production build with the real server: rotate the JWT secret, hold the real 401 of Preview Campaign, sign in again, then release the old 401; the new session was removed. The assistant's own browser check had tried only one session (a forged token, then a fresh sign-in).
+- **Fix:** regression test `43fdde8` committed red (`client/test/session.test.mjs`: a late 401 for an old token must not end the newer session; controls: a 401 on the current token still signs out with the server's reason, a 401 without a token ends nothing), then `952e71d` signs out only when the request's token equals the stored one (`client/src/lib/session.js`). Client tests 12/12.
+- **Rule added or why none:** no rule-file line. The test covers the case. Open gap: CI does not run the client tests in `client/test/` yet, so this regression is only a local gate until a `client` test step is added to `.github/workflows/`.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
