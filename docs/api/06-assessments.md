@@ -74,7 +74,7 @@ Only these three top-level fields are accepted; other fields -> 400 with that fi
 
 Evaluation order (normal mode): authenticate/role -> canonical confirmed assignment/position/application/scope -> parse/validate JSON -> existing-assessment check -> server-time check -> atomic create. A duplicate valid request returns 409 CONFLICT with message "This interview already has an assessment." even if its values match. Do not append/replace a second record, change the first comment, refresh its submittedAt or update screening/final results. Concurrent submissions must enforce uniqueness atomically on interviewId. On conflict, refresh GET .../assessment and the schedule's assessmentSubmitted flag, retaining the entered form until the UI confirms what was saved. No machine reference/header extension is needed because the interview ID is already known.
 
-The server permits initial submission only when authoritative now >= interview end (compare parsed instants, not date strings, start time or browser clock). At the exact end instant the time condition is satisfied. Before end: 409 CONFLICT, message "The interview has not ended yet.". A Confirmed campaign's application/note lock does NOT prohibit this later assessment operation: business BR-14 explicitly allows later assessment/results. An existing unconfirmed interview returns 403 because it is not accessible to the caller. Missing linked application is also 404. Use the shared mock clock defined in README.md, Time on the mock, never the browser or host clock. A missing/invalid authoritative timestamp must not be treated as permission to submit; return 500 SERVER_ERROR without mutation.
+The server permits initial submission only when authoritative now >= interview end (compare parsed instants, not date strings, start time or browser clock). At the exact end instant the time condition is satisfied. Before end: 409 CONFLICT, message "The interview has not ended yet.". A Confirmed campaign's application/note lock does NOT prohibit this later assessment operation: business BR-14 explicitly allows later assessment/results. An existing unconfirmed interview returns 403 because it is not accessible to the caller. Missing linked application is also 404. Use authoritative server time (PA4 config.appToday), never the browser or host clock. The shared mock clock in README.md describes the PA3 adapter only. A missing/invalid authoritative timestamp must not be treated as permission to submit; return 500 SERVER_ERROR without mutation.
 
 Lifecycle: no extra guard prohibits initial assessment solely because results are Published. An assigned interviewer may submit once after interview end, even after publication; this never changes a published final decision. Existing assessments remain private. No editing/deletion is built. PO permits publication with missing assessments and does not explicitly prohibit late initial assessment; the initial-submission rule does not depend on the results status in 07-results.md.
 
@@ -93,9 +93,9 @@ Success 201 Created {assessment: Assessment}. The persisted row and subsequent r
 
 The assigned-row condition is checked per interview. Existing unauthorized/unconfirmed resource -> 403; missing resource -> 404. Empty own list remains 200 with [].
 
-## Example sequence: 05 → 06 → 07
+## PA4 fresh-seed sequence and canonical 05/06/07 linkage
 
-The executable examples run after 01–05 in a single fresh-mock traversal. 04 must leave A01–A08 and A12 Shortlisted, A13 Rejected and no Pending Review application. 05 closes applications, extends the Event Operations interviewer's availability to 11:20 through 03, resolves A02 and assigns A08, then confirms all nine rows. A08 is inside the updated availability, as required by BR-10. The following is the final Confirmed mapping from 05, ordered by start then applicationId (all times UTC+7 on 2026-11-07):
+Run this file alone after fresh PA4 seed/start; do not execute 04 or 05 first. The preparation requests below use existing 04/02/03/05 endpoints to shortlist A12, reject seeded studentB A13, close intake, extend Event Operations availability, generate/resolve and confirm exactly nine rows. No application is created and no A14 is needed. A01–A08/A12 are Shortlisted; A09–A11/A13 are Rejected, with no Pending Review application. A08 remains inside real interviewer availability (BR-10). These calls require the corresponding implementations to be merged; their presence here is not a runtime PASS claim. The following is the final Confirmed mapping from 05, ordered by start then applicationId (all times UTC+7 on 2026-11-07):
 
 | Interview | Application | Interviewer | Start–end | Room |
 |---|---|---|---|---|
@@ -109,13 +109,136 @@ The executable examples run after 01–05 in a single fresh-mock traversal. 04 m
 | I-A12 | A12 | u-int-events | 09:40–10:00 | r-c |
 | I-A08 | A08 | u-int-events | 11:00–11:20 | r-a |
 
-Use README.md, Time on the mock: before Confirm the authoritative now is 2026-10-20T10:00:00+07:00; after successful Confirm it is 2026-11-07T12:00:00+07:00. Thus all nine interviews have ended before the requests below; there is no separate assessment fixture or clock endpoint. These contracts depend on the shared clock and 05 being available; --only 06-assessments.md does not prepare that state.
+**BLOCKED — PA4 clock decision:** sample APP_TODAY is 2026-10-20T10:00:00+07:00 and the current Confirm route does not advance config.appToday. The PA3 mock alone moves to 2026-11-07T12:00:00+07:00 after Confirm. Therefore the successful POSTs T17/T22 and dependent T18/T19/T20/T25 expectations below cannot be claimed executable on the default PA4 clock yet. All expected statuses, assignment checks and the now >= interview end rule are retained; no 201 is changed to 409 to hide the missing strategy.
+
+Minh must agree a shared authoritative-clock strategy and a reproducible per-file startup procedure compatible with PA4 marking. Do not change the sample clock, add a clock/reset endpoint, reseed midway, or assume Confirm advances time. T16 remains an isolated clock-boundary case, not a workaround for the normal sequence. The preparation below removes the dependency on executing other contract files, but full --only 06 acceptance remains BLOCKED on this decision and unimplemented 04/06 routes.
+
+Responses to `/cv` and `export.csv` are binary/CSV. `contract-check` compares JSON bodies only, so under `--strict-values` these three lines report "the example shows no body"; status and headers are the contract.
+The existing T10 PDF response stays body-less; its bytes and headers need separate protected-transport verification.
 
 Start with no assessments. T17 creates the comment-only assessment for I-A01; T18 rejects a duplicate without overwriting it; T22 creates I-A02 with optional scores/recommendation. Every failure leaves assessment state unchanged. End with exactly those two assessments: assessmentSubmitted is true only for I-A01/I-A02; the results projection in 07 derives hasAssessment by the same interviewId/applicationId relation (true for A01/A02, false for A03 and all other rows). A03 remains the first schedule/results row with hasAssessment false. Do not create an A03 assessment in this traversal.
 
 Assessment recommendation is internal and never writes a final decision. In 07 the Executive independently selects Pass for A01 and Fail for A02, even though A02's recommendation is pass. Missing assessments do not prevent a decision or Publish Results once every required row has a final decision.
 
 ## Executable examples
+
+PA4 requires a fresh seed for this file. P01–P07 prepare state using documented APIs; T01 onward retain their original wire expectations, with the successful-assessment portion explicitly blocked as stated above. Do not run the unchanged whole 01–07 traversal against this per-file preparation.
+
+### P01 Shortlist A12 from the fresh seed
+
+```http
+PATCH /api/applications/A12/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A12","status":"shortlisted","rejectionReason":null}}
+```
+
+### P02 Reject seeded A13 without touching Student A applications
+
+```http
+PATCH /api/applications/A13/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A13","status":"rejected","rejectionReason":null}}
+```
+
+### P03 Close applications through contract 02
+
+```http
+POST /api/executive/campaigns/sab-2026/close-applications
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"campaign":{"id":"sab-2026","acceptingApplications":false,...}}
+```
+
+### P04 Extend canonical setup availability through contract 03
+
+```http
+PUT /api/executive/campaigns/sab-2026/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"interviewDate":"2026-11-07","interviewWindows":[{"id":"w-0900","start":"2026-11-07T09:00:00+07:00","end":"2026-11-07T09:20:00+07:00"},{"id":"w-0920","start":"2026-11-07T09:20:00+07:00","end":"2026-11-07T09:40:00+07:00"},{"id":"w-0940","start":"2026-11-07T09:40:00+07:00","end":"2026-11-07T10:00:00+07:00"},{"id":"w-1000","start":"2026-11-07T10:00:00+07:00","end":"2026-11-07T10:20:00+07:00"},{"id":"w-1020","start":"2026-11-07T10:20:00+07:00","end":"2026-11-07T10:40:00+07:00"},{"id":"w-1040","start":"2026-11-07T10:40:00+07:00","end":"2026-11-07T11:00:00+07:00"},{"id":"w-1100","start":"2026-11-07T11:00:00+07:00","end":"2026-11-07T11:20:00+07:00"},{"id":"w-1120","start":"2026-11-07T11:20:00+07:00","end":"2026-11-07T11:40:00+07:00"},{"id":"w-1140","start":"2026-11-07T11:40:00+07:00","end":"2026-11-07T12:00:00+07:00"}],"slotMinutes":20,"roomIds":["r-a","r-b","r-c"],"assignments":[{"interviewerId":"u-int-content","positionIds":["p-content"],"availability":[{"start":"2026-11-07T09:00:00+07:00","end":"2026-11-07T10:40:00+07:00"}]},{"interviewerId":"u-int-comms","positionIds":["p-comms"],"availability":[{"start":"2026-11-07T09:00:00+07:00","end":"2026-11-07T10:00:00+07:00"}]},{"interviewerId":"u-int-events","positionIds":["p-events"],"availability":[{"start":"2026-11-07T09:00:00+07:00","end":"2026-11-07T11:20:00+07:00"}]}]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"setup":{...}}
+```
+
+### P05 Generate through contract 05
+
+```http
+POST /api/campaigns/sab-2026/schedule/generate
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"date":"2026-11-07","start":"09:00","end":"12:00","slotMinutes":20}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"schedule":{"campaignId":"sab-2026","status":"draft",...}}
+```
+
+### P06 Preserve canonical A02 and A08 assignments
+
+```http
+PATCH /api/campaigns/sab-2026/schedule
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"rows":[{"applicationId":"A02","start":"2026-11-07T09:40:00+07:00","interviewerId":"u-int-comms","roomId":"r-a"},{"applicationId":"A08","start":"2026-11-07T11:00:00+07:00","interviewerId":"u-int-events","roomId":"r-a"}]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule":{"campaignId":"sab-2026","status":"draft",...}}
+```
+
+### P07 Confirm through contract 05 without assuming a clock change
+
+```http
+POST /api/campaigns/sab-2026/schedule/confirm
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule":{"campaignId":"sab-2026","status":"confirmed","confirmedAt":"…",...}}
+```
 
 ### T01 Only assigned Content interviews
 
@@ -411,11 +534,11 @@ Content-Type: application/json
 
 ## Separately prepared lifecycle and validation cases
 
-These cases use controlled server state and are not executable http fences in the normal 01–07 traversal. No test-only endpoint or host-clock dependency is introduced.
+These cases use controlled server state and are not executable http fences in the per-file normal sequence. No test-only endpoint or host-clock dependency is introduced.
 
 ### T16 Confirmed interview before its end
 
-Prepare the same canonical Confirmed schedule (status confirmed, confirmedAt set), actual I-A07 assignment to u-int-content, linked A07 and no assessment for I-A07. Override only the authoritative clock in an isolated S3 test to 2026-11-07T09:59:59+07:00; I-A07 ends at 10:00. Keep authorization and validation satisfied so this exercises the time guard. This controlled clock override is separate from the normal post-Confirm demo clock at 12:00.
+Prepare the same canonical Confirmed schedule (status confirmed, confirmedAt set), actual I-A07 assignment to u-int-content, linked A07 and no assessment for I-A07. Override only the authoritative clock in an isolated S3 test to 2026-11-07T09:59:59+07:00; I-A07 ends at 10:00. Keep authorization and validation satisfied so this exercises the time guard. This controlled clock override is separate from the PA3 post-Confirm clock; a PA4 normal-sequence clock strategy is still blocked above.
 
 ```text
 POST /api/interviews/I-A07/assessment
@@ -449,3 +572,6 @@ At exactly 2026-11-07T10:00:00+07:00, the same valid initial request returns 201
 - 2026-11-21: reconciled against Minh 047a999 discussion prep; no endpoint collision, no canonical interviewId defined, confirmed/hasAssessment joins specified as dependencies; preserved A08/clock/business-rule concerns. Draft prep publication only, registration pending.
 
 - 2026-11-24: formalized the four C10 endpoints after review #26; removed prep/decision registers, replaced fixture IDs and all assignment/time/room/list data with 05's canonical I-<applicationId> mapping, and adopted the shared post-Confirm clock. Reduced 27 executable pairs to 20 while retaining validation/lifecycle cases separately; T16 now explicitly tests a Confirmed interview before end and at the exact boundary. Preserved A01/A02 assessments and A03 without assessment for 07; recommendation remains separate from final decision. Registered four endpoints in README; no mock/frontend implementation.
+- 2026-12-03 (#104): add fresh-seed preparation P01–P07 through existing 04/02/03/05 signatures; handle seeded studentB A13, no new application/A14, preserve canonical I-<applicationId> linkage and the nine-row mapping. Each PA4 file now specifies its own state preparation instead of relying on a preceding 04/05 traversal.
+- 2026-12-03 (#104): explicitly block PA4 successful-assessment execution and dependent examples pending Minh's clock decision; keep the now >= interview-end guard, HTTP statuses, privacy and wire examples unchanged. Confirm does not imply time advancement; no reset/clock endpoint introduced.
+- 2026-12-03 (#104): record Minh's binary PDF/CSV strict-checker limitation, retain body-less PDF example and require independent bytes/header checks; distinguish PA3 mock behavior from unimplemented/default-clock PA4 runtime acceptance.
