@@ -81,7 +81,10 @@ resultsRouter.patch('/:campaignId/results', async (req, res) => {
       if (!r.rows.some((x) => x.application_id === id))
         fields[`rows[${i}].applicationId`] =
           typeof id === 'string' && id ? `${id} has no interview to decide on.` : 'Choose an application.';
-      if (!Object.hasOwn(LABEL, String(item?.decision))) fields[`rows[${i}].decision`] = 'Choose pass or fail.';
+      // Only the strings themselves: String(['pass']) is 'pass', and pg would send the array as SQL.
+      const decision = item?.decision;
+      if (typeof decision !== 'string' || !Object.hasOwn(LABEL, decision))
+        fields[`rows[${i}].decision`] = 'Choose pass or fail.';
     });
     if (Object.keys(fields).length) throw badRequest(fields);
     for (const { applicationId, decision } of items) {
