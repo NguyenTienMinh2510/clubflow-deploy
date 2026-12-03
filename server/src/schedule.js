@@ -119,6 +119,30 @@ export function markConflicts(ctx, rows) {
   return rows;
 }
 
+// 02-campaigns.md: published, opened, not past closing and not closed early.
+export const acceptsApplications = (campaign, now) =>
+  campaign.status === 'published' &&
+  campaign.closedEarlyAt == null &&
+  campaign.opensAt <= now &&
+  now < campaign.closesAt;
+
+// BR-13, one entry per problem, in the order the contract's messages list them. Rows must be marked first.
+export function confirmProblems(ctx, now) {
+  const label = (id) => `${id} (${ctx.names.get(ctx.apps.get(id).applicantId)})`;
+  const apps = [...ctx.apps.values()].sort((a, b) => a.id.localeCompare(b.id));
+  const hasRow = new Set(ctx.rows.map((r) => r.applicationId));
+  return [
+    ...(acceptsApplications(ctx.campaign, now) ? ['the campaign still accepts applications'] : []),
+    ...apps.filter((a) => a.status === 'submitted').map((a) => `${label(a.id)} is still Pending Review`),
+    ...apps
+      .filter((a) => a.status === 'shortlisted' && !hasRow.has(a.id))
+      .map((a) => `${label(a.id)} is Shortlisted but has no row; generate the schedule again`),
+    ...ctx.rows
+      .filter((r) => r.status !== 'proposed')
+      .map((r) => `${label(r.applicationId)} is ${r.status === 'conflict' ? 'in Conflict' : 'Unassigned'}`),
+  ];
+}
+
 // The row object of 05-schedule.md.
 export function presentRow(ctx, row) {
   const app = ctx.apps.get(row.applicationId);
