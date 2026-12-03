@@ -3,23 +3,14 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { setSessionEndedHandler } from './api.js'
+import { KEY, storedSession } from './session.js'
 
-const KEY = 'clubflow.auth'
 const AuthContext = createContext(null)
 
 export const HOME = { executive: '/executive', applicant: '/applicant', interviewer: '/interviewer' }
 
-function stored() {
-  try {
-    const value = JSON.parse(localStorage.getItem(KEY))
-    return value?.token && value?.user ? value : null
-  } catch {
-    return null
-  }
-}
-
 export function AuthProvider({ children }) {
-  const [auth, setAuth] = useState(stored)
+  const [auth, setAuth] = useState(storedSession)
   // Why the user was signed out without asking (a 401); shown once on the sign-in page.
   const [notice, setNotice] = useState(null)
   const signIn = (token, user) => {
