@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: S2 the server refuses to start without JWT_SECRET
+ok 1 - S2 the server refuses to start without JWT_SECRET
+  ---
+  duration_ms: 8658.036
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14313.6076

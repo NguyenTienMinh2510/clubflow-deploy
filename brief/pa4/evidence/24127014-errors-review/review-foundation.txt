@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: seed run twice gives the same state
+ok 1 - seed run twice gives the same state
+  ---
+  duration_ms: 14865.7266
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 2 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 90.7915
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 3 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 19.0879
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 4 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 854.4593
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400 with the contract message, not 500
+ok 5 - a malformed JSON body answers 400 with the contract message, not 500
+  ---
+  duration_ms: 291.7967
+  type: 'test'
+  ...
+# Subtest: no token answers 401 and a wrong role 403 with the contract messages
+ok 6 - no token answers 401 and a wrong role 403 with the contract messages
+  ---
+  duration_ms: 201.8696
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 7 - the test helper token carries the seeded role
+  ---
+  duration_ms: 18.3328
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19228.3522
