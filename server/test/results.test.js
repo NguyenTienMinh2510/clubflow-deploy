@@ -103,6 +103,17 @@ test('R8 the executive records Pass or Fail per application', async () => {
   assert.equal((await send(srv, 'GET', '/api/campaigns/nope/results', { token: exec })).status, 404);
 });
 
+test('R8 a decision that is not the string pass or fail is a 400 and changes nothing', async () => {
+  await confirmSchedule();
+  assert.equal((await patch([{ applicationId: 'A01', decision: 'pass' }])).status, 200); // valid control
+  for (const decision of [['pass'], ['fail'], [['pass']], { pass: true }, 1, null, 'Pass', 'toString']) {
+    const res = await patch([{ applicationId: 'A01', decision }]);
+    assert.equal(res.status, 400, `decision ${JSON.stringify(decision)}`);
+    assert.equal(res.body.error.fields['rows[0].decision'], 'Choose pass or fail.');
+  }
+  assert.equal(decisions((await send(srv, 'GET', RESULTS, { token: exec })).body).A01, 'pass');
+});
+
 test('R8 publishing needs a decision on every row and names the rows without one', async () => {
   await confirmSchedule();
   await patch([{ applicationId: 'A01', decision: 'pass' }]);
