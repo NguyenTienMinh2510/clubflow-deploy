@@ -586,13 +586,15 @@ Content-Type: application/json
 {"error":{"code":"VALIDATION_ERROR","message":"The body is not valid JSON.","fields":{}}}
 ```
 
-After file 05 has confirmed the schedule, the following request is expected to return 409. It is shown as an isolated phase check, not an http block in 02's executable sequence: POST /api/executive/campaigns/sab-2026/close-applications with token exec -> {error:{code:CONFLICT,message:"The confirmed campaign is read-only."}}. Likewise PUT draft, POST preview and POST publish are refused after confirmation without modifying data. The PA3 boundary evidence is recorded in brief/pa3/C3-verification-24127014.md and brief/pa3/C4-verification-24127014.md. Re-run these boundaries against the PA4 database-backed routes; historical mock acceptance does not establish PA4 acceptance.
+After file 05 has confirmed the schedule, the following request is expected to return 409. It is shown as an isolated phase check, not an http block in 02's executable sequence: POST /api/executive/campaigns/sab-2026/close-applications with token exec -> {error:{code:CONFLICT,message:"The schedule is confirmed and read-only."}}. Likewise PUT draft, POST preview and POST publish are refused after confirmation without modifying data. The PA3 boundary evidence is recorded in brief/pa3/C3-verification-24127014.md and brief/pa3/C4-verification-24127014.md. Re-run these boundaries against the PA4 database-backed routes; historical mock acceptance does not establish PA4 acceptance.
 
 The Executive can save incomplete initial data as a working draft and Publish it later under the schemas above. The default seed is published already; replaying initial publication from that seed must not destroy 04's applications. A separate coordinated initial-state fixture is needed to demonstrate that transition independently; it is not an extra campaign endpoint.
 
 The seven endpoint rows are registered in docs/api/README.md. Minh retains ownership of that shared index; coordinate any future endpoint change with him and its consumers. The 02 sequence leaves the campaign published/open with original IDs so 03/04 can run.
 
 ## Changes
+
+- 2026-12-03: R7 #98 adopts the shared M-5 assertNotConfirmed message, "The schedule is confirmed and read-only.", as requested in Minh's #140 integration review. Confirmed-state 409/read-only semantics are unchanged; this aligns the isolated phase check before caller implementation.
 
 - 2026-12-02: address consumer review #131: replace remaining obsolete registration/A3 status wording with current registration and historical PA3 evidence references; preserve all HTTP examples and PA4 revalidation requirements.
 

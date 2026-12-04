@@ -1,0 +1,45 @@
+contract-check — 146 example(s) in 8 file(s) of docs\api, sent to http://localhost:54335
+sign-in example: POST /api/auth/login (01-auth.md:39)
+
+PASS  02-campaigns.md:98  GET /api/campaigns → 200 (715 ms)
+PASS  02-campaigns.md:110  GET /api/campaigns/sab-2026 → 200 (43 ms)
+PASS  02-campaigns.md:122  GET /api/executive/campaigns/sab-2026 → 200 (88 ms)
+PASS  02-campaigns.md:135  PUT /api/executive/campaigns/sab-2026/draft → 200 (155 ms)
+PASS  02-campaigns.md:151  POST /api/executive/campaigns/sab-2026/preview → 200 (49 ms)
+PASS  02-campaigns.md:167  POST /api/executive/campaigns/sab-2026/publish → 200 (66 ms)
+PASS  02-campaigns.md:183  POST /api/executive/campaigns/sab-2026/publish → 400 (39 ms)
+PASS  02-campaigns.md:199  POST /api/executive/campaigns/sab-2026/publish → 400 (36 ms)
+PASS  02-campaigns.md:215  POST /api/executive/campaigns/sab-2026/publish → 400 (30 ms)
+FAIL  02-campaigns.md:231  GET /api/executive/campaigns/sab-2026 → 401 (7 ms)
+        value: $.error.message: example "Sign in first.", answer "Sign in to continue."
+FAIL  02-campaigns.md:243  PUT /api/executive/campaigns/sab-2026/draft → 403 (17 ms)
+        value: $.error.message: example "Your role may not do this.", answer "You are not allowed to do this."
+FAIL  02-campaigns.md:259  POST /api/executive/campaigns/sab-2026/preview → 403 (17 ms)
+        value: $.error.message: example "Your role may not do this.", answer "You are not allowed to do this."
+FAIL  02-campaigns.md:275  POST /api/executive/campaigns/sab-2026/publish → 401 (6 ms)
+        value: $.error.message: example "Sign in first.", answer "Sign in to continue."
+FAIL  02-campaigns.md:290  POST /api/executive/campaigns/sab-2026/close-applications → 403 (30 ms)
+        value: $.error.message: example "Your role may not do this.", answer "You are not allowed to do this."
+PASS  02-campaigns.md:303  GET /api/campaigns/missing → 404 (17 ms)
+PASS  02-campaigns.md:315  GET /api/executive/campaigns/missing → 404 (16 ms)
+PASS  02-campaigns.md:328  POST /api/executive/campaigns/sab-2026/publish → 409 (40 ms)
+PASS  02-campaigns.md:344  POST /api/executive/campaigns/sab-2026/publish → 409 (48 ms)
+PASS  02-campaigns.md:360  POST /api/executive/campaigns/sab-2026/publish → 400 (30 ms)
+PASS  02-campaigns.md:376  PUT /api/executive/campaigns/sab-2026/draft → 400 (23 ms)
+PASS  02-campaigns.md:392  POST /api/executive/campaigns/sab-2026/close-applications → 400 (21 ms)
+PASS  02-campaigns.md:409  POST /api/executive/campaigns/sab-2026/publish → 400 (29 ms)
+PASS  02-campaigns.md:425  POST /api/executive/campaigns/sab-2026/publish → 400 (29 ms)
+PASS  02-campaigns.md:441  POST /api/executive/campaigns/sab-2026/publish → 400 (29 ms)
+PASS  02-campaigns.md:457  POST /api/executive/campaigns/sab-2026/publish → 400 (25 ms)
+PASS  02-campaigns.md:473  POST /api/executive/campaigns/sab-2026/publish → 400 (56 ms)
+PASS  02-campaigns.md:489  POST /api/executive/campaigns/sab-2026/publish → 400 (48 ms)
+PASS  02-campaigns.md:505  POST /api/executive/campaigns/sab-2026/publish → 400 (66 ms)
+PASS  02-campaigns.md:521  POST /api/executive/campaigns/sab-2026/publish → 400 (43 ms)
+PASS  02-campaigns.md:537  PUT /api/executive/campaigns/sab-2026/draft → 400 (28 ms)
+PASS  02-campaigns.md:553  PUT /api/executive/campaigns/sab-2026/draft → 400 (40 ms)
+FAIL  02-campaigns.md:574  PUT /api/executive/campaigns/sab-2026/draft → 400 (14 ms)
+        $.error.fields.body: in the answer, not in the example
+        value: $.error.message: example "The body is not valid JSON.", answer "The request body is not valid JSON."
+
+
+26/32 examples answered as written; 6 FAIL line(s)

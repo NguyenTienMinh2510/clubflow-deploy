@@ -1,0 +1,7 @@
+{
+  "testCommit": "8d0f71a13d5c82a8415e8bd10a71f44f7157466f",
+  "exit": 1,
+  "tests": 2,
+  "fail": 2,
+  "cause": "existing local guards return old message; shared R7 caller integration not yet applied"
+}
