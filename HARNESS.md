@@ -100,6 +100,20 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** `3216e7c` added a page-scoped `input[type="date"]:focus-within` outline in `css/index.css`. The recorded follow-up traversal reached 32/32 controls with no missing focus ring. A trial scroll-margin change did not fix native scrolling and was removed. The source diff and original log were inspected for this dossier; no new historical browser replay is claimed.
 - **Rule added or why none:** existing keyboard/focus accessibility checks already covered this requirement. Retain the full keyboard traversal for native control segments at narrow widths; a general selector or a mouse click alone is insufficient evidence. No shared rules file was retrospectively edited.
 
+### Incident 6 — PA#4: a results decision sent as an array crashed the server
+
+- **What the assistant got wrong:** in `73d04ef` (route 07, M-6) Claude Code checked a decision with `Object.hasOwn(LABEL, String(item?.decision))`. `String(["pass"])` is `"pass"`, so `{"decision": ["pass"]}` passed validation; `pg` then sent the array as an SQL array literal, the `result_decisions` CHECK constraint refused it and the API answered `500 SERVER_ERROR` instead of the contract's indexed `400`.
+- **Check that caught it:** AI-assisted PR review by Anh using Codex desktop. Its real-HTTP probe in Anh's review of PR #150 reproduced it on a separate Express/PostgreSQL server (valid PATCH 200, array PATCH 500, earlier decision kept by the rollback). The assistant's own R8 tests had only tried the wrong string `"maybe"`.
+- **Fix:** regression test `3a36a79` committed red first (arrays, nested arrays, an object, a number, `null`, `"Pass"`, `"toString"` must all give 400 `rows[0].decision`, with a valid control and the earlier decision unchanged), then `19b88a5` accepts only `typeof decision === 'string'` with an allowed value. `npm test` 45/45. AI log P4-24127079-19.
+- **Rule added or why none:** none in `CLAUDE.md` yet: one occurrence. The regression test stays. If a second route converts input with `String()` before checking it, add a lint rule or a shared validator rather than another sentence in the rules file.
+
+### Incident 7 — PA#4: a late 401 from an old token signed out the new session
+
+- **What the assistant got wrong:** in `7f2b887` (M-7) Claude Code made `api()` call the global sign-out handler for every 401 on a request that carried a token. It did not check that the token was still the one in use, so a slow 401 from before a new sign-in erased the newer, valid session and sent the user back to `/sign-in`.
+- **Check that caught it:** AI-assisted PR review by Anh using Codex desktop. Its Chrome/Playwright race on the production build (Vite preview with the real Express/PostgreSQL server) in Anh's review of PR #151 reproduced it: rotate the JWT secret, hold the real 401 of Preview Campaign, sign in again, then release the old 401; the new session was removed. The assistant's own browser check had tried only one session (a forged token, then a fresh sign-in).
+- **Fix:** regression test `43fdde8` committed red (`client/test/session.test.mjs`: a late 401 for an old token must not end the newer session; controls: a 401 on the current token still signs out with the server's reason, a 401 without a token ends nothing), then `952e71d` signs out only when the request's token equals the stored one (`client/src/lib/session.js`). Client tests 12/12.
+- **Rule added or why none:** no rule-file line. The test covers the case. Open gap: CI does not run the client tests in `client/test/` yet, so this regression is only a local gate until a `client` test step is added to `.github/workflows/`.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
