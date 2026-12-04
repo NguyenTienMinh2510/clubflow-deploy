@@ -1,0 +1,14 @@
+{
+  "contractHead": "156bc53840aeecd8e39ed12d6b96f45e48f716f2",
+  "runtimeHead": "bf7dcd5e7d4d5b0b95ca9d72de04a6d032e404e0",
+  "oldPayloadStatus": 400,
+  "oldPayloadFields": {
+    "interviewWindows[8].end": "End must be after start.",
+    "interviewWindows[8].start": "Offered windows must be on the interview date."
+  },
+  "fixedPayloadStatus": 200,
+  "canonicalWindowsPreserved": true,
+  "availabilityExtended": true,
+  "route04Status": 404,
+  "fullStandaloneAcceptance": false
+}

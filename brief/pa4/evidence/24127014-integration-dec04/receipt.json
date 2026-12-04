@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Bangkok",
+  "runtimeHead": "e394662a0b94dc6caffe46a53d9a81c68083c957",
+  "backend": {
+    "tests": 62,
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 236445.5441
+  },
+  "contracts": {
+    "campaign": {
+      "examples": 32,
+      "fails": 0
+    },
+    "setup": {
+      "examples": 32,
+      "fails": 0
+    }
+  },
+  "client": {
+    "tests": 12,
+    "passed": 12,
+    "format": true,
+    "build": true,
+    "lintWarnings": 3
+  },
+  "browser": {
+    "checks": 11,
+    "completed": true,
+    "pageErrors": [],
+    "blockedExternal": []
+  },
+  "scope": "Integrated main C1/C3/C4 and owned R1/R7/S1; not full C1-C11 or submission acceptance"
+}
