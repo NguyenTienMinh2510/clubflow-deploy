@@ -3,6 +3,7 @@
 // A01–A08 Shortlisted, A09–A11 Rejected, A12 and A13 Pending Review.
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { config } from '../src/config.js';
 import { pool, withTransaction } from '../src/db.js';
 import { seed } from '../src/seed.js';
 import { startTestServer, login, send } from './helpers.js';
@@ -98,6 +99,8 @@ test('R7 Approve & Confirm Schedule makes the schedule read-only', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.body.schedule.status, 'confirmed');
   assert.match(res.body.schedule.confirmedAt, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+07:00$/);
+  // The demo's now (APP_TODAY), like publishedAt in 07, never the machine clock.
+  assert.equal(Date.parse(res.body.schedule.confirmedAt), Date.parse(config.appToday));
   assert.equal(res.body.schedule.rows.length, 7);
   assert.deepEqual(res.body.schedule.params, PARAMS);
 
