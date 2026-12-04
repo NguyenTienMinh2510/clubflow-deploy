@@ -1,6 +1,6 @@
 # BACKEND.md contribution — Sơn (24127233)
 
-Text for Minh to fold into BACKEND.md sections 5 and 6. It describes code at c970959 (Draft PRs #160, #163–#166) that is **not on main yet**; fold it in only after those merge. R4 also depends on the pending assertion commit.
+Text for Minh to fold into BACKEND.md sections 5 and 6. It describes code at 2d85b49 (PRs #170–#174, which replace #160 and #163–#166) that is **not on main yet**; fold it in only after those merge, and check the test names on main. The R4 test is now named `R4 shortlisting A01 leaves A02 unchanged`.
 
 ## Section 5 rows
 
