@@ -20,8 +20,8 @@
     "markedRead": false
   },
   "local": {
-    "head": "3e131d2e27b357c65f7740583c80c59aad50ba24",
-    "originLive": "3e131d2e27b357c65f7740583c80c59aad50ba24",
+    "head": "8c8573b2c02e1d41f870d6f4d78bb5398c5fecee",
+    "originLive": "8c8573b2c02e1d41f870d6f4d78bb5398c5fecee",
     "behind": 0,
     "worktrees": 17,
     "branches": 12,
@@ -45,7 +45,9 @@
       "blocks": "Minh contract05/07",
       "estimate": "20–35m",
       "ai": true,
-      "reviewUrl": "https://github.com/NguyenTienMinh2510/clubflow/pull/156#pullrequestreview-6186034215"
+      "reviewUrl": "https://github.com/NguyenTienMinh2510/clubflow/pull/156#pullrequestreview-6186034215",
+      "authorMerged": true,
+      "mergeCommit": "d315edff57c1e32fcb9e59f9179dd1dc40ff1386"
     },
     {
       "pr": 158,
@@ -59,13 +61,14 @@
     },
     {
       "pr": 146,
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "priority": "P0",
       "action": "Correct contract04/06, request Minh approval of new HEAD, ready/merge contract before routes",
       "requestedBy": "Minh",
       "blocks": "107,111,156 full runtime",
       "estimate": "45–75m + peer wait",
-      "ai": true
+      "ai": true,
+      "mergeCommit": "8c8573b2c02e1d41f870d6f4d78bb5398c5fecee"
     },
     {
       "pr": 148,
@@ -99,37 +102,45 @@
       "action": "Anh to re-review latest HEAD; Son supplies own backend evidence later",
       "requestedBy": "Minh",
       "ai": false
+    },
+    {
+      "pr": 159,
+      "status": "IN_REVIEW",
+      "requestedBy": "Son",
+      "reviewer": "NguyenTienMinh2510",
+      "objective": "Owned P7/P8-P9 records and evidence; no extra merge authorized in this batch"
     }
   ],
   "issues": [
     {
       "issue": 103,
-      "status": "WAITING",
+      "status": "DONE",
       "priority": "P2",
       "deadline": "Họp 01–02/12 (past)",
       "objective": "Schema stores all04/06 fields and links",
-      "primaryCriterion": "SCHEMA_VERIFIED",
-      "finalAcceptance": false,
-      "dependencies": [
-        "Minh acknowledge handoff"
-      ],
-      "nextAction": "Ask Minh to acknowledge existing103 handoff; no migration needed",
+      "primaryCriterion": "VERIFIED_AND_ACKNOWLEDGED",
+      "finalAcceptance": true,
+      "dependencies": [],
+      "nextAction": "Handoff complete; no schema work required for107/111",
       "estimate": "10m + peer wait",
-      "actor": "AI coordination; Minh acknowledgement"
+      "actor": "AI coordination; Minh acknowledgement",
+      "checkpointEvidence": "Minh acknowledged schema/no migration at issuecomment7406835924; issue remains Open on GitHub, no closure action in batch"
     },
     {
       "issue": 104,
-      "status": "IN_REVIEW",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "deadline": "G2 02/12 (past)",
       "objective": "Standalone04/06 fresh-seed execution plus Changes",
       "primaryCriterion": "NOT_MET",
       "finalAcceptance": false,
-      "dependencies": [],
-      "nextAction": "Update146 duplicate A01, common APP_TODAY, remove interview-end guard, CV695; Minh re-review/merge contract first; full runtime acceptance after107/111",
+      "dependencies": [
+        "107/111 for full runtime acceptance"
+      ],
+      "nextAction": "Run standalone04/06 fresh-seed acceptance after107/111; contract approval/merge no longer blocking",
       "estimate": "45–75m + peer wait; runtime in107/111",
       "actor": "AI; Minh review",
-      "checkpointEvidence": "Ready146 HEAD37ef382;65 request pairs parsed;latest-head Minh approval required;full runtime acceptance still pending"
+      "checkpointEvidence": "Contract146 merged at8c8573b2c02e1d41f870d6f4d78bb5398c5fecee after approval exactly37ef382; issue104 runtime AC not complete"
     },
     {
       "issue": 105,
@@ -172,12 +183,10 @@
       "primaryCriterion": "NOT_MET",
       "finalAcceptance": false,
       "dependencies": [
-        "104 contract merged",
-        "105 meaningful RED",
-        "106 human + meaningful RED",
-        "115 DONE"
+        "Son human R4 assertion and106 written-first commit",
+        "Begin basic route/valid controls, then prove rule-specific RED before guard implementation"
       ],
-      "nextAction": "Implement GETs then upload/create, note/screening with R7; full04 on fresh isolated PG, format/lint/CI; PR for Minh",
+      "nextAction": "After human106 checkpoint, authorize107; prioritize read routes and Shortlist/Reject handoff for05/07",
       "estimate": "3–5h + review",
       "actor": "AI; Minh review"
     },
@@ -236,9 +245,7 @@
       "primaryCriterion": "NOT_MET",
       "finalAcceptance": false,
       "dependencies": [
-        "104 contract",
-        "119 DONE",
-        "107 for HTTP preparation"
+        "107 for preparation through HTTP; Confirm/helper and approved06 contract now available"
       ],
       "nextAction": "Test/implement Confirmed + assigned interviewer + one submission; no end-time guard; standalone06 common clock",
       "estimate": "2–3h",
@@ -296,7 +303,7 @@
     }
   ],
   "acceptance": {
-    "finalAccepted": 0,
+    "finalAccepted": 1,
     "assignedImplementation": 12,
     "storageCriterionVerified": [
       103
@@ -321,7 +328,7 @@
     "Perform/confirm real manual X2 walkthrough",
     "Minh acknowledge103 and review updated146/implementation; Anh resolve130/review157/merge147"
   ],
-  "updatedAtUtc": "2026-12-04T09:05:55.523Z",
+  "updatedAtUtc": "2026-12-04T09:11:03.935Z",
   "inspectionReportStatus": "READY_FOR_USER_AUTHORIZATION",
   "executionAuthorized": true,
   "targets": {
@@ -343,7 +350,7 @@
     },
     {
       "id": 3,
-      "status": "WAITING"
+      "status": "DONE"
     },
     {
       "id": 4,
@@ -400,6 +407,12 @@
       "task": "4",
       "status": "DONE",
       "evidence": "Independent RED preparation complete:105 strengthened and pushed,106 R3 updated locally;entireR4 section+marker+guard unchanged;8+4 HTTP404 failures only,0skip;lint/format pass;isolatedPG stopped;106 remains untracked pending human assertion"
+    },
+    {
+      "at": "2026-12-04T09:09:20.750Z",
+      "task": "3",
+      "status": "DONE",
+      "evidence": "146 merged by ordinary expected-head merge after Minh approval exactly37ef382,CI green,no unresolved threads;full runtime acceptance remains pending routes04/06"
     }
   ],
   "runtime": {
@@ -429,9 +442,11 @@
     "head": "37ef382140d0246266b4180077ba5baa1ae297b0",
     "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/146",
     "ci": "GREEN",
-    "latestHeadApproval": false,
-    "status": "IN_REVIEW",
-    "runtimeAccepted": false
+    "latestHeadApproval": true,
+    "status": "MERGED",
+    "runtimeAccepted": false,
+    "approvalUrl": "https://github.com/NguyenTienMinh2510/clubflow/pull/146#pullrequestreview-6186247473",
+    "mergeCommit": "8c8573b2c02e1d41f870d6f4d78bb5398c5fecee"
   },
   "pr148": {
     "head": "0e91f46abac225eac51878a3aaf1c4780d8470fa",
@@ -441,20 +456,24 @@
   },
   "dashboard": {
     "assignedIssues": 12,
-    "finalAccepted": 0,
+    "finalAccepted": 1,
     "peerReviewsCompleted": 1,
     "peerReviewsRequired": 1,
-    "eligiblePersonalMergesCompleted": 1,
-    "eligiblePersonalMergesRequired": 1,
+    "eligiblePersonalMergesCompleted": 2,
+    "eligiblePersonalMergesRequired": 2,
     "pendingOwnLatestHeadApprovals": [
-      146
+      159
     ],
-    "humanAssertionPending": true
+    "humanAssertionPending": true,
+    "acceptedIssues": [
+      103
+    ],
+    "pendingSonReviews": 0
   },
-  "scopeRestriction": "No107 implementation in this batch. Human R4 authored only by Son.",
+  "scopeRestriction": "No107 implementation in this batch. Human R4 authored only by Son. No issue closed by assistant.",
   "nextPath": [
-    "Minh approves current146 HEAD; verify all merge gates and merge contract",
-    "Son authors R4 assertion at preserved marker; verify and commit106 written-first tests",
-    "Authorize107; implement route surface/valid controls, capture business-rule RED before guards, then GREEN/full04"
+    "Son authors R4 assertion at preserved marker; verify and commit106 written-first test checkpoint",
+    "Authorize107; contract is already merged, prioritize reads and Shortlist/Reject",
+    "With valid controls running, capture rule-specific RED before guards, then GREEN/full04 and security/06 follow-ups"
   ]
 }

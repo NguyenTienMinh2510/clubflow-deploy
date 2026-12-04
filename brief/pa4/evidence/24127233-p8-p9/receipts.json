@@ -12,9 +12,11 @@
     "head": "37ef382140d0246266b4180077ba5baa1ae297b0",
     "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/146",
     "ci": "GREEN",
-    "latestHeadApproval": false,
-    "status": "IN_REVIEW",
-    "runtimeAccepted": false
+    "latestHeadApproval": true,
+    "status": "MERGED",
+    "runtimeAccepted": false,
+    "approvalUrl": "https://github.com/NguyenTienMinh2510/clubflow/pull/146#pullrequestreview-6186247473",
+    "mergeCommit": "8c8573b2c02e1d41f870d6f4d78bb5398c5fecee"
   },
   "r2": {
     "head": "0e91f46abac225eac51878a3aaf1c4780d8470fa",
@@ -131,5 +133,17 @@
         "exitCode": 0
       }
     }
+  },
+  "schemaAcknowledgment": {
+    "url": "https://github.com/NguyenTienMinh2510/clubflow/issues/103#issuecomment-7406835924",
+    "finalAcceptance": true,
+    "githubIssueStillOpen": true
+  },
+  "documentation": {
+    "pr": 159,
+    "url": "https://github.com/NguyenTienMinh2510/clubflow/pull/159",
+    "firstPublishedCommit": "b51fd9877d074553eebba13416fc5ce00afeb5d5",
+    "firstHeadCi": "GREEN",
+    "followupCommitPending": true
   }
 }
