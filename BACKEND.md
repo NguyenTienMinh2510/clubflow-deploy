@@ -74,7 +74,7 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 
 | Rule | Where the server enforces it | Test that proves it |
 |---|---|---|
-| R1 | TODO (Anh) | TODO |
+| R1 | `src/campaign-validation.js` (`validateCampaign`), `src/routes/campaigns.js` (publish), `src/data/campaigns.js` (`writeCampaign`) | `r1-campaign-publish.test.js`: `R1 publish with a missing title returns 400 and the campaign stays draft`, `R1 closing date before opening date returns 400`, `R1 position with no quota returns 400` (each refusal leaves the working draft and the public version unchanged, then a valid Publish returns 200) |
 | R2 | TODO (Sơn) | TODO |
 | R3 | TODO (Sơn) | TODO |
 | R4 | TODO (Sơn) | TODO |
@@ -83,7 +83,7 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | R7 | `src/schedule.js` (`confirmProblems`), `src/routes/schedule.js` (confirm), `src/data/schedule.js` (`assertNotConfirmed`, called by every write to a campaign, setup, application or schedule) | `confirm.test.js`: `R7 confirm is refused with 409 naming the applications …` (three tests), `R7 Approve & Confirm Schedule makes the schedule read-only`, `R7 assertNotConfirmed lets a write through before Confirm and refuses it with 409 after` |
 | R8 (assessment) | TODO (Sơn) | TODO |
 | R8 (results) | `src/routes/results.js` | `results.test.js`: `R8 the executive records Pass or Fail per application`, `R8 the applicant sees only their own result and notification after publish`, `R8 two Publish Results at the same time publish once` |
-| S1 | Every query takes values as `$1, $2 …` (`src/db.js`); sort and filter field names come from allow-lists | TODO: `S1 sign-in with ' OR '1'='1 fails` (auth, Minh); 02/03 and 04 (Anh, Sơn) |
+| S1 | Every query takes values as `$1, $2 …` (`src/db.js`); sort and filter field names come from allow-lists. Campaign and setup SQL (`src/data/campaigns.js`, `src/data/interviewSetup.js`) is fixed text with positional parameters; contracts 02/03 have no search, filter or sort parameter | `auth.test.js`: `S1 sign-in with ' OR '1'='1 fails`; `s1-campaign-setup.test.js`: `S1 injected campaign identifiers stay literal data and cannot select another campaign`, `S1 campaign text with SQL syntax is stored as text without changing the public record`; TODO: 04 (Sơn) |
 | S2 | `src/config.js` is the only module that reads the environment; no default for `JWT_SECRET` or `DATABASE_URL` | `auth.test.js`: `S2 the server refuses to start without JWT_SECRET` |
 | S3 | No `cors()`: the browser reaches the API through the Vite proxy, same origin | `auth.test.js`: `S3 an unknown origin gets no CORS header` |
 | S4 | TODO (Sơn) | TODO |
