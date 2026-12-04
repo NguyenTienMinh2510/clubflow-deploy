@@ -104,10 +104,14 @@ post-Confirm clock transition describe only the PA3 mock.
 Uniqueness is (applicantId, campaignId, positionId), including CV-rejected
 records. A valid duplicate returns 409 before the intake check and changes
 nothing, including timestamps/files. This also covers concurrent/double submits.
-Message: "You already applied for this position." The client reads its own
-GET /api/applications, matches campaignId + positionId, and opens that existing
-id through its detail route. No Location header or error-shape extension is
-required. A different position is allowed; recruitment quota is not an intake cap.
+Message: "You already applied for this position (<applicationId>).", using the
+existing application's ID; for seeded Content application A01 the exact message
+is "You already applied for this position (A01).". Preserve the error envelope:
+409 has only error.code = CONFLICT and error.message, without a fields or
+applicationId extension. The client may read its own GET /api/applications,
+match campaignId + positionId locally, and open the existing detail route.
+No Location header is required. A different position is allowed; recruitment
+quota is not an intake cap.
 A nonduplicate request when intake is closed returns 409:
 "This campaign is not accepting applications."
 
@@ -312,10 +316,11 @@ POST acknowledgement/list keep opaque IDs, while later A14 requests require
 that fixture allocation. If actual allocation differs, stop and coordinate
 with Minh before claiming this traversal passed. Do not rewrite seed to fit it.
 
-The seed PDF is a shared 695-byte synthetic file, while A01/A02 metadata still
-says 1,258,291 bytes. Those existing metadata examples are retained pending
-Minh's #103 decision; do not claim that their sizeBytes equals downloaded
-Content-Length or change the seed file to force agreement.
+The seed PDF is a shared 695-byte synthetic file. Merged PR #152 makes
+server/src/seed.js derive cv_size_bytes from that file's actual byte length;
+the seeded A01/A02 examples therefore use sizeBytes = 695. New uploads retain
+their actual byte count, including 5,242,880 for the accepted boundary example.
+PDF bytes, Content-Length and protected headers still need runtime verification.
 
 A01 seed note is "Check portfolio examples at interview.". Example 23 writes a
 different note; 29 exercises clearing and 33 restores the seed note. No private
@@ -548,7 +553,7 @@ curl -i http://localhost:3001/api/applications -X POST \
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"CONFLICT","message":"You already applied for this position."}}
+{"error":{"code":"CONFLICT","message":"You already applied for this position (A01)."}}
 ```
 
 ### 11 Create a new application at the 5 MB boundary
@@ -586,7 +591,7 @@ curl -i http://localhost:3001/api/applications -X POST \
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"CONFLICT","message":"You already applied for this position."}}
+{"error":{"code":"CONFLICT","message":"You already applied for this position (A14)."}}
 ```
 
 ### 13 Own list after submission includes A01 and A02
@@ -614,7 +619,7 @@ Authorization: Bearer {{token:studentA}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":1258291},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
+{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
 ```
 
 ### 15 Other applicant detail is forbidden
@@ -784,7 +789,7 @@ Authorization: Bearer {{token:exec}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":1258291},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"","reviewLocked":false,"interview":null,"result":null}}
+{"application":{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"","reviewLocked":false,"interview":null,"result":null}}
 ```
 
 ### 25 Applicant A01 detail never exposes the private note
@@ -798,7 +803,7 @@ Authorization: Bearer {{token:studentA}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":1258291},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
+{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
 ```
 
 ### 26 Shortlist A12
@@ -975,3 +980,6 @@ claim that the nonduplicate closed-intake error was exercised.
 - 2026-12-03 (#104): distinguish PA4 config.appToday from PA3 mock clock, update stale auth-profile prerequisite, overwrite/clear/restore A01 seed note, flag the unresolved seed PDF metadata/byte-size mismatch, and document Minh's PDF/CSV strict-checker limitation plus separate transport checks.
 
 - 2026-12-03 (#104, P5): apply Minh's oversized-CV decision: 400 fields.cv, including 5 MB + 1 byte; remove the pending 413 blocker. Seed CV examples remain unchanged because the published seed still copies a.cv.sizeBytes rather than the actual PDF length.
+
+- 2026-12-04 (#104/#106, P8-P9): supersede the earlier duplicate-message decision: include the existing application ID in error.message, including A01 in example 10 and intended A14 in example 12, to meet rubric R3. Preserve HTTP 409 CONFLICT and the common error shape.
+- 2026-12-04 (#104, P8-P9): after merged seed fix #152, set all seeded A01/A02 CV sizeBytes examples to the actual 695 bytes. Keep real upload sizes, oversized-CV 400 fields.cv, body-less PDF/CSV examples and separate transport/checker limitations unchanged.
