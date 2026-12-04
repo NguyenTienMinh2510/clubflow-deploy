@@ -549,9 +549,11 @@ Content-Type: application/json
 
 The second successful PUT is the existing example in 05: it submits the same full setup with u-int-events availability extended from 11:00 to 11:20, expects 200 {setup:{…}}, and must not reset other interviewer records or the schedule. Keeping that mutation out of 03 is deliberate: otherwise 05's initial A08 Unassigned example would be false. Coordinator endpoint coverage must include this cross-file example.
 
-After 05 confirms, PUT setup -> 409 CONFLICT, message "The confirmed campaign is read-only."; check on that phase or an isolated run. Before-first-application date/window edits and 15/30 duration success should be tested on an explicitly coordinated initial-state scenario, not by deleting existing application references. PA3 mock-mode and interval/submission-lock checks are recorded in brief/pa3/C4-verification-24127014.md. Repeat the applicable checks against the real PA4 server; historical mock results are not PA4 acceptance.
+After 05 confirms, PUT setup -> 409 CONFLICT, message "The schedule is confirmed and read-only."; check on that phase or an isolated run. Before-first-application date/window edits and 15/30 duration success should be tested on an explicitly coordinated initial-state scenario, not by deleting existing application references. PA3 mock-mode and interval/submission-lock checks are recorded in brief/pa3/C4-verification-24127014.md. Repeat the applicable checks against the real PA4 server; historical mock results are not PA4 acceptance.
 
 ## Changes
+
+- 2026-12-03: R7 #98 adopts the shared M-5 assertNotConfirmed message, "The schedule is confirmed and read-only.", as requested in Minh's #140 integration review. Confirmed-state 409/read-only semantics are unchanged; this aligns the isolated phase check before caller implementation.
 
 - 2026-12-02: address consumer review #131: replace remaining obsolete registration/A3 status wording with current registration and historical PA3 evidence references; preserve all HTTP examples and PA4 revalidation requirements.
 
