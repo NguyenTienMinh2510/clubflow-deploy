@@ -1,4 +1,5 @@
-// Refs #105; main de1eb0b. Contract dependency: #104 draft 9f0d000 (not merged here).
+// Refs #105; written-first checkpoint 6e63b9c is retained before production implementation.
+// Contract dependency: #104/#146; full runtime acceptance is pending Applications routes.
 // These HTTP tests are RED while the Applications router is absent; a 404 is not R2 validation evidence.
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -66,11 +67,13 @@ async function submit({
   type = 'application/pdf',
   statement = 'I want to support club events.',
   windowIds = WINDOWS,
+  token = student,
+  positionId = 'p-events',
 } = {}) {
   const form = new FormData();
   for (const [key, value] of Object.entries({
     campaignId: 'sab-2026',
-    positionId: 'p-events',
+    positionId,
     email: 'studenta@clubflow.test',
     phone: '0901 234 501',
     statement,
@@ -80,13 +83,21 @@ async function submit({
   form.append('cv', new Blob([bytes], { type }), name);
   const response = await fetch(`${srv.url}/api/applications`, {
     method: 'POST',
-    headers: authHeader(student),
+    headers: authHeader(token),
     body: form,
   });
   return { status: response.status, body: await response.json() };
 }
 
-async function refused(input, { status = 400, field } = {}) {
+async function refused(input, { status = 400, field, arrange } = {}) {
+  // The same case must prove submission works before testing its invalid input.
+  // Student B has only p-events in seed; a Content control cannot turn Student A's
+  // p-events refusal into a duplicate conflict, including in the closed-intake case.
+  const control = await submit({ token: await login(srv, 'studentB'), positionId: 'p-content' });
+  assert.equal(control.status, 201, `Valid same-case control needs the Applications route, got HTTP ${control.status}`);
+  assert.equal(control.body.application.applicantId, 'u-studentb');
+  assert.equal(control.body.application.positionId, 'p-content');
+  if (arrange) await arrange();
   const before = await snapshot();
   const response = await submit(input);
   const after = await snapshot();
@@ -167,11 +178,15 @@ test('R2 availability outside the campaign slots is refused and nothing is store
 });
 
 test('R2 applying to a closed campaign is refused and nothing is stored', async () => {
-  // Isolated test arrangement only: 02 Close is not merged. Do not modify production seed or invent a route.
-  const closed = await pool.query('UPDATE campaigns SET closed_early_at = $1 WHERE id = $2', [
-    new Date(config.appToday),
-    'sab-2026',
-  ]);
-  assert.equal(closed.rowCount, 1);
-  await refused(undefined, { status: 409 });
+  await refused(undefined, {
+    status: 409,
+    arrange: async () => {
+      // Parameterized arrangement on the disposable test DB, after a valid control.
+      const closed = await pool.query('UPDATE campaigns SET closed_early_at = $1 WHERE id = $2', [
+        new Date(config.appToday),
+        'sab-2026',
+      ]);
+      assert.equal(closed.rowCount, 1);
+    },
+  });
 });
