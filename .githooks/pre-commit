@@ -50,7 +50,25 @@ secrets=$(git diff --cached -U0 --diff-filter=ACMR | awk '
 [ -n "$secrets" ] && fail "Có chuỗi giống key, token hoặc mật khẩu DB (giá trị không in ra):" "$secrets" \
   "Chuyển vào .env (đã gitignore), trong code đọc từ process.env."
 
-# 5. An assistant creates Markdown only where the project keeps it.
+# 5. A test is committed with its real assertions (#106; PA4 rubric, Not weakened):
+# the grader runs each test file as first committed against the final code, so a placeholder
+# assert.fail, .skip, .only or todo in that commit can never be fixed by a later commit.
+placeholders=$(git diff --cached -U0 --diff-filter=ACMR -- '*.test.js' '*.test.mjs' | awk '
+  /^\+\+\+ / { file = substr($0, 7); next }
+  /^@@/ { split($3, p, ","); line = substr(p[1], 2) - 1; next }
+  /^\+/ {
+    line++
+    l = tolower($0)
+    if (l ~ /human_assertion|insert_here/ ||
+        (l ~ /assert\.fail\(/ && l ~ /pending|todo|placeholder|not written|later/) ||
+        l ~ /\.(skip|only|todo)\(|[{,][ \t]*(skip|only|todo)[ \t]*:/)
+      print file ":" line
+  }')
+[ -n "$placeholders" ] && fail "Test có chỗ giữ chỗ, .skip, .only hoặc todo:" "$placeholders" \
+  "Viết assertion thật trước khi commit test. Commit đầu tiên của file test là bản thầy chạy lại trên code cuối;" \
+  "sửa ở commit sau vẫn bị tính là làm yếu test. Test đỏ vì chưa có route là đúng, không cần giữ chỗ."
+
+# 6. An assistant creates Markdown only where the project keeps it.
 if is_agent && [ "$(git config --bool hooks.allowAgentMarkdown)" != "true" ]; then
   newmd=$(git diff --cached --name-only --diff-filter=A | grep -iE '\.md$' | grep -viE \
     '^(brief|ai-log|docs|tasks|results|checks|\.claude|\.agents)/|(^|/)README\.md$|^(CLAUDE|AGENTS|FRONTEND|BACKEND|HARNESS|AI-LOG|SELF_ASSESSMENT_REPORT|brief)\.md$')
