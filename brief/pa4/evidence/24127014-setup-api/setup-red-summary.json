@@ -1,0 +1,7 @@
+{
+  "testCommit": "5dc7cc99480bc6a614a7b4a20e6eee8e2a6788cb",
+  "tests": 5,
+  "fail": 5,
+  "exit": 1,
+  "cause": "setup GET returns 404 before routes exist; each test requires successful HTTP controls"
+}
