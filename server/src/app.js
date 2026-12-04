@@ -1,5 +1,6 @@
 // createApp() builds the Express app without listening, so tests can listen on port 0.
 import express from 'express';
+import { interviewSetupRouter } from './routes/interviewSetup.js';
 import { campaignsRouter } from './routes/campaigns.js';
 import { errorHandler, notFoundHandler } from './errors.js';
 import { authRouter } from './routes/auth.js';
@@ -18,6 +19,7 @@ export function createApp() {
   app.use('/api/notifications', notificationsRouter);
 
   app.use('/api', campaignsRouter);
+  app.use('/api', interviewSetupRouter);
   app.use('/api', notFoundHandler);
   app.use(errorHandler);
   return app;
