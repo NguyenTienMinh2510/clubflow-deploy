@@ -8,6 +8,9 @@ import {
   changeApplication,
   noQuery,
   createApplication,
+  applicationStatistics,
+  exportApplications,
+  applicationCv,
 } from '../data/applications.js';
 
 export const applicationsRouter = Router();
@@ -49,6 +52,23 @@ applicationsRouter.post(
 applicationsRouter.get('/', requireRole('applicant', 'executive'), async (req, res) =>
   res.json(await readApplications(req.user, params(req))),
 );
+// Register literal resource paths before the opaque application-id route.
+applicationsRouter.get('/statistics', requireRole('executive'), async (req, res) =>
+  res.json(await applicationStatistics(params(req))),
+);
+applicationsRouter.get('/export.csv', requireRole('executive'), async (req, res) => {
+  const bytes = await exportApplications(params(req));
+  res.set('Content-Type', 'text/csv; charset=utf-8');
+  res.set('Content-Disposition', 'attachment; filename="clubflow-applications.csv"');
+  res.send(bytes);
+});
+applicationsRouter.get('/:id/cv', requireRole('applicant', 'executive', 'interviewer'), async (req, res) => {
+  noQuery(params(req));
+  const bytes = await applicationCv(req.user, req.params.id);
+  res.set('Content-Type', 'application/pdf');
+  res.set('Content-Disposition', 'inline; filename="cv.pdf"');
+  res.send(bytes);
+});
 applicationsRouter.get('/:id', requireRole('applicant', 'executive'), async (req, res) => {
   noQuery(params(req));
   res.json({ application: await readApplication(req.user, req.params.id) });

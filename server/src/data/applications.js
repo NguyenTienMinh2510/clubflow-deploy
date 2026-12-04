@@ -7,8 +7,8 @@ import { assertNotConfirmed } from './schedule.js';
 import { config } from '../config.js';
 import { accepting } from './campaigns.js';
 import { randomUUID } from 'node:crypto';
-import { mkdir, open, unlink } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, open, unlink, readFile, realpath, lstat } from 'node:fs/promises';
+import { join, resolve, basename, dirname } from 'node:path';
 
 const missing = () => notFound('The resource was not found.');
 const denied = () => forbidden('You may not access this resource.');
@@ -111,8 +111,9 @@ async function filters(db, params, mode = 'list') {
   const fields = {};
   const campaignId = params.get('campaignId')?.trim();
   if (!campaignId) fields.campaignId = 'Choose a campaign.';
-  const q = normalized(params.get('q') ?? '');
-  if (count(q) > 100) fields.q = 'Use at most 100 characters.';
+  const rawQ = (params.get('q') ?? '').trim().replace(/\s+/gu, ' ');
+  const q = normalized(rawQ);
+  if (count(rawQ) > 100) fields.q = 'Use at most 100 characters.';
   const status = params.get('status');
   if (status !== null && !['submitted', 'shortlisted', 'rejected'].includes(status))
     fields.status = 'Choose a supported application status.';
@@ -372,4 +373,92 @@ export async function createApplication(user, body, file) {
     }
     throw error;
   }
+}
+
+export async function applicationStatistics(params) {
+  return withTransaction(async (db) => {
+    const f = await filters(db, params, 'statistics');
+    const all = selection(await rows(db, f.campaignId), f);
+    const byStatus = { submitted: 0, shortlisted: 0, rejected: 0 };
+    for (const row of all) byStatus[row.status]++;
+    return { totalApplications: all.length, totalApplicants: new Set(all.map((a) => a.applicant_id)).size, byStatus };
+  });
+}
+
+export async function exportApplications(params) {
+  return withTransaction(async (db) => {
+    const f = await filters(db, params, 'export');
+    const all = selection(await rows(db, f.campaignId), f);
+    const headers = [
+      'id',
+      'applicantName',
+      'studentId',
+      'email',
+      'campaignId',
+      'campaignName',
+      'positionId',
+      'positionTitle',
+      'submittedAt',
+      'status',
+    ];
+    const cell = (value) => {
+      let text = String(value ?? '');
+      if (/^[=+\-@]/u.test(text.trimStart()) || /^[\t\r\n]/u.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    };
+    const records = all.map((a) => [
+      a.id,
+      a.applicant_name,
+      a.student_id,
+      a.email,
+      a.campaign_id,
+      a.campaign_name,
+      a.position_id,
+      a.position_title,
+      timestamp(a.submitted_at),
+      a.status,
+    ]);
+    return Buffer.from(
+      '\uFEFF' + [headers, ...records].map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n',
+      'utf8',
+    );
+  });
+}
+
+export async function applicationCv(user, id) {
+  return withTransaction(async (db) => {
+    const a = (await rows(db, null, null, id))[0];
+    if (!a) throw missing();
+    if (user.role === 'applicant' && a.applicant_id !== user.id) throw denied();
+    if (user.role === 'interviewer') {
+      if (
+        a.schedule_status !== 'confirmed' ||
+        !a.confirmed_at ||
+        a.interviewer_id !== user.id ||
+        a.interview_status !== 'proposed'
+      )
+        throw denied();
+      const qualified = await db.query(
+        `SELECT 1 FROM interviewer_positions ip JOIN users u ON u.id=ip.user_id
+        WHERE ip.campaign_id=$1 AND ip.user_id=$2 AND ip.position_id=$3 AND u.role=$4`,
+        [a.campaign_id, user.id, a.position_id, 'interviewer'],
+      );
+      if (!qualified.rowCount) throw denied();
+    }
+    if (!a.cv_path || !a.cv_file_name || !a.cv_size_bytes || basename(a.cv_path) !== a.cv_path) throw missing();
+    try {
+      const root = await realpath(config.uploadDir),
+        target = resolve(root, a.cv_path);
+      const info = await lstat(target);
+      if (!info.isFile() || info.isSymbolicLink() || info.size > 5 * 1024 * 1024) throw missing();
+      const actual = await realpath(target);
+      if (dirname(actual) !== root) throw missing();
+      const bytes = await readFile(actual);
+      if (!bytes.length || bytes.subarray(0, 5).toString('ascii') !== '%PDF-') throw missing();
+      return bytes;
+    } catch (error) {
+      if (['ENOENT', 'ENOTDIR'].includes(error.code)) throw missing();
+      throw error;
+    }
+  });
 }
