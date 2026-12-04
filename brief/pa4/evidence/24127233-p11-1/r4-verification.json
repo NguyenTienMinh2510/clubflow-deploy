@@ -1,0 +1,73 @@
+{
+  "note": "Throwaway detached worktrees with the user-edited test file copied in; nothing committed to implementation branches. The mutant run deliberately widens the screening UPDATE to all applications of the same applicant; it is an assertion check, not a product defect or a RED checkpoint.",
+  "runs": {
+    "r34": {
+      "sourceHead": "1503e83",
+      "testFileSha256": "ba46faaf6fae06f0e784980f39af988b4c98e91c132a85ce766798facd19853e",
+      "exitCode": 0,
+      "summary": [
+        "ℹ tests 4",
+        "ℹ suites 0",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 3788.4741"
+      ],
+      "databaseEmptyBeforeSeed": true,
+      "clusterStopped": true
+    },
+    "mutant": {
+      "sourceHead": "1503e83",
+      "testFileSha256": "ba46faaf6fae06f0e784980f39af988b4c98e91c132a85ce766798facd19853e",
+      "exitCode": 1,
+      "summary": [
+        "ℹ tests 4",
+        "ℹ suites 0",
+        "ℹ pass 3",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 3374.6976"
+      ],
+      "databaseEmptyBeforeSeed": true,
+      "clusterStopped": true
+    },
+    "full160": {
+      "sourceHead": "1503e83",
+      "testFileSha256": "ba46faaf6fae06f0e784980f39af988b4c98e91c132a85ce766798facd19853e",
+      "exitCode": 0,
+      "summary": [
+        "ℹ tests 84",
+        "ℹ suites 0",
+        "ℹ pass 84",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 53451.4009"
+      ],
+      "databaseEmptyBeforeSeed": true,
+      "clusterStopped": true
+    },
+    "full166": {
+      "sourceHead": "c970959",
+      "testFileSha256": "ba46faaf6fae06f0e784980f39af988b4c98e91c132a85ce766798facd19853e",
+      "exitCode": 0,
+      "summary": [
+        "ℹ tests 106",
+        "ℹ suites 0",
+        "ℹ pass 106",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 83019.7035"
+      ],
+      "databaseEmptyBeforeSeed": true,
+      "clusterStopped": true
+    }
+  }
+}

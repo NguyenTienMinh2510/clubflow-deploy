@@ -1,0 +1,14 @@
+{
+  "original": {
+    "attachment": "a430e083-2f15-47a7-9644-13626bc14a28/Pasted text.txt",
+    "sha256": "f2bb1e64273e733db32562b30bb4f545fc719c605a31a9a14242aabbea4a4102",
+    "bytes": 5541
+  },
+  "resume": {
+    "sha256": "47145170a52a5803f7c5c82cfbb597ac914856ff5863db4635380f79404e2eb1",
+    "bytes": 455,
+    "sources": [
+      "rollout-2026-12-04T15-17-46-01a24021-7c99-7471-a32d-2fe25dea4f29.jsonl"
+    ]
+  }
+}

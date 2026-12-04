@@ -1,0 +1,11 @@
+{
+  "prompt21": {
+    "sha256": "441fc2e5f5af097b0738e939f452aac38dda14fb1adf46d9b1820253fbddf897",
+    "source": "local-evidence/pa4-24127233/p11/prompt.txt"
+  },
+  "prompt22": {
+    "sha256": "aa62a7d2383c1ef2d7234544effd746eeda386231df1223e38ea44ca5be08754",
+    "source": "Claude Code session transcript d791105c"
+  },
+  "note": "Brief copies normalize line endings to LF and trim trailing blank lines."
+}

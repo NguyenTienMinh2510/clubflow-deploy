@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-04T09:01:48.572Z",
+  "existingR2CommitPreserved": true,
+  "entireR4SectionPreserved": true,
+  "humanAssertionGenerated": false,
+  "markerFile": ".local-test/worktrees/106/server/test/r3-r4-application-independence.test.js",
+  "insertionLine": 157,
+  "variables": [
+    "beforeA02",
+    "afterA02"
+  ],
+  "r3UpdatedFileSha256": "b0db989aa3718a1f58d42bf8665553b2fb8a6e88a3cbe7583d3b291da59bf327",
+  "r2Cases": 8,
+  "r3r4Cases": 4,
+  "missingRoute404Only": true,
+  "meaningfulBusinessRuleRedProven": false,
+  "clusterStopped": true,
+  "modifiedProductionFiles": []
+}

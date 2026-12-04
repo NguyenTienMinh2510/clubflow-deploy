@@ -1,0 +1,34 @@
+{
+  "session": "p10-24127233-c58631f688",
+  "mode": "contract04",
+  "runtimeHead": "ffe0c74f7a1477d6a15b3c80ef1cb3dbabe9f3fd",
+  "sharedDatabaseAccessed": false,
+  "runs": [
+    {
+      "name": "04",
+      "cwd": "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow",
+      "args": [
+        "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow\\local-evidence\\pa4-24127233\\p10\\contract-run.mjs",
+        "04-applications.md",
+        "normal"
+      ],
+      "isolation": {
+        "database": "clubflow_p10_04_c58631f688",
+        "data_directory": "D:/HCMUS/HK7/PTUDW/Project ClubFlow/clubflow/.local-test/p10-24127233-c58631f688/pgdata",
+        "host": "127.0.0.1",
+        "port": 57909,
+        "listen_addresses": "127.0.0.1",
+        "version_num": 170011,
+        "publicTablesBeforeSeed": 0,
+        "uploads": "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow\\.local-test\\p10-24127233-c58631f688\\uploads-04",
+        "verifiedBeforeSeed": true
+      },
+      "exitCode": 0,
+      "summary": [],
+      "missingRoute404Count": 0
+    }
+  ],
+  "stop": {
+    "exitCode": 0
+  }
+}

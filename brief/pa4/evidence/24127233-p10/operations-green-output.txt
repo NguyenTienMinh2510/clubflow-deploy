@@ -1,0 +1,21 @@
+✔ Applications statistics, search and pagination use the same filtered relation (1350.7789ms)
+✔ Applications query keys and sort values are validated before use (574.605ms)
+✔ Applications query length counts code points before accent normalization (575.7312ms)
+✔ Applications PDF transport checks ownership and the actual Confirmed assignment (605.1992ms)
+✔ Applications CSV is scoped, byte-checked and formula-safe without private columns (547.0245ms)
+✔ Applications concurrent duplicate submissions commit only one file and availability set (728.7035ms)
+Error: Synthetic isolated database write failure.
+    at Object.query (file:///D:/HCMUS/HK7/PTUDW/Project%20ClubFlow/clubflow/server/test/applications-operations.test.js:183:17)
+    at async file:///D:/HCMUS/HK7/PTUDW/Project%20ClubFlow/clubflow/server/src/data/applications.js:351:9
+    at async withTransaction (file:///D:/HCMUS/HK7/PTUDW/Project%20ClubFlow/clubflow/server/src/db.js:14:20)
+    at async createApplication (file:///D:/HCMUS/HK7/PTUDW/Project%20ClubFlow/clubflow/server/src/data/applications.js:256:12)
+    at async file:///D:/HCMUS/HK7/PTUDW/Project%20ClubFlow/clubflow/server/src/routes/applications.js:50:59
+✔ Applications roll back a failure after CV storage and remove the new file (602.5197ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6252.5074
