@@ -1,0 +1,29 @@
+[
+  {
+    "width": 360,
+    "cleared": true,
+    "serverMessage": true,
+    "wrongPasswordStatus": 401,
+    "returnedTo": "/executive/campaigns/sab-2026/edit",
+    "scrollWidth": 360,
+    "h1": 1
+  },
+  {
+    "width": 768,
+    "cleared": true,
+    "serverMessage": true,
+    "wrongPasswordStatus": 401,
+    "returnedTo": "/executive/campaigns/sab-2026/edit",
+    "scrollWidth": 768,
+    "h1": 1
+  },
+  {
+    "width": 1280,
+    "cleared": true,
+    "serverMessage": true,
+    "wrongPasswordStatus": 401,
+    "returnedTo": "/executive/campaigns/sab-2026/edit",
+    "scrollWidth": 1280,
+    "h1": 1
+  }
+]

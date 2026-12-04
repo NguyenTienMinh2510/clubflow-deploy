@@ -1,0 +1,40 @@
+{
+  "documentHead": "240a20b9e69a88cf289e4d3c5e6d3052b81081bc",
+  "runtimeHead": "bf7dcd5e7d4d5b0b95ca9d72de04a6d032e404e0",
+  "checks": [
+    {
+      "rule": "R5",
+      "status": 201,
+      "proposed": 7,
+      "unassigned": "A08",
+      "reason": "No Event Operations interviewer is free in the windows Hoàng Thảo Vy chose (11:00–12:00)."
+    },
+    {
+      "rule": "R6",
+      "status": 200,
+      "rows": [
+        {
+          "id": "A01",
+          "status": "conflict",
+          "reason": "Overlaps I-A02 (A02, 09:20–09:40): same applicant Nguyễn Hoài An and same room Room B (Conference Room)."
+        },
+        {
+          "id": "A02",
+          "status": "conflict",
+          "reason": "Overlaps I-A01 (A01, 09:20–09:40): same applicant Nguyễn Hoài An and same room Room B (Conference Room)."
+        }
+      ]
+    },
+    {
+      "rule": "R7",
+      "status": 409,
+      "message": "Cannot confirm: the campaign still accepts applications; A12 (Mai Phương Thảo) is still Pending Review; A13 (Lý Gia Hân) is still Pending Review; A08 (Hoàng Thảo Vy) is Unassigned."
+    },
+    {
+      "rule": "S3",
+      "status": 401,
+      "corsHeader": null
+    }
+  ],
+  "limits": "R8 standalone contract runtime still depends on route04; TODO rows are not accepted as implemented"
+}

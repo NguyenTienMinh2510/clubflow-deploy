@@ -1,0 +1,49 @@
+> clubflow-server@0.0.0 lint
+> oxlint
+
+TAP version 13
+# Subtest: R7 confirm is refused with 409 naming the applications while applications are open, some are Pending Review and a row is Unassigned
+ok 1 - R7 confirm is refused with 409 naming the applications while applications are open, some are Pending Review and a row is Unassigned
+  ---
+  duration_ms: 8910.7618
+  type: 'test'
+  ...
+# Subtest: R7 confirm is refused with 409 naming the applications while a Shortlisted application has no row
+ok 2 - R7 confirm is refused with 409 naming the applications while a Shortlisted application has no row
+  ---
+  duration_ms: 5314.6044
+  type: 'test'
+  ...
+# Subtest: R7 confirm is refused with 409 naming the applications while rows are in Conflict
+ok 3 - R7 confirm is refused with 409 naming the applications while rows are in Conflict
+  ---
+  duration_ms: 3920.982
+  type: 'test'
+  ...
+# Subtest: R7 confirm needs a draft and an Executive
+ok 4 - R7 confirm needs a draft and an Executive
+  ---
+  duration_ms: 3004.6131
+  type: 'test'
+  ...
+# Subtest: R7 Approve & Confirm Schedule makes the schedule read-only
+ok 5 - R7 Approve & Confirm Schedule makes the schedule read-only
+  ---
+  duration_ms: 2785.7157
+  type: 'test'
+  ...
+# Subtest: R7 assertNotConfirmed lets a write through before Confirm and refuses it with 409 after
+ok 6 - R7 assertNotConfirmed lets a write through before Confirm and refuses it with 409 after
+  ---
+  duration_ms: 2658.7656
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34230.3047

@@ -1,0 +1,25 @@
+error: new row for relation "result_decisions" violates check constraint "result_decisions_decision_check"
+    at C:\Users\admin\AppData\Local\Temp\clubflow-dec03-errors-review\server\node_modules\pg\lib\client.js:694:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/Users/admin/AppData/Local/Temp/clubflow-dec03-results-review/server/src/routes/results.js:88:7
+    at async withTransaction (file:///C:/Users/admin/AppData/Local/Temp/clubflow-dec03-results-review/server/src/db.js:14:20)
+    at async file:///C:/Users/admin/AppData/Local/Temp/clubflow-dec03-results-review/server/src/routes/results.js:73:18 {
+  length: 260,
+  severity: 'ERROR',
+  code: '23514',
+  detail: 'Failing row contains (A01, {"pass"}).',
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'result_decisions',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'result_decisions_decision_check',
+  file: 'execMain.c',
+  line: '2079',
+  routine: 'ExecConstraints'
+}
+{"head":"86816c826c31f31221d6e8f2b1c4a5df8298da44","fixture":"Same confirmed seven-interview setup as the supplied results suite; SQL fixture is not full 02/03/04 integration","validControlStatus":200,"invalidDecision":["pass"],"observedStatus":500,"body":{"error":{"code":"SERVER_ERROR","message":"Something went wrong on the server."}},"retainedDecision":"pass","expectedStatus":400}
