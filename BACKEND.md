@@ -206,4 +206,3 @@ Server-only reading: assessments are accepted once the schedule is confirmed, by
 ## 9. Not done
 
 - TODO: rows above marked TODO.
-- `S1 sign-in with ' OR '1'='1 fails` has no test yet (Minh).
