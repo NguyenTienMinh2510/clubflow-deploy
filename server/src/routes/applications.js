@@ -1,6 +1,14 @@
 import { Router, json } from 'express';
+import multer from 'multer';
+import { badRequest } from '../errors.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
-import { readApplications, readApplication, changeApplication, noQuery } from '../data/applications.js';
+import {
+  readApplications,
+  readApplication,
+  changeApplication,
+  noQuery,
+  createApplication,
+} from '../data/applications.js';
 
 export const applicationsRouter = Router();
 const params = (req) => new URL(req.originalUrl, 'http://clubflow.invalid').searchParams;
@@ -9,6 +17,35 @@ applicationsRouter.use((_req, res, next) => {
   next();
 });
 applicationsRouter.use(requireAuth);
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 64, parts: 66 },
+}).single('cv');
+applicationsRouter.post(
+  '/',
+  requireRole('applicant'),
+  (req, res, next) => {
+    noQuery(params(req));
+    if (!req.is('multipart/form-data')) return next(badRequest({}, 'Send a valid multipart form.'));
+    upload(req, res, (error) => {
+      if (error?.code === 'LIMIT_FILE_SIZE') return next(badRequest({ cv: 'The CV must be at most 5 MB.' }));
+      if (error instanceof multer.MulterError)
+        return next(
+          badRequest(
+            error.code === 'LIMIT_FIELD_VALUE'
+              ? { [error.field]: 'The field is too large.' }
+              : error.code === 'LIMIT_FILE_COUNT' || error.code === 'LIMIT_UNEXPECTED_FILE'
+                ? { cv: 'Upload exactly one PDF file.' }
+                : {},
+            'Some fields are not valid.',
+          ),
+        );
+      if (error) return next(badRequest({}, 'Send a valid multipart form.'));
+      next();
+    });
+  },
+  async (req, res) => res.status(201).json({ application: await createApplication(req.user, req.body, req.file) }),
+);
 applicationsRouter.get('/', requireRole('applicant', 'executive'), async (req, res) =>
   res.json(await readApplications(req.user, params(req))),
 );
