@@ -1,0 +1,229 @@
+{
+  "at": "2026-12-04T16:09:00.889Z",
+  "prs": {
+    "163": {
+      "head": "92fda8babca0c8a03349d61b736f374d8800301a",
+      "draft": true,
+      "checks": [
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ],
+      "jobs": [
+        {
+          "job": "145156649699",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47366234587/job/145156649699",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T15:35:03.6138009Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T15:35:26.0797887Z # tests 89",
+            "server\tRun npm test\t2026-12-04T15:35:26.0798638Z # pass 88",
+            "server\tRun npm test\t2026-12-04T15:35:26.0799074Z # fail 1",
+            "server\tRun npm test\t2026-12-04T15:35:26.0799850Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        },
+        {
+          "job": "145156575938",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47366213143/job/145156575938",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T15:35:04.0094786Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T15:35:27.4684670Z # tests 89",
+            "server\tRun npm test\t2026-12-04T15:35:27.4685771Z # pass 88",
+            "server\tRun npm test\t2026-12-04T15:35:27.4686307Z # fail 1",
+            "server\tRun npm test\t2026-12-04T15:35:27.4687384Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        }
+      ]
+    },
+    "164": {
+      "head": "147e194bd4c3fd8cdd4380bff7127776277ae94b",
+      "draft": true,
+      "checks": [
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ],
+      "jobs": [
+        {
+          "job": "145159879239",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47367137538/job/145159879239",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T15:40:06.5621240Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T15:40:34.1005932Z # tests 92",
+            "server\tRun npm test\t2026-12-04T15:40:34.1007164Z # pass 91",
+            "server\tRun npm test\t2026-12-04T15:40:34.1007758Z # fail 1",
+            "server\tRun npm test\t2026-12-04T15:40:34.1008940Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        },
+        {
+          "job": "145159810426",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47367117937/job/145159810426",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T15:39:56.3639660Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T15:40:16.9536989Z # tests 92",
+            "server\tRun npm test\t2026-12-04T15:40:16.9537956Z # pass 91",
+            "server\tRun npm test\t2026-12-04T15:40:16.9538284Z # fail 1",
+            "server\tRun npm test\t2026-12-04T15:40:16.9539167Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        }
+      ]
+    },
+    "165": {
+      "head": "d512cc135d3318083ca9114a32feb5db906aad47",
+      "draft": true,
+      "checks": [
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ],
+      "jobs": [
+        {
+          "job": "145167621601",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47369323026/job/145167621601",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T15:51:46.2763933Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T15:52:10.7867873Z # tests 101",
+            "server\tRun npm test\t2026-12-04T15:52:10.7868698Z # pass 100",
+            "server\tRun npm test\t2026-12-04T15:52:10.7869032Z # fail 1",
+            "server\tRun npm test\t2026-12-04T15:52:10.7869751Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        },
+        {
+          "job": "145167560278",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47369303986/job/145167560278",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T15:51:52.5954896Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T15:52:28.7445209Z # tests 101",
+            "server\tRun npm test\t2026-12-04T15:52:28.7446175Z # pass 100",
+            "server\tRun npm test\t2026-12-04T15:52:28.7446692Z # fail 1",
+            "server\tRun npm test\t2026-12-04T15:52:28.7448062Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        }
+      ]
+    },
+    "166": {
+      "head": "c9709590ea9b0862c0c5e92be55a81702f778285",
+      "draft": true,
+      "checks": [
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "client",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "server",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ],
+      "jobs": [
+        {
+          "job": "145175196396",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47371474701/job/145175196396",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T16:03:36.3434396Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T16:04:23.9222816Z # tests 106",
+            "server\tRun npm test\t2026-12-04T16:04:23.9224717Z # pass 105",
+            "server\tRun npm test\t2026-12-04T16:04:23.9225329Z # fail 1",
+            "server\tRun npm test\t2026-12-04T16:04:23.9226597Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        },
+        {
+          "job": "145175132192",
+          "url": "https://github.com/NguyenTienMinh2510/clubflow/actions/runs/47371458162/job/145175132192",
+          "failedTests": [
+            "server\tRun npm test\t2026-12-04T16:03:23.7947464Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending"
+          ],
+          "summary": [
+            "server\tRun npm test\t2026-12-04T16:03:58.4652257Z # tests 106",
+            "server\tRun npm test\t2026-12-04T16:03:58.4652906Z # pass 105",
+            "server\tRun npm test\t2026-12-04T16:03:58.4653201Z # fail 1",
+            "server\tRun npm test\t2026-12-04T16:03:58.4653838Z # skipped 0"
+          ],
+          "humanGuardOnly": true
+        }
+      ]
+    }
+  }
+}
