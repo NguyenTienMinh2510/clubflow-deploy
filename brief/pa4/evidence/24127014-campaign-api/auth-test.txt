@@ -1,0 +1,134 @@
+
+> clubflow-server@0.0.0 test
+> node --test --test-concurrency=1 "test/**/*.test.js"
+
+TAP version 13
+# Subtest: sign-in with a demo account returns a token and the user object
+ok 1 - sign-in with a demo account returns a token and the user object
+  ---
+  duration_ms: 4198.5385
+  type: 'test'
+  ...
+# Subtest: GET /api/auth/me returns the executive without applicant fields
+ok 2 - GET /api/auth/me returns the executive without applicant fields
+  ---
+  duration_ms: 434.3893
+  type: 'test'
+  ...
+# Subtest: no token returns 401
+ok 3 - no token returns 401
+  ---
+  duration_ms: 18.5047
+  type: 'test'
+  ...
+# Subtest: a token signed with another secret returns 401
+ok 4 - a token signed with another secret returns 401
+  ---
+  duration_ms: 582.6796
+  type: 'test'
+  ...
+# Subtest: a token with alg none returns 401
+ok 5 - a token with alg none returns 401
+  ---
+  duration_ms: 497.5892
+  type: 'test'
+  ...
+# Subtest: an expired token returns 401
+ok 6 - an expired token returns 401
+  ---
+  duration_ms: 390.2585
+  type: 'test'
+  ...
+# Subtest: a token whose payload was edited returns 401
+ok 7 - a token whose payload was edited returns 401
+  ---
+  duration_ms: 766.0748
+  type: 'test'
+  ...
+# Subtest: a valid token for an account that does not exist returns 401
+ok 8 - a valid token for an account that does not exist returns 401
+  ---
+  duration_ms: 423.2543
+  type: 'test'
+  ...
+# Subtest: a wrong password and an unknown e-mail get the same answer
+ok 9 - a wrong password and an unknown e-mail get the same answer
+  ---
+  duration_ms: 1246.862
+  type: 'test'
+  ...
+# Subtest: a role in the sign-in body is ignored
+ok 10 - a role in the sign-in body is ignored
+  ---
+  duration_ms: 569.3425
+  type: 'test'
+  ...
+# Subtest: a missing or empty e-mail or password returns 400 naming each field
+ok 11 - a missing or empty e-mail or password returns 400 naming each field
+  ---
+  duration_ms: 455.8712
+  type: 'test'
+  ...
+# Subtest: S1 sign-in with ' OR '1'='1 fails
+ok 12 - S1 sign-in with ' OR '1'='1 fails
+  ---
+  duration_ms: 1479.4444
+  type: 'test'
+  ...
+# Subtest: S2 the server refuses to start without JWT_SECRET
+ok 13 - S2 the server refuses to start without JWT_SECRET
+  ---
+  duration_ms: 1184.4838
+  type: 'test'
+  ...
+# Subtest: S3 an unknown origin gets no CORS header
+ok 14 - S3 an unknown origin gets no CORS header
+  ---
+  duration_ms: 261.4667
+  type: 'test'
+  ...
+# Subtest: seed run twice gives the same state
+ok 15 - seed run twice gives the same state
+  ---
+  duration_ms: 5412.585
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 16 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 52.574
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 17 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 15.9787
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 18 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 211.5319
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400, not 500
+ok 19 - a malformed JSON body answers 400, not 500
+  ---
+  duration_ms: 93.0837
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 20 - the test helper token carries the seeded role
+  ---
+  duration_ms: 10.7163
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22090.5746
