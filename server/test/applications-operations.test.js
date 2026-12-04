@@ -88,6 +88,14 @@ test('Applications query keys and sort values are validated before use', async (
     assert.equal((await send(srv, 'GET', url, { token: executive })).status, 400);
   assert.equal((await send(srv, 'GET', '/api/applications?q=An', { token: student })).status, 400);
 });
+
+test('Applications query length counts code points before accent normalization', async () => {
+  const base = '/api/applications?campaignId=sab-2026&q=';
+  assert.equal((await send(srv, 'GET', base + 'An', { token: executive })).status, 200);
+  const response = await send(srv, 'GET', base + encodeURIComponent('a' + '\u0301'.repeat(100)), { token: executive });
+  assert.equal(response.status, 400);
+  assert.equal(typeof response.body.error.fields.q, 'string');
+});
 test('Applications PDF transport checks ownership and the actual Confirmed assignment', async () => {
   const cv = await fetch(srv.url + '/api/applications/A01/cv', { headers: authHeader(student) });
   assert.equal(cv.status, 200);
