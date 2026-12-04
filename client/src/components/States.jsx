@@ -22,7 +22,7 @@ export function Loading({ label = 'Loading', lines = 4 }) {
 
 export function ErrorState({ error, onRetry, title = 'This could not be loaded' }) {
   const reason =
-    error?.status === 0 ? 'The server could not be reached. Check that the mock is running.' : error?.message
+    error?.status === 0 ? 'The server could not be reached. Check that the server is running.' : error?.message
   return (
     <div className="state state-error" role="alert">
       <h2>{title}</h2>

@@ -1,8 +1,11 @@
 // The shared foundation (#115): seed, error shape, auth middleware, test helper.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import { config } from '../src/config.js';
 import { pool } from '../src/db.js';
-import { seed } from '../src/seed.js';
+import { SEED_CV, seed } from '../src/seed.js';
 import { startTestServer, login, send } from './helpers.js';
 
 const TABLES = [
@@ -46,6 +49,15 @@ test('seed run twice gives the same state', async () => {
   assert.equal(rows[0].note, '');
 });
 
+test('seed records the real size of the shared CV file on every application (#104)', async () => {
+  const size = statSync(join(config.uploadDir, SEED_CV)).size;
+  const { rows } = await pool.query('SELECT DISTINCT cv_size_bytes FROM applications');
+  assert.deepEqual(
+    rows.map((r) => r.cv_size_bytes),
+    [size],
+  );
+});
+
 test('seed has the demo accounts, A01–A13, the A01 note and an explicit room selection', async () => {
   const c = await counts();
   assert.equal(c.applications, 13);
@@ -80,11 +92,23 @@ test('an unknown /api path answers 404 in the error shape', async () => {
   assert.equal(typeof res.body.error.message, 'string');
 });
 
-test('a malformed JSON body answers 400, not 500', async () => {
+// The contracts (02, 03, 04, 06) and the mock answer with these exact messages.
+test('a malformed JSON body answers 400 with the contract message, not 500', async () => {
   const res = await send(srv, 'POST', '/api/no-such-thing', { body: '{"broken": ' });
   assert.equal(res.status, 400);
-  assert.equal(res.body.error.code, 'VALIDATION_ERROR');
-  assert.ok(res.body.error.fields.body);
+  assert.deepEqual(res.body, {
+    error: { code: 'VALIDATION_ERROR', message: 'The body is not valid JSON.', fields: {} },
+  });
+});
+
+test('no token answers 401 and a wrong role 403 with the contract messages', async () => {
+  const path = '/api/campaigns/sab-2026/schedule';
+  const none = await send(srv, 'GET', path);
+  assert.equal(none.status, 401);
+  assert.deepEqual(none.body, { error: { code: 'UNAUTHENTICATED', message: 'Sign in first.' } });
+  const applicant = await send(srv, 'GET', path, { token: await login(srv, 'studentA') });
+  assert.equal(applicant.status, 403);
+  assert.deepEqual(applicant.body, { error: { code: 'FORBIDDEN', message: 'Your role may not do this.' } });
 });
 
 test('the test helper token carries the seeded role', async () => {
