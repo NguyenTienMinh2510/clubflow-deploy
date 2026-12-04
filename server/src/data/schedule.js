@@ -1,4 +1,5 @@
 // Reads and writes the schedule of one campaign (schedules + interviews). Call inside withTransaction.
+import { config } from '../config.js';
 import { conflict, notFound } from '../errors.js';
 
 const ms = (date) => (date == null ? null : date.getTime());
@@ -115,10 +116,11 @@ export async function saveDraft(db, campaignId, params, rows) {
   await db.query("UPDATE schedules SET status = 'draft', params = $2 WHERE campaign_id = $1", [campaignId, params]);
 }
 
+// confirmedAt is the demo's now (APP_TODAY), never the machine clock, like publishedAt in 07.
 export async function confirmSchedule(db, campaignId) {
   const { rows } = await db.query(
-    "UPDATE schedules SET status = 'confirmed', confirmed_at = now() WHERE campaign_id = $1 RETURNING confirmed_at",
-    [campaignId],
+    "UPDATE schedules SET status = 'confirmed', confirmed_at = $2 WHERE campaign_id = $1 RETURNING confirmed_at",
+    [campaignId, new Date(config.appToday)],
   );
   return rows[0].confirmed_at;
 }
