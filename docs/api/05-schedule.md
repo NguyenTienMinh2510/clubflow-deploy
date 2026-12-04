@@ -106,7 +106,41 @@ Errors:
 
 ## Examples
 
-They run in this order on a fresh mock, after the examples of `01`–`04`. They expect what those files leave behind: the campaign still accepts applications, and A01–A08 and A12 are Shortlisted (A12 by Shortlist in `04-applications.md`). They call two endpoints of other files: Close Applications (`02-campaigns.md`) and saving the interview setup (`03-interview-setup.md`).
+Run this file alone, from top to bottom, on a freshly seeded server (`npm run seed`, then `npm start`) with the `APP_TODAY` of `server/.env.example`. The seed's campaign still accepts applications; A01–A08 are Shortlisted, A09–A11 Rejected, A12 and A13 Pending Review. The two preparation examples below shortlist A12 and reject A13 through `04-applications.md`, so A01–A08 and A12 are Shortlisted and nothing is Pending Review. The file also calls Close Applications (`02-campaigns.md`) and saving the interview setup (`03-interview-setup.md`).
+
+Preparation — shortlist A12 (`04-applications.md`):
+
+```http
+PATCH /api/applications/A12/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A12", "status": "shortlisted", "rejectionReason": null}}
+```
+
+Preparation — reject A13, studentB's application (`04-applications.md`):
+
+```http
+PATCH /api/applications/A13/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status": "rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A13", "status": "rejected", "rejectionReason": null}}
+```
 
 Example — before any generation:
 
@@ -368,3 +402,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-21: first version.
+- 2026-12-03: this file runs alone on a fresh seed (PA#4 rubric, how we mark, step 5). It starts with two preparation requests through `04-applications.md`: shortlist A12 and reject A13 (the PA#4 seed adds studentB's A13, Pending Review). No endpoint, field or status changed.

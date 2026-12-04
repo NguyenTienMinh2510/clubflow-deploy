@@ -82,7 +82,7 @@ account; unlisted body fields cannot override server-owned identity, ID, time,
 role or screening status. Ignore unlisted multipart fields. The applicant user
 schema in PR #52's version of 01-auth.md supplies name, studentId, faculty,
 email and phone through login and GET /api/auth/me. That profile extension is
-not yet merged into main. C5 shows the first
+present on PA4 main through M-3 (#117); use the authenticated account projection. C5 shows the first
 three read-only; email/phone remain editable and are stored for this application,
 without editing the account.
 
@@ -97,16 +97,21 @@ resource lookup -> remaining field validation -> duplicate -> intake -> create.
 Missing identifiers are 400; unknown campaign or a position not belonging to it
 is 404. A valid new application requires a published campaign, now >= opensAt,
 now < closesAt, no closedEarlyAt and a schedule that is not Confirmed. Use the
-authoritative mock time from the shared time convention in reviewed PR #52,
-not the browser/host clock. The baseline before confirmation is clock.json.
+authoritative server time (`config.appToday` on PA4), never the browser/host clock.
+The PA4 sample APP_TODAY is 2026-10-20T10:00:00+07:00; clock.json and the
+post-Confirm clock transition describe only the PA3 mock.
 
 Uniqueness is (applicantId, campaignId, positionId), including CV-rejected
 records. A valid duplicate returns 409 before the intake check and changes
 nothing, including timestamps/files. This also covers concurrent/double submits.
-Message: "You already applied for this position." The client reads its own
-GET /api/applications, matches campaignId + positionId, and opens that existing
-id through its detail route. No Location header or error-shape extension is
-required. A different position is allowed; recruitment quota is not an intake cap.
+Message: "You already applied for this position (<applicationId>).", using the
+existing application's ID; for seeded Content application A01 the exact message
+is "You already applied for this position (A01).". Preserve the error envelope:
+409 has only error.code = CONFLICT and error.message, without a fields or
+applicationId extension. The client may read its own GET /api/applications,
+match campaignId + positionId locally, and open the existing detail route.
+No Location header is required. A different position is allowed; recruitment
+quota is not an intake cap.
 A nonduplicate request when intake is closed returns 409:
 "This campaign is not accepting applications."
 
@@ -194,10 +199,14 @@ query name. Paths with :id accept no queries.
 | q | optional string, default empty | At most 100 Unicode code points after trim/whitespace collapse |
 | positionId | optional string | Nonblank existing position in selected campaign; unknown 404, out of scope 403 |
 | status | optional string | submitted, shortlisted or rejected; blank/unknown 400 |
-| sortBy | optional string, default submittedAt | submittedAt, applicantName, positionTitle or status |
-| sortOrder | optional string, default asc | asc or desc |
+| sortBy | optional string, default submittedAt | submittedAt, applicantName, positionTitle or status; any other value (including blank) is 400 fields.sortBy |
+| sortOrder | optional string, default asc | asc or desc; any other value (including blank) is 400 fields.sortOrder |
 | page | optional integer text, default 1 | Positive base-10 integer, no sign/fraction/exponent/leading zero; <= Number.MAX_SAFE_INTEGER |
 | pageSize | optional integer text, default 10 | Same format; 1 through 100 |
+
+Unknown sortBy/sortOrder values are never interpolated into SQL or silently
+replaced with defaults. Their field messages are "Choose a supported sort field."
+and "Choose asc or desc." respectively. Export uses the same validation.
 
 Search is literal substring matching of each application's id, applicant name,
 studentId or application contact email; never note/statement. Normalize query
@@ -271,23 +280,86 @@ locks all application/note/screening edits, including same-target retries, with
 409 and no mutation. Intake closure alone does not lock screening. Reads and
 later interview assessments/final decisions remain separate operations.
 
+### PA4 upload fixtures and oversized-CV errors
+
+For a field-level PDF/size/statement/window violation, retain the existing
+400 VALIDATION_ERROR envelope and named fields, including a CV of 5,242,881
+bytes. Map an upload-library file-size refusal to that contract; do not expose
+its raw exception. The exact 5,242,880-byte boundary remains accepted.
+
+The checker consumes `sh` curl examples and generates bytes for
+`@{{file:cv.pdf:200KB}};type=application/pdf` (200 KB = 204,800 bytes),
+`{{file:cv.pdf:5MB}}` and `{{file:cv.pdf:5242881B}}`. These placeholders are
+checker syntax, not shell expansion: for manual curl use a real synthetic PDF
+path of the stated size. The generated PDF stand-in is not a real student CV.
+
+Minh confirmed in #104 on 2026-12-03 that oversized CVs, including 5 MB + 1 byte, return 400 VALIDATION_ERROR with fields.cv. Map the Multer file-size error to this field-level shape; do not return 413.
+
+Responses to `/cv` and `export.csv` are binary/CSV. `contract-check` compares JSON bodies only, so under `--strict-values` these three lines report "the example shows no body"; status and headers are the contract.
+Keep the two PDF/CSV response examples body-less and test actual Content-Type,
+Content-Disposition, private/no-store headers, PDF signature and CSV bytes
+separately. The current checker does not assert those headers; this note does
+not claim that a status-only PASS verifies transport.
+
 ## Executable examples
 
-Run after the normal 01-03 examples on one freshly started implemented mock:
-published sab-2026 remains open, with the seed positions/windows, no schedule
-and the original A01-A12 records. Successful 02/03 writes preserve those IDs;
-Close succeeds later in 05, not before submission here.
+Run this file alone with `--only 04-applications.md`, after a fresh PA4 seed
+and server start. Do not run 02/03/05/06 examples first. Authentication bootstrap
+uses documented 01 sign-in. The seed already supplies published sab-2026, its
+stable positions/windows, open intake at sample APP_TODAY, schedule none,
+A01–A12 plus studentB/u-studentb's A13 (p-events, submitted).
 
-The valid submission below adds Student A's p-events application as fixture A13
-after existing Content A01 and Communications A02. Clients treat returned IDs
-as opaque; A13 is the fixed fresh-mock allocation for these executable examples.
-No new account or shared seed change is needed. This proves a distinct-position
-submission, not two fresh Content/Communications submissions.
+The valid Student A Events submission is intended to receive sequential fixture
+A14. This is the agreed fixture expectation after seeded A13, not a verified
+PA4 allocator implementation; all clients treat returned IDs as opaque. The
+POST acknowledgement/list keep opaque IDs, while later A14 requests require
+that fixture allocation. If actual allocation differs, stop and coordinate
+with Minh before claiming this traversal passed. Do not rewrite seed to fit it.
 
-Read examples run before Confirm/Publish, so interview/result are null. The
-screening examples shortlist A12 and reject A13, then clear A01's test note.
-End state: 13 applications, 11 distinct applicants, 9 shortlisted, 4 rejected,
-0 submitted; A01/A02 are unchanged. This is the input expected by 05-07.
+The seed PDF is a shared 695-byte synthetic file. Merged PR #152 makes
+server/src/seed.js derive cv_size_bytes from that file's actual byte length;
+the seeded A01/A02 examples therefore use sizeBytes = 695. New uploads retain
+their actual byte count, including 5,242,880 for the accepted boundary example.
+PDF bytes, Content-Length and protected headers still need runtime verification.
+
+A01 seed note is "Check portfolio examples at interview.". Example 23 writes a
+different note; 29 exercises clearing and 33 restores the seed note. No private
+note enters applicant/interviewer projections. A01/A02 screening stays unchanged.
+
+After creation: 14 applications/12 distinct applicants, submitted=3,
+shortlisted=8, rejected=3. After 26/27: submitted=1, shortlisted=9, rejected=4.
+Example 31 rejects seeded studentB A13 separately; final totals are 14/12,
+submitted=0, shortlisted=9, rejected=5. Only A01–A08/A12 proceed to 05.
+
+These PA4 fixtures intentionally differ from the unchanged PA3 mock (12 seed
+applications, no studentB). An original-mock run is a compatibility diagnostic,
+not proof of PA4 acceptance. Run each PA4 file from its own seed; the old
+single-process 01–07 traversal is not an acceptance command for these updates.
+
+### P00 Verify fresh PA4 campaign and seed application
+
+```http
+GET /api/campaigns/sab-2026
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"campaign":{"id":"sab-2026","acceptingApplications":true,...}}
+```
+
+```http
+GET /api/applications/A13
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A13","applicantId":"u-studentb","campaignId":"sab-2026","positionId":"p-events","status":"submitted",...}}
+```
 
 ### 01 Missing token
 
@@ -370,6 +442,25 @@ Content-Type: application/json
 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"cv":"The CV must be at most 5 MB."}}}
 ```
 
+### 05b A CV of 5 MB plus one byte is still a field-level 400
+
+```sh
+curl -i http://localhost:3001/api/applications -X POST \
+  -H "Authorization: Bearer {{token:studentA}}" \
+  -F campaignId=sab-2026 -F positionId=p-events \
+  -F email=studenta@clubflow.test -F "phone=0901 234 501" \
+  -F "statement=I want to help organize club events." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:5242881B}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"cv":"The CV must be at most 5 MB."}}}
+```
+
 ### 06 Statement exceeds 300 words
 
 ```sh
@@ -379,7 +470,7 @@ curl -i http://localhost:3001/api/applications -X POST \
   -F email=studenta@clubflow.test -F "phone=0901 234 501" \
   -F "statement=word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word" \
   -F 'windowIds=["w-0900","w-0920","w-0940"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
 ```
 
 ```http
@@ -398,7 +489,7 @@ curl -i http://localhost:3001/api/applications -X POST \
   -F email=studenta@clubflow.test -F "phone=0901 234 501" \
   -F "statement=I want to help organize club events." \
   -F 'windowIds=["w-0900","w-0920"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
 ```
 
 ```http
@@ -417,7 +508,7 @@ curl -i http://localhost:3001/api/applications -X POST \
   -F email=studenta@clubflow.test -F "phone=0901 234 501" \
   -F "statement=I want to help organize club events." \
   -F 'windowIds=["w-0900","w-0920","w-0900"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
 ```
 
 ```http
@@ -436,7 +527,7 @@ curl -i http://localhost:3001/api/applications -X POST \
   -F email=studenta@clubflow.test -F "phone=0901 234 501" \
   -F "statement=I want to help organize club events." \
   -F 'windowIds=["w-0900","w-0920","w-missing"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
 ```
 
 ```http
@@ -455,14 +546,14 @@ curl -i http://localhost:3001/api/applications -X POST \
   -F email=studenta@clubflow.test -F "phone=0901 234 501" \
   -F "statement=I want to help organize club events." \
   -F 'windowIds=["w-0900","w-0920","w-0940"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
 ```
 
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"CONFLICT","message":"You already applied for this position."}}
+{"error":{"code":"CONFLICT","message":"You already applied for this position (A01)."}}
 ```
 
 ### 11 Create a new application at the 5 MB boundary
@@ -493,14 +584,14 @@ curl -i http://localhost:3001/api/applications -X POST \
   -F email=studenta@clubflow.test -F "phone=0901 234 501" \
   -F "statement=I want to help organize club events." \
   -F 'windowIds=["w-0900","w-0920","w-0940"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
 ```
 
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{"error":{"code":"CONFLICT","message":"You already applied for this position."}}
+{"error":{"code":"CONFLICT","message":"You already applied for this position (A14)."}}
 ```
 
 ### 13 Own list after submission includes A01 and A02
@@ -528,7 +619,7 @@ Authorization: Bearer {{token:studentA}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":1258291},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
+{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
 ```
 
 ### 15 Other applicant detail is forbidden
@@ -614,6 +705,34 @@ Content-Type: application/json
 {"applications":[{"id":"A07","campaignId":"sab-2026","applicantId":"u-s-linh","positionId":"p-content","submittedAt":"2026-10-06T08:15:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"applicant":{"name":"Vũ Mai Linh","studentId":"25127033","faculty":"Information Technology"},"email":"linh.vumai@univ.edu.vn","phone":"0901 234 506","interview":null,"result":null}],"pagination":{"page":1,"pageSize":1,"totalItems":3,"totalPages":3}}
 ```
 
+### 20b Unsupported sort field
+
+```http
+GET /api/applications?campaignId=sab-2026&sortBy=unknown
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortBy":"Choose a supported sort field."}}}
+```
+
+### 20c Unsupported sort direction
+
+```http
+GET /api/applications?campaignId=sab-2026&sortOrder=sideways
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortOrder":"Choose asc or desc."}}}
+```
+
 ### 21 Campaign statistics before review
 
 ```http
@@ -625,7 +744,7 @@ Authorization: Bearer {{token:exec}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"totalApplications":13,"totalApplicants":11,"byStatus":{"submitted":2,"shortlisted":8,"rejected":3}}
+{"totalApplications":14,"totalApplicants":12,"byStatus":{"submitted":3,"shortlisted":8,"rejected":3}}
 ```
 
 ### 22 Filtered CSV excludes pagination and notes
@@ -649,14 +768,14 @@ PATCH /api/applications/A01/note
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
-{"note":"Check portfolio examples at interview."}
+{"note":"Follow up on portfolio examples at interview."}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A01","note":"Check portfolio examples at interview."}}
+{"application":{"id":"A01","note":"Follow up on portfolio examples at interview."}}
 ```
 
 ### 24 A02 note and status unchanged
@@ -670,7 +789,7 @@ Authorization: Bearer {{token:exec}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":1258291},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"","reviewLocked":false,"interview":null,"result":null}}
+{"application":{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"","reviewLocked":false,"interview":null,"result":null}}
 ```
 
 ### 25 Applicant A01 detail never exposes the private note
@@ -684,7 +803,7 @@ Authorization: Bearer {{token:studentA}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":1258291},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
+{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"interview":null,"result":null}}
 ```
 
 ### 26 Shortlist A12
@@ -704,10 +823,10 @@ Content-Type: application/json
 {"application":{"id":"A12","status":"shortlisted","rejectionReason":null}}
 ```
 
-### 27 Reject A13 with an optional public reason
+### 27 Reject A14 with an optional public reason
 
 ```http
-PATCH /api/applications/A13/screening
+PATCH /api/applications/A14/screening
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
@@ -718,7 +837,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A13","status":"rejected","rejectionReason":"We need more event coordination experience."}}
+{"application":{"id":"A14","status":"rejected","rejectionReason":"We need more event coordination experience."}}
 ```
 
 ### 28 Statistics after both review decisions
@@ -732,7 +851,7 @@ Authorization: Bearer {{token:exec}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"totalApplications":13,"totalApplicants":11,"byStatus":{"submitted":0,"shortlisted":9,"rejected":4}}
+{"totalApplications":14,"totalApplicants":12,"byStatus":{"submitted":1,"shortlisted":9,"rejected":4}}
 ```
 
 ### 29 Clear test note without changing screening
@@ -752,10 +871,10 @@ Content-Type: application/json
 {"application":{"id":"A01","note":""}}
 ```
 
-### 30 Applicant sees public rejection reason on its own A13
+### 30 Applicant sees public rejection reason on its own A14
 
 ```http
-GET /api/applications/A13
+GET /api/applications/A14
 Authorization: Bearer {{token:studentA}}
 ```
 
@@ -763,7 +882,55 @@ Authorization: Bearer {{token:studentA}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"application":{"id":"A13","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-events","submittedAt":"2026-10-20T10:00:00+07:00","status":"rejected","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-events","title":"Event Operations Coordinator"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I want to help organize club events.","windowIds":["w-0900","w-0920","w-0940"],"cv":{"fileName":"cv.pdf","sizeBytes":5242880},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":"We need more event coordination experience.","interview":null,"result":null}}
+{"application":{"id":"A14","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-events","submittedAt":"2026-10-20T10:00:00+07:00","status":"rejected","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-events","title":"Event Operations Coordinator"},"email":"studenta@clubflow.test","phone":"0901 234 501","statement":"I want to help organize club events.","windowIds":["w-0900","w-0920","w-0940"],"cv":{"fileName":"cv.pdf","sizeBytes":5242880},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":"We need more event coordination experience.","interview":null,"result":null}}
+```
+
+### 31 Review seeded studentB A13 independently
+
+```http
+PATCH /api/applications/A13/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A13","status":"rejected","rejectionReason":null}}
+```
+
+### 32 Final statistics for the PA4 schedule handoff
+
+```http
+GET /api/applications/statistics?campaignId=sab-2026
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"totalApplications":14,"totalApplicants":12,"byStatus":{"submitted":0,"shortlisted":9,"rejected":5}}
+```
+
+### 33 Restore A01 seed note after the clear-note check
+
+```http
+PATCH /api/applications/A01/note
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"note":"Check portfolio examples at interview."}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A01","note":"Check portfolio examples at interview."}}
 ```
 
 ## Phase-dependent checks
@@ -807,3 +974,12 @@ claim that the nonduplicate closed-intake error was exercised.
 - 2026-11-24: use /api/applications/export.csv as explicitly requested for S1;
   replace the prep /export path without an alias. No frontend consumer exists
   in the current baseline.
+- 2026-12-03 (#104): rebase example prerequisites on fresh PA4 seed with studentB/A13; intended new Student A fixture A14, updated population/status totals and separate A13 rejection. A14 remains unverified allocator behavior; added fresh-seed assertions and documented the old mock/full-traversal incompatibility.
+- 2026-12-03 (#104): explicitly reject unsupported sortBy/sortOrder with 400 and named fields; added negative examples without changing endpoint signatures.
+- 2026-12-03 (#104): use checker-generated 200KB fixtures for valid small upload parts; retain exact 5MB acceptance/6MB refusal and add 5MB+1 byte 400. Document unresolved 413 transport policy instead of inventing a shared error code.
+- 2026-12-03 (#104): distinguish PA4 config.appToday from PA3 mock clock, update stale auth-profile prerequisite, overwrite/clear/restore A01 seed note, flag the unresolved seed PDF metadata/byte-size mismatch, and document Minh's PDF/CSV strict-checker limitation plus separate transport checks.
+
+- 2026-12-03 (#104, P5): apply Minh's oversized-CV decision: 400 fields.cv, including 5 MB + 1 byte; remove the pending 413 blocker. Seed CV examples remain unchanged because the published seed still copies a.cv.sizeBytes rather than the actual PDF length.
+
+- 2026-12-04 (#104/#106, P8-P9): supersede the earlier duplicate-message decision: include the existing application ID in error.message, including A01 in example 10 and intended A14 in example 12, to meet rubric R3. Preserve HTTP 409 CONFLICT and the common error shape.
+- 2026-12-04 (#104, P8-P9): after merged seed fix #152, set all seeded A01/A02 CV sizeBytes examples to the actual 695 bytes. Keep real upload sizes, oversized-CV 400 fields.cv, body-less PDF/CSV examples and separate transport/checker limitations unchanged.
