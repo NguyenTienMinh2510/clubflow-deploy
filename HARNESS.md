@@ -8,34 +8,38 @@ The rules, gates and human checks around the AI assistants we used to build Club
 |---|---|---|---|
 | Phạm Nhựt Anh | 24127014 | PA3 C1/C3/C4; PA4 campaign/setup work in progress | Contracts 02/03, assigned gate reviews, incidents 3/4/5; R1 contribution prepared |
 | Nguyễn Trường Sơn | 24127233 | PA3 C5/C6/C7/C10; PA4 contracts 04/06, routes and tests for R2–R4, R8 assessment, S4, S5, client on the real API | Contracts 04/06, tests for assigned rules, PR reviews of Anh, X2 cross-check preparation, incidents 8/9/10 |
-| Nguyễn Tiến Minh | 24127079 | TODO | Rules file, CI, this file |
+| Nguyễn Tiến Minh | 24127079 | PA3 C2/C8/C9/C11 and the shared client (router, auth, API helper, layout); PA4 server foundation (config, DB, error shape, auth), contracts 01/05/07, routes and tests for R5–R7, R8 results, S1–S3, the shared client on the real API, integration | Rules file, pre-commit hook, CI, this file, incidents 6/7/11/12, X3 cross-check |
 
 ## 2. The gates
 
 | Gate | Checks | Tool | Command | Runs where | Added in | Red run / commit |
 |---|---|---|---|---|---|---|
-| Formatter | TODO | `prettier` | `npm run format:check` | TODO | TODO | TODO |
-| Linter (client) | JS/JSX errors | `oxlint` | `npm run lint` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | TODO |
-| Linter (server) | TODO | `oxlint` | `npm run lint` (in `server/`) | TODO | TODO | TODO |
-| Test | Business rules R1–R8, S1–S5 over real HTTP | `node:test` | `npm test` (in `server/`) | TODO | TODO | TODO |
-| Build | Client compiles | Vite | `npm run build` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | TODO |
-| Pre-commit hook | No commit on `main`, no `.env`, `node_modules/`, `client/dist/`, key-like strings, stray assistant Markdown | `.githooks/pre-commit` | `git config core.hooksPath .githooks` once, then every `git commit` | Local | `856e2e4` (PR #127) | TODO |
+| Formatter | Every file in `client/` and `server/` is Prettier-formatted | `prettier` | `npm run format:check` (in `client/` and in `server/`) | Local; CI | `035eef0` (client), `b1f17e0` (server); CI: `cc5470c` (2026-12-01) | Local: `format:check` failed on 41 files at `035eef0` and on 3 files at `b1f17e0`; the format-only commits `eca5a3b`, `8309769` turned it green (AI log P4-24127079-12). Never red in CI: the CI step was added after the reformat, on purpose (see *Rejected* in P4-24127079-12) |
+| Linter (client) | JS/JSX errors | `oxlint` | `npm run lint` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | Never red: no lint error has been committed. It reports two warnings (fast refresh in `auth.jsx`, setState in the `useApi` effect), which do not fail the gate |
+| Linter (server) | JS errors in `src/` and `test/` | `oxlint` | `npm run lint` (in `server/`) | Local; CI | `2477047` (2026-12-01); CI: `cc5470c` | Never red in a commit. The assistant once wrote an `eslint-disable` comment in `src/errors.js` instead of fixing the cause; it was replaced by naming the parameter `_next` before commit (AI log P4-24127079-12, *Changed*) |
+| Test | Business rules R1–R8, S1–S5 over real HTTP, on PostgreSQL | `node:test` | `npm test` (in `server/`) | Local; CI (`postgres:17` service) | `68b1539` (first tests, red: module not found); CI: `cc5470c` | 18 red CI runs, all at the `npm test` step, each a test committed before its code. Example: R1, [run 46800833343](https://github.com/NguyenTienMinh2510/clubflow/actions/runs/46800833343) on `71e071b`, then green after the route was added. A real assistant error caught by this gate: incident 3 |
+| Build | Client compiles | Vite | `npm run build` (in `client/`) | Local; CI | Local: `4f484e4` (2026-11-18); CI: `000b6bd` (PR #89, 2026-12-01) | Never red in CI |
+| Pre-commit hook | No commit on `main`, no `.env`, `node_modules/`, `client/dist/`, key-like strings, stray assistant Markdown; since `a14ea9f` (PR #169) no placeholder assertion, `.skip`, `.only` or `todo` in a test | `.githooks/pre-commit`; its own test `scripts/pre-commit.test.mjs` | `git config core.hooksPath .githooks` once, then every `git commit`; `node --test scripts/pre-commit.test.mjs` | Local | `856e2e4` (PR #127) | Refused a real commit on 2026-12-05: the first commit of `scripts/pre-commit.test.mjs` held a fixture key with the word "placeholder" next to `assert.fail(`; the key was renamed and recommitted as `626f1d4` (AI log P4-24127079-29). `scripts/pre-commit.test.mjs` itself was red at `626f1d4` and green at `7c8c7f4` |
 
-CI: `.github/workflows/ci.yml` (PR #89) runs `npm ci`, `npm run lint`, `npm run build` in `client/` on every push and pull request. First runs: 2026-12-01, during PA#4, so there is no PA#3 run. Actions page: https://github.com/NguyenTienMinh2510/clubflow/actions
+CI: `.github/workflows/ci.yml` runs on every push and pull request. Job `client`: `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`. Job `server`, with a `postgres:17` service: `npm ci --ignore-scripts`, `npm run format:check`, `npm run lint`, `npm test`. Added by `000b6bd` (PR #89) and `cc5470c`. First runs: 2026-12-01, during PA#4, so there is no PA#3 run. Not in CI yet: the client tests in `client/test/` and the hook test (incident 7). Actions page: https://github.com/NguyenTienMinh2510/clubflow/actions
 
-Weakened gates: none. TODO: if a gate is ever loosened (skipped test, disabled rule), record the reason and commit here.
+Weakened gates: none. No test was skipped or deleted and no lint rule was turned off. One committed assertion was changed because the rule changed, not to get green: S5's `../../index.js` case (asserted 400; now a real PDF with that name is stored under a server name), with a `## Changes` line in contract 04 and the decision on #109.
 
 ## 3. How to run them
 
 From a clean clone:
 
 ```sh
-# TODO: confirm once server/ exists
-cd client && npm ci && npm run lint && npm run build
-cd ../server && npm ci --ignore-scripts && npm run seed && npm run format:check && npm run lint && npm test
+git clone https://github.com/NguyenTienMinh2510/clubflow.git && cd clubflow && git checkout final
+git config core.hooksPath .githooks              # the pre-commit gate
+node --test scripts/pre-commit.test.mjs
+cd client && npm ci && npm run format:check && npm run lint && npm run build && cd ..
+cd server && npm ci --ignore-scripts
+cp .env.example .env                              # then set DATABASE_URL and a long random JWT_SECRET
+npm run format:check && npm run lint && npm test  # npm test seeds its own data
 ```
 
-Database: TODO. Environment variables: TODO (see `.env.example`). Output of these commands on tag `final`: `checks/gates-final.txt`. CI runs: `checks/ci-runs.png`.
+Database: an empty PostgreSQL 17 database, for example `docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=<pw> postgres:17`, then set `DATABASE_URL` in `server/.env` in the form shown in `server/.env.example`. Environment variables (`server/.env.example`): `DATABASE_URL`, `JWT_SECRET` (no default; the server exits without them), `PORT` (3001), `APP_TODAY` (the demo time, `2026-10-20T10:00:00+07:00`), `UPLOAD_DIR`. To run the app: `npm run seed && npm start` in `server/`, then `npx vite preview` in `client/`. Output of these commands on tag `final`: `checks/gates-final.txt`. CI runs: `checks/ci-runs.png`.
 
 ## 4. Rules file timeline
 
@@ -44,24 +48,29 @@ Rules file: `CLAUDE.md` (`AGENTS.md` points tools to it). List: `git log --follo
 | Date | Commit | Change | Why |
 |---|---|---|---|
 | 2026-10-30 | `8563eed` | First rules file | PA#2 started; logged in `AI-LOG.md` (Commit: `8563eed`) |
-| 2026-10-30 | `4b17053` | Full rules, per-member brief/log folders | TODO |
+| 2026-10-30 | `4b17053` | Full rules, per-member brief/log folders | Incident 2: one log per member, so no file can be removed as a "duplicate" of another; AI log P2-24127079-04 |
 | 2026-10-30 | `292bf18` | Meeting decisions, shared sample data | Team meeting decision |
-| 2026-10-30 | `ed53e39` | Git identity uses student email | TODO |
-| 2026-11-05 | `8fc9c2b` | Rules rewritten for the ClubFlow topic | Topic change; TODO link AI log entry |
-| 2026-11-05 | `b849024` | Project board and roadmap links | TODO |
-| 2026-11-05 | `e19f620` | Inter font and minimal style | TODO |
+| 2026-10-30 | `ed53e39` | Git identity uses student email | Hand-in rule: the zip carries the Git identity, not the GitHub account |
+| 2026-11-05 | `8fc9c2b` | Rules rewritten for the ClubFlow topic | Topic change; AI log P2-24127079-06 |
+| 2026-11-05 | `b849024` | Project board and roadmap links | Team decision: tasks live on the GitHub board; AI log P2-24127079-07 (named in the commit) |
+| 2026-11-05 | `e19f620` | Inter font and minimal style | Team design decision |
 | 2026-11-09 | `ae8c130` | Lecturer's 07/11 notice; keep static design | Lecturer notice; `AI-LOG.md` decision dated 2026-11-07 |
-| 2026-11-18 | `1d2404f` | Design skills and motion rules for `client/` | TODO |
+| 2026-11-18 | `1d2404f` | Design skills and motion rules for `client/` | PA#3 rubric on animation and responsiveness |
 | 2026-11-18 | `d027dac` | Rewritten for PA#3 (React, contract first, mock) | New milestone (PA#3 rubric) |
-| 2026-11-18 | `d57a5c7` | PA#3 meeting prep reference | TODO |
-| 2026-11-18 | `2f4380f` | Project-wide rules, PA#2 instructions dropped | TODO |
-| 2026-11-18 | `073c99a` | Team-facing docs in Vietnamese | TODO |
+| 2026-11-18 | `d57a5c7` | PA#3 meeting prep reference | New milestone plan |
+| 2026-11-18 | `2f4380f` | Project-wide rules, PA#2 instructions dropped | One rules file for the whole project instead of one per milestone |
+| 2026-11-18 | `073c99a` | Team-facing docs in Vietnamese | Team decision; graded files stay in English |
 | 2026-11-18 | `7c2ba45` | Product owner answers, business description v1.1 | Product owner answers |
 | 2026-11-21 | `ecdb84f` | Branch + approved PR for every change to `main` | `AI-LOG.md` entry (one branch and one PR per issue) |
-| 2026-11-21 | `6ef997d` | Cross-check by a different member, alongside PR review | TODO |
-| 2026-11-25 | `f9eaf83` | PA#3 hand-in and rubric evidence | TODO |
+| 2026-11-21 | `6ef997d` | Cross-check by a different member, alongside PR review | AI log P3-24127079-03 |
+| 2026-11-25 | `f9eaf83` | PA#3 hand-in and rubric evidence | PA#3 hand-in |
+| 2026-12-01 | `ffa6faf` | The assistant lists pending reviews, fixes and merges | AI log P4-24127079-02 |
+| 2026-12-01 | `540a587` | Team pre-commit hook required; `--no-verify` forbidden | AI log P4-24127079-05 |
+| 2026-12-01 | `da0f9a8` | Next steps come from the session hook | AI log P4-24127079-06 |
+| 2026-12-01 | `7ed5e77` | Server stack, commands and never list for PA#4 | PA#4 rubric (rules file needs the server part); AI log P4-24127079-12 |
+| 2026-12-04 | `4582fdf` | The hook refuses placeholder assertions, `.skip`, `.only`, `todo` | Incident 8; AI log P4-24127079-27 |
 
-TODO: at least two rows must come from an incident in section 5 or an AI log entry.
+Rows that come from an incident: `4b17053` (incident 2) and `4582fdf` (incident 8). Rows that come from an AI log entry: every row naming one.
 
 ## 5. Self-review
 
@@ -70,14 +79,14 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **What the assistant got wrong:** `953fa40` (C2 sign-in) kept the previous page after sign-out. An Executive signed out, an Applicant signed in, and the Applicant landed on `/executive` ("Not available for your role").
 - **Check that caught it:** PR review with AI-assisted browser automation. While reviewing PR #55, Anh had Codex desktop drive headless Chromium/Playwright through sign-out and sign-in; the run reproduced the wrong page (`ai-log/pa3/AI-LOG-24127014.md`, P3-24127014-03). Not a maintained automated gate.
 - **Fix:** `ae160ae` (go to the new account's home after sign-out), then `184d15f` (redirect a wrong role to its own home). Playwright check: six wrong-role pairs at 360/768/1280 (`ai-log/pa3/AI-LOG-24127079.md`, P3-24127079-17).
-- **Rule added:** TODO (rule or test, or why none is needed).
+- **Rule added or why none:** none in `CLAUDE.md`: it already said that signing out clears the user and the token and that a role opening another role's route is blocked. The six wrong-role pairs became part of the browser check of the shared client.
 
 ### Incident 2 — PA#2: personal AI log deleted
 
 - **What the assistant got wrong:** in `85b1129` it deleted Minh's `PA2-AI-LOG.md` as a duplicate without comparing the files. One entry was lost and three entries had wrong tool/date fields.
 - **Check that caught it:** human. Minh's next request exposed the missing file (`ai-log/pa2/AI-LOG-24127079.md`).
-- **Fix:** recovered with `git show a543465:PA2-AI-LOG.md` and merged. TODO: fix commit hash.
-- **Rule added:** TODO.
+- **Fix:** recovered with `git show a543465:PA2-AI-LOG.md` and merged into the personal log in `4b17053` (AI log P2-24127079-04).
+- **Rule added or why none:** `4b17053` gives every member a log under `ai-log/` and the rules say that only the owner edits it, so no file is "a duplicate" of another; later the hook (`856e2e4`) refuses Markdown files an assistant creates outside the agreed folders.
 
 ### Incident 3 — PA#4: an inconsistent setup-lock test fixture
 
@@ -118,8 +127,8 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 
 - **What the assistant got wrong:** in `622ccbe` (R3/R4 tests for route 04) OpenAI Codex committed `server/test/r3-r4-application-independence.test.js` with `assert.fail('PA5 human assertion is pending; …')` where Son's R4 assertion was to go. The rubric runs each test file as first committed against the final code, so that version always fails, and removing the guard later would count as weakening the test. Merging was still open at the time; the commit stays on the closed branch of PR #160.
 - **Check that caught it:** no automated gate: CI was red for the expected reason, which hid it. It was noticed while Claude Code explained the rubric's *Not weakened* rule against the branch history (AI log P4-24127233-23), raised on #106 and confirmed by Minh there.
-- **Fix:** `cfae0fd`, on a new branch, is the first commit of the test and already contains the assertion `assert.deepStrictEqual(afterA02, beforeA02, …)`; PRs #170–#174 replace #160 and #163–#166 (AI log P4-24127233-28). The assertion was written by Son with AI guidance **after** the implementation, so the rebuilt order is not the real development order. Whether the lecturer accepts this is still open on #106.
-- **Rule added or why none:** a hook that refuses placeholder assertions and `.skip`/`.only`/`.todo` in test files, with a `CLAUDE.md` line, is proposed in PR #169 (`a14ea9f`, `4582fdf`); not merged when this was written.
+- **Fix:** `cfae0fd`, on a new branch, is the first commit of the test and already contains the assertion `assert.deepStrictEqual(afterA02, beforeA02, …)`; PRs #170–#174 replace #160 and #163–#166 (AI log P4-24127233-28). The assertion was written by Son with AI guidance **after** the implementation, so the rebuilt order is not the real development order. The lecturer was asked on Classroom (05/12, 00:01) and had not answered by 22:00 05/12; the team then merged the rebuilt chain, starting with #170 (`50086ef`), and recorded it on #106. If the lecturer answers later, the team follows with new commits.
+- **Rule added or why none:** a hook that refuses placeholder assertions and `.skip`/`.only`/`.todo` in test files, with a `CLAUDE.md` line, was added in PR #169 (`a14ea9f`, `4582fdf`; review fix `626f1d4` then `7c8c7f4`), merged as `6da1933`.
 
 ### Incident 9 — PA#4: the search length limit was counted after removing accents
 
@@ -135,19 +144,35 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** `d3f050a` sets `defParamCharset: 'utf8'` (PR #176).
 - **Rule added or why none:** no rule-file line; the test covers it. Test data for uploads and names should include Vietnamese letters, as the project already requires Vietnamese people names.
 
+### Incident 11 — PA#4: schedule tables unreadable at 360 and 768 px
+
+- **What the assistant got wrong:** the shared stylesheet from `4f484e4` (PA#3 scaffold, Claude Code) put `overflow-wrap: anywhere` on `body` so long Vietnamese names would wrap. Tables inherit it, so the browser could squeeze every column to one character. With the real server's longer Conflict reasons, the C8/C9 tables at 360 and 768 px read "09:0 0– 09:2 0" and "Room B (Conf erenc e". Every earlier check only asserted "no horizontal overflow", which this layout passed.
+- **Check that caught it:** the M-8 integration walk on the built client and the real server (Claude Code, run for #122), by looking at its 360/768 screenshots, not by an assertion.
+- **Fix:** `146ece0` (branch `client/121-real-api`): tables wrap at word breaks, row headers may wrap, cells keep room for a whole word and a reason has a readable width; a wide table scrolls inside its own frame. The three browser scripts (C1/C3/C4 11/11, C5–C7/C10 34/34, C2/C8/C9/C11 9/9) passed again.
+- **Rule added or why none:** no rule-file line; `CLAUDE.md` already requires wide tables to scroll in their own frame. The gap is in the check: "no horizontal overflow" does not prove a table is readable. Screenshots at 360 px are looked at, not only asserted.
+
+### Incident 12 — PA#4: Save Changes accepted the same application twice
+
+- **What the assistant got wrong:** `a156b36` (route 05 PATCH, Claude Code) checked each row of `rows[]` on its own. Two rows for the same application were both accepted, so one PATCH could keep the first and silently overwrite it with the second. Separately, a NUL character in any value reached PostgreSQL and answered `500` instead of `400`.
+- **Check that caught it:** Son's X2 cross-check of Minh's steps on `main` (AI-assisted, real HTTP), findings 1 and 2 on #113.
+- **Fix:** regression tests in `server/test/schedule.test.js` and `server/test/foundation.test.js`, then the duplicate check in `schedule.js` and a `22021`/`22P05` branch in `errors.js` mapping PostgreSQL's "cannot store this character" to `400`; PR #182 (`75c6b8e`). AI log P4-24127079-28.
+- **Rule added or why none:** no rule-file line. The tests stay, and the error mapping lives in the shared `errorHandler`, so every route gets it.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
 |---|---|---|
 | Merge into `main` | The PR author, after one approval from another member | GitHub PR; merge commits only (repository settings) |
-| TODO (reset/seed DB, `schema.sql` change) | TODO | TODO |
-| TODO (tag `final`, zip, submit) | TODO | TODO |
+| Reset and seed a shared or demo database; change `db/schema.sql` | Minh (owner of the schema) | Commit author of `db/schema.sql`; `CLAUDE.md` never list ("never change the schema outside `db/schema.sql`") |
+| Upload a CV | Anyone, only PDFs the team made itself, never a real student's CV | `CLAUDE.md` never list; seed uses `mock/data/cv.pdf` |
+| Push to GitHub | The member at the keyboard, after saying which remote and branch; agents need `ALLOW_AGENT_PUSH=1` for that one push | `~/.githooks`; AI log entries name each push the member allowed |
+| Tag `final`, build the two zips, submit on Classroom | Minh, with the team's agreed total | Tag author; Classroom submission history |
 | Early Close Applications on shared demo/release data | Anh owns the C3 check; the Executive must explicitly confirm the target campaign and intention to stop intake | C3 confirmation flow and campaign contract 02. Student-run walkthrough/evidence still pending; no manual completion is claimed here. |
-| Merge a branch whose test history was rebuilt (#170–#174) | Son, the PR author, only after Minh's approval **and** the lecturer's answer | #106 |
-| Change a committed test assertion because the rule changed (S5 `index.js` case) | Son decides with Minh; needs a `## Changes` line and an AI log entry | #109 (open) |
+| Merge a branch whose test history was rebuilt (#170–#174) | Son, the PR author, after Minh's approval; the team waited for the lecturer until 22:00 05/12, then decided to merge | #106 |
+| Change a committed test assertion because the rule changed (S5 `index.js` case, declared type) | Son with Minh's decision; a `## Changes` line in contract 04 and an AI log entry | #109 |
 
 Work we did not give the assistant: Pham Nhut Anh authored the assertion `assert.equal(injected.status, 404);` and its explanation in chat on 2026-12-03 (Prompt 6; AI log P4-24127014-14). The assertion is copied verbatim into `server/test/s1-campaign-setup.test.js`. Codex wrote the surrounding harness, inserted the supplied line and ran it; only the assertion/explanation authoring is the non-delegated contribution. No manual browser check or authorship of the entire test is claimed.
 
 ## 7. What we would change
 
-TODO
+The first gate we would build next time is the end-to-end browser walk of the built client on the real server, run in CI on every pull request. Our cheapest gates (formatter, linter, build) never caught a real assistant error; the errors that mattered were found by running the product: a wrong page after switching accounts (incident 1), a late 401 ending a new session (incident 7), garbled Vietnamese file names (incident 10) and unreadable schedule tables at 360 px (incident 11). Each was found by a browser script someone ran by hand, late, on one branch. The scripts now exist (`client/test/real-api-browser.cjs`, the M-8 walk), but they still run only locally; started from the first screen, they would have caught these issues when they were written.
