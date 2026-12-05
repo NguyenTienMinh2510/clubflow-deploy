@@ -1,0 +1,203 @@
+{
+ "base": "http://127.0.0.1:56029",
+ "examples": [
+  {
+   "where": "05-schedule.md:113",
+   "request": "PATCH /api/applications/A12/screening",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:130",
+   "request": "PATCH /api/applications/A13/screening",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:147",
+   "request": "GET /api/campaigns/sab-2026/schedule",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:161",
+   "request": "GET /api/campaigns/sab-2026/schedule",
+   "expected": 403,
+   "status": 403,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:175",
+   "request": "POST /api/campaigns/sab-2026/schedule/generate",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:192",
+   "request": "POST /api/campaigns/sab-2026/schedule/confirm",
+   "expected": 409,
+   "status": 409,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:206",
+   "request": "POST /api/executive/campaigns/sab-2026/close-applications",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:220",
+   "request": "POST /api/campaigns/sab-2026/schedule/generate",
+   "expected": 400,
+   "status": 400,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:237",
+   "request": "POST /api/campaigns/sab-2026/schedule/generate",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:264",
+   "request": "PATCH /api/campaigns/sab-2026/schedule",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:291",
+   "request": "POST /api/campaigns/sab-2026/schedule/confirm",
+   "expected": 409,
+   "status": 409,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:305",
+   "request": "PATCH /api/campaigns/sab-2026/schedule",
+   "expected": 400,
+   "status": 400,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:322",
+   "request": "PUT /api/executive/campaigns/sab-2026/interview-setup",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:339",
+   "request": "PATCH /api/campaigns/sab-2026/schedule",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:356",
+   "request": "POST /api/campaigns/sab-2026/schedule/confirm",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:370",
+   "request": "PATCH /api/campaigns/sab-2026/schedule",
+   "expected": 409,
+   "status": 409,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-schedule.md:387",
+   "request": "POST /api/campaigns/sab-2026/schedule/generate",
+   "expected": 409,
+   "status": 409,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/auth/me",
+  "GET /api/campaigns",
+  "GET /api/campaigns/:campaignId",
+  "GET /api/executive/campaigns/:campaignId",
+  "PUT /api/executive/campaigns/:campaignId/draft",
+  "POST /api/executive/campaigns/:campaignId/preview",
+  "POST /api/executive/campaigns/:campaignId/publish",
+  "POST /api/executive/campaigns/:campaignId/close-applications",
+  "GET /api/executive/campaigns/:campaignId/interview-setup",
+  "GET /api/executive/campaigns/:campaignId/interviewers",
+  "GET /api/executive/campaigns/:campaignId/rooms",
+  "PUT /api/executive/campaigns/:campaignId/interview-setup",
+  "POST /api/applications",
+  "GET /api/applications",
+  "GET /api/applications/statistics",
+  "GET /api/applications/export.csv",
+  "GET /api/applications/:id",
+  "GET /api/applications/:id/cv",
+  "PATCH /api/applications/:id/note",
+  "PATCH /api/applications/:id/screening",
+  "GET /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/generate",
+  "PATCH /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/confirm",
+  "GET /api/interviews",
+  "GET /api/interviews/:id",
+  "GET /api/interviews/:id/assessment",
+  "POST /api/interviews/:id/assessment",
+  "GET /api/campaigns/:campaignId/results",
+  "PATCH /api/campaigns/:campaignId/results",
+  "POST /api/campaigns/:campaignId/results/publish",
+  "GET /api/notifications"
+ ],
+ "covered": [
+  "PATCH /api/applications/:id/screening",
+  "GET /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/generate",
+  "POST /api/campaigns/:campaignId/schedule/confirm",
+  "POST /api/executive/campaigns/:campaignId/close-applications",
+  "PATCH /api/campaigns/:campaignId/schedule",
+  "PUT /api/executive/campaigns/:campaignId/interview-setup"
+ ],
+ "fails": 0
+}

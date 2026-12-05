@@ -1,0 +1,27 @@
+{
+  "validation": "Original checker parsing/registration and static contract consistency only; no04/06 runtime acceptance",
+  "files": {
+    "04-applications.md": {
+      "pairs": 38,
+      "unchangedRequests": 38,
+      "changedResponsePairs": 5,
+      "parsingAndRegistration": "PASS",
+      "historicalChangesPreserved": true
+    },
+    "06-assessments.md": {
+      "pairs": 27,
+      "unchangedRequests": 27,
+      "changedResponsePairs": 0,
+      "parsingAndRegistration": "PASS",
+      "historicalChangesPreserved": true
+    }
+  },
+  "consistency": {
+    "canonicalWindows": 9,
+    "setup06EqualsCorrected07": true,
+    "screeningPreparationBodiesCompatible": true,
+    "merged152ActualCvBytes": 695,
+    "sharedDefaultClock": true,
+    "productionAndMockAndToolsUntouched": true
+  }
+}

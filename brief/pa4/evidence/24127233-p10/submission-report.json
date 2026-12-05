@@ -1,0 +1,44 @@
+{
+  "session": "p10-24127233-cecc17b8dd",
+  "mode": "submission",
+  "runtimeHead": "f2d9f22a2e482c8538142e848daf773b8811fe7d",
+  "sharedDatabaseAccessed": false,
+  "runs": [
+    {
+      "name": "submission",
+      "cwd": "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow\\server",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "test/r2-application-validation.test.js",
+        "test/r3-r4-application-independence.test.js"
+      ],
+      "isolation": {
+        "database": "clubflow_p10_submission_cecc17b8dd",
+        "data_directory": "D:/HCMUS/HK7/PTUDW/Project ClubFlow/clubflow/.local-test/p10-24127233-cecc17b8dd/pgdata",
+        "host": "127.0.0.1",
+        "port": 56902,
+        "listen_addresses": "127.0.0.1",
+        "version_num": 170011,
+        "publicTablesBeforeSeed": 0,
+        "uploads": "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow\\.local-test\\p10-24127233-cecc17b8dd\\uploads-submission",
+        "verifiedBeforeSeed": true
+      },
+      "exitCode": 1,
+      "summary": [
+        "ℹ tests 12",
+        "ℹ suites 0",
+        "ℹ pass 11",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 10489.3019"
+      ],
+      "missingRoute404Count": 0
+    }
+  ],
+  "stop": {
+    "exitCode": 0
+  }
+}

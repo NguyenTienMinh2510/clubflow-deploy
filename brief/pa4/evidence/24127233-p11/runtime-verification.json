@@ -1,0 +1,243 @@
+{
+  "head": "c9709590ea9b0862c0c5e92be55a81702f778285",
+  "groups": {
+    "s5": {
+      "head": "1503e839c3a8bdcfbcd96f5dd6208a91df169b0d",
+      "summary": [
+        {
+          "name": "s5",
+          "exitCode": 0,
+          "summary": [
+            "ℹ tests 5",
+            "ℹ suites 0",
+            "ℹ pass 5",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 4932.5161"
+          ]
+        }
+      ],
+      "stopped": true
+    },
+    "s1": {
+      "head": "92fda8babca0c8a03349d61b736f374d8800301a",
+      "summary": [
+        {
+          "name": "s1",
+          "exitCode": 0,
+          "summary": [
+            "ℹ tests 3",
+            "ℹ suites 0",
+            "ℹ pass 3",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 3085.5961"
+          ]
+        }
+      ],
+      "stopped": true
+    },
+    "r8-red": {
+      "head": "147e194bd4c3fd8cdd4380bff7127776277ae94b",
+      "summary": [
+        {
+          "name": "r8-red",
+          "exitCode": 1,
+          "summary": [
+            "ℹ tests 9",
+            "ℹ suites 0",
+            "ℹ pass 0",
+            "ℹ fail 9",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 7065.8851"
+          ]
+        }
+      ],
+      "stopped": true
+    },
+    "r8-green": {
+      "head": "c8d9952ecf28379ea578e99b76bb96ab3b07a4ad",
+      "summary": [
+        {
+          "name": "r8-green",
+          "exitCode": 0,
+          "summary": [
+            "ℹ tests 9",
+            "ℹ suites 0",
+            "ℹ pass 9",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 8872.2719"
+          ]
+        }
+      ],
+      "stopped": true
+    },
+    "s4": {
+      "head": "d512cc135d3318083ca9114a32feb5db906aad47",
+      "summary": [
+        {
+          "name": "s4",
+          "exitCode": 0,
+          "summary": [
+            "ℹ tests 5",
+            "ℹ suites 0",
+            "ℹ pass 5",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 7693.9439"
+          ]
+        }
+      ],
+      "stopped": true
+    },
+    "regression": {
+      "head": "c9709590ea9b0862c0c5e92be55a81702f778285",
+      "summary": [
+        {
+          "name": "regression",
+          "exitCode": 1,
+          "summary": [
+            "ℹ tests 106",
+            "ℹ suites 0",
+            "ℹ pass 105",
+            "ℹ fail 1",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0",
+            "ℹ duration_ms 98783.137"
+          ]
+        }
+      ],
+      "stopped": true
+    },
+    "contracts-final": {
+      "head": "c9709590ea9b0862c0c5e92be55a81702f778285",
+      "summary": [
+        {
+          "name": "contract04-normal",
+          "exitCode": 0,
+          "summary": []
+        },
+        {
+          "name": "contract04",
+          "exitCode": 1,
+          "summary": []
+        },
+        {
+          "name": "contract05",
+          "exitCode": 0,
+          "summary": []
+        },
+        {
+          "name": "contract06-normal",
+          "exitCode": 0,
+          "summary": []
+        },
+        {
+          "name": "contract06",
+          "exitCode": 1,
+          "summary": []
+        },
+        {
+          "name": "contract07",
+          "exitCode": 0,
+          "summary": []
+        }
+      ],
+      "stopped": true
+    },
+    "review162": {
+      "head": "1503e839c3a8bdcfbcd96f5dd6208a91df169b0d",
+      "summary": [
+        {
+          "name": "review162",
+          "exitCode": 0,
+          "summary": []
+        }
+      ],
+      "stopped": true
+    }
+  },
+  "contracts": {
+    "04-applications.md.normal.json": {
+      "passed": 38,
+      "total": 38,
+      "failures": []
+    },
+    "04-applications.md.strict.json": {
+      "passed": 36,
+      "total": 38,
+      "failures": [
+        {
+          "where": "04-applications.md:655",
+          "request": "GET /api/applications/A01/cv",
+          "expected": 200,
+          "status": 200,
+          "ok": false,
+          "problems": [],
+          "notes": [
+            "the example shows no body, the answer has %PDF-1.4 %����\u0000 1 0 obj << /Type /Catalog /Pages 2 0 R >> en"
+          ]
+        },
+        {
+          "where": "04-applications.md:752",
+          "request": "GET /api/applications/export.csv?campaignId=sab-2026&positionId=p-content&status=shortlisted",
+          "expected": 200,
+          "status": 200,
+          "ok": false,
+          "problems": [],
+          "notes": [
+            "the example shows no body, the answer has \"id\",\"applicantName\",\"studentId\",\"email\",\"campaignId\",\"campa"
+          ]
+        }
+      ]
+    },
+    "05-schedule.md.strict.json": {
+      "passed": 17,
+      "total": 17,
+      "failures": []
+    },
+    "06-assessments.md.normal.json": {
+      "passed": 27,
+      "total": 27,
+      "failures": []
+    },
+    "06-assessments.md.strict.json": {
+      "passed": 26,
+      "total": 27,
+      "failures": [
+        {
+          "where": "06-assessments.md:363",
+          "request": "GET /api/applications/A01/cv",
+          "expected": 200,
+          "status": 200,
+          "ok": false,
+          "problems": [],
+          "notes": [
+            "the example shows no body, the answer has %PDF-1.4 %����\u0000 1 0 obj << /Type /Catalog /Pages 2 0 R >> en"
+          ]
+        }
+      ]
+    },
+    "07-results.md.strict.json": {
+      "passed": 18,
+      "total": 18,
+      "failures": []
+    }
+  },
+  "humanGate": "MISSING",
+  "p10UnicodeIncidentPreserved": true,
+  "sharedDatabaseAccessed": false,
+  "r8RedClassification": "Nine missing-route404 failures; written-first checkpoint c8d9952, not proof of a business-rule defect."
+}

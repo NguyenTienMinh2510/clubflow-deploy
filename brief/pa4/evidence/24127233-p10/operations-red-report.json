@@ -1,0 +1,43 @@
+{
+  "session": "p10-24127233-0690d1d4e8",
+  "mode": "operations-red",
+  "runtimeHead": "57f8b8ce294de7fc38605dba594052de10f7be81",
+  "sharedDatabaseAccessed": false,
+  "runs": [
+    {
+      "name": "operations-red",
+      "cwd": "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow\\server",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "test/applications-operations.test.js"
+      ],
+      "isolation": {
+        "database": "clubflow_p10_operations-red_0690d1d4e8",
+        "data_directory": "D:/HCMUS/HK7/PTUDW/Project ClubFlow/clubflow/.local-test/p10-24127233-0690d1d4e8/pgdata",
+        "host": "127.0.0.1",
+        "port": 50102,
+        "listen_addresses": "127.0.0.1",
+        "version_num": 170011,
+        "publicTablesBeforeSeed": 0,
+        "uploads": "D:\\HCMUS\\HK7\\PTUDW\\Project ClubFlow\\clubflow\\.local-test\\p10-24127233-0690d1d4e8\\uploads-operations-red",
+        "verifiedBeforeSeed": true
+      },
+      "exitCode": 1,
+      "summary": [
+        "ℹ tests 7",
+        "ℹ suites 0",
+        "ℹ pass 3",
+        "ℹ fail 4",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 5132.937"
+      ],
+      "missingRoute404Count": 0
+    }
+  ],
+  "stop": {
+    "exitCode": 0
+  }
+}

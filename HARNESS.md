@@ -7,7 +7,7 @@ The rules, gates and human checks around the AI assistants we used to build Club
 | Name | Student ID | Built | Harness work |
 |---|---|---|---|
 | Phạm Nhựt Anh | 24127014 | PA3 C1/C3/C4; PA4 campaign/setup work in progress | Contracts 02/03, assigned gate reviews, incidents 3/4/5; R1 contribution prepared |
-| Nguyễn Trường Sơn | 24127233 | TODO | TODO |
+| Nguyễn Trường Sơn | 24127233 | PA3 C5/C6/C7/C10; PA4 contracts 04/06, routes and tests for R2–R4, R8 assessment, S4, S5, client on the real API | Contracts 04/06, tests for assigned rules, PR reviews of Anh, X2 cross-check preparation, incidents 8/9/10 |
 | Nguyễn Tiến Minh | 24127079 | TODO | Rules file, CI, this file |
 
 ## 2. The gates
@@ -114,6 +114,27 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** regression test `43fdde8` committed red (`client/test/session.test.mjs`: a late 401 for an old token must not end the newer session; controls: a 401 on the current token still signs out with the server's reason, a 401 without a token ends nothing), then `952e71d` signs out only when the request's token equals the stored one (`client/src/lib/session.js`). Client tests 12/12.
 - **Rule added or why none:** no rule-file line. The test covers the case. Open gap: CI does not run the client tests in `client/test/` yet, so this regression is only a local gate until a `client` test step is added to `.github/workflows/`.
 
+### Incident 8 — PA#4: a placeholder `assert.fail` in the first commit of a written-first test
+
+- **What the assistant got wrong:** in `622ccbe` (R3/R4 tests for route 04) OpenAI Codex committed `server/test/r3-r4-application-independence.test.js` with `assert.fail('PA5 human assertion is pending; …')` where Son's R4 assertion was to go. The rubric runs each test file as first committed against the final code, so that version always fails, and removing the guard later would count as weakening the test. Merging was still open at the time; the commit stays on the closed branch of PR #160.
+- **Check that caught it:** no automated gate: CI was red for the expected reason, which hid it. It was noticed while Claude Code explained the rubric's *Not weakened* rule against the branch history (AI log P4-24127233-23), raised on #106 and confirmed by Minh there.
+- **Fix:** `cfae0fd`, on a new branch, is the first commit of the test and already contains the assertion `assert.deepStrictEqual(afterA02, beforeA02, …)`; PRs #170–#174 replace #160 and #163–#166 (AI log P4-24127233-28). The assertion was written by Son with AI guidance **after** the implementation, so the rebuilt order is not the real development order. Whether the lecturer accepts this is still open on #106.
+- **Rule added or why none:** a hook that refuses placeholder assertions and `.skip`/`.only`/`.todo` in test files, with a `CLAUDE.md` line, is proposed in PR #169 (`a14ea9f`, `4582fdf`); not merged when this was written.
+
+### Incident 9 — PA#4: the search length limit was counted after removing accents
+
+- **What the assistant got wrong:** in `f2d9f22` (route 04 list, OpenAI Codex) the `q` limit of 100 code points was counted after NFD normalization had removed combining marks, so `a` followed by 100 combining accents counted as 1 and answered `200` instead of `400`.
+- **Check that caught it:** a real-HTTP test written by the same assistant session while checking the contract's wording (AI-assisted, not a human review): `ffe0c74`, red with a valid control that answered 200 (`brief/pa4/evidence/24127233-p10/operations-red-output.txt`).
+- **Fix:** `1503e83` counts the trimmed, whitespace-collapsed text before normalizing; the test passes. On the rebuilt branch the same pair is `58ebab5` then `b20867e` (PR #170).
+- **Rule added or why none:** no rule-file line: one occurrence, and the regression test stays. Limits on text are checked on the input as sent, before any transformation.
+
+### Incident 10 — PA#4: Vietnamese CV file names stored garbled
+
+- **What the assistant got wrong:** route 04 (OpenAI Codex, PR #170) used Multer without setting the charset of file names, which Multer reads as latin1: `Đơn ứng tuyển Nguyễn An.pdf` was stored and shown garbled. The upload tests used ASCII names only.
+- **Check that caught it:** the browser walk of the built client on the real server, written and run by Claude Code for #112 (`client/test/real-api-browser.cjs`). Then a server test, `4719470`, red.
+- **Fix:** `d3f050a` sets `defParamCharset: 'utf8'` (PR #176).
+- **Rule added or why none:** no rule-file line; the test covers it. Test data for uploads and names should include Vietnamese letters, as the project already requires Vietnamese people names.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
@@ -122,6 +143,8 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 | TODO (reset/seed DB, `schema.sql` change) | TODO | TODO |
 | TODO (tag `final`, zip, submit) | TODO | TODO |
 | Early Close Applications on shared demo/release data | Anh owns the C3 check; the Executive must explicitly confirm the target campaign and intention to stop intake | C3 confirmation flow and campaign contract 02. Student-run walkthrough/evidence still pending; no manual completion is claimed here. |
+| Merge a branch whose test history was rebuilt (#170–#174) | Son, the PR author, only after Minh's approval **and** the lecturer's answer | #106 |
+| Change a committed test assertion because the rule changed (S5 `index.js` case) | Son decides with Minh; needs a `## Changes` line and an AI log entry | #109 (open) |
 
 Work we did not give the assistant: Pham Nhut Anh authored the assertion `assert.equal(injected.status, 404);` and its explanation in chat on 2026-12-03 (Prompt 6; AI log P4-24127014-14). The assertion is copied verbatim into `server/test/s1-campaign-setup.test.js`. Codex wrote the surrounding harness, inserted the supplied line and ran it; only the assertion/explanation authoring is the non-delegated contribution. No manual browser check or authorship of the entire test is claimed.
 
