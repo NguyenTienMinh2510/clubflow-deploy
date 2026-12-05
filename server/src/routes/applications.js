@@ -23,6 +23,8 @@ applicationsRouter.use(requireAuth);
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 64, parts: 66 },
+  // Browsers and curl send the file name as UTF-8; Multer would read it as latin1.
+  defParamCharset: 'utf8',
 }).single('cv');
 applicationsRouter.post(
   '/',
