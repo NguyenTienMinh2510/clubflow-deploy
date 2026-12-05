@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: seed run twice gives the same state
+ok 1 - seed run twice gives the same state
+  ---
+  duration_ms: 5235.0015
+  type: 'test'
+  ...
+# Subtest: seed records the real size of the shared CV file on every application (\#104)
+ok 2 - seed records the real size of the shared CV file on every application (\#104)
+  ---
+  duration_ms: 3.2978
+  type: 'test'
+  ...
+# Subtest: seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+ok 3 - seed has the demo accounts, A01–A13, the A01 note and an explicit room selection
+  ---
+  duration_ms: 37.225
+  type: 'test'
+  ...
+# Subtest: passwords are stored as bcrypt hashes, never as text
+ok 4 - passwords are stored as bcrypt hashes, never as text
+  ---
+  duration_ms: 4.6268
+  type: 'test'
+  ...
+# Subtest: an unknown /api path answers 404 in the error shape
+ok 5 - an unknown /api path answers 404 in the error shape
+  ---
+  duration_ms: 124.0959
+  type: 'test'
+  ...
+# Subtest: a malformed JSON body answers 400 with the contract message, not 500
+ok 6 - a malformed JSON body answers 400 with the contract message, not 500
+  ---
+  duration_ms: 74.2869
+  type: 'test'
+  ...
+# Subtest: a NUL character in a value answers 400, not 500 (X2 finding 2)
+ok 7 - a NUL character in a value answers 400, not 500 (X2 finding 2)
+  ---
+  duration_ms: 76.1633
+  type: 'test'
+  ...
+# Subtest: no token answers 401 and a wrong role 403 with the contract messages
+ok 8 - no token answers 401 and a wrong role 403 with the contract messages
+  ---
+  duration_ms: 26.4937
+  type: 'test'
+  ...
+# Subtest: the test helper token carries the seeded role
+ok 9 - the test helper token carries the seeded role
+  ---
+  duration_ms: 6.1316
+  type: 'test'
+  ...
+# Subtest: GET before any generation returns status none; an applicant is refused
+ok 10 - GET before any generation returns status none; an applicant is refused
+  ---
+  duration_ms: 4217.9098
+  type: 'test'
+  ...
+# Subtest: R5 only shortlisted applications are scheduled
+ok 11 - R5 only shortlisted applications are scheduled
+  ---
+  duration_ms: 3162.648
+  type: 'test'
+  ...
+# Subtest: R5 an interviewer from another position is never assigned
+ok 12 - R5 an interviewer from another position is never assigned
+  ---
+  duration_ms: 2623.9891
+  type: 'test'
+  ...
+# Subtest: R5 one room never holds two interviews at once
+ok 13 - R5 one room never holds two interviews at once
+  ---
+  duration_ms: 2600.9065
+  type: 'test'
+  ...
+# Subtest: R5 a student never has two overlapping interviews
+ok 14 - R5 a student never has two overlapping interviews
+  ---
+  duration_ms: 3022.2729
+  type: 'test'
+  ...
+# Subtest: R5 an application that cannot be placed is Unassigned with a reason
+ok 15 - R5 an application that cannot be placed is Unassigned with a reason
+  ---
+  duration_ms: 3476.4575
+  type: 'test'
+  ...
+# Subtest: generate refuses impossible values and a campaign with nothing Shortlisted
+ok 16 - generate refuses impossible values and a campaign with nothing Shortlisted
+  ---
+  duration_ms: 2930.3688
+  type: 'test'
+  ...
+# Subtest: R6 moving A01 and A02 to 09:00–09:20 makes both Conflict naming each other
+ok 17 - R6 moving A01 and A02 to 09:00–09:20 makes both Conflict naming each other
+  ---
+  duration_ms: 2738.1118
+  type: 'test'
+  ...
+# Subtest: R6 one interviewer twice at once is a Conflict
+ok 18 - R6 one interviewer twice at once is a Conflict
+  ---
+  duration_ms: 2992.3109
+  type: 'test'
+  ...
+# Subtest: R6 one room twice at once is a Conflict
+ok 19 - R6 one room twice at once is a Conflict
+  ---
+  duration_ms: 3259.9981
+  type: 'test'
+  ...
+# Subtest: Save Changes refuses a slot that does not fit and changes nothing
+ok 20 - Save Changes refuses a slot that does not fit and changes nothing
+  ---
+  duration_ms: 3122.4729
+  type: 'test'
+  ...
+# Subtest: Save Changes refuses the same application twice and changes nothing (X2 finding 1)
+ok 21 - Save Changes refuses the same application twice and changes nothing (X2 finding 1)
+  ---
+  duration_ms: 2922.2446
+  type: 'test'
+  ...
+# Subtest: Save Changes before any draft returns 409
+ok 22 - Save Changes before any draft returns 409
+  ---
+  duration_ms: 2408.5639
+  type: 'test'
+  ...
+# Subtest: R5 generate waits for a setup save in progress, then checks the current slot length
+ok 23 - R5 generate waits for a setup save in progress, then checks the current slot length
+  ---
+  duration_ms: 2963.8725
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57571.3894

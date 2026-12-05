@@ -6,19 +6,19 @@
   "assessmentCoverage": false,
   "checks": [
     {
-      "name": "R2/S5: HTML disguised as PDF refuses atomically",
+      "name": "R2/S5: HTML disguised as PDF preserves full application/window rows and file hashes",
       "passed": true
     },
     {
-      "name": "R2/S5: file above 5 MB refuses atomically",
+      "name": "R2/S5: file above 5 MB preserves full application/window rows and file hashes",
       "passed": true
     },
     {
-      "name": "R2/S5: 301-word statement refuses atomically",
+      "name": "R2/S5: 301-word statement preserves full application/window rows and file hashes",
       "passed": true
     },
     {
-      "name": "R2/S5: foreign availability refuses atomically",
+      "name": "R2/S5: foreign availability preserves full application/window rows and file hashes",
       "passed": true
     },
     {
@@ -86,5 +86,15 @@
       "passed": true
     }
   ],
+  "refusalSnapshotCoverage": {
+    "cases": 4,
+    "tables": [
+      "applications",
+      "application_windows"
+    ],
+    "allColumns": true,
+    "fileSHA256": true,
+    "s4Denials": "status-only; no full-state-invariance claim"
+  },
   "completed": true
 }

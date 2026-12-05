@@ -3,14 +3,23 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
 const root = process.env.REVIEW_BACKEND;
 const { startTestServer, login, send } = await import(pathToFileURL(root + '/server/test/helpers.js'));
+const { pool } = await import(pathToFileURL(root + '/server/src/db.js'));
 const { seed } = await import(pathToFileURL(root + '/server/src/seed.js'));
 const pdf = readFileSync(root + '/mock/data/cv.pdf');
 const checks = [];
 const srv = await startTestServer();
 const receipt = { head: process.env.REVIEW_HEAD, candidateOnly: true, humanContribution: false,
   finalMainAcceptance: false, assessmentCoverage: false, checks };
+async function snapshot() {
+  const applications = (await pool.query('SELECT * FROM applications ORDER BY id')).rows;
+  const windows = (await pool.query('SELECT * FROM application_windows ORDER BY application_id, window_id')).rows;
+  const files = readdirSync(process.env.UPLOAD_DIR).sort().map(name => ({ name,
+    sha256: createHash('sha256').update(readFileSync(resolve(process.env.UPLOAD_DIR,name))).digest('hex') }));
+  return { applications, windows, files };
+}
 function record(name) { checks.push({ name, passed: true }); }
 try {
   const tokens = {};
@@ -37,10 +46,12 @@ try {
     ['301-word statement', { statement:Array(301).fill('word').join(' ') }, 'statement'],
     ['foreign availability', { windows:['w-0900','w-0920','outside-window'] }, 'windowIds'],
   ]) {
+    const stateBefore = await snapshot();
     const res = await submit(change); assert.equal(res.status,400,label);
     assert.ok(Object.keys(res.body.error.fields).some(k=>k.startsWith(field)),label);
     assert.deepEqual((await list()).body.applications.map(a=>a.id).sort(),originalIds,label+' database');
-    assert.deepEqual(fileNames(),initialFiles,label+' files'); record('R2/S5: '+label+' refuses atomically');
+    assert.deepEqual(fileNames(),initialFiles,label+' files');
+    assert.deepEqual(await snapshot(),stateBefore,label+' full application/window rows and file hashes'); record('R2/S5: '+label+' preserves full application/window rows and file hashes');
   }
   const duplicate = await submit({ positionId:'p-events' }); assert.equal(duplicate.status,409);
   assert.deepEqual(fileNames(),initialFiles); record('R3: seeded duplicate is 409 without a file');
@@ -96,6 +107,7 @@ try {
   record('S4/S5: only assigned Confirmed interviewer receives the actual PDF');
   assert.equal((await send(srv,'PATCH','/api/applications/A01/note',{token:tokens.exec,body:{note:'locked'}})).status,409);
   record('R7: Confirmed locks application notes');
+  receipt.refusalSnapshotCoverage = { cases: 4, tables: ['applications','application_windows'], allColumns: true, fileSHA256: true, s4Denials: 'status-only; no full-state-invariance claim' };
   receipt.completed=true; console.log(JSON.stringify({completed:true,checks:checks.length,candidateOnly:true}));
 } catch(error) { receipt.completed=false;receipt.error=String(error);throw error; }
 finally { writeFileSync(process.env.REVIEW_OUTPUT,JSON.stringify(receipt,null,2));await srv.close(); }

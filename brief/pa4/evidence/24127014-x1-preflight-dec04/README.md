@@ -26,3 +26,11 @@ This is preparation for issue #101, not completion of it. After #160 is green, r
 ## Replay
 
 Set `REVIEW_BACKEND` to the checkout under test, `REVIEW_HEAD` to its exact commit, `REVIEW_OUTPUT` to a JSON output path, and supply `DATABASE_URL`, `JWT_SECRET`, `UPLOAD_DIR` externally. The database must be disposable: the helper reseeds it, and the probe intentionally creates/reviews applications and confirms schedules. Point uploads to a fresh dedicated directory outside Git. Run `node preflight.mjs`; errors produce a nonzero exit and a receipt marked incomplete. No token or connection credential is logged in the receipt.
+
+## Review correction — 5 December 2026
+
+Son correctly noted that the original four refusal cases compared only application IDs and filenames. That did not prove the broader state-invariance wording: row contents, window links or existing file bytes could change undetected. The original receipt is preserved as `results-dec04.json`; it is not relabelled as stronger evidence.
+
+The four R2/S5 refusal cases now snapshot **all columns of every applications row and every application_windows row**, in stable key order, plus the name and **SHA-256 of every file in the flat dedicated upload directory**, immediately before each request. The complete snapshots are compared after each refusal, so changed notes/statements/availability links and overwritten existing files fail the probe. `results.json` is the fresh replay of this strengthened runner and declares its exact snapshot coverage. No production/test/contract/seed change was needed. The database is dedicated, requests are sequential and no other actor writes during the snapshots.
+
+This is invariance of those two relations and upload files, not a blanket claim about every table or resource. The separate S4-denial loop still proves response statuses only; it does not claim full state invariance for denied requests. Full assessment coverage and final-main acceptance remain pending exactly as described above.
