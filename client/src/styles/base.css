@@ -286,6 +286,9 @@ input:focus-visible {
 .table-wrap table {
   width: 100%;
   border-collapse: collapse;
+  /* body's overflow-wrap: anywhere would let the browser squeeze every column to one character
+     ("09:0 0– 09:2 0"); here long words still wrap, and a wide table scrolls in its frame instead. */
+  overflow-wrap: break-word;
 }
 
 .table-wrap th,
@@ -301,6 +304,21 @@ input:focus-visible {
   color: var(--color-text);
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Row headers (an applicant and a position) may wrap; every cell keeps room for a whole word. */
+.table-wrap tbody th {
+  min-width: 11rem;
+  white-space: normal;
+}
+
+.table-wrap td {
+  min-width: 7rem;
+}
+
+/* A Conflict or Unassigned reason names other interviews: give it a readable line length. */
+.table-wrap .row-reason {
+  min-width: 16rem;
 }
 
 .table-wrap tr:last-child td {
