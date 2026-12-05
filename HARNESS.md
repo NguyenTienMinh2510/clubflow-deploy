@@ -114,6 +114,13 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** regression test `43fdde8` committed red (`client/test/session.test.mjs`: a late 401 for an old token must not end the newer session; controls: a 401 on the current token still signs out with the server's reason, a 401 without a token ends nothing), then `952e71d` signs out only when the request's token equals the stored one (`client/src/lib/session.js`). Client tests 12/12.
 - **Rule added or why none:** no rule-file line. The test covers the case. Open gap: CI does not run the client tests in `client/test/` yet, so this regression is only a local gate until a `client` test step is added to `.github/workflows/`.
 
+### Incident 8 — PA#4: a placeholder `assert.fail` in the first commit of a written-first test
+
+- **What the assistant got wrong:** in `622ccbe` (R3/R4 tests for route 04) OpenAI Codex committed `server/test/r3-r4-application-independence.test.js` with `assert.fail('PA5 human assertion is pending; …')` where Son's R4 assertion was to go. The rubric runs each test file as first committed against the final code, so that version always fails, and removing the guard later would count as weakening the test. Merging was still open at the time; the commit stays on the closed branch of PR #160.
+- **Check that caught it:** no automated gate: CI was red for the expected reason, which hid it. It was noticed while Claude Code explained the rubric's *Not weakened* rule against the branch history (AI log P4-24127233-23), raised on #106 and confirmed by Minh there.
+- **Fix:** `cfae0fd`, on a new branch, is the first commit of the test and already contains the assertion `assert.deepStrictEqual(afterA02, beforeA02, …)`; PRs #170–#174 replace #160 and #163–#166 (AI log P4-24127233-28). The assertion was written by Son with AI guidance **after** the implementation, so the rebuilt order is not the real development order. Whether the lecturer accepts this is still open on #106.
+- **Rule added or why none:** a hook that refuses placeholder assertions and `.skip`/`.only`/`.todo` in test files, with a `CLAUDE.md` line, is proposed in PR #169 (`a14ea9f`, `4582fdf`); not merged when this was written.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
