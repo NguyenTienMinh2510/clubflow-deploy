@@ -66,7 +66,7 @@ Response is application/json. No query parameters.
 | phone | yes, text | Nonblank after trim; preserve internal spaces/international prefix; no additional digit-count restriction |
 | statement | yes, text | Trim; nonblank; at most 300 whitespace-separated words |
 | windowIds | yes, text containing JSON string array | At least three distinct nonblank IDs belonging to the campaign's offered windows |
-| cv | yes, exactly one file | Nonempty PDF; application/pdf part type, case-insensitive .pdf filename, %PDF- leading bytes; at most 5,242,880 bytes |
+| cv | yes, exactly one file | Nonempty PDF; application/pdf part type, %PDF- leading bytes; at most 5,242,880 bytes. The file name is not checked: it is display metadata, and the server stores the file under a name it makes up |
 
 Every listed field occurs once; repeated fields, malformed windowIds JSON,
 non-string/duplicate/unknown IDs and missing file are 400 on that field.
@@ -983,3 +983,5 @@ claim that the nonduplicate closed-intake error was exercised.
 
 - 2026-12-04 (#104/#106, P8-P9): supersede the earlier duplicate-message decision: include the existing application ID in error.message, including A01 in example 10 and intended A14 in example 12, to meet rubric R3. Preserve HTTP 409 CONFLICT and the common error shape.
 - 2026-12-04 (#104, P8-P9): after merged seed fix #152, set all seeded A01/A02 CV sizeBytes examples to the actual 695 bytes. Keep real upload sizes, oversized-CV 400 fields.cv, body-less PDF/CSV examples and separate transport/checker limitations unchanged.
+
+- 2026-12-05: removed the `.pdf` file-name requirement for `cv`. Why: PA#4 rubric S5 requires a real PDF named `../../index.js` to be stored under a server-made name; the old limit answered 400. Decision: https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7431134522
