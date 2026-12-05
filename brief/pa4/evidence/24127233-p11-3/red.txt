@@ -1,0 +1,34 @@
+f8bb8d4b92d0673f1fe1fc3579a5cd01c86bcf9d
+✔ S5 a PDF of 5 MB plus one byte is refused without row, join or file changes (1763.6835ms)
+✔ S5 an HTML file named cv.pdf is refused despite its PDF MIME type (744.4001ms)
+✔ S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DIR and authorized PDF retrieval (801.1537ms)
+✖ S5 a real PDF named ../../index.js is stored under a server name (650.4192ms)
+✔ S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR (701.0661ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7278.528
+
+✖ failing tests:
+
+test at test\s5-applications-upload.test.js:110:1
+✖ S5 a real PDF named ../../index.js is stored under a server name (650.4192ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  400 !== 201
+  
+      at TestContext.<anonymous> (file:///D:/HCMUS/HK7/PTUDW/Project%20ClubFlow/clubflow/.local-test/p12/client112/server/test/s5-applications-upload.test.js:113:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
