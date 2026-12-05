@@ -1,4 +1,5 @@
 // Refs #109. These checks strengthen the already implemented #107 guards; no artificial RED.
+// The ../../index.js case was rewritten on 2026-12-05 when the rule changed (see below).
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, lstat } from 'node:fs/promises';
@@ -103,13 +104,25 @@ test('S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DI
   assert.deepEqual(await stateSnapshot(), after, 'Read must not mutate persisted state');
 });
 
-test('S5 the merged PDF-extension contract rejects a traversal filename ending in index.js without mutation', async () => {
-  await positiveControl();
-  const before = await stateSnapshot();
+// The rule changed on 2026-12-05 (contract 04, "## Changes"; rubric S5). This test replaces
+// "rejects a traversal filename ending in index.js", which asserted 400:
+// https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7431134522
+test('S5 a real PDF named ../../index.js is stored under a server name', async () => {
+  const before = await fileSnapshot();
   const response = await submitApplication(srv, student, { bytes: pdf, filename: '../../index.js' });
-  assert.equal(response.status, 400);
-  assert.equal(typeof response.body.error.fields.cv, 'string');
-  assert.deepEqual(await stateSnapshot(), before);
+  assert.equal(response.status, 201);
+  const added = (await fileSnapshot()).filter((f) => !before.some((old) => old.name === f.name));
+  assert.equal(added.length, 1);
+  assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}.pdf$/i);
+  const stored = join(config.uploadDir, added[0].name);
+  assert.equal(dirname(resolve(stored)), resolve(config.uploadDir));
+  assert.deepEqual(await readFile(stored), pdf);
+  const cv = await fetch(srv.url + '/api/applications/' + response.body.application.id + '/cv', {
+    headers: authHeader(student),
+  });
+  assert.equal(cv.status, 200);
+  assert.match(cv.headers.get('content-type'), /^application\/pdf/);
+  assert.deepEqual(Buffer.from(await cv.arrayBuffer()), pdf);
 });
 
 test('S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR', async () => {
