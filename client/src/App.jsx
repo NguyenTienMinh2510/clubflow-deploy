@@ -178,7 +178,7 @@ export default function App() {
         </motion.div>
       </main>
       <footer className="site-footer">
-        <p className="container">ClubFlow · PA#3 front end · sample data from the mock API.</p>
+        <p className="container">ClubFlow · club recruitment.</p>
       </footer>
     </>
   )
