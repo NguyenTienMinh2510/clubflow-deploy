@@ -26,6 +26,9 @@ export function errorHandler(err, req, res, _next) {
     err = badRequest({}, 'The body is not valid JSON.');
   } else if (err.type === 'entity.too.large') {
     err = badRequest({ body: 'The request body is too large.' });
+  } else if (err.code === '22021' || err.code === '22P05') {
+    // PostgreSQL cannot store a NUL character (or another character it cannot convert): the input is wrong.
+    err = badRequest({}, 'The request contains a character that cannot be stored.');
   }
   if (!(err instanceof ApiError)) {
     console.error(err);

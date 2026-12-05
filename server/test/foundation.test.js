@@ -101,6 +101,20 @@ test('a malformed JSON body answers 400 with the contract message, not 500', asy
   });
 });
 
+test('a NUL character in a value answers 400, not 500 (X2 finding 2)', async () => {
+  const exec = await login(srv, 'exec');
+  const answers = [
+    await send(srv, 'POST', '/api/auth/login', { body: { email: 'a\u0000b@clubflow.test', password: 'x' } }),
+    await send(srv, 'GET', '/api/campaigns/sab%002026'),
+    await send(srv, 'GET', '/api/campaigns/sab%002026/schedule', { token: exec }),
+    await send(srv, 'GET', '/api/campaigns/sab%002026/results', { token: exec }),
+  ];
+  for (const res of answers) {
+    assert.equal(res.status, 400);
+    assert.equal(res.body.error.code, 'VALIDATION_ERROR');
+  }
+});
+
 test('no token answers 401 and a wrong role 403 with the contract messages', async () => {
   const path = '/api/campaigns/sab-2026/schedule';
   const none = await send(srv, 'GET', path);
