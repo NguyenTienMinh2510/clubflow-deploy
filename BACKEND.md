@@ -711,5 +711,3 @@ Server-only reading: assessments are accepted once the schedule is confirmed, by
 ## 9. Not done
 
 - S5: the server does not look at the file name, but it still requires the part to be declared `application/pdf` (contract 04); a real PDF declared as another type is refused with `400`.
-- A NUL byte (`%00`, `\u0000`) in a path, query or text value answers `500` instead of `400` (found in cross-check #113).
-- A schedule PATCH that names the same application twice answers `200` (found in cross-check #113).
