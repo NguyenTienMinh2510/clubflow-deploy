@@ -131,6 +131,29 @@ async function layout(page, label) {
   await page.setViewportSize({ width: 1280, height: 900 })
 }
 
+// Slow then failed load: the screen shows loading, then the error with Retry; Retry loads without a page reload.
+async function states(page, pattern, route, loaded) {
+  let release
+  const held = new Promise((r) => (release = r))
+  await page.route(pattern, async (r) => {
+    await held
+    await r.abort()
+  })
+  await page.goto(origin + route)
+  await page
+    .getByText(/^Loading/)
+    .first()
+    .waitFor({ state: 'attached' })
+  release()
+  const retry = page.getByRole('button', { name: /Retry|Try again/ }).first()
+  await retry.waitFor()
+  await page.unroute(pattern)
+  await page.evaluate(() => (window.cfNoReload = true))
+  await retry.click()
+  await loaded().waitFor()
+  assert(await page.evaluate(() => window.cfNoReload), 'Retry reloaded the page')
+}
+
 const pdf = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n')
 const file = (name, buffer = pdf, mimeType = 'application/pdf') => ({ name, mimeType, buffer })
 const cvName = 'Đơn ứng tuyển Nguyễn An.pdf'
@@ -215,6 +238,9 @@ async function c5() {
     await page.goto(origin + route)
     await layout(page, 'c5')
   })
+  await check('C5', 'loading, error and Retry', () =>
+    states(page, '**/api/campaigns/sab-2026', route, () => page.getByRole('button', { name: 'Submit application' })),
+  )
   await page.context().close()
 }
 
@@ -321,6 +347,14 @@ async function c7() {
       assert.equal((await call(`applications/${id}`)).application.status, 'rejected')
     }
   })
+  await check('C7', 'loading, error and Retry', () =>
+    states(
+      page,
+      (url) => url.pathname === '/api/applications',
+      '/executive/applications?campaignId=sab-2026',
+      () => page.getByRole('button', { name: 'View A01' }),
+    ),
+  )
   await page.context().close()
 }
 
@@ -406,6 +440,11 @@ async function c10() {
     assert(await exec.getByRole('button', { name: 'Save Changes' }).isDisabled())
     await exec.context().close()
   })
+  await check('C10', 'loading, error and Retry', () =>
+    states(page, '**/api/interviews', '/interviewer/interviews', () =>
+      page.getByRole('link', { name: 'View interview A01' }),
+    ),
+  )
   await check('C10', 'a refused token returns to sign-in with the reason', async () => {
     await page.evaluate(() => {
       const saved = JSON.parse(localStorage.getItem('clubflow.auth'))
