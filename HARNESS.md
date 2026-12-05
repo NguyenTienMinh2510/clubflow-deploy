@@ -128,6 +128,13 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** `1503e83` counts the trimmed, whitespace-collapsed text before normalizing; the test passes. On the rebuilt branch the same pair is `58ebab5` then `b20867e` (PR #170).
 - **Rule added or why none:** no rule-file line: one occurrence, and the regression test stays. Limits on text are checked on the input as sent, before any transformation.
 
+### Incident 10 — PA#4: Vietnamese CV file names stored garbled
+
+- **What the assistant got wrong:** route 04 (OpenAI Codex, PR #170) used Multer without setting the charset of file names, which Multer reads as latin1: `Đơn ứng tuyển Nguyễn An.pdf` was stored and shown garbled. The upload tests used ASCII names only.
+- **Check that caught it:** the browser walk of the built client on the real server, written and run by Claude Code for #112 (`client/test/real-api-browser.cjs`). Then a server test, `4719470`, red.
+- **Fix:** `d3f050a` sets `defParamCharset: 'utf8'` (PR #176).
+- **Rule added or why none:** no rule-file line; the test covers it. Test data for uploads and names should include Vietnamese letters, as the project already requires Vietnamese people names.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
