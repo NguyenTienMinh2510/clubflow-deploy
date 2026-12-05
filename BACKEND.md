@@ -75,19 +75,296 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | Rule | Where the server enforces it | Test that proves it |
 |---|---|---|
 | R1 | `src/campaign-validation.js` (`validateCampaign`), `src/routes/campaigns.js` (publish), `src/data/campaigns.js` (`writeCampaign`) | `r1-campaign-publish.test.js`: `R1 publish with a missing title returns 400 and the campaign stays draft`, `R1 closing date before opening date returns 400`, `R1 position with no quota returns 400` (each refusal leaves the working draft and the public version unchanged, then a valid Publish returns 200) |
-| R2 | TODO (Sơn) | TODO |
-| R3 | TODO (Sơn) | TODO |
-| R4 | TODO (Sơn) | TODO |
+| R2 | `src/data/applications.js` (`createApplication`), `src/routes/applications.js` (Multer limits) | `r2-application-validation.test.js`: `R2 a CV that is not a PDF is refused and nothing is stored`, `R2 a CV one byte over 5 MB is refused and nothing is stored`, `R2 a statement of 301 words is refused and nothing is stored`, `R2 availability outside the campaign slots is refused and nothing is stored`, `R2 applying to a closed campaign is refused and nothing is stored` |
+| R3 | `src/data/applications.js` (`createApplication`); `UNIQUE (applicant_id, position_id)` in `db/schema.sql` | `r3-r4-application-independence.test.js`: `R3 second application for the same position returns 409 without records or orphan files`, `R3 another eligible position in the same campaign is allowed` |
+| R4 | `src/data/applications.js` (`changeApplication`, updates one application by id) | `r3-r4-application-independence.test.js`: `R4 shortlisting A01 leaves A02 unchanged`, `R4 the internal note stays on A01` |
 | R5 | `src/schedule.js` (`generateRows`, `slotProblems`), `src/routes/schedule.js` (generate) | `schedule.test.js`: `R5 only shortlisted applications are scheduled`, `R5 an interviewer from another position is never assigned`, `R5 one room never holds two interviews at once`, `R5 a student never has two overlapping interviews`, `R5 an application that cannot be placed is Unassigned with a reason` |
 | R6 | `src/schedule.js` (`markConflicts`), `src/routes/schedule.js` (PATCH) | `schedule.test.js`: `R6 moving A01 and A02 to 09:00–09:20 makes both Conflict naming each other`, `R6 one interviewer twice at once is a Conflict`, `R6 one room twice at once is a Conflict` |
 | R7 | `src/schedule.js` (`confirmProblems`), `src/routes/schedule.js` (confirm), `src/data/schedule.js` (`assertNotConfirmed`, called by every write to a campaign, setup, application or schedule) | `confirm.test.js`: `R7 confirm is refused with 409 naming the applications …` (three tests), `R7 Approve & Confirm Schedule makes the schedule read-only`, `R7 assertNotConfirmed lets a write through before Confirm and refuses it with 409 after` |
-| R8 (assessment) | TODO (Sơn) | TODO |
+| R8 (assessment) | `src/data/assessments.js` (`authorize`, `validate`, `createAssessment`), `src/routes/assessments.js` | `r8-assessments.test.js`: `R8 only the assigned interviewer submits an assessment with the shared clock and exact projection`, `R8 no assessment before the schedule is confirmed, then submission succeeds before interview end`, `R8 an assessment is accepted once and a duplicate cannot overwrite its values or timestamp` |
 | R8 (results) | `src/routes/results.js` | `results.test.js`: `R8 the executive records Pass or Fail per application`, `R8 the applicant sees only their own result and notification after publish`, `R8 two Publish Results at the same time publish once` |
-| S1 | Every query takes values as `$1, $2 …` (`src/db.js`); sort and filter field names come from allow-lists. Campaign and setup SQL (`src/data/campaigns.js`, `src/data/interviewSetup.js`) is fixed text with positional parameters; contracts 02/03 have no search, filter or sort parameter | `auth.test.js`: `S1 sign-in with ' OR '1'='1 fails`; `s1-campaign-setup.test.js`: `S1 injected campaign identifiers stay literal data and cannot select another campaign`, `S1 campaign text with SQL syntax is stored as text without changing the public record`; TODO: 04 (Sơn) |
+| S1 | Every query takes values as `$1, $2 …` (`src/db.js`); sort and filter field names come from allow-lists. Campaign and setup SQL (`src/data/campaigns.js`, `src/data/interviewSetup.js`) is fixed text with positional parameters; contracts 02/03 have no search, filter or sort parameter. Applications: `src/data/applications.js` takes `sortBy`/`sortOrder` from allow-lists and matches the search text literally | `auth.test.js`: `S1 sign-in with ' OR '1'='1 fails`; `s1-campaign-setup.test.js`: `S1 injected campaign identifiers stay literal data and cannot select another campaign`, `S1 campaign text with SQL syntax is stored as text without changing the public record`; `s1-applications.test.js`: `S1 an unknown or injection-like sort is refused with 400 before any state change`, `S1 repeated sort and forged applicant selectors cannot bypass the query allow-list` |
 | S2 | `src/config.js` is the only module that reads the environment; no default for `JWT_SECRET` or `DATABASE_URL` | `auth.test.js`: `S2 the server refuses to start without JWT_SECRET` |
 | S3 | No `cors()`: the browser reaches the API through the Vite proxy, same origin | `auth.test.js`: `S3 an unknown origin gets no CORS header` |
-| S4 | TODO (Sơn) | TODO |
-| S5 | TODO (Sơn) | TODO |
+| S4 | Role and ownership checks in `src/routes/applications.js`, `src/data/applications.js`, `src/data/assessments.js` (`authorize`) | `s4-applications-assessments.test.js`: the five `S4` tests (other applicant, unassigned interviewer, applicant writes, CV without token, private note in every relevant GET) |
+| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the five `S5` tests (5 MB plus one byte, HTML named cv.pdf, traversal filename ending in .pdf, extension rule, stored traversal path) |
+
+### R2 — an application is checked before it is stored
+
+studentB has one application (A13) and applies for Content. Each refusal names the field; the list afterwards still holds only A13.
+
+Not a PDF:
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@client/index.html;type=text/html"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"cv": "…"}}}
+```
+
+One byte over 5 MB:
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:5242881B}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"cv": "…"}}}
+```
+
+A statement of 301 words:
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w" \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"statement": "…"}}}
+```
+
+A window the club does not offer:
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-9999"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"windowIds": "…"}}}
+```
+
+Nothing was stored:
+
+```http
+GET /api/applications
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"applications": [{"id": "A13", …}]}
+```
+
+A closed campaign:
+
+```http
+POST /api/executive/campaigns/sab-2026/close-applications
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"campaign": {…}}
+```
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error": {"code": "CONFLICT", "message": "…"}}
+```
+
+```http
+GET /api/applications
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"applications": [{"id": "A13", …}]}
+```
+
+### R3 — one application per position
+
+Student A applying for Content again gets 409 naming A01; another position is allowed.
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentA}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studenta@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error": {"code": "CONFLICT", "message": "You already applied for this position (A01)."}}
+```
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentA}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-events \
+  -F email=studenta@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"application": {"id": "…", …}}
+```
+
+### R4 — a decision changes one application
+
+A01 is already Shortlisted on the seed, so the repeated decision answers 200 and a switch is refused. The change of state is shown on A12, with A13 untouched. The note written on A01 stays on A01.
+
+```http
+PATCH /api/applications/A01/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A01", "status": "shortlisted", "rejectionReason": null}}
+```
+
+```http
+PATCH /api/applications/A01/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"rejected"}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error": {"code": "CONFLICT", "message": "…"}}
+```
+
+```http
+PATCH /api/applications/A12/screening
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A12", "status": "rejected", "rejectionReason": null}}
+```
+
+```http
+PATCH /api/applications/A01/note
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"note":"Only about A01."}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A01", "note": "Only about A01."}}
+```
+
+```http
+GET /api/applications/A02
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A02", "status": "shortlisted", "note": "", …}}
+```
+
+```http
+GET /api/applications/A13
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application": {"id": "A13", "status": "submitted", …}}
+```
 
 ### R5 — the draft schedule follows the brief
 
@@ -153,6 +430,50 @@ The full path to a confirmed schedule, and the 409 on every later change, is `do
 
 `docs/api/07-results.md` run alone: its first six requests build a confirmed schedule through the API, then it records Pass for A01 and Fail for A02 separately, refuses Publish while a row has no decision, publishes, and shows studentA exactly two notifications (N-A01, N-A02). Published results answer 409 to any change.
 
+### R8 (assessment) — only the assigned interviewer, once, after Confirm
+
+`docs/api/06-assessments.md` run alone: its preparation requests build a confirmed schedule through the API; its examples then show the refusals, the single `201` and the `409` duplicate.
+
+### S1 — search, filter and sort of applications
+
+The search text is literal; sort fields come from an allow-list.
+
+```http
+GET /api/applications?campaignId=sab-2026&q=%27%20OR%20%271%27%3D%271
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"applications": [], "pagination": {…}}
+```
+
+```http
+GET /api/applications?campaignId=sab-2026&sortBy=%27%3B%20DROP%20TABLE%20users%3B%20--
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"sortBy": "…"}}}
+```
+
+```http
+GET /api/applications?campaignId=sab-2026&status=%27%20OR%20%271%27%3D%271
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"status": "…"}}}
+```
+
 ### S2 — no secret in the code
 
 ```sh
@@ -173,9 +494,182 @@ curl -i -H "Origin: http://attacker.example" http://localhost:3001/api/auth/me
 
 The answer is `401` with no `Access-Control-Allow-Origin` header.
 
+### S4 — ownership
+
+Every request below is refused and changes nothing.
+
+```http
+GET /api/applications/A01
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "…"}}
+```
+
+```http
+GET /api/applications/A01/cv
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "…"}}
+```
+
+```http
+GET /api/applications/A01
+Authorization: Bearer {{token:int-comms}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "…"}}
+```
+
+```http
+GET /api/applications/A01/cv
+Authorization: Bearer {{token:int-comms}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "…"}}
+```
+
+```http
+PATCH /api/applications/A01/screening
+Authorization: Bearer {{token:studentA}}
+Content-Type: application/json
+
+{"status":"rejected"}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "…"}}
+```
+
+Before a schedule is confirmed A01 has no interview, so int-comms gets 404 submitting for it (the 403 after Confirm is in s4-applications-assessments.test.js):
+
+```http
+POST /api/interviews/I-A01/assessment
+Authorization: Bearer {{token:int-comms}}
+Content-Type: application/json
+
+{"comment":"x"}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error": {"code": "NOT_FOUND", "message": "…"}}
+```
+
+Without a token:
+
+```http
+GET /api/applications/A01/cv
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": {"code": "UNAUTHENTICATED", "message": "…"}}
+```
+
+studentB's list holds only A13:
+
+```http
+GET /api/applications
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"applications": [{"id": "A13", …}]}
+```
+
+### S5 — upload limits
+
+A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF. Neither is stored. The third rubric case (a real PDF named `../../index.js`) is under *Not done*.
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:5242881B}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"cv": "…"}}}
+```
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@client/index.html;type=application/pdf;filename=cv.pdf"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"cv": "…"}}}
+```
+
+```http
+GET /api/applications
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"applications": [{"id": "A13", …}]}
+```
+
+A stored CV is served as `application/pdf`:
+
+```text
+curl -i -H "Authorization: Bearer <studentA token>" http://localhost:3001/api/applications/A01/cv
+```
+
 ## 6. Uploads
 
-TODO (Sơn): accepted type and size, where files go (`UPLOAD_DIR`), who may open them.
+One upload: the CV of an application. Accepted: a file declared `application/pdf`, named `*.pdf`, starting with `%PDF-`, at most 5 MB (5,242,880 bytes). It is read into memory, then written under `UPLOAD_DIR` (outside `server/src/`, not committed) with a UUID name the server makes up; the uploaded name is kept only for display. The file is removed if the database transaction fails. No object store.
+
+Only `GET /api/applications/:id/cv` serves it, as `application/pdf` with `Cache-Control: private, no-store`, to the owning applicant, the Executive, or the qualified interviewer assigned to that application in a Confirmed schedule. A stored path that leaves `UPLOAD_DIR` is refused.
 
 ## 7. Sign-in
 
@@ -205,4 +699,6 @@ Server-only reading: assessments are accepted once the schedule is confirmed, by
 
 ## 9. Not done
 
-- TODO: rows above marked TODO.
+- S5, third rubric case: a real PDF named `../../index.js` is refused with `400` (contract 04 requires a `.pdf` file name) instead of being stored under a server name. Open decision on #109.
+- A NUL byte (`%00`, `\u0000`) in a path, query or text value answers `500` instead of `400` (found in cross-check #113).
+- A schedule PATCH that names the same application twice answers `200` (found in cross-check #113).
