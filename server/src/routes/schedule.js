@@ -83,6 +83,11 @@ scheduleRouter.patch('/:campaignId/schedule', async (req, res) => {
     const changes = items.map((item, i) => {
       const at = `rows[${i}]`;
       const row = ctx.rows.find((r) => r.applicationId === item?.applicationId);
+      const first = items.findIndex((x) => x?.applicationId === item?.applicationId);
+      if (row && first < i) {
+        fields[`${at}.applicationId`] = `${row.applicationId} is already in rows[${first}].`;
+        return null;
+      }
       if (!row) {
         fields[`${at}.applicationId`] = 'Not a row of this schedule.';
         return null;
