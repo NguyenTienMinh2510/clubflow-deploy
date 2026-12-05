@@ -7,7 +7,7 @@ The rules, gates and human checks around the AI assistants we used to build Club
 | Name | Student ID | Built | Harness work |
 |---|---|---|---|
 | Phạm Nhựt Anh | 24127014 | PA3 C1/C3/C4; PA4 campaign/setup work in progress | Contracts 02/03, assigned gate reviews, incidents 3/4/5; R1 contribution prepared |
-| Nguyễn Trường Sơn | 24127233 | TODO | TODO |
+| Nguyễn Trường Sơn | 24127233 | PA3 C5/C6/C7/C10; PA4 contracts 04/06, routes and tests for R2–R4, R8 assessment, S4, S5, client on the real API | Contracts 04/06, tests for assigned rules, PR reviews of Anh, X2 cross-check preparation, incidents 8/9/10 |
 | Nguyễn Tiến Minh | 24127079 | TODO | Rules file, CI, this file |
 
 ## 2. The gates
@@ -143,6 +143,8 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 | TODO (reset/seed DB, `schema.sql` change) | TODO | TODO |
 | TODO (tag `final`, zip, submit) | TODO | TODO |
 | Early Close Applications on shared demo/release data | Anh owns the C3 check; the Executive must explicitly confirm the target campaign and intention to stop intake | C3 confirmation flow and campaign contract 02. Student-run walkthrough/evidence still pending; no manual completion is claimed here. |
+| Merge a branch whose test history was rebuilt (#170–#174) | Son, the PR author, only after Minh's approval **and** the lecturer's answer | #106 |
+| Change a committed test assertion because the rule changed (S5 `index.js` case) | Son decides with Minh; needs a `## Changes` line and an AI log entry | #109 (open) |
 
 Work we did not give the assistant: Pham Nhut Anh authored the assertion `assert.equal(injected.status, 404);` and its explanation in chat on 2026-12-03 (Prompt 6; AI log P4-24127014-14). The assertion is copied verbatim into `server/test/s1-campaign-setup.test.js`. Codex wrote the surrounding harness, inserted the supplied line and ran it; only the assertion/explanation authoring is the non-delegated contribution. No manual browser check or authorship of the entire test is claimed.
 
