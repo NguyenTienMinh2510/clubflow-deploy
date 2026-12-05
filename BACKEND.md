@@ -87,7 +87,7 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | S2 | `src/config.js` is the only module that reads the environment; no default for `JWT_SECRET` or `DATABASE_URL` | `auth.test.js`: `S2 the server refuses to start without JWT_SECRET` |
 | S3 | No `cors()`: the browser reaches the API through the Vite proxy, same origin | `auth.test.js`: `S3 an unknown origin gets no CORS header` |
 | S4 | Role and ownership checks in `src/routes/applications.js`, `src/data/applications.js`, `src/data/assessments.js` (`authorize`) | `s4-applications-assessments.test.js`: the five `S4` tests (other applicant, unassigned interviewer, applicant writes, CV without token, private note in every relevant GET) |
-| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the five `S5` tests (5 MB plus one byte, HTML named cv.pdf, traversal filename ending in .pdf, extension rule, stored traversal path) |
+| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the five `S5` tests (5 MB plus one byte, HTML named cv.pdf, traversal filename, a real PDF named `../../index.js` stored under a server name, stored traversal path) |
 
 ### R2 — an application is checked before it is stored
 
@@ -607,7 +607,7 @@ Content-Type: application/json
 
 ### S5 — upload limits
 
-A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF. Neither is stored. The third rubric case (a real PDF named `../../index.js`) is under *Not done*.
+A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF: neither is stored. Then a real PDF named `../../index.js`: it is stored under a UUID name the server makes up, inside `UPLOAD_DIR`.
 
 ```sh
 curl -i -X POST http://localhost:3001/api/applications \
@@ -659,6 +659,17 @@ Content-Type: application/json
 {"applications": [{"id": "A13", …}]}
 ```
 
+```sh
+curl -i -X POST http://localhost:3001/api/applications \n  -H "Authorization: Bearer {{token:studentB}}" \n  -F campaignId=sab-2026 \n  -F positionId=p-content \n  -F email=studentb@clubflow.test \n  -F "phone=0901 234 511" \n  -F "statement=I want to help the club." \n  -F 'windowIds=["w-0900","w-0920","w-0940"]' \n  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf;filename=../../index.js"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"application": {"id": "…", …}}
+```
+
 A stored CV is served as `application/pdf`:
 
 ```text
@@ -667,7 +678,7 @@ curl -i -H "Authorization: Bearer <studentA token>" http://localhost:3001/api/ap
 
 ## 6. Uploads
 
-One upload: the CV of an application. Accepted: a file declared `application/pdf`, named `*.pdf`, starting with `%PDF-`, at most 5 MB (5,242,880 bytes). It is read into memory, then written under `UPLOAD_DIR` (outside `server/src/`, not committed) with a UUID name the server makes up; the uploaded name is kept only for display. The file is removed if the database transaction fails. No object store.
+One upload: the CV of an application. Accepted: a file declared `application/pdf`, starting with `%PDF-`, at most 5 MB (5,242,880 bytes). It is read into memory, then written under `UPLOAD_DIR` (outside `server/src/`, not committed) with a UUID name the server makes up; the uploaded name is kept only for display. The file is removed if the database transaction fails. No object store.
 
 Only `GET /api/applications/:id/cv` serves it, as `application/pdf` with `Cache-Control: private, no-store`, to the owning applicant, the Executive, or the qualified interviewer assigned to that application in a Confirmed schedule. A stored path that leaves `UPLOAD_DIR` is refused.
 
@@ -699,6 +710,6 @@ Server-only reading: assessments are accepted once the schedule is confirmed, by
 
 ## 9. Not done
 
-- S5, third rubric case: a real PDF named `../../index.js` is refused with `400` (contract 04 requires a `.pdf` file name) instead of being stored under a server name. Open decision on #109.
+- S5: the server does not look at the file name, but it still requires the part to be declared `application/pdf` (contract 04); a real PDF declared as another type is refused with `400`.
 - A NUL byte (`%00`, `\u0000`) in a path, query or text value answers `500` instead of `400` (found in cross-check #113).
 - A schedule PATCH that names the same application twice answers `200` (found in cross-check #113).
