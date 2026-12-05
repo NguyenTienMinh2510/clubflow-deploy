@@ -61,7 +61,7 @@ placeholders=$(git diff --cached -U0 --diff-filter=ACMR -- '*.test.js' '*.test.m
     l = tolower($0)
     if (l ~ /human_assertion|insert_here/ ||
         (l ~ /assert\.fail\(/ && l ~ /pending|todo|placeholder|not written|later/) ||
-        l ~ /\.(skip|only|todo)\(|[{,][ \t]*(skip|only|todo)[ \t]*:/)
+        l ~ /\.(skip|only|todo)[ \t]*\(|[{,][ \t]*(skip|only|todo)[ \t]*:/)
       print file ":" line
   }')
 [ -n "$placeholders" ] && fail "Test có chỗ giữ chỗ, .skip, .only hoặc todo:" "$placeholders" \
