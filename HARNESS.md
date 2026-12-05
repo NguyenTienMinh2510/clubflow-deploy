@@ -121,6 +121,13 @@ TODO: at least two rows must come from an incident in section 5 or an AI log ent
 - **Fix:** `cfae0fd`, on a new branch, is the first commit of the test and already contains the assertion `assert.deepStrictEqual(afterA02, beforeA02, …)`; PRs #170–#174 replace #160 and #163–#166 (AI log P4-24127233-28). The assertion was written by Son with AI guidance **after** the implementation, so the rebuilt order is not the real development order. Whether the lecturer accepts this is still open on #106.
 - **Rule added or why none:** a hook that refuses placeholder assertions and `.skip`/`.only`/`.todo` in test files, with a `CLAUDE.md` line, is proposed in PR #169 (`a14ea9f`, `4582fdf`); not merged when this was written.
 
+### Incident 9 — PA#4: the search length limit was counted after removing accents
+
+- **What the assistant got wrong:** in `f2d9f22` (route 04 list, OpenAI Codex) the `q` limit of 100 code points was counted after NFD normalization had removed combining marks, so `a` followed by 100 combining accents counted as 1 and answered `200` instead of `400`.
+- **Check that caught it:** a real-HTTP test written by the same assistant session while checking the contract's wording (AI-assisted, not a human review): `ffe0c74`, red with a valid control that answered 200 (`brief/pa4/evidence/24127233-p10/operations-red-output.txt`).
+- **Fix:** `1503e83` counts the trimmed, whitespace-collapsed text before normalizing; the test passes. On the rebuilt branch the same pair is `58ebab5` then `b20867e` (PR #170).
+- **Rule added or why none:** no rule-file line: one occurrence, and the regression test stays. Limits on text are checked on the input as sent, before any transformation.
+
 ## 6. Human gates
 
 | Step that one command cannot undo | Who | Where it is recorded |
