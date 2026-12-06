@@ -1,6 +1,6 @@
 # ClubFlow — Back end (PA#4)
 
-The Express server behind ClubFlow: `server/`, PostgreSQL 17, JWT sign-in. It serves the contract in `docs/api/`. Required sections follow `docs/pa4/PA4-rubric-express-back-end.pdf` → *What `BACKEND.md` must contain*. Rows marked TODO are still being written by their owner.
+The Express server behind ClubFlow: `server/`, PostgreSQL 17, JWT sign-in. It serves the contract in `docs/api/`. Required sections follow `docs/pa4/PA4-rubric-express-back-end.pdf` → *What `BACKEND.md` must contain*.
 
 ## 1. Team
 
@@ -660,7 +660,15 @@ Content-Type: application/json
 ```
 
 ```sh
-curl -i -X POST http://localhost:3001/api/applications \n  -H "Authorization: Bearer {{token:studentB}}" \n  -F campaignId=sab-2026 \n  -F positionId=p-content \n  -F email=studentb@clubflow.test \n  -F "phone=0901 234 511" \n  -F "statement=I want to help the club." \n  -F 'windowIds=["w-0900","w-0920","w-0940"]' \n  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf;filename=../../index.js"
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-content \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf;filename=../../index.js"
 ```
 
 ```http
@@ -673,7 +681,15 @@ Content-Type: application/json
 The same real PDF declared as `application/octet-stream` (what `curl` sends when it does not know the type) is stored too:
 
 ```sh
-curl -i -X POST http://localhost:3001/api/applications   -H "Authorization: Bearer {{token:studentB}}"   -F campaignId=sab-2026   -F positionId=p-comms   -F email=studentb@clubflow.test   -F "phone=0901 234 511"   -F "statement=I want to help the club."   -F 'windowIds=["w-0900","w-0920","w-0940"]'   -F "cv=@{{file:cv.pdf:200KB}};type=application/octet-stream;filename=../../index.js"
+curl -i -X POST http://localhost:3001/api/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F campaignId=sab-2026 \
+  -F positionId=p-comms \
+  -F email=studentb@clubflow.test \
+  -F "phone=0901 234 511" \
+  -F "statement=I want to help the club." \
+  -F 'windowIds=["w-0900","w-0920","w-0940"]' \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/octet-stream;filename=../../index.js"
 ```
 
 ```http
