@@ -238,8 +238,9 @@ export function createApplicationRoutes({ db, ApiError, requireRole, now, getSch
     }
     invalid(fields);
     // All asynchronous work has finished. Re-read duplicate/intake state and create without another await.
-    if (db.applications.some((a) => a.applicantId === user.id && a.campaignId === campaign.id && a.positionId === values.positionId)) {
-      conflict('You already applied for this position.');
+    const existing = db.applications.find((a) => a.applicantId === user.id && a.campaignId === campaign.id && a.positionId === values.positionId);
+    if (existing) {
+      conflict(`You already applied for this position (${existing.id}).`);
     }
     const submittedAt = authoritativeTime();
     if (!Number.isFinite(instant(campaign.opensAt)) || !Number.isFinite(instant(campaign.closesAt))) {
