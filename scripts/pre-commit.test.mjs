@@ -43,3 +43,33 @@ test('a DB URL with a password is refused without printing the password', () => 
 test('ordinary code passes', () => {
   assert.equal(runHook({ 'app.js': 'const secret = process.env.JWT_SECRET;\n' }).status, 0);
 });
+
+// Check 5 (#106, #169). Built at runtime so this test file does not trip the check itself.
+const dot = (m) => 'test.' + m;
+test('a placeholder, .skip, .only or todo in a staged test is refused', () => {
+  const blocked = {
+    'skip call': `${dot('skip')}('case', () => {});\n`,
+    'only call': `${dot('only')}('case', () => {});\n`,
+    'skip with a space': `${dot('skip')} ('case', () => {});\n`,
+    'only with a space': `${dot('only')}\t('case', () => {});\n`,
+    'only option': `test('case', { ${'only'}: true }, () => {});\n`,
+    'todo option': `test('case', { ${'todo'}: 'later' }, () => {});\n`,
+    'assert.fail waiting for a value': `assert.fail('${'pend' + 'ing'} assertion');\n`,
+  };
+  for (const [name, text] of Object.entries(blocked)) {
+    const r = runHook({ 'probe.test.js': text });
+    assert.notEqual(r.status, 0, `${name} must be refused`);
+    assert.match(r.stderr, /probe\.test\.js:1/, name);
+  }
+});
+
+test('real assertions, a timeout guard and the word skip in a string pass', () => {
+  const allowed = {
+    'real assertion': "assert.equal(res.status, 400);\n",
+    'timeout guard': "setTimeout(() => assert.fail('the save did not finish in 5 s'), 5000);\n",
+    'skip in a string': "assert.match(reason, /skip this slot/);\n",
+  };
+  for (const [name, text] of Object.entries(allowed)) {
+    assert.equal(runHook({ 'probe.test.js': text }).status, 0, `${name} must pass`);
+  }
+});
