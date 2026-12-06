@@ -50,6 +50,7 @@ test('S5 an HTML file named cv.pdf is refused despite its PDF MIME type', async 
   const response = await submitApplication(srv, student, {
     bytes: Buffer.from('<html><script>alert(1)</script></html>'),
     filename: 'cv.pdf',
+    type: 'application/pdf',
   });
   assert.equal(response.status, 400);
   assert.equal(typeof response.body.error.fields.cv, 'string');
@@ -113,7 +114,32 @@ test('S5 a real PDF named ../../index.js is stored under a server name', async (
   assert.equal(response.status, 201);
   const added = (await fileSnapshot()).filter((f) => !before.some((old) => old.name === f.name));
   assert.equal(added.length, 1);
-  assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}.pdf$/i);
+  assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.pdf$/i);
+  const stored = join(config.uploadDir, added[0].name);
+  assert.equal(dirname(resolve(stored)), resolve(config.uploadDir));
+  assert.deepEqual(await readFile(stored), pdf);
+  const cv = await fetch(srv.url + '/api/applications/' + response.body.application.id + '/cv', {
+    headers: authHeader(student),
+  });
+  assert.equal(cv.status, 200);
+  assert.match(cv.headers.get('content-type'), /^application\/pdf/);
+  assert.deepEqual(Buffer.from(await cv.arrayBuffer()), pdf);
+});
+
+// The rule changed again on 2026-12-06 (contract 04, "## Changes"; rubric S5: "not its name or its
+// declared type"). A curl upload of a real PDF carries application/octet-stream. Decision:
+// https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7441795101
+test('S5 a real PDF declared as application/octet-stream is stored under a UUID name', async () => {
+  const before = await fileSnapshot();
+  const response = await submitApplication(srv, student, {
+    bytes: pdf,
+    filename: '../../index.js',
+    type: 'application/octet-stream',
+  });
+  assert.equal(response.status, 201);
+  const added = (await fileSnapshot()).filter((f) => !before.some((old) => old.name === f.name));
+  assert.equal(added.length, 1);
+  assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.pdf$/i);
   const stored = join(config.uploadDir, added[0].name);
   assert.equal(dirname(resolve(stored)), resolve(config.uploadDir));
   assert.deepEqual(await readFile(stored), pdf);
