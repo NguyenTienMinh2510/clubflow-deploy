@@ -66,7 +66,7 @@ Response is application/json. No query parameters.
 | phone | yes, text | Nonblank after trim; preserve internal spaces/international prefix; no additional digit-count restriction |
 | statement | yes, text | Trim; nonblank; at most 300 whitespace-separated words |
 | windowIds | yes, text containing JSON string array | At least three distinct nonblank IDs belonging to the campaign's offered windows |
-| cv | yes, exactly one file | Nonempty PDF; application/pdf part type, case-insensitive .pdf filename, %PDF- leading bytes; at most 5,242,880 bytes |
+| cv | yes, exactly one file | Nonempty file whose first bytes are %PDF-; at most 5,242,880 bytes. Neither the file name nor the declared part type (Content-Type) is checked: the name is display metadata, and the server stores the file under a name it makes up. The %PDF- check is a signature check, not a full PDF structure check |
 
 Every listed field occurs once; repeated fields, malformed windowIds JSON,
 non-string/duplicate/unknown IDs and missing file are 400 on that field.
@@ -983,3 +983,6 @@ claim that the nonduplicate closed-intake error was exercised.
 
 - 2026-12-04 (#104/#106, P8-P9): supersede the earlier duplicate-message decision: include the existing application ID in error.message, including A01 in example 10 and intended A14 in example 12, to meet rubric R3. Preserve HTTP 409 CONFLICT and the common error shape.
 - 2026-12-04 (#104, P8-P9): after merged seed fix #152, set all seeded A01/A02 CV sizeBytes examples to the actual 695 bytes. Keep real upload sizes, oversized-CV 400 fields.cv, body-less PDF/CSV examples and separate transport/checker limitations unchanged.
+
+- 2026-12-05: removed the `.pdf` file-name requirement for `cv`. Why: PA#4 rubric S5 requires a real PDF named `../../index.js` to be stored under a server-made name; the old limit answered 400. Decision: https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7431134522
+- 2026-12-06: `cv` no longer requires a declared part type of `application/pdf`; it is now judged only by being nonempty, starting with `%PDF-` and at most 5,242,880 bytes. Why: PA#4 rubric S5 says the server checks that the file starts with `%PDF-`, not its name or its declared type, and a `curl` upload of a real PDF carries `application/octet-stream`. Decision: https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7441795101
