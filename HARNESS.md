@@ -23,7 +23,7 @@ The rules, gates and human checks around the AI assistants we used to build Club
 
 CI: `.github/workflows/ci.yml` runs on every push and pull request. Job `client`: `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`. Job `server`, with a `postgres:17` service: `npm ci --ignore-scripts`, `npm run format:check`, `npm run lint`, `npm test`. Added by `000b6bd` (PR #89) and `cc5470c`. First runs: 2026-12-01, during PA#4, so there is no PA#3 run. Not in CI yet: the client tests in `client/test/` and the hook test (incident 7). Actions page: https://github.com/NguyenTienMinh2510/clubflow/actions
 
-Weakened gates: none. No test was skipped or deleted and no lint rule was turned off. One committed assertion was changed because the rule changed, not to get green: S5's `../../index.js` case (asserted 400; now a real PDF with that name is stored under a server name), with a `## Changes` line in contract 04 and the decision on #109.
+Weakened gates: none. No test was skipped or deleted and no lint rule was turned off. One committed assertion was changed because the rule changed, not to get green: S5's `../../index.js` case asserted 400; since 2026-12-05 a real PDF with that name is stored under a server-made name, and since 2026-12-06 also when declared as `application/octet-stream` (new test `S5 a real PDF declared as application/octet-stream is stored under a UUID name`). Each change has a `## Changes` line in contract 04, a red commit before the fix (`3c9cc71`, `7a3c6b3`) and the decision on #109.
 
 ## 3. How to run them
 
