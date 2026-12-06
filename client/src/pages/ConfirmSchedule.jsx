@@ -133,7 +133,7 @@ function ScheduleReview({ campaign }) {
                   </td>
                   <td>
                     <StatusBadge status={confirmed ? 'confirmed' : row.status} />
-                    {row.reason && <div>{row.reason}</div>}
+                    {row.reason && <div className="row-reason">{row.reason}</div>}
                   </td>
                 </tr>
               ))}
