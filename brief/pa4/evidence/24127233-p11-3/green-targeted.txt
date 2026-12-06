@@ -1,0 +1,21 @@
+✔ R2 a valid PDF submission is a positive control (1161.5411ms)
+✔ R2 exactly 5 MB and exactly 300 words are accepted (689.8143ms)
+✔ R2 a CV that is not a PDF is refused and nothing is stored (630.4751ms)
+✔ R2 PDF filename and MIME do not bypass the signature check (649.5388ms)
+✔ R2 a CV one byte over 5 MB is refused and nothing is stored (648.0535ms)
+✔ R2 a statement of 301 words is refused and nothing is stored (627.7424ms)
+✔ R2 availability outside the campaign slots is refused and nothing is stored (613.2616ms)
+✔ R2 applying to a closed campaign is refused and nothing is stored (620.5422ms)
+✔ S5 a PDF of 5 MB plus one byte is refused without row, join or file changes (1498.697ms)
+✔ S5 an HTML file named cv.pdf is refused despite its PDF MIME type (657.4118ms)
+✔ S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DIR and authorized PDF retrieval (825.927ms)
+✔ S5 a real PDF named ../../index.js is stored under a server name (665.7186ms)
+✔ S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR (674.4618ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10944.2744

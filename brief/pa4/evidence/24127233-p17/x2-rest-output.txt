@@ -1,0 +1,44 @@
+list keys [ 'applications', 'pagination' ] {"page":1,"pageSize":10,"totalItems":13,"totalPages":2}
+PASS S1 control: a real search (q=Linh) returns matching rows, newest rule order kept | 200; rows=1
+PASS S1 search q = ' OR 1=1 -- | 200; rows=0 of 13; tables unchanged=true
+PASS S1 search q = '; DROP TABLE users; -- | 200; rows=0 of 13; tables unchanged=true
+PASS S1 search q = % (LIKE wildcard) | 200; rows=0 of 13; tables unchanged=true
+PASS S1 search q = _ (LIKE wildcard) | 200; rows=0 of 13; tables unchanged=true
+PASS S1 search q = backslash | 200; rows=0 of 13; tables unchanged=true
+PASS S1 search q = 5000 characters | 400; rows=undefined of 13; tables unchanged=true
+PASS S1 sortBy injection (; DROP TABLE) | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortBy":"Choose a supported sort field."}}}
+PASS S1 sortBy = id desc | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortBy":"Choose a supported sort field."}}}
+PASS S1 sortBy = (SELECT 1) | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortBy":"Choose a supported sort field."}}}
+PASS S1 sortOrder injection | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortOrder":"Choose asc or desc."}}}
+PASS S1 sortBy blank | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortBy":"Choose a supported sort field."}}}
+PASS S1 status injection | 400; rows=undefined
+PASS S1 positionId injection | 404; rows=undefined
+PASS S1 campaignId injection | 404; rows=undefined
+PASS S1 users table unchanged after the injection payloads | users=16
+PASS S1 NUL: GET /api/applications?q=NUL | 200 {"applications":[],"pagination":{"page":1,"pageSize":10,"totalItems":0,"totalPages":0}}; tables unchanged=true
+PASS S1 NUL: GET /api/applications?sortBy=NUL | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"sortBy":"Choose a supported sort f; tables unchanged=true
+PASS S1 NUL: GET /api/applications?status=NUL | 400 {"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"status":"Choose a supported applic; tables unchanged=true
+PASS S1 NUL: GET /api/applications?positionId=NUL | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: GET /api/applications?campaignId=NUL | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: GET /api/applications/statistics?campaignId=NUL | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: GET /api/applications/export.csv?q=NUL | 200 "id","applicantName","studentId","email","campaignId","campaignName","positionId","positionTitle","submittedAt","status"; tables unchanged=true
+PASS S1 NUL: GET /api/applications/NUL | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: GET /api/applications/NUL/cv | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: PATCH /api/applications/NUL/note | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: PATCH /api/applications/A01/note with NUL in note | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: PATCH /api/applications/A12/screening with NUL reason | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: GET /api/interviews/NUL/assessment | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: POST /api/interviews/NUL/assessment | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS S1 NUL: POST /api/interviews/I-A01/assessment with NUL comment | 404 {"error":{"code":"NOT_FOUND","message":"The resource was not found."}}; tables unchanged=true
+PASS S1 NUL: POST /api/applications with NUL in statement | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}; tables unchanged=true
+PASS R7 control: note edit before Confirm | 200
+PASS R7 setup: setup/generate/confirm via API | 200/201/200
+PASS R7 after Confirm: note on A01 | 409 {"error":{"code":"CONFLICT","message":"The schedule is confirmed and read-only."}}; tables unchanged=true
+PASS R7 after Confirm: clear note on A01 | 409 {"error":{"code":"CONFLICT","message":"The schedule is confirmed and read-only."}}; tables unchanged=true
+PASS R7 after Confirm: same-target screening retry on A01 | 409 {"error":{"code":"CONFLICT","message":"The schedule is confirmed and read-only."}}; tables unchanged=true
+PASS R7 after Confirm: screening A12 to rejected | 409 {"error":{"code":"CONFLICT","message":"The schedule is confirmed and read-only."}}; tables unchanged=true
+PASS R7 after Confirm: screening A13 to shortlisted | 409 {"error":{"code":"CONFLICT","message":"The schedule is confirmed and read-only."}}; tables unchanged=true
+PASS R7 after Confirm: a new application | 409 {"error":{"code":"CONFLICT","message":"This campaign is not accepting applications."}}
+PASS S1 NUL: assessment comment by the assigned interviewer after Confirm | 400 {"error":{"code":"VALIDATION_ERROR","message":"The request contains a character that cannot be stored.","fields":{}}}
+PASS S1 control: server still answers and lists applications | 200
+42/42 PASS
