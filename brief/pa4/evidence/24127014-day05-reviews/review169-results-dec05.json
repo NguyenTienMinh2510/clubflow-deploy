@@ -1,0 +1,56 @@
+[
+  {
+    "name": "real assertion",
+    "expectedAllowed": true,
+    "actualAllowed": true,
+    "status": 0
+  },
+  {
+    "name": "valid timeout",
+    "expectedAllowed": true,
+    "actualAllowed": true,
+    "status": 0
+  },
+  {
+    "name": "placeholder",
+    "expectedAllowed": false,
+    "actualAllowed": false,
+    "status": 1
+  },
+  {
+    "name": "marker",
+    "expectedAllowed": false,
+    "actualAllowed": false,
+    "status": 1
+  },
+  {
+    "name": "skip",
+    "expectedAllowed": false,
+    "actualAllowed": false,
+    "status": 1
+  },
+  {
+    "name": "only option",
+    "expectedAllowed": false,
+    "actualAllowed": false,
+    "status": 1
+  },
+  {
+    "name": "todo",
+    "expectedAllowed": false,
+    "actualAllowed": false,
+    "status": 1
+  },
+  {
+    "name": "skip whitespace",
+    "expectedAllowed": false,
+    "actualAllowed": true,
+    "status": 0
+  },
+  {
+    "name": "only whitespace",
+    "expectedAllowed": false,
+    "actualAllowed": true,
+    "status": 0
+  }
+]

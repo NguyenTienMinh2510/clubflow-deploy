@@ -324,8 +324,8 @@ function AssessmentForm({ interview, path, initial }) {
   return (
     <form className="form interview-form" ref={form} onSubmit={submit} noValidate aria-busy={busy}>
       <p>
-        Submit once after the interview ends. The server checks the authoritative time; your device clock does not
-        enable submission. Scores and a recommendation are optional.
+        Submit once. A submitted assessment cannot be changed. The server decides whether it accepts it. Scores and a
+        recommendation are optional.
       </p>
       {error && (
         <p className="alert" role="alert">

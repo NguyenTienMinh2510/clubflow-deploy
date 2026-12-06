@@ -330,7 +330,7 @@ test('real HTTP closed intake rejects new applications, but duplicates win befor
   try {
     const send = (positionId) => request(mock.base, '/api/applications', { user: 'u-studenta', method: 'POST', body: applicationForm({ positionId }) });
     assert.equal((await send('p-events')).body.error.message, 'This campaign is not accepting applications.');
-    assert.equal((await send('p-content')).body.error.message, 'You already applied for this position.');
+    assert.equal((await send('p-content')).body.error.message, 'You already applied for this position (A01).');
     assert.equal((await request(mock.base, '/api/applications', { user: 'u-studenta' })).body.applications.length, 2);
   } finally { await mock.stop(); }
 });
