@@ -89,6 +89,45 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | S4 | Role and ownership checks in `src/routes/applications.js`, `src/data/applications.js`, `src/data/assessments.js` (`authorize`) | `s4-applications-assessments.test.js`: the five `S4` tests (other applicant, unassigned interviewer, applicant writes, CV without token, private note in every relevant GET) |
 | S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the six `S5` tests: `S5 a PDF of 5 MB plus one byte is refused without row, join or file changes`, `S5 an HTML file named cv.pdf is refused despite its PDF MIME type`, `S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DIR and authorized PDF retrieval`, `S5 a real PDF named ../../index.js is stored under a server name`, `S5 a real PDF declared as application/octet-stream is stored under a UUID name`, `S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR` |
 
+### R1 — a campaign publishes only when it is complete
+
+The same requests as `docs/api/02-campaigns.md` examples 07 and 08. A blank name and a position with no quota:
+
+```http
+POST /api/executive/campaigns/sab-2026/publish
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"club": "Student Activities Board (SAB)", "name": " ", "description": "Join our student community and help organize creative campus events, lead multimedia storytelling, and foster campus life across university cohorts.", "instructions": "Fill in your student information, attach your CV as a PDF (max 5 MB), write a motivation statement (max 300 words), and choose the interview time slots you can attend. Submit one application for each position you apply for.", "opensAt": "2026-09-15T00:00:00+07:00", "closesAt": "2026-10-30T23:59:00+07:00", "interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "positions": [{"id": "p-content", "title": "Content Team Specialist", "shortName": "Content", "department": "Media & Communications", "quota": 3, "description": "Write engaging social media posts, press copy, and campaign narratives.", "requirements": "Strong copywriting skills, familiarity with university channels, creative storytelling"}, {"id": "p-comms", "title": "Communications Officer", "shortName": "Communications", "department": "External Relations", "quota": 0, "description": "Handle announcements, partner outreach and replies on the club’s channels.", "requirements": "Clear written and spoken communication, quick replies, teamwork with other clubs and sponsors"}, {"id": "p-events", "title": "Event Operations Coordinator", "shortName": "Event Operations", "department": "Logistics & Planning", "quota": 5, "description": "Support on-ground logistics, venue booking coordination, and stage management during events.", "requirements": "Teamwork, problem-solving under pressure, on-site event coordination experience"}]}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "Some fields are not valid.", "fields": {"name": "Enter the campaign name.", "positions[1].quota": "Enter a positive whole-number quota."}}}
+```
+
+A closing date that is not after the opening date:
+
+
+```http
+POST /api/executive/campaigns/sab-2026/publish
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"club": "Student Activities Board (SAB)", "name": "SAB Recruitment 2026", "description": "Join our student community and help organize creative campus events, lead multimedia storytelling, and foster campus life across university cohorts.", "instructions": "Fill in your student information, attach your CV as a PDF (max 5 MB), write a motivation statement (max 300 words), and choose the interview time slots you can attend. Submit one application for each position you apply for.", "opensAt": "2026-10-30T23:59:00+07:00", "closesAt": "2026-10-30T23:59:00+07:00", "interviewDate": "2026-11-07", "interviewWindows": [{"id": "w-0900", "start": "2026-11-07T09:00:00+07:00", "end": "2026-11-07T09:20:00+07:00"}, {"id": "w-0920", "start": "2026-11-07T09:20:00+07:00", "end": "2026-11-07T09:40:00+07:00"}, {"id": "w-0940", "start": "2026-11-07T09:40:00+07:00", "end": "2026-11-07T10:00:00+07:00"}, {"id": "w-1000", "start": "2026-11-07T10:00:00+07:00", "end": "2026-11-07T10:20:00+07:00"}, {"id": "w-1020", "start": "2026-11-07T10:20:00+07:00", "end": "2026-11-07T10:40:00+07:00"}, {"id": "w-1040", "start": "2026-11-07T10:40:00+07:00", "end": "2026-11-07T11:00:00+07:00"}, {"id": "w-1100", "start": "2026-11-07T11:00:00+07:00", "end": "2026-11-07T11:20:00+07:00"}, {"id": "w-1120", "start": "2026-11-07T11:20:00+07:00", "end": "2026-11-07T11:40:00+07:00"}, {"id": "w-1140", "start": "2026-11-07T11:40:00+07:00", "end": "2026-11-07T12:00:00+07:00"}], "positions": [{"id": "p-content", "title": "Content Team Specialist", "shortName": "Content", "department": "Media & Communications", "quota": 3, "description": "Write engaging social media posts, press copy, and campaign narratives.", "requirements": "Strong copywriting skills, familiarity with university channels, creative storytelling"}, {"id": "p-comms", "title": "Communications Officer", "shortName": "Communications", "department": "External Relations", "quota": 2, "description": "Handle announcements, partner outreach and replies on the club’s channels.", "requirements": "Clear written and spoken communication, quick replies, teamwork with other clubs and sponsors"}, {"id": "p-events", "title": "Event Operations Coordinator", "shortName": "Event Operations", "department": "Logistics & Planning", "quota": 5, "description": "Support on-ground logistics, venue booking coordination, and stage management during events.", "requirements": "Teamwork, problem-solving under pressure, on-site event coordination experience"}]}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "Some fields are not valid.", "fields": {"closesAt": "Closing must be after opening."}}}
+```
+
+Both refusals leave the working draft and the published campaign unchanged: `GET /api/campaigns/sab-2026` still answers the published name.
+
 ### R2 — an application is checked before it is stored
 
 studentB has one application (A13) and applies for Content. Each refusal names the field; the list afterwards still holds only A13.
@@ -389,7 +428,24 @@ A01–A07 are `proposed`; A08 is `unassigned` with the reason "No Event Operatio
 
 ### R6 — every edit is checked again
 
-After the R5 request, move A02 to 09:20, the time of A01 (same applicant):
+On a fresh seed, first make the draft schedule (the R5 request):
+
+```http
+POST /api/campaigns/sab-2026/schedule/generate
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"date": "2026-11-07", "start": "09:00", "end": "12:00", "slotMinutes": 20}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"schedule": {"campaignId": "sab-2026", "status": "draft", "params": {…}, "rows": […], "confirmedAt": null}}
+```
+
+Then move A02 to 09:20, the time of A01 (same applicant):
 
 ```http
 PATCH /api/campaigns/sab-2026/schedule
@@ -488,11 +544,19 @@ The first command finds no real secret. Its only hits are: AI-log and checklist 
 
 ### S3 — no CORS for unknown origins
 
-```sh
-curl -i -H "Origin: http://attacker.example" http://localhost:3001/api/auth/me
+```http
+GET /api/auth/me
+Origin: http://attacker.example
 ```
 
-The answer is `401` with no `Access-Control-Allow-Origin` header.
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": {"code": "UNAUTHENTICATED", "message": "…"}}
+```
+
+The answer has no `Access-Control-Allow-Origin` header (`curl -i -H "Origin: http://attacker.example" http://localhost:3001/api/auth/me` shows the headers).
 
 ### S4 — ownership
 
