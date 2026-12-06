@@ -293,11 +293,7 @@ export async function createApplication(user, body, file) {
         fields.windowIds = 'Choose at least three distinct interview windows.';
       else if (windowIds.some((id) => !campaign.interviewWindows.some((w) => w.id === id)))
         fields.windowIds = 'Choose only interview windows offered by this campaign.';
-      if (
-        !file ||
-        file.size === 0 ||
-        file.buffer.subarray(0, 5).toString('ascii') !== '%PDF-'
-      )
+      if (!file || file.size === 0 || file.buffer.subarray(0, 5).toString('ascii') !== '%PDF-')
         fields.cv = 'Upload a PDF file.';
       if (file?.size > 5 * 1024 * 1024) fields.cv = 'The CV must be at most 5 MB.';
       if (Object.keys(fields).length) throw badRequest(fields);
