@@ -156,7 +156,9 @@ function SubmissionForm({ campaign, position, profile }) {
     } catch (failure) {
       setError(failure)
       setServerFields(failure.fields || {})
-      if (failure.status === 409 && failure.message === 'You already applied for this position.') await findDuplicate()
+      // The mock says it without the ID, the PA#4 server adds it: "…position (A01)."
+      if (failure.status === 409 && failure.message.startsWith('You already applied for this position'))
+        await findDuplicate()
     } finally {
       pending.current = false
       setBusy(false)
