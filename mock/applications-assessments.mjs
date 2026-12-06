@@ -232,8 +232,7 @@ export function createApplicationRoutes({ db, ApiError, requireRole, now, getSch
     if (!cv || typeof cv === 'string' || typeof cv.arrayBuffer !== 'function') fields.cv = 'Upload a PDF file.';
     else {
       bytes = Buffer.from(await cv.arrayBuffer());
-      if (!cv.size || cv.type.toLowerCase() !== 'application/pdf' || !/\.pdf$/iu.test(cv.name)
-        || bytes.subarray(0, 5).toString('ascii') !== '%PDF-') fields.cv = 'Upload a PDF file.';
+      if (!cv.size || bytes.subarray(0, 5).toString('ascii') !== '%PDF-') fields.cv = 'Upload a PDF file.';
       else if (cv.size > 5242880) fields.cv = 'The CV must be at most 5 MB.';
     }
     invalid(fields);

@@ -310,6 +310,27 @@ test('real HTTP exactly 5 MB succeeds; malformed/repeated fields and 301 words a
   } finally { await mock.stop(); }
 });
 
+test('real HTTP a CV is judged by its first bytes, not by its file name or declared type (contract 04, 2026-12-06)', async () => {
+  const mock = await startS3();
+  try {
+    const pdf = fs.readFileSync(new URL('../data/cv.pdf', import.meta.url));
+    const send = (bytes, type, name) => {
+      const form = applicationForm(); form.delete('cv');
+      form.append('cv', new Blob([bytes], { type }), name);
+      return request(mock.base, '/api/applications', { user: 'u-studenta', method: 'POST', body: form });
+    };
+    const html = Buffer.from('<html><script>alert(1)</script></html>');
+    const refused = await send(html, 'application/pdf', 'cv.pdf');
+    assert.equal(refused.status, 400);
+    assert.equal(typeof refused.body.error.fields.cv, 'string');
+    assert.equal((await request(mock.base, '/api/applications', { user: 'u-studenta' })).body.applications.length, 2);
+    const octet = await send(pdf, 'application/octet-stream', '../../index.js');
+    assert.equal(octet.status, 201);
+    assert.equal(octet.body.application.cv.sizeBytes, pdf.length);
+    assert.deepEqual((await request(mock.base, `/api/applications/${octet.body.application.id}/cv`, { user: 'u-studenta' })).bytes, pdf);
+  } finally { await mock.stop(); }
+});
+
 test('real HTTP concurrent first submissions allocate one record', async () => {
   const mock = await startS3();
   try {
