@@ -296,7 +296,6 @@ export async function createApplication(user, body, file) {
       if (
         !file ||
         file.size === 0 ||
-        file.mimetype.toLowerCase() !== 'application/pdf' ||
         file.buffer.subarray(0, 5).toString('ascii') !== '%PDF-'
       )
         fields.cv = 'Upload a PDF file.';
