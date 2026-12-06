@@ -77,7 +77,7 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | R1 | `src/campaign-validation.js` (`validateCampaign`), `src/routes/campaigns.js` (publish), `src/data/campaigns.js` (`writeCampaign`) | `r1-campaign-publish.test.js`: `R1 publish with a missing title returns 400 and the campaign stays draft`, `R1 closing date before opening date returns 400`, `R1 position with no quota returns 400` (each refusal leaves the working draft and the public version unchanged, then a valid Publish returns 200) |
 | R2 | `src/data/applications.js` (`createApplication`), `src/routes/applications.js` (Multer limits) | `r2-application-validation.test.js`: `R2 a CV that is not a PDF is refused and nothing is stored`, `R2 a CV one byte over 5 MB is refused and nothing is stored`, `R2 a statement of 301 words is refused and nothing is stored`, `R2 availability outside the campaign slots is refused and nothing is stored`, `R2 applying to a closed campaign is refused and nothing is stored` |
 | R3 | `src/data/applications.js` (`createApplication`); `UNIQUE (applicant_id, position_id)` in `db/schema.sql` | `r3-r4-application-independence.test.js`: `R3 second application for the same position returns 409 without records or orphan files`, `R3 another eligible position in the same campaign is allowed` |
-| R4 | `src/data/applications.js` (`changeApplication`, updates one application by id) | `r3-r4-application-independence.test.js`: `R4 shortlisting A01 leaves A02 unchanged`, `R4 the internal note stays on A01` |
+| R4 | `src/data/applications.js` (`changeApplication`, updates one application by id) | `r3-r4-application-independence.test.js`: `R4 shortlisting A01 leaves A02 unchanged`, `R4 the internal note stays on A01 and does not modify A02` |
 | R5 | `src/schedule.js` (`generateRows`, `slotProblems`), `src/routes/schedule.js` (generate) | `schedule.test.js`: `R5 only shortlisted applications are scheduled`, `R5 an interviewer from another position is never assigned`, `R5 one room never holds two interviews at once`, `R5 a student never has two overlapping interviews`, `R5 an application that cannot be placed is Unassigned with a reason` |
 | R6 | `src/schedule.js` (`markConflicts`), `src/routes/schedule.js` (PATCH) | `schedule.test.js`: `R6 moving A01 and A02 to 09:00–09:20 makes both Conflict naming each other`, `R6 one interviewer twice at once is a Conflict`, `R6 one room twice at once is a Conflict`, `Save Changes refuses the same application twice and changes nothing (X2 finding 1)` |
 | R7 | `src/schedule.js` (`confirmProblems`), `src/routes/schedule.js` (confirm), `src/data/schedule.js` (`assertNotConfirmed`, called by every write to a campaign, setup, application or schedule) | `confirm.test.js`: `R7 confirm is refused with 409 naming the applications …` (three tests), `R7 Approve & Confirm Schedule makes the schedule read-only`, `R7 assertNotConfirmed lets a write through before Confirm and refuses it with 409 after` |
@@ -87,7 +87,7 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | S2 | `src/config.js` is the only module that reads the environment; no default for `JWT_SECRET` or `DATABASE_URL` | `auth.test.js`: `S2 the server refuses to start without JWT_SECRET` |
 | S3 | No `cors()`: the browser reaches the API through the Vite proxy, same origin | `auth.test.js`: `S3 an unknown origin gets no CORS header` |
 | S4 | Role and ownership checks in `src/routes/applications.js`, `src/data/applications.js`, `src/data/assessments.js` (`authorize`) | `s4-applications-assessments.test.js`: the five `S4` tests (other applicant, unassigned interviewer, applicant writes, CV without token, private note in every relevant GET) |
-| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the five `S5` tests (5 MB plus one byte, HTML named cv.pdf, traversal filename, a real PDF named `../../index.js` stored under a server name, stored traversal path) |
+| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the six `S5` tests: `S5 a PDF of 5 MB plus one byte is refused without row, join or file changes`, `S5 an HTML file named cv.pdf is refused despite its PDF MIME type`, `S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DIR and authorized PDF retrieval`, `S5 a real PDF named ../../index.js is stored under a server name`, `S5 a real PDF declared as application/octet-stream is stored under a UUID name`, `S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR` |
 
 ### R2 — an application is checked before it is stored
 
@@ -607,7 +607,7 @@ Content-Type: application/json
 
 ### S5 — upload limits
 
-A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF: neither is stored. Then a real PDF named `../../index.js`: it is stored under a UUID name the server makes up, inside `UPLOAD_DIR`.
+A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF: neither is stored. Then a real PDF named `../../index.js`, declared as `application/pdf` and again as `application/octet-stream`: each is stored under a UUID name the server makes up, inside `UPLOAD_DIR`. The server decides by the first bytes (`%PDF-`), not by the name or the declared type.
 
 ```sh
 curl -i -X POST http://localhost:3001/api/applications \
@@ -670,6 +670,19 @@ Content-Type: application/json
 {"application": {"id": "…", …}}
 ```
 
+The same real PDF declared as `application/octet-stream` (what `curl` sends when it does not know the type) is stored too:
+
+```sh
+curl -i -X POST http://localhost:3001/api/applications   -H "Authorization: Bearer {{token:studentB}}"   -F campaignId=sab-2026   -F positionId=p-comms   -F email=studentb@clubflow.test   -F "phone=0901 234 511"   -F "statement=I want to help the club."   -F 'windowIds=["w-0900","w-0920","w-0940"]'   -F "cv=@{{file:cv.pdf:200KB}};type=application/octet-stream;filename=../../index.js"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"application": {"id": "…", …}}
+```
+
 A stored CV is served as `application/pdf`:
 
 ```text
@@ -678,7 +691,7 @@ curl -i -H "Authorization: Bearer <studentA token>" http://localhost:3001/api/ap
 
 ## 6. Uploads
 
-One upload: the CV of an application. Accepted: a file declared `application/pdf`, starting with `%PDF-`, at most 5 MB (5,242,880 bytes). It is read into memory, then written under `UPLOAD_DIR` (outside `server/src/`, not committed) with a UUID name the server makes up; the uploaded name is kept only for display. The file is removed if the database transaction fails. No object store.
+One upload: the CV of an application. Accepted: a non-empty file starting with `%PDF-`, at most 5 MB (5,242,880 bytes). The file name and the declared type are not checked (decision of 2026-12-06, [#109](https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7441795101); contract 04 → *Changes*). `%PDF-` is a check of the first five bytes, as rubric S5 asks, not a check of the PDF structure: a damaged file that starts with `%PDF-` is stored. It is read into memory, then written under `UPLOAD_DIR` (outside `server/src/`, not committed) with a UUID name the server makes up; the uploaded name is kept only for display. The file is removed if the database transaction fails. No object store.
 
 Only `GET /api/applications/:id/cv` serves it, as `application/pdf` with `Cache-Control: private, no-store`, to the owning applicant, the Executive, or the qualified interviewer assigned to that application in a Confirmed schedule. A stored path that leaves `UPLOAD_DIR` is refused.
 
@@ -710,4 +723,4 @@ Server-only reading: assessments are accepted once the schedule is confirmed, by
 
 ## 9. Not done
 
-- S5: the server does not look at the file name, but it still requires the part to be declared `application/pdf` (contract 04); a real PDF declared as another type is refused with `400`.
+Nothing.
