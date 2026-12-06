@@ -268,6 +268,16 @@ test('Save Changes refuses a slot that does not fit and changes nothing', async 
   assert.equal(ok.status, 200);
 });
 
+test('Save Changes refuses the same application twice and changes nothing (X2 finding 1)', async () => {
+  const { body: generated } = await generate();
+  const row = { applicationId: 'A01', start: at('10:00'), interviewerId: 'u-int-content', roomId: 'r-c' };
+  const res = await patch([row, { ...row, roomId: 'r-b' }]);
+  assert.equal(res.status, 400);
+  assert.deepEqual(Object.keys(res.body.error.fields), ['rows[1].applicationId']);
+  assert.equal(res.body.error.fields['rows[1].applicationId'], 'A01 is already in rows[0].');
+  assert.deepEqual((await send(srv, 'GET', PATH, { token: exec })).body, generated);
+});
+
 test('Save Changes before any draft returns 409', async () => {
   const res = await patch([
     { applicationId: 'A01', start: at('09:00'), interviewerId: 'u-int-content', roomId: 'r-a' },
