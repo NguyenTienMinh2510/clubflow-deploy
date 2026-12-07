@@ -1,0 +1,14 @@
+contract-check — 203 example(s) in 18 file(s) of docs\api, sent to http://127.0.0.1:61320
+sign-in example: POST /api/auth/login (01-auth.md:39)
+
+PASS  review189-S4.md:5  GET /api/applications/A01 → 403 (31 ms)
+PASS  review189-S4.md:17  GET /api/applications/A01/cv → 403 (10 ms)
+PASS  review189-S4.md:29  GET /api/applications/A01 → 403 (4 ms)
+PASS  review189-S4.md:41  GET /api/applications/A01/cv → 403 (8 ms)
+PASS  review189-S4.md:53  PATCH /api/applications/A01/screening → 403 (3 ms)
+PASS  review189-S4.md:70  POST /api/interviews/I-A01/assessment → 404 (7 ms)
+PASS  review189-S4.md:87  GET /api/applications/A01/cv → 401 (2 ms)
+PASS  review189-S4.md:100  GET /api/applications → 200 (7 ms)
+
+
+8/8 examples answered as written; 0 FAIL line(s)
