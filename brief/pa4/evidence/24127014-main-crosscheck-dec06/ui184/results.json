@@ -1,0 +1,584 @@
+{
+  "frontendHead": "1502c7985c3becfbbf1ec695f70b8edd323d16f5",
+  "backendHead": "98a0f08f7b71429b8e435dec3635db2b971defff",
+  "checks": [
+    {
+      "name": "c8",
+      "width": 360,
+      "viewport": 360,
+      "documentWidth": 360,
+      "wrapClient": 326,
+      "wrapScroll": 928,
+      "wrapTabIndex": 0,
+      "overflowX": "auto",
+      "wrapRule": "break-word",
+      "reasonMin": 256,
+      "timeCells": [
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "10:00",
+          "rects": 1
+        },
+        {
+          "text": "11:00",
+          "rects": 1
+        },
+        {
+          "text": "12:00",
+          "rects": 1
+        }
+      ],
+      "footer": "ClubFlow · club recruitment.",
+      "h1": 1
+    },
+    {
+      "name": "c9",
+      "width": 360,
+      "viewport": 360,
+      "documentWidth": 360,
+      "wrapClient": 326,
+      "wrapScroll": 773,
+      "wrapTabIndex": 0,
+      "overflowX": "auto",
+      "wrapRule": "break-word",
+      "reasonMin": 256,
+      "timeCells": [
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "10:00",
+          "rects": 1
+        },
+        {
+          "text": "11:00",
+          "rects": 1
+        },
+        {
+          "text": "12:00",
+          "rects": 1
+        }
+      ],
+      "footer": "ClubFlow · club recruitment.",
+      "h1": 1
+    },
+    {
+      "name": "c8",
+      "width": 768,
+      "viewport": 768,
+      "documentWidth": 768,
+      "wrapClient": 734,
+      "wrapScroll": 949,
+      "wrapTabIndex": 0,
+      "overflowX": "auto",
+      "wrapRule": "break-word",
+      "reasonMin": 256,
+      "timeCells": [
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "10:00",
+          "rects": 1
+        },
+        {
+          "text": "11:00",
+          "rects": 1
+        },
+        {
+          "text": "12:00",
+          "rects": 1
+        }
+      ],
+      "footer": "ClubFlow · club recruitment.",
+      "h1": 1
+    },
+    {
+      "name": "c9",
+      "width": 768,
+      "viewport": 768,
+      "documentWidth": 768,
+      "wrapClient": 734,
+      "wrapScroll": 773,
+      "wrapTabIndex": 0,
+      "overflowX": "auto",
+      "wrapRule": "break-word",
+      "reasonMin": 256,
+      "timeCells": [
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "10:00",
+          "rects": 1
+        },
+        {
+          "text": "11:00",
+          "rects": 1
+        },
+        {
+          "text": "12:00",
+          "rects": 1
+        }
+      ],
+      "footer": "ClubFlow · club recruitment.",
+      "h1": 1
+    },
+    {
+      "name": "c8",
+      "width": 1280,
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "wrapClient": 1166,
+      "wrapScroll": 1166,
+      "wrapTabIndex": 0,
+      "overflowX": "auto",
+      "wrapRule": "break-word",
+      "reasonMin": 394.390625,
+      "timeCells": [
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "10:00",
+          "rects": 1
+        },
+        {
+          "text": "11:00",
+          "rects": 1
+        },
+        {
+          "text": "12:00",
+          "rects": 1
+        }
+      ],
+      "footer": "ClubFlow · club recruitment.",
+      "h1": 1
+    },
+    {
+      "name": "c9",
+      "width": 1280,
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "wrapClient": 1166,
+      "wrapScroll": 1166,
+      "wrapTabIndex": 0,
+      "overflowX": "auto",
+      "wrapRule": "break-word",
+      "reasonMin": 553.609375,
+      "timeCells": [
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:00",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:20",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "09:40",
+          "rects": 1
+        },
+        {
+          "text": "10:00",
+          "rects": 1
+        },
+        {
+          "text": "11:00",
+          "rects": 1
+        },
+        {
+          "text": "12:00",
+          "rects": 1
+        }
+      ],
+      "footer": "ClubFlow · club recruitment.",
+      "h1": 1
+    }
+  ],
+  "errors": [],
+  "scope": "Draft schedule with real Conflict and Unassigned reasons; C8/C9 render and contained scrolling, not full C1-C11"
+}
