@@ -1,6 +1,6 @@
 # X1 requests for Anh to run and read
 
-Prepared by Codex on 7 December2026. **Not executed by the student yet.** Commands are AI-authored aids, not a Tool:none contribution. Run each request yourself and inspect its returned status/body; keep the observed result, not just the expectation. The automated evidence alongside this file does not replace this work.
+Prepared by Codex on 7 December2026. At preparation time the student had not executed the cases. **Completion update:** Anh subsequently ran and reported the seven rule/flaw checks and the screening/assessment positive controls; see [manual-results.md](manual-results.md) for actual outputs, scope and acceptance audit. Commands are AI-authored aids, not a Tool:none contribution. The automated evidence alongside this file remains separate from the student's reported work.
 
 Two local APIs were prepared on exact mainb858f0c, with separate synthetic PostgreSQL databases and uploads:
 
@@ -26,14 +26,14 @@ Run them individually in this order, rather than pasting all seven together. The
 
 | Rule | Selected request and expected observation | Student actual status / interpretation |
 |---|---|---|
-| R2 | studentB PDF upload with one window:400, windowIds error; application must not be created | Pending |
-| R3 | studentA Content duplicate:409 naming existing A01 | Pending |
-| R4 | Read A01/A02, update A01 note, read both:200; A01 changes, A02 and its note stay the same | Pending |
-| R8 assessment | Assigned interviewer reads null200, submits201, duplicate409; existing assessment retained | Pending |
-| S4 | studentA GET A13:403, generic ownership denial | Pending |
-| S5 | studentB real PDF named ../../index.js, declared octet-stream:201 and server-controlled upload storage; a repeated run is409 because it is now a duplicate | Pending |
-| S1 route04 | Injection-shaped search200 empty list; invalid sort400; the table must remain intact | Pending |
+| R2 | studentB PDF upload with one window:400, windowIds error | Reported400; pass for the refusal response. State invariance is automated evidence. |
+| R3 | studentA Content duplicate:409 naming existing A01 | Reported409/CONFLICT(A01); pass. |
+| R4 | Read A01/A02, update A01 note, read both:200; A01 changes, A02 stays the same | Reported five200 responses; pass. Additional A14 screening200 leaves A13 unchanged=True. |
+| R8 assessment | Assigned interviewer reads null200, submits201, duplicate409; existing assessment retained | Reported200/201/409 and later200 read-back retaining original fields; pass. |
+| S4 | studentA GET A13:403, generic ownership denial | Reported403/FORBIDDEN; pass for this ownership case. |
+| S5 | studentB real PDF named ../../index.js, declared octet-stream:201, stored under a server name | Reported201/A14 and UUID87ceb510-c572-43a1-b32d-a6fda24a47c2.pdf/695 bytes in open-uploads; pass for this case. |
+| S1 route04 | Injection-shaped search200 empty list; invalid sort400; normal query still works | Reported200/empty,400/fields{}, then200/totalItems14; pass for these cases. |
 
-R4 here is the note-isolation portion of the rule; the independent automated probe additionally checks a real Submitted→Shortlisted transition on a new same-applicant pair. S4 whole-public-DB/file-hash invariance and the HTML refusal control are automated evidence, not results of these manual requests. Do not label either as student-run until it actually happens. An S5 UUID response alone does not prove disk containment; inspect the dedicated uploads directory and the saved automated snapshot evidence too.
+The R4 script itself is the note-isolation portion; Anh additionally reported a real Submitted→Shortlisted transition on A14 with A13 unchanged. S4 whole-public-DB/file-hash invariance and the HTML refusal control are automated evidence, not results of these manual requests. An S5 UUID response alone does not prove disk containment; Anh's later directory listing confirms the UUID file in the dedicated folder, within the limits stated in the completion report.
 
-After each case, record the exact command, actual status, a short description of the body and pass/not checked/fail in issue101. Never paste bearer tokens into GitHub. The final manual checklist remains pending until Anh has read and reported the results.
+Record exact commands, actual statuses, body observations and evidence links in issue101 before closure. Never paste bearer tokens into GitHub. The dated completion report supersedes the earlier pending checklist; earlier failed command attempts remain in the personal log.
