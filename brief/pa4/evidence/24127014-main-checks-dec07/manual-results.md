@@ -35,7 +35,9 @@ Prepared APIs used exact integrated main `b858f0c722c23bef0e2ada7974fbf6e958d994
 | At least one request per R2/R3/R4/R8-assessment/S4/S5/S1(04) personally sent/read by Anh | User-reported commands/output above and verbatim personal brief continuation | Met |
 | New S5 policy: real PDF + traversal name + octet-stream; non-PDF refused atomically | Manual201 and UUID file listing; separate automated HTML/full-state refusal | Met, provenance separated |
 | Assessment functionality and actual ownership, full-state S4 denial checks | Manual201/409/read-back; automated actual-assignment denials with all-public-table/upload snapshots | Met, provenance separated |
-| Results, command/status/pass/evidence links recorded in issue | Consolidation comment published before closing issue | Required final action |
+| Results, command/status/pass/evidence links recorded in issue | [Consolidation comment7470360139](https://github.com/NguyenTienMinh2510/clubflow/issues/101#issuecomment-7470360139) published before closure | Met |
 | Brief/AI log updated, ownership respected | Own append-only records and evidence in PR191; peer review still required for merging documents | Met locally; review remains pending |
 
 No previously recorded preparation receipt is rewritten: its humanCasesExecuted:false describes preparation time. This dated report is the later completion record based on the student's messages.
+
+Issue101 was verified CLOSED with stateReason COMPLETED at2026-12-07T03:00:23Z (10:00:23 UTC+7), after the linked result comment. See closure-receipt.json. This closes the cross-check issue; it does not merge the documentation PR or substitute for Son's review.
