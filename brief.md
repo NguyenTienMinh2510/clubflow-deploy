@@ -201,6 +201,334 @@ Tool: Codex desktop. Existing Anh-only edit scope remains. Exact request:
 Thực hiện đi
 ```
 
+## Prompt 25 — 6 December 2026: unrelated speed UI request, later cancelled
+
+Tool: Codex desktop. Exact request:
+
+```text
+Tui muốn chỉnh phần setting ui của tăng speed thành thanh bar có các mức tốc độ
+```
+
+## Prompt 26 — 6 December 2026: cancel the preceding request
+
+Tool: Codex desktop. Exact request:
+
+```text
+à không tui nhầm á bỏ qua prompt trên đi
+```
+
+## Prompt 27 — 6 December 2026: refresh repository tasks
+
+Tool: Codex desktop. Exact request:
+
+```text
+Check repo Lists tasks and makes a plan
+```
+
+## Prompt 28 — 7 December 2026: refresh repository tasks
+
+Tool: Codex desktop. Exact request:
+
+```text
+Check repo Lists tasks and makes a plan
+```
+
+## Prompt 29 — 7 December 2026: execute the refreshed plan
+
+Tool: Codex desktop. Anh-only edits remain. Exact request:
+
+```text
+thực hiện đi
+```
+
+## Prompt 30 — 7 December 2026: guided manual X1 walkthrough
+
+Tool: Codex desktop. Exact request:
+
+```text
+Hướng dẫn tui chạy kiểm tra thủ công #101 từng bước đi
+```
+
+## Prompt 31 — 7 December 2026: student reports first R2 response
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\WINDOWS\System32> cd C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $caseScript = ".\brief\pa4\evidence\24127014-main-checks-dec07\manual-requests.ps1"\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R2\
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"windowIds":"Choose at least three distinct interview windows."}}}\
+HTTP 400\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+Đây
+```
+
+## Prompt 32 — 7 December 2026: unexpected R3 window error
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R3\
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"windowIds":"Choose at least three distinct interview windows."}}}\
+HTTP 400
+```
+
+## Prompt 33 — 7 December 2026: student reports corrected R2/R3 responses
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R2\
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"windowIds":"Choose at least three distinct interview windows."}}}\
+HTTP 400\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R3\
+{"error":{"code":"CONFLICT","message":"You already applied for this position (A01)."}}}\
+HTTP 409\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 34 — 7 December 2026: R4 fails on an unsupported PowerShell parameter
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R4\
+Read A01 and A02 before the note update:\
+C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow\brief\pa4\evidence\24127014-main-checks-dec07\manual-requests.ps1\
+&#x20;: A parameter cannot be found that matches parameter name 'SkipHttpErrorCheck'.\
+At line:1 char:1\
+\+ & $caseScript R4\
+\+ \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\
+&#x20;   \+ CategoryInfo          : InvalidArgument: (:) [manual-requests.ps1], ParameterBindingException\
+&#x20;   \+ FullyQualifiedErrorId : NamedParameterNotFound,manual-requests.ps1\
+\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 35 — 7 December 2026: successful manual R4 note comparison
+
+Tool: Codex desktop. Exact message as represented in chat (presentation escapes retained):
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R4\
+Read A01 and A02 before the note update:\
+GET /api/applications/A01 -> 200\
+{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"interview":null,"result":null,"email":"studenta@clubflow\.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"Check portfolio examples at interview.","reviewLocked":false}}\
+GET /api/applications/A02 -> 200\
+{"application":{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"interview":null,"result":null,"email":"studenta@clubflow\.test","phone":"0901 234 501","statement":"I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"","reviewLocked":false}}\
+PATCH /api/applications/A01/note -> 200\
+{"application":{"id":"A01","note":"Anh manual X1 note"}}\
+GET /api/applications/A01 -> 200\
+{"application":{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"interview":null,"result":null,"email":"studenta@clubflow\.test","phone":"0901 234 501","statement":"I write the weekly newsletter of my faculty and want to tell SAB’s event stories on its channels.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"Anh manual X1 note","reviewLocked":false}}\
+GET /api/applications/A02 -> 200\
+{"application":{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"interview":null,"result":null,"email":"studenta@clubflow\.test","phone":"0901 234 501","statement":"I answer messages for my faculty’s student union page and would like to handle SAB’s announcements and partners.","windowIds":["w-0900","w-0920","w-0940","w-1000","w-1020","w-1040"],"cv":{"fileName":"NguyễnHoàiAn_CV.pdf","sizeBytes":695},"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"rejectionReason":null,"note":"","reviewLocked":false}}\
+Compare A02 and note ownership yourself. This is the note-isolation part, not a new screening transition.\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 36 — 7 December 2026: manual assessment submission and duplicate
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript R8\
+GET /api/interviews/I-A01/assessment -> 200\
+{"assessment":null}\
+POST /api/interviews/I-A01/assessment -> 201\
+{"assessment":{"id":"AS-I-A01","interviewId":"I-A01","applicationId":"A01","interviewerId":"u-int-content","comment":"Anh manual assessment","scores":{"fit":4,"communication":null,"motivation":null},"recommendation":"pass","submittedAt":"2026-10-20T10:00:00+07:00"}}\
+POST /api/interviews/I-A01/assessment -> 409\
+{"error":{"code":"CONFLICT","message":"This interview already has an assessment."}}\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 37 — 7 December 2026: manual other-applicant denial
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript S4\
+GET /api/applications/A13 -> 403\
+{"error":{"code":"FORBIDDEN","message":"You may not access this resource."}}\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 38 — 7 December 2026: manual bytes-based PDF acceptance
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript S5\
+{"application":{"id":"A14","campaignId":"sab-2026","positionId":"p-content","applicantId":"u-studentb","submittedAt":"2026-10-20T10:00:00+07:00","status":"submitted","email":"synthetic@clubflow\.test","phone":"0901234511","statement":"Manual synthetic X1 request.","windowIds":["w-0900","w-0920","w-0940"],"cv":{"fileName":"index.js","sizeBytes":695}}}\
+HTTP 201\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 39 — 7 December 2026: manual uploaded-file listing
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> Get-ChildItem -LiteralPath "$env:LOCALAPPDATA\clubflow-manual-dec07\open-uploads" -File |\
+\>>   Sort-Object LastWriteTime -Descending |\
+\>>   Select-Object -First 3 Name, Length, LastWriteTime\
+\
+Name                                     Length LastWriteTime\
+\----                                     ------ -------------\
+87ceb510-c572-43a1-b32d-a6fda24a47c2.pdf    695 12/7/2026 9:50:49 AM\
+seed-cv.pdf                                 695 12/7/2026 8:50:26 AM\
+\
+\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 40 — 7 December 2026: manual search/sort negatives
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> & $caseScript S1\
+GET /api/applications?campaignId=sab-2026&q='%20OR%201%3D1%20-- -> 200\
+{"applications":[],"pagination":{"page":1,"pageSize":10,"totalItems":0,"totalPages":0}}\
+GET /api/applications?campaignId=sab-2026&sort=name%3BDROP%20TABLE%20applications -> 400\
+{"error":{"code":"VALIDATION_ERROR","message":"Query parameters are not supported.","fields":{}}}\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 41 — 7 December 2026: attached normal-query positive control
+
+Tool: Codex desktop. The user pasted a text-file attachment with no additional typed request. Its full original contents are retained byte-for-byte in `evidence/24127014-main-checks-dec07/manual-s1-positive-output.txt`; this is the prompt itself, not a retrospective summary. It contains the commands and complete200 response with totalItems14. Original attachment: `C:\Users\admin\.codex/attachments/c53d1450-8444-4e90-9cf0-8fa0d7d1f8fd/Pasted text.txt`.
+
+Original attachment contents (verbatim):
+
+```text
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow> $base = "http://127.0.0.1:57180"
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow>
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow> $login = Invoke-RestMethod -Method Post -Uri "$base/api/auth/login" `
+>>   -ContentType "application/json" `
+>>   -Body '{"email":"exec@clubflow.test","password":"exec-demo"}'
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow>
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow> $headers = @{ Authorization = "Bearer $($login.token)" }
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow>
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow> $r = Invoke-WebRequest -UseBasicParsing `
+>>   -Uri "$base/api/applications?campaignId=sab-2026" `
+>>   -Headers $headers
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow>
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow> $r.StatusCode
+200
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow> $r.Content
+{"applications":[{"id":"A03","campaignId":"sab-2026","applicantId":"u-s-ha","positionId":"p-content","submittedAt":"2026-09-18T09:41:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"interview":null,"result":null,"applicant":{"name":"Lê Thu Hà","studentId":"24127118","faculty":"Information Technology"},"email":"ha.lethu@univ.edu.vn","phone":"0901 234 502"},{"id":"A04","campaignId":"sab-2026","applicantId":"u-s-huy","positionId":"p-events","submittedAt":"2026-09-21T20:10:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-events","title":"Event Operations Coordinator"},"interview":null,"result":null,"applicant":{"name":"Trần Gia Huy","studentId":"23127045","faculty":"Mathematics and Computer Science"},"email":"huy.trangia@univ.edu.vn","phone":"0901 234 503"},{"id":"A05","campaignId":"sab-2026","applicantId":"u-s-bao","positionId":"p-comms","submittedAt":"2026-09-25T11:30:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"interview":null,"result":null,"applicant":{"name":"Phạm Quốc Bảo","studentId":"24127260","faculty":"Electronics and Telecommunications"},"email":"bao.phamquoc@univ.edu.vn","phone":"0901 234 504"},{"id":"A06","campaignId":"sab-2026","applicantId":"u-s-thang","positionId":"p-events","submittedAt":"2026-09-29T16:48:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-events","title":"Event Operations Coordinator"},"interview":null,"result":null,"applicant":{"name":"Đỗ Đức Thắng","studentId":"23127412","faculty":"Physics and Engineering Physics"},"email":"thang.doduc@univ.edu.vn","phone":"0901 234 505"},{"id":"A01","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-content","submittedAt":"2026-10-02T14:05:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"interview":null,"result":null,"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"email":"studenta@clubflow.test","phone":"0901 234 501"},{"id":"A02","campaignId":"sab-2026","applicantId":"u-studenta","positionId":"p-comms","submittedAt":"2026-10-02T14:22:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"interview":null,"result":null,"applicant":{"name":"Nguyễn Hoài An","studentId":"24127301","faculty":"Information Technology"},"email":"studenta@clubflow.test","phone":"0901 234 501"},{"id":"A13","campaignId":"sab-2026","applicantId":"u-studentb","positionId":"p-events","submittedAt":"2026-10-05T09:30:00+07:00","status":"submitted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-events","title":"Event Operations Coordinator"},"interview":null,"result":null,"applicant":{"name":"Lý Gia Hân","studentId":"24127377","faculty":"Information Technology"},"email":"studentb@clubflow.test","phone":"0901 234 511"},{"id":"A07","campaignId":"sab-2026","applicantId":"u-s-linh","positionId":"p-content","submittedAt":"2026-10-06T08:15:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-content","title":"Content Team Specialist"},"interview":null,"result":null,"applicant":{"name":"Vũ Mai Linh","studentId":"25127033","faculty":"Information Technology"},"email":"linh.vumai@univ.edu.vn","phone":"0901 234 506"},{"id":"A08","campaignId":"sab-2026","applicantId":"u-s-vy","positionId":"p-events","submittedAt":"2026-10-11T22:03:00+07:00","status":"shortlisted","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-events","title":"Event Operations Coordinator"},"interview":null,"result":null,"applicant":{"name":"Hoàng Thảo Vy","studentId":"25127187","faculty":"Biology and Biotechnology"},"email":"vy.hoangthao@univ.edu.vn","phone":"0901 234 507"},{"id":"A09","campaignId":"sab-2026","applicantId":"u-s-quanghuy","positionId":"p-comms","submittedAt":"2026-10-14T13:27:00+07:00","status":"rejected","campaign":{"id":"sab-2026","name":"SAB Recruitment 2026"},"position":{"id":"p-comms","title":"Communications Officer"},"interview":null,"result":null,"applicant":{"name":"Bùi Quang Huy","studentId":"24127095","faculty":"Chemistry"},"email":"huy.buiquang@univ.edu.vn","phone":"0901 234 508"}],"pagination":{"page":1,"pageSize":10,"totalItems":14,"totalPages":2}}
+PS C:\Users\admin\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 42 — 7 December 2026: manual actual screening transition
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $beforeA13 = Invoke-RestMethod "$base/api/applications/A13" -Headers $headers\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $beforeA14 = Invoke-RestMethod "$base/api/applications/A14" -Headers $headers\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> "Before: A13=$($beforeA13.application.status), A14=$($beforeA14.application.status)"\
+Before: A13=submitted, A14=submitted\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $update = Invoke-WebRequest -UseBasicParsing -Method Patch \`\
+\>>   -Uri "$base/api/applications/A14/screening" \`\
+\>>   -Headers $headers \`\
+\>>   -ContentType "application/json" \`\
+\>>   -Body '{"status":"shortlisted"}'\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $update.StatusCode\
+200\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $afterA13 = Invoke-RestMethod "$base/api/applications/A13" -Headers $headers\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $afterA14 = Invoke-RestMethod "$base/api/applications/A14" -Headers $headers\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> "After: A13=$($afterA13.application.status), A14=$($afterA14.application.status)"\
+After: A13=submitted, A14=shortlisted\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $a13Unchanged = ($beforeA13 | ConvertTo-Json -Depth 20 -Compress) -ceq \`\
+\>>                 ($afterA13 | ConvertTo-Json -Depth 20 -Compress)\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> "A13 unchanged: $a13Unchanged"\
+A13 unchanged: True\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 43 — 7 December 2026: manual assessment read-back after duplicate
+
+Tool: Codex desktop. Exact message:
+
+```text
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $assessmentBase = "http\://127.0.0.1:57194"\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $interviewerLogin = Invoke-RestMethod -Method Post \`\
+\>>   -Uri "$assessmentBase/api/auth/login" \`\
+\>>   -ContentType "application/json" \`\
+\>>   -Body '{"email":"int-content@clubflow\.test","password":"int-content-demo"}'\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $interviewerHeaders = @{\
+\>>   Authorization = "Bearer $($interviewerLogin.token)"\
+\>> }\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $r8 = Invoke-WebRequest -UseBasicParsing \`\
+\>>   -Uri "$assessmentBase/api/interviews/I-A01/assessment" \`\
+\>>   -Headers $interviewerHeaders\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $r8.StatusCode\
+200\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow> $r8.Content\
+{"assessment":{"id":"AS-I-A01","interviewId":"I-A01","applicationId":"A01","interviewerId":"u-int-content","comment":"Anh manual assessment","scores":{"fit":4,"communication":null,"motivation":null},"recommendation":"pass","submittedAt":"2026-10-20T10:00:00+07:00"}}\
+PS C:\Users\admin\\.codex\worktrees\checks-dec07\clubflow>
+```
+
+## Prompt 44 — 7 December 2026: consolidate and close X1 if criteria are met
+
+Tool: Codex desktop. Exact request:
+
+```text
+Tổng hợp kết quả tui vừa chạy vào issue #101, cập nhật brief và AI log rồi kiểm tra đủ tiêu chí thì đóng issue giúp tui.
+```
+
+## Prompt 45 — 7 December 2026: refresh repository tasks
+
+Tool: Codex desktop. Exact request:
+
+```text
+Check repo Lists tasks and makes a plan
+```
+
+## Prompt 46 — 7 December 2026: execute documentation review plan
+
+Tool: Codex desktop. Exact request:
+
+```text
+thực hiện đi
+```
+
+## Prompt 47 — 7 December 2026: ask what remains to merge
+
+Tool: Codex desktop. Exact request:
+
+```text
+còn task gì hay nhánh nào cần merge nauwx không
+```
+
+## Prompt 48 — 7 December 2026: refresh repository plan
+
+Tool: Codex desktop. Exact request:
+
+```text
+Check repo Lists tasks and makes a plan
+```
+
+## Prompt 49 — 7 December 2026: execute the aggregation-review plan
+
+Tool: Codex desktop. Exact request:
+
+```text
+ok thực hiện đi
+```
+
 ## Nguyễn Tiến Minh (24127079)
 
 The exact prompts I gave the assistant for PA#4 and PA#5, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).
@@ -824,6 +1152,240 @@ tiếp tục review #178
 ```text
 Chạy thử tích hợp trước (M-8) trên đầu stack: npm test, contract 01–07 trên seed mới, đi C1–C11 trên dist, restart server xem dữ liệu còn.
 - Sau đó điền phần còn trống trong HARNESS.md (M-11) và làm hồ sơ nộp (M-10).
+```
+
+## Prompt 41 — #184/#185, X1 comment, reviews of #171/#187/#178, G4 on main, #106
+
+Date: 2026-12-06. Tool: Claude Code (Claude Opus 5.5).
+
+Source: copied from the Claude Code session transcript (`~/.claude/projects/…/54449683-5ec5-4c54-8076-465102f9c378.jsonl`), user messages in time order, 2026-12-06 02:04–16:01 (UTC+7).
+
+```text
+tiếng độ hiện tại là đang dợi sơn merge đúng không
+```
+
+```text
+việc còn làm của tôi là gì
+```
+
+```text
+việc của tôi cần làm là gì
+```
+
+```text
+merge #184 và sửa #185
+```
+
+```text
+đọc lại phần crosscheck X1, sửa comment của tôi và hành động đúng
+```
+
+```text
+review phần Sơn request tôi
+```
+
+```text
+việc của tôi còn gì
+```
+
+```text
+Sơn đã merge, việc cần làm tiếp theo của tôi là
+```
+
+```text
+có, nhắc Sơn merge #177 và #181
+```
+
+```text
+cập nhật tiếp tục
+```
+
+```text
+việc của tôi còn gì
+```
+
+```text
+review #187 và #178 đi
+```
+
+```text
+cho phép push
+```
+
+```text
+cập nhật tiến độ
+```
+
+```text
+có, nhắc Anh và Sơn
+```
+
+```text
+việc của tôi còn gì
+```
+
+```text
+#106 chốt được ko
+```
+
+```text
+việc của tôi còn gì
+```
+
+## Prompt 42 — PA4 self-assessment draft, test and BACKEND.md replays, #113, #189
+
+Date: 2026-12-06 to 2026-12-07. Tool: Claude Code (Claude Opus 5.5).
+
+Source: the same transcript, 2026-12-06 23:22 – 2026-12-07 09:07 (UTC+7).
+
+```text
+cập nhật tiến độ nhóm và cho biết phần còn lại của tôi là gì
+```
+
+```text
+viết sẵn nháp báo cáo PA4 đi
+```
+
+```text
+review phần Sơn request tôi đi, chỗ Luật R1-R8 chưa đối chiếu với request của thầy là sao còn test thì đang đợi nên chưa hoàn thành đúng không, điểm bị trừ ở contract là gì
+```
+
+```text
+xác nhận kết quả #113 của Sơn đi
+```
+
+```text
+chạy lại BACKEND.md và test phải bị trừ điểm nhiều vậy sao, từ đầu thầy có quy định viết test trước mà sao lại vậy
+```
+
+```text
+cho phép push, mở 2 PR gán Anh review
+```
+
+```text
+đọc feedback của Anh và fix
+```
+
+```text
+cho phép push và merge #189
+```
+
+```text
+cho phép push #190
+```
+
+```text
+đọc comment của Anh và cập nhật ngữ cảnh, tiến độ nhóm
+```
+
+```text
+tôi muốn đề xuất lại còn 90điểm thôi
+```
+
+```text
+cho phép push #190 và merge #185, nhờ Anh approve lại
+```
+
+```text
+ghi brief và AI log phiên này đi
+```
+
+## Prompt 43 — PA5 report, CI screenshot, gate history, PA4 log merge, rules file
+
+Date: 2026-12-07. Tool: Claude Code (Claude Opus 5.5).
+
+Source: the same transcript, 2026-12-07 13:14 – 14:37 (UTC+7). Three prompts were typed while the assistant was working; they are in the transcript's queue records and appear here in time order.
+
+```text
+cho phép push, mở PR gán Anh review
+```
+
+```text
+tiến độ nhóm tới đâu rồi để tôi hối
+```
+
+```text
+viết nháp báo cáo PA5 đi
+```
+
+```text
+Anh approve rồi
+```
+
+```text
+giờ giải quyết phần 2 sao
+```
+
+```text
+push và merge đi
+```
+
+```text
+làm hết đi
+```
+
+```text
+phần gate ko đỏ ko cứu được nữa à
+```
+
+```text
+có đỏ là được mà
+```
+
+```text
+có, gộp ## PA4 đi
+```
+
+```text
+push đi, giờ tổng điểm đã được nâng lên chưa
+```
+
+```text
+sao có 85 vậy
+```
+
+```text
+nâng đi, cho tôi tiêu chí chấm mốc điểm phần gates chạy
+```
+
+```text
+tôi muốn nâng lên 90 điểm cho PA5
+```
+
+```text
+tiếp
+```
+
+```text
+xong
+```
+
+```text
+còn đợi final đúng không, giờ trong quá trình làm final có thể tạo đỏ được không
+```
+
+```text
+chạy thử đi
+```
+
+```text
+còn rule nào phải thêm nữa không
+```
+
+```text
+nếu tạo lỗi thì điểm tăng nhiều hơn hay điểm giảm nhiều hơn
+```
+
+```text
+thêm rule có bị trừ điểm không
+```
+
+```text
+cho phép push, mở PR gán Anh review, giờ còn gì để done cả 2
+```
+
+```text
+ok
 ```
 
 ## Nguyễn Trường Sơn (24127233)

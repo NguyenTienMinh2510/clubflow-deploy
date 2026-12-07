@@ -2591,6 +2591,78 @@ Rejected: teammate source/log/HARNESS edits, merging teammate PRs, weakening gat
 
 Commit: this owned integrated-main evidence and assigned-review checkpoint; peer review by Son is still required before merging it.
 
+#### P4-24127014-31 — Complete main checks and review final PA4 documentation
+
+Date: 7 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI, Node/real HTTP/PostgreSQL17, pypdf and Chrome/Playwright. Asked for: Prompts25–29; speed UI request was cancelled without edits, then refreshed and executed the Anh-scoped repo plan.
+
+Kept: Son approved exact PR186 head a003557, all CI green; author-merged b858f0c, main CI47731574621 passed. Existing worktree/branch retained when local branch deletion was refused. User's primary checkout stays clean on its original branch; new owned worktree branches from actual main.
+
+Checks: on b858f0c, existing corrected X1 probe20 grouped checks pass again. Added5 independent grouped S1/S4/S5/assessment checks, including full-row snapshots of every public table and dedicated upload hashes on denials. Actual assigned Confirmed assessment valid/invalid/duplicate controls pass. Current built client C1/C3/C4 passes11 checks at360/768/1280 with real indexed400/input retention, no pageerrors/external requests/overflow; representative images inspected. Session/restart probe passes3 width checks: same-secret restart keeps session/campaign response, rotated secret gives actual401/storage clear/reason/redirect, login returns to editor. Existing build chunk-size warning remains. No full C1–C11 or student manual claim.
+
+Reviews: PR189 exact fe28ab2 approved after independently replaying11 sections as separate fresh-seed/new-server inputs, original checker39/39. PR185 exact fbe3a18 still needs correction: full18 failed-run audit finds6 missing-route-only,2 mixed missing-route/placeholder,10 placeholder-only, not8 purely expected plus10 placeholder. PR190 exact b822200 requested changes: at df83d70 the stated git-log filter gives199 nonmerge commits (90/70/39), not166; duplicate schedule rows answered200, while NUL answered500. Proposed92 total sums correctly; no team score approval invented, nor independent replay of all historical tests claimed.
+
+Changed: own evidence/probes/receipts/screenshots and these append-only records. Prepared two local APIs on dedicated open/Confirmed synthetic databases plus seven selectable manual-request commands for Anh. humanCasesExecuted remains false; issue101 stays open until Anh personally sends/reads/reports the requests. Issue100 evidence and issue102 remaining personal records are submitted for Son's review before closure/integration. Shared files, teammate source/logs, existing tests, contracts, schema and seed remain unchanged.
+
+Tooling: old PostgreSQL port63686 was denied at bind; cluster started on loopback59684. Extended probe's one-window valid-control mistake caused400, fixed only the runner to three windows. Restart runner's wrong response path timed out, corrected to Preview; screenshot captured transition, so rerun uses reduced motion and capture wait. Manual helper node-e hit seed.js's argv assumption, replaced with a real temporary module; no product defect fix claimed. Temporary checker inputs were moved out of docs/api; raw observations retained. No hook bypass, test weakening, rewritten history or teammate merge.
+
+Rejected: calling automated probes manual student checks, writing Tool:none for AI-authored work, closing101 from scripts, editing HARNESS/BACKEND/self-assessment directly, or treating a draft92 as agreed marks. Evidence: brief/pa4/evidence/24127014-main-checks-dec07/; syntax/diff/normal-hook checks apply.
+
+Commit: this owned current-main verification/review checkpoint; peer review remains required.
+
+Same-session follow-up: Minh fixed both requested documentation findings before this session ended. Re-read complete incremental diff185 head1905f1d (only the CI classification sentence) and190 head3f7c6af (only the two report rows). Compared against the already captured independent18-run audit and df83d70 commit counts; both now match. Both exact heads had green CI; approved185 and190, retaining prior request-changes records alongside new review receipts. No new full historical test replay or team agreement on92 is claimed. PR189 was author-merged90a616b; server/client/contracts/mock source remains identical to testedb858f0c. PR191 carries this follow-up and still requires Son's approval; no teammate PR was merged by Anh.
+
+#### P4-24127014-32 — Repair the manual upload command after the student's report
+
+Date: 7 December2026 (UTC+7). Tool: Codex desktop, PowerShell and Node isolated HTTP echo. Asked for: Prompts30–32, guide the student's own X1 requests and investigate the unexpected R3 result.
+Kept: student reported R2 HTTP400/windowIds, then R3 also400/windowIds instead of the expected duplicate409. R3 is not a pass. The first reply accepted R2's field error too broadly; that output alone cannot distinguish insufficient valid windows from malformed windowIds JSON, so R2 must be repeated after repair. No unseen manual completion is claimed.
+Changed: own manual-requests.ps1 passes windowIds to curl via a UTF8-no-BOM temporary field file (`-F windowIds=<path`) rather than inline JSON through native command-line quoting. A finally block removes only the exact temporary file. No API source, contract, seed or existing tests changed.
+Checks: extracted the actual Upload-Case function via PowerShell AST and called it only against a separate ephemeral local echo server, with native argument passing set to Legacy and Windows. Both received the exact three-window JSON string, asserted independently. Syntax and diff checks pass. No designated X1 request was sent by the assistant to either prepared API; request execution/interpretation remains the student's work. Evidence helper: check-upload-quoting.cjs in the owned evidence folder.
+Rejected: counting R3's400 as duplicate protection, assuming R2 proved the minimum-window rule despite the same malformed-input error path, editing teammate source or marking this fix as a product bug. Current prepared APIs/data are retained; no reseed/reset.
+Commit: this own manual-command correction, added to the existing pending evidence PR191 for Son's review.
+
+#### P4-24127014-33 — Support Windows PowerShell for the student's manual HTTP requests
+
+Date: 7 December2026 (UTC+7). Tool: Codex desktop, Windows PowerShell5.1/PowerShell7 and Node isolated HTTP server. Asked for: Prompts33/34; interpret corrected R2/R3 and unblock R4.
+Kept: student personally reported corrected R2 400/windowIds and R3 409/CONFLICT naming A01. These support those specific manual response checks; no full DB-invariance or unseen cases are attributed to the student. R4 failed at parameter binding on its first GET, before the note write; R4 is not yet complete.
+Changed: own Request helper feature-detects SkipHttpErrorCheck, uses basic parsing, and on Windows PowerShell reads status/body from an actual HTTP-error response. Network errors are rethrown. Requests/payloads and expected statuses remain unchanged; application source/contract/seed/existing tests untouched.
+Checks: invoked the actual Request function extracted via AST against an isolated ephemeral HTTP server using both installed Windows PowerShell5.1 and PowerShell7. Each preserves the real200/403/409 status and JSON body, including the PATCH payload;6 requests total. No designated X1 API case was executed by Codex. Diff/syntax checks and normal pre-commit hook apply. Helper evidence is check-powershell-http.cjs.
+Rejected: making the student replace their shell unnecessarily, swallowing network failures or labelling the unsupported CLI parameter as an application defect. The script now supports5.1/7; ask the student to rerun only R4. No new manual completion is claimed.
+Commit: this own compatibility fix on pending PR191; peer review remains required.
+
+#### P4-24127014-34 — Consolidate the student's X1 results and audit issue closure
+
+Date: 7 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI and read-only evidence comparison. Asked for: Prompts35–44; consolidate Anh's personally executed checks, update own brief/log, and close101 only if its criteria are satisfied.
+
+Kept: original failed/helper attempts and all previous records remain. Only corrected R2/R3 outputs are accepted:400 windowIds,409 CONFLICT naming A01. Student output shows five200 note requests with A02 unchanged; a separate actual A14 Submitted→Shortlisted transition200 leaves studentB's A13 projection identical (True). Assigned assessment GET200/null→POST201→duplicate409 followed by GET200 retains comment/fit4/recommendation/timestamp. Other applicant GET403 is generic. Real PDF with traversal filename/octet-stream creates A14 with201; student directory listing shows UUID87ceb510-c572-43a1-b32d-a6fda24a47c2.pdf,695 bytes. Search injection200 empty and invalid query400 are followed by normal200/totalItems14. These are student-executed, AI-guided requests reported in chat, not independent screen observation by Codex or Tool:none authorship.
+
+Changed: added manual-results.md with actual statuses, commands, limits and acceptance matrix; retained the original S1 positive-control attachment byte-for-byte; appended all remaining user reports/current request to the personal brief. Manual walkthrough now points to the dated completion report, preserving preparation history. Original humanCasesExecuted:false preparation receipt is not retroactively changed. No API request, seed/reset or new automated runtime test was executed in this consolidation.
+
+Checks: issue101's body and Minh's clarified scope require R2/R3/R4/R8-assessment/S4/S5/S1(04), at least one personally sent/read request per id, and results on issue. Every id now has reported manual evidence. Assessment authorization/full-public-table/file-hash invariance and atomic HTML refusal remain separately identified as earlier automated evidence (extended-results.json), not manual observations. Server/client/contracts/mock diff from testedb858f0c to current mainfaa260a is empty. Normal merge from main0a8f2e6 imports only reviewed teammate docs/records unchanged; own history is preserved and no teammate PR/source was edited or merged on its author's behalf.
+
+Rejected: calling status-only S4 a manual whole-DB proof, treating the directory listing as exhaustive filesystem containment, inventing reruns/timestamps/lecturer approval, attributing AI command authorship to the student, claiming full C1–C11, or bypassing Son's review for PR191. The checklist is eligible for closure after its detailed issue comment is published; the evidence PR's merge remains separately subject to review/green CI.
+
+Commit: this owned manual-X1 completion record on PR191. Syntax/content/diff and normal-hook checks apply; issue state and posted comment are verified through GitHub after publication.
+
+Verified outcome: published the full command/status/pass/evidence table as issue101 comment7470360139, then closed101 with reason completed at2026-12-07T03:00:23Z (10:00:23 UTC+7). GitHub read-back confirms CLOSED/COMPLETED. closure-receipt.json preserves that observation; PR191 was retitled around the final main/manual evidence and still awaits Son's review. No unapproved PR was merged, no source changed, and no additional student's execution was invented.
+
+#### P4-24127014-35 — Review the revised PA4 score and prompt provenance
+
+Date: 7 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI and read-only document comparison. Asked for: Prompts45/46, execute the updated review/integration plan under Anh-only scope.
+Kept: issue101 remains completed with the student's manual evidence. PR191 exact4ce4f70 has green CI but no Son approval, so it cannot be merged. Its Son review request already exists; no redundant permission request or self-approval was used.
+Changed: approved PR190 exactd64afc1 after reading its incremental diff from3f7c6af, verifying that the two one-point reductions and ten-row total yield90, and checking green CI. Approval is of a draft document, not agreement on the team's final marks or a claimed new historical/runtime replay. Requested changes on PR192 exactafefb41: its body calls prompts verbatim yet says Prompt41 was recovered from a conversation summary with potentially different order; the brief itself omits that limitation. Requested original-source verification if available, otherwise an explicit reconstructed/non-verbatim label in the file and corrected PR description. No teammate file was edited.
+Checks:192 only appends33/0 and136/0 lines to Minh's log/brief, full diff read;190 changes only claimed score/explanations; both CI green. Mainfaa260a is green. Read-only release check finds no PA4 aggregate section heading in root brief/log, no pa4/final tag, and no checks/gates-final.txt or checks/ci-runs.png. These are Minh-owned remaining release tasks, not invented completion. No source/test/contract/seed changes or new runtime tests are claimed.
+Rejected: merging an unapproved191, merging teammate PRs, treating summary-reconstructed prompts as proven verbatim, editing shared hand-in files, tagging/packaging before the team decides and release requirements are met. Own review bodies/receipts retained in brief/pa4/evidence/24127014-doc-reviews-dec07/.
+Commit: this own review/log checkpoint on pending PR191, with normal hook/diff checks. Document integration remains pending Son's approval;192 needs its author's correction.
+
+#### P4-24127014-36 — Review restored prompt sources, current rules and PA4 aggregation
+
+Date: 7 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI and read-only Node content checks. Asked for: Prompts47–49, review192/194/193 and check owned191 integration readiness, retaining Anh-only edits.
+Kept:191 has no Son approval, so no author merge is permitted yet; review request already exists.101 remains completed. No shared file/source/test/contract/seed change or new runtime check.
+Changed: approved192 exact19ec72e after reading the source annotations for original transcript UUID/time ranges and the author's correction of the extra initial prompt. Author attests original transcript copying; reviewer does not possess Minh's private transcript and does not claim byte/order verification of its messages. Asked to align stale summary wording in PR body. Approved194 exactefab594 after reading full rules/timeline diff and4 commits, checking package/HARNESS/CI command names and green CI. Classroom deadline itself was not independently verified.
+Checks193 exact53d161a: old rootAI-LOG exact prefix, each member's brief body at that base an exact substring, entry IDs30/30/39 all present, explicit exception for reworded fake connection string; CI green. Read the report's two draft-note removals. Submitted comment, not final approval: after188/191/192 author-merges, Minh must regenerate and the final head must be reviewed against latest personal records. ID checks are not claimed as byte comparison of every transformed log paragraph. Own aggregation.json and review receipts retained.
+Rejected: merging191 without Son, merging another author's PR, pretending to possess the source transcript, modifying shared aggregation directly, approving stale hand-in records as final or claiming Classroom/tag/ZIP submission. Existing histories remain intact; normal syntax/content/diff/hook checks apply to this own review checkpoint.
+Commit: this own review/log update on191; final aggregate and document integration remain pending their explicit gates.
+
 ### Nguyễn Tiến Minh (24127079)
 
 Entry IDs are `P4-24127079-<n>`; prompts are in `brief/pa4/brief-24127079.md`.
@@ -2996,6 +3068,63 @@ Entry IDs are `P4-24127079-<n>`; prompts are in `brief/pa4/brief-24127079.md`.
 **Rejected:** Killing every `node` process between runs (denied by the permission check); only the started PIDs were stopped. A footer naming the club ("for SAB"): the app is for one club but the text needs no name.
 **Checks:** client `npm run lint` (0 errors, 2 known warnings), `prettier --check src`, `npm run build`; the three browser scripts above after the CSS change; screenshots of C8/C9 at 360/768/1280 looked at.
 **Commit:** `146ece0`, `1502c79` (branch `client/121-real-api`), the `HARNESS.md` commit and this log entry.
+
+##### P4-24127079-31 · #184/#185, X1 comment, reviews of #171/#187/#178, G4 on main, #106 closed
+
+**Date:** 2026-12-06 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local), Playwright (Chromium), Vite preview.
+**Asked for:** Prompt 41: push and open the M-7 and harness PRs, merge #184, fix #185 after Anh's review, correct my comment on X1 (#101), review Sơn's PRs, remind Sơn and Anh, report progress, decide #106.
+**Kept:**
+- #184 merged (`897c4fe`). #101: my comment rewritten to X1's real scope (R2, R3, R4, R8 assessment, S4, S5, S1 on route 04; requests sent by hand; rerun after the chain merges).
+- #171 checked at `363905e`: `npm test` 90/90, contract 04 38/38; by hand, an HTML `cv.pdf` got 400 and a real PDF named `../../index.js` sent as `application/octet-stream` got 201 under a UUID name. Merge commits of the chain checked with `git merge-tree`.
+- G4 on main `da93563`: server 110/110 (4 min 54 s on my machine), contracts 01–07 each on a fresh seed 169/169, browser walks 11/11, 34/34 and 9/9, restart without seed and with another `JWT_SECRET`. Posted on #122 and closed it. Appendix A self-check posted on #124.
+- #187: red commit 19/20 before the fix, mock tests 40/40, contract 04 on the mock 35/38 (A13/A14, already failing before). Approved. #178: every quoted test name exists on main; approved at `3e1f474`.
+- #106 closed: the first R3/R4 file `cfae0fd` passes 4/4 on main `3e40794`; the risk stays in incident 8.
+**Changed:** Anh's review of #185 caught a wrong claim of mine, that every red CI run was a test committed before its code. I read the failed log of all 18 runs and classified them (`66904dd`, `fbe3a18`).
+**Rejected:** Keeping a DB URL example in `HARNESS.md`: the hook refused it (check 4); the text now points to `server/.env.example`. Treating the first contract run (06: 17 FAIL) as a server fault: a server from the previous file still held port 3001; only that PID was stopped and every file got its own server (169/169).
+**Checks:** the commands above; `gh run view --log-failed` for the 18 runs.
+**Commit:** `66904dd`, `fbe3a18` (PR #185) and this log entry.
+
+##### P4-24127079-32 · PA4 self-assessment draft, written-first and not-weakened replays, BACKEND.md checks alone
+
+**Date:** 2026-12-06 to 2026-12-07 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local), `tools/contract-check.mjs`.
+**Asked for:** Prompt 42: progress, a draft PA4 self-assessment, review Sơn's #188, confirm X2 (#113), explain the marks held back, rerun the `BACKEND.md` checks and the test history, open PRs, fix Anh's reviews, lower the claim to 90.
+**Kept:**
+- `SELF_ASSESSMENT_REPORT.md` for PA4 (PR #190), one row per rubric criterion, total 90 after my decision (criterion 3: 9, the walks are our own scripts; criterion 6: 14, the history search matches the fake string of entry 05).
+- #188 approved after checking CI run 47672606020 (`df83d70`, 110/110, `npm test` 93 s). #113 confirmed and closed: Sơn sent R5–R7 and S1–S3 by hand; the R6 fix was checked only by the AI and the regression test.
+- Written first, replayed: the commit that first added each id's test, that file run there. Red for R1–R8, S1, S3 (route missing; each test also has a request that must succeed). Green when added: S2 `af3d7b2`, S4 `2d85b49`, S5 `54b8e07`.
+- Not weakened, replayed: each test file as first committed, run on main `df83d70`. 14 files pass; 5 tests in 4 files fail: `confirm` (`f2a7868`, A13's name from the contract example, fixed in `c0f7d21`), `foundation` (`68b1539`, A12's note and the malformed-JSON body), `interview-setup` (`5dc7cc9`, a fixture), `s5-applications-upload` (`54b8e07`, the S5 rule change).
+- `BACKEND.md` checks, each section alone on a fresh seed and a new server: R6 failed (it needed the R5 request), S3 had no answer block, R1 had no request. Fixed in `fe28ab2` (PR #189, merged `90a616b`): 39/39.
+- #185 merged (`faa260a`) after a second fix (`1905f1d`): the two `f2d9f22` runs fail both on the missing route and on the R4 placeholder.
+**Changed:** Anh's review of #190 caught two wrong statements: the commit count (I wrote 166; on `df83d70` since 01/12 it is 199) and "a duplicate row and NUL gave 500" (the duplicate row answered 200). Both fixed in `3f7c6af`. My first draft also put the local test time (4 min 54 s) as a risk; CI took 93 s.
+**Rejected:** Quoting the fake DB URL in the report (the hook refused it; reworded). Pushing #190's fix before Minh allowed that push (the permission check stopped it).
+**Checks:** the replays above (scratch worktrees, throwaway database); sum of the report table (10 rows, 90).
+**Commit:** `94203ef`, `ec9849d`, `b822200`, `3f7c6af`, `d64afc1` (PR #190), `fe28ab2` (PR #189), `1905f1d` (PR #185) and this log entry.
+
+##### P4-24127079-33 · PA5 report, CI screenshot, gate history, PA4 log merge, rules file
+
+**Date:** 2026-12-07 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Orca browser, `oxlint`, `vite build`.
+**Asked for:** Prompt 43: open #192, progress, a draft PA5 self-assessment, merge #190, gate evidence (`checks/ci-runs.png`, `checks/gates-final.txt`), whether a gate that never went red can be rescued, merge `## PA4` into `brief.md` and `AI-LOG.md`, the PA5 marks and the gates criterion, a claim of 90, whether to make a red run, rules still missing, push the rules PR.
+**Kept:**
+- #190 merged (`e41d2e0`). #192 opened for Anh.
+- `checks/ci-runs.png`: the Actions page for 02/12 03:10–15:57 UTC, R1's red runs #27/#28 (`71e071b`) and the green run #41 of PR #140 (`81b8999`, branch `docs/124-pa5-report`).
+- Gate history scan: `oxlint` and `vite build` on every client snapshot since 18/11 never failed; `npm run lint` in `server/` failed at `2477047` ("No files found to lint", exit 1) and passed from `3046ddd`. `HARNESS.md` said "Never red in a commit"; corrected in `26bec13`.
+- `gates-final.sh` (scratch): clones from GitHub, checks out a ref, runs the eight CI steps in order. Rehearsal on `e41d2e0`: all exit 0, `npm test` 110/110.
+- #193: `brief.md` holds the three members' PA#4 prompts verbatim (each source body checked as a substring); `AI-LOG.md` keeps PA#2/PA#3 byte for byte and adds `## PA4` (all entry ids present); two "draft" notes removed from the PA4 report (`53d161a`).
+- #194: `CLAUDE.md` named PA#3 as the current milestone (`3ae25ec`) and lacked the formatter and client lint commands that `HARNESS.md` and CI run (`549f3fc`); one timeline row each (`4d4c88d`, `efab594`).
+- PA5 report scored against the PA#5 rubric PDF, claim 90 after my decision (`3eb09f7`): rules 14, gates 21, self-review 24, AI-LOG 17, human gates 10, commits 4.
+**Changed:**
+- I first scored PA5 from the summary in `docs/pa4/PA4-PA5-meeting-prep.md` and said 88 was reachable; after reading the rubric PDF the honest estimate was 86 (the rules file is longer than two minutes; `## PA4` arriving in one last-day commit does not raise criterion 4).
+- The first screenshot used a date filter GitHub rejected ("Invalid value"); retaken with full UTC times.
+- The first log merge shifted heading levels inside Sơn's prompts; regenerated with prompts unchanged before committing. The hook refused the fake DB URL of entry 05 in `AI-LOG.md`; in the merged copy it is described in words, the source file keeps it.
+- The first timeline row for `3ae25ec` cited this entry before it existed; changed to "team decision on 07/12" (`4d4c88d`).
+**Rejected:**
+- Committing an error on purpose to make the client linter or the build go red: the rubric reads every commit `HARNESS.md` names, and a made-up incident would cost far more (criteria 3, 6, honesty adjustment) than criterion 2 could gain. Same decision as entry 12.
+- Turning on stricter `oxlint` categories to get a red run: tried on main sources without committing. `correctness` and `react/exhaustive-deps` found nothing; `suspicious` found 6 client and 102 server findings, all style (`.sort()` on fresh arrays, shadowed names), no bug.
+**Checks:** the scans and rehearsal above; `git diff origin/main -- server client docs/api mock tools` empty on #193 and #194; report table sums (PA4 90, PA5 90).
+**Commit:** `e41d2e0` (#190 merge), `53d161a` (#193), `3ae25ec`, `4d4c88d`, `549f3fc`, `efab594` (#194), `81b8999`, `26bec13`, `3eb09f7` (branch `docs/124-pa5-report`, not yet pushed) and this log entry.
 
 ### Nguyễn Trường Sơn (24127233)
 
@@ -3463,3 +3592,16 @@ Entry IDs are `P4-24127079-<n>`; prompts are in `brief/pa4/brief-24127079.md`.
 **Issue acceptance:** #104 meets its criteria (contracts 04 and 06 with `## Changes` lines, each file alone from a fresh seed: 04 38/38, 06 27/27, 07 18/18) and was closed. #105: re-ran the first R2 file at `48c6658`: 8/8 fail, every one with `404` for the missing route (`evidence/24127233-p18/r2-red-48c6658.txt`); it passes on main; closed. #106 stays open (the first-written R3/R4 file was not re-run today, the lecturer is still silent, S4 and S5 tests were written after the code). #113 stays open until Minh confirms. #114 stays open until #178 merges.
 **Rejected:** Merging #178 (no approval of the new head yet); closing #106, #113 or #114; rewriting entry 38.
 **Commit:** This documentation commit in #178.
+
+#### P4-24127233-40 — Read-only status check, #178 against the rubric, then the approved merge and closures
+
+**Date:** 2026-12-06 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, `pdftotext`, Node.js and npm. Everything below was run and written by the assistant from the user's requests of this session; the user did not write or run it. No human contribution is claimed, and this is not `Tool: none`. Requests not yet pasted in `brief/pa4/brief-24127233.md`.
+**Asked for:** (a) A read-only survey of PA4/PA5: git state, open issues and PRs, reviews and checks, what is missing. (b) A second read-only pass: read the PA4 rubric, check #178 against the rubric and against main `3e40794`, test-merge #178 with #185, check HARNESS.md, run the format and lint gates. (c) Sơn's written approval of exactly four actions, in order, nothing more.
+**Read-only findings (no change made at the time):** #178 at `3e1f474` held main `3e40794`, no TODO in BACKEND.md (main had 10), approved by Minh on that head, CI green. The S5 section, the Uploads section and the token lifetime (8 h) match the code (`applications.js:296` checks `%PDF-`, `routes/applications.js:25` limits 5 MB, `middleware/auth.js:5`). Of 44 test names quoted in the table of section 5, one is abbreviated with an ellipsis; all others exist in `server/test/`. `git merge-tree` of `3e1f474` and `fbe3a18` (#185) is clean. The rubric (`docs/pa4/PA4-rubric-express-back-end.pdf`) criterion 7 is a risk for the S4, S5 and S1-applications tests, written after the code (see entry 30).
+**Corrections of the assistant's own earlier statements, the same day:** It first said #178 and #185 both edit BACKEND.md: wrong, #185 changes only HARNESS.md, `AI-LOG-24127079.md` and `brief-24127079.md`. It first reported "Sơn's row TODO" in HARNESS.md from an old branch: on main Sơn's row and human gates were already filled (`20dab71`); the TODO rows are Minh's, and #185 fills them. No HARNESS.md draft was made.
+**Changed (each by Sơn's explicit approval, in this order, with a re-check before the merge: head `3e1f474`, `MERGEABLE`, CI green, Minh's approval on that head):** (1) Merged #178 with `--merge`, branch kept: merge commit `df83d70`; main then holds `3e1f474` and BACKEND.md has 0 TODO. (2) Closed #114 with a comment. (3) Closed #148 (Draft R2 red, superseded by #170–#176) with a comment. (4) Commented on #113 (asking Minh to confirm Sơn's hand-sent X2 results) and on #185 (asking Anh to re-review at `fbe3a18`): https://github.com/NguyenTienMinh2510/clubflow/issues/113#issuecomment-7460669589 and https://github.com/NguyenTienMinh2510/clubflow/pull/185#issuecomment-7460669933 . Logins checked on #185 and #186 first.
+**Rejected:** Pushing, merging or closing anything outside the four approved actions; closing #113 (only Minh confirms it); editing HARNESS.md or BACKEND.md; deleting the #178 branch; claiming `npm test` was run locally.
+**Checks:** AI-run. On clean main `3e40794` in a temporary worktree (removed afterwards): `npm ci --ignore-scripts` 105 packages in 7.5 s, `npm run format:check` pass in 1.5 s, `npm run lint` exit 0 in 0.9 s. `npm test` was **not** run locally: this machine has no PostgreSQL and Docker was not running. Instead CI on main `df83d70` (run 47672606020, push): client and server both success; server `npm test` 110 tests, 110 pass, 0 fail, 0 cancelled, 0 skipped; server job 2 min 4 s.
+**Not done / limits:** The ready-to-run curl examples of BACKEND.md were not re-run; text and test names were compared with the code only. The brief and commit history rubric criteria (8, 10) were not read closely. #113 stays open until Minh confirms; #185 waits for Anh's re-review; the final tag, `checks/` and the two zip files belong to Minh's #124.
+**Commit:** This documentation commit, local until Sơn decides to push it.
