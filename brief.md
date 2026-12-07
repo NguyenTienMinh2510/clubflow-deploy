@@ -4915,3 +4915,205 @@ Báo cáo:
 
 Không audit lại toàn bộ repo. Không chạy lại các kiểm thử đã đủ bằng chứng nếu không cần thiết. Không force push hoặc sửa lịch sử. Dừng khi hoàn thành batch công việc có thể thực hiện.
 ~~~~
+
+Note on Prompts 40–51 (Sơn's statement, 07/12): Prompts 40–51 were drafted by another Claude assistant (the project's coordination thread); Sơn approved them and pasted them into Claude Code, and did not write them. The `claude.ai/code/session_01RV9BG7de71gktH6n5LmmhX` link in Prompts 43 and 51 and in PR descriptions belongs to that coordination session, which drafted the prompts; it is not a Claude Code session on Sơn's machine. The local transcripts differ on one point: Prompts 48 and 50 arrived as directly entered messages, not as pasted blocks (50 is a one-line question with a typo), so the assistant cannot confirm the statement for those two.
+
+## Prompt 40 — 06/12 23:11, read-only survey of PA4/PA5 (Claude Code)
+
+~~~~text
+Bạn đang làm trong repo ClubFlow (D:\HCMUS\HK7\PTUDW\Project ClubFlow\clubflow). Mục tiêu của tôi: hoàn thành PA4 và PA5 (hiện đã gần xong). Giai đoạn này CHỈ KHÁM PHÁ, KHÔNG sửa code, KHÔNG commit/push/merge/đóng issue, KHÔNG comment lên GitHub.
+
+BƯỚC 1 - Thu thập hiện trạng (chỉ đọc):
+1. git status, git branch -a, git log --oneline -15, git stash list, git fetch rồi so sánh nhánh hiện tại với origin (ahead/behind).
+2. Dùng gh (nếu có; nếu chưa đăng nhập thì báo tôi) để liệt kê:
+   - Issues mở liên quan PA4, PA5 (tìm theo label/milestone/tiêu đề/nội dung "PA4", "PA5"), kèm assignee và trạng thái.
+   - PR mở/đã đóng liên quan PA4, PA5: trạng thái review (approved / changes requested / chưa review), CI checks, có conflict không, ai là reviewer.
+   - Comment/review chưa được trả lời hoặc chưa xử lý trên các PR/issue đó (đặc biệt review requesting changes và comment mới gửi cho tôi, GitHub login: TruongSn).
+3. Đọc README, tài liệu yêu cầu/đề bài PA4, PA5 trong repo (docs, wiki, file mô tả nếu có) để biết tiêu chí hoàn thành.
+4. Đối chiếu yêu cầu PA4, PA5 với code hiện tại: phần nào xong, phần nào thiếu hoặc dở dang (TODO/FIXME, test chưa có, test đang fail, build/lint lỗi). Có thể chạy build/test/lint nếu nhanh; báo rõ kết quả.
+
+BƯỚC 2 - Lập kế hoạch và danh sách công việc:
+Trình bày bằng tiếng Việt, ngắn gọn, theo mẫu:
+A. Hiện trạng: nhánh hiện tại, thay đổi chưa commit, nhánh/PR liên quan.
+B. Danh sách công việc cần giải quyết, mỗi mục gồm: [PA4/PA5] - loại (issue / comment / review / PR chờ merge / code dở dang / test) - link hoặc số - việc cần làm - mức ưu tiên - việc đó cần tôi xác nhận hay Claude Code tự làm được.
+C. Phần còn thiếu để hoàn thành PA4 và PA5, tiêu chí hoàn thành cho từng PA.
+D. Rủi ro/vướng mắc (conflict, CI đỏ, chờ approve, thiếu quyền...).
+E. Kế hoạch đề xuất theo thứ tự thực hiện, đánh dấu bước nào là hành động không thể hoàn tác (push, merge, đóng issue, comment) cần tôi duyệt trước.
+
+Sau khi báo cáo xong thì DỪNG và chờ tôi xác nhận kế hoạch, đừng tự bắt tay làm.
+~~~~
+
+## Prompt 41 — 06/12 23:18, read-only check of #178, rubric, HARNESS and gates (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5 (repo NguyenTienMinh2510/clubflow, tôi là TruongSn). Giai đoạn này vẫn CHỈ ĐỌC và soạn nháp cục bộ. KHÔNG push, merge, đóng issue/PR, comment lên GitHub. Nếu cần sửa file thì tạo nhánh mới từ origin/main và chỉ commit cục bộ, không push.
+
+Trước hết lập danh sách việc (todo) gồm các mục dưới đây, cập nhật khi có việc phát sinh, rồi mới làm.
+
+1. Đọc docs/pa4/PA4-rubric-express-back-end.pdf (và rubric PA5 nếu có trong docs). Trích các tiêu chí liên quan phần của tôi (S1, S4, S5, R2-R4, R8, Uploads, BACKEND.md, AI-LOG, HARNESS.md). Báo rõ tiêu chí nào chưa có bằng chứng trong repo.
+2. Kiểm PR #178 (gh pr view/diff, chỉ đọc):
+   - Diff có đủ các dòng TODO của tôi trong BACKEND.md được điền (R2-R4, R8, S4, S5, Uploads, dòng 3, dòng 208)? Còn TODO nào trong #178 không? Nội dung có khớp code thực tế trên main (3e40794) không, đặc biệt S5 sau khi #187 bỏ kiểm declared type?
+   - AI-LOG ai-log/pa4/AI-LOG-24127233.md: entry 36-39 và các entry trước đã đủ tới phiên cuối chưa? Entry nào ghi "Tool: none" mà thực tế có dùng AI thì liệt kê (chỉ báo, không tự sửa nội dung sự thật).
+   - Dự đoán xung đột khi merge với #185 (cùng sửa BACKEND.md, HARNESS.md): thử git merge-tree hoặc merge thử cục bộ trên nhánh tạm, báo kết quả rồi hủy.
+3. HARNESS.md trên main: dòng 10 (bảng thành viên) và các gate Test/Formatter/Linter server đang TODO. Xác định phần nào thuộc tôi bằng cách xem HARNESS.md, issue #124/#125, PR #185, git blame/log. Chưa chắc thì nói là chưa chắc, đừng đoán. Nếu là phần của tôi, soạn nháp nội dung điền (dựa trên sự thật trong repo) và để ở nhánh cục bộ, kèm bằng chứng.
+4. Cho biết kết quả chạy lại các lệnh sau trên main sạch nếu chạy được nhanh: npm test, lint/format. Ghi thời gian chạy. Không nới lỏng hay bỏ test.
+
+Báo cáo (tiếng Việt, ngắn):
+A. #178 đã đủ để merge chưa: có/không và lý do, danh sách thiếu sót cụ thể (nếu có).
+B. Kết quả kiểm rubric: phần đã đạt / chưa có bằng chứng.
+C. HARNESS.md dòng 10 và các gate: của ai, đã soạn nháp gì, ở nhánh nào.
+D. Danh sách việc cập nhật, và các hành động cần tôi duyệt (merge #178, đóng #114, đóng #148, comment nhắc Minh #113 và Anh #185) kèm lệnh gh cụ thể đã chuẩn bị nhưng CHƯA chạy.
+Sau đó dừng và chờ tôi.
+~~~~
+
+## Prompt 42 — 06/12 23:21, approve the merge of #178, closures, comments and entry 40 (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5. Tôi (TruongSn) DUYỆT CHÍNH XÁC các hành động 1-4 dưới đây trên repo NguyenTienMinh2510/clubflow, không hơn. Việc nào ngoài danh sách (push, merge PR khác, đóng issue khác, xóa nhánh) thì hỏi tôi trước.
+
+Trước hết lập danh sách việc và cập nhật khi xong từng mục. Làm TUẦN TỰ, dừng ngay và báo nếu có bước lỗi.
+
+0. Kiểm lại ngay trước khi merge: gh pr view 178 (vẫn MERGEABLE, CI xanh, head còn 3e1f474, còn approve của Minh). Nếu head đã đổi hoặc CI đỏ thì DỪNG và báo tôi.
+1. gh pr merge 178 --repo NguyenTienMinh2510/clubflow --merge (không xóa nhánh). Sau đó git fetch và xác nhận main chứa #178, BACKEND.md trên main còn 0 TODO.
+2. Đóng #114:
+   gh issue close 114 --repo NguyenTienMinh2510/clubflow --comment "BACKEND.md rows R2-R4, R8 (assessment), S4, S5 and Uploads, AI-LOG entries 36-39 and the harness incidents are on main via #178. Closing."
+3. Đóng #148:
+   gh pr close 148 --repo NguyenTienMinh2510/clubflow --comment "Superseded: the R2 tests and route 04 are on main via #170-#176."
+4. Hai comment nhắc:
+   gh issue comment 113 --repo NguyenTienMinh2510/clubflow --body "@NguyenTienMinh2510 Sơn's hand-sent X2 results are at the comment above (main da93563, S1 and R7 PASS). Please confirm and close #113 if that is enough."
+   gh pr comment 185 --repo NguyenTienMinh2510/clubflow --body "@AnhPham2710apg Minh fixed the provenance claim in 66904dd and fbe3a18. Please re-review #185 at fbe3a18."
+   (Kiểm trước login GitHub của Minh và Anh bằng gh pr view 185 / gh pr view 186; nếu khác thì dùng login đúng.)
+5. Xác minh sau merge: gh run list --branch main --limit 3 để xem CI trên main sau khi merge có xanh không (CI chạy npm test trên PostgreSQL, thay cho việc chạy local vì máy này không có DB). Báo kết quả, nếu đỏ thì phân tích log nhưng chưa sửa.
+6. Soạn (chỉ cục bộ, KHÔNG push): nhánh mới từ origin/main sau merge, thêm entry AI-LOG 40 vào ai-log/pa4/AI-LOG-24127233.md cho các phiên đọc-chỉ hôm nay (khám phá hiện trạng, kiểm #178 so với rubric, merge thử với #185, chạy format/lint). Ghi trung thực: Tool là Claude Code, người duyệt là tôi, các hành động merge/đóng/comment ở bước 1-4 do tôi duyệt. Theo đúng định dạng entry 36-39. Commit cục bộ, cho tôi xem git diff.
+
+Báo cáo ngắn (tiếng Việt): từng bước đã làm kèm link/kết quả, trạng thái CI main, diff entry 40. Sau đó DỪNG và chờ tôi quyết có push entry 40 hay không.
+~~~~
+
+## Prompt 43 — 06/12 23:27, approve the push of entry 40 and its PR (Claude Code)
+
+~~~~text
+Tiếp tục. Tôi (TruongSn) DUYỆT: push nhánh docs/114-son-ai-log-40 lên origin và mở 1 PR vào main. Không merge, không làm gì khác ngoài danh sách này.
+
+Lập danh sách việc, rồi làm tuần tự:
+1. Kiểm line ending: repo có .gitattributes / autocrlf không? Diff của commit 6f61b67 có đổi line ending của dòng cũ nào không (git diff --stat, git diff --ignore-cr-at-eol so sánh)? Nếu commit làm đổi line ending toàn file thì sửa lại để diff chỉ gồm 13 dòng mới, amend commit cục bộ.
+2. Đọc lại entry 40 một lần: không có khẳng định nào không đúng sự thật; số commit, số PR, số test khớp những gì đã xảy ra hôm nay.
+3. Đọc PR template của repo (nếu có) và dùng đúng các đầu mục. git push -u origin docs/114-son-ai-log-40 (chỉ nhánh này). Mở PR vào main, tiêu đề dạng "docs(ai-log): add entry 40 for read-only review sessions", mô tả ngắn: chỉ thêm entry AI-LOG, không đổi code. Kết thúc phần mô tả bằng các dòng attribution sau:
+   🤖 Generated with [Claude Code](https://claude.com/claude-code)
+   https://claude.ai/code/session_01RV9BG7de71gktH6n5LmmhX
+4. Gán assignee TruongSn, rồi yêu cầu review từ NguyenTienMinh2510 (hai lệnh riêng). Nếu bước nào bị từ chối thì bỏ qua và báo.
+5. Theo dõi CI của PR đến khi xong (gh pr checks), báo kết quả.
+
+Báo cáo ngắn bằng tiếng Việt: link PR, trạng thái CI, và các việc còn mở của PA4/PA5 trong repo (nêu ai đang giữ từng việc). Sau đó DỪNG và chờ tôi.
+~~~~
+
+## Prompt 44 — 06/12 23:32, read-only check of pending work (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5, chỉ ĐỌC, không push/merge/đóng/comment. Lập danh sách việc rồi làm:
+1. Tìm mọi PR/issue mở đang yêu cầu review từ TruongSn, hoặc có mention/assign cho TruongSn chưa được trả lời (gh search/ gh api, kể cả #100, #102, #101, #186, #185, #188). Với #100 (A-7), cho biết Sơn cần review gì và đã đủ bằng chứng chưa.
+2. Cập nhật trạng thái hiện tại của #188, #185, #186, #113, #124, #125 (review, CI, comment mới kể từ 16:30 UTC hôm nay).
+3. Nếu #188 đã được Minh approve và CI xanh, báo tôi; đừng merge.
+4. Với từng việc Sơn còn nợ, đề xuất hành động cụ thể kèm lệnh gh chuẩn bị sẵn nhưng chưa chạy.
+Báo ngắn bằng tiếng Việt, rồi dừng.
+~~~~
+
+## Prompt 45 — 07/12 14:24, status review and the approved merge of #188 (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5 (repo NguyenTienMinh2510/clubflow, tôi là TruongSn). Hạn nộp hôm nay 07/12 22:00. Giờ cần rà soát lại và làm nốt phần của tôi.
+
+Lập danh sách việc từ hiện trạng thật (gh), cập nhật khi có việc phát sinh, rồi làm.
+
+A. Đọc và báo hiện trạng (chỉ đọc):
+- Main hiện tại (commit, CI), mọi PR mở/đóng/merge từ sáng 07/12 UTC 16:30 hôm qua đến giờ.
+- #188, #185, #186, #113, #100, #101, #102, #124, #125: review, CI, comment mới, đã merge/đóng chưa.
+- Có review request, mention hoặc assign nào đang chờ TruongSn không; có bug hoặc CI đỏ trên main không.
+- Hạng mục nộp còn thiếu trong #124 (tag final, checks/gates-final.txt, checks/ci-runs.png, hai zip, SELF_ASSESSMENT_REPORT, đo npm test) và phần nào tôi hỗ trợ được.
+
+B. Việc tôi DUYỆT SẴN, chỉ làm khi đủ điều kiện, kiểm ngay trước khi làm:
+1. Merge #188 nếu Minh đã approve, CI xanh, mergeable và head khớp: gh pr merge 188 --repo NguyenTienMinh2510/clubflow --merge --match-head-commit <SHA đầy đủ lấy từ gh pr view 188 --json headRefOid>. Chưa đủ điều kiện thì KHÔNG làm, báo tôi.
+2. Merge #186 thì KHÔNG (không phải việc của tôi).
+
+C. Mọi việc khác (push, merge PR khác, đóng issue, comment, sửa file hộ Minh/Anh) chỉ ĐỀ XUẤT kèm lệnh chuẩn bị sẵn, chưa chạy.
+
+Báo ngắn bằng tiếng Việt: (1) hiện trạng từng mục, (2) việc còn lại của Sơn, nếu không còn thì nói rõ "không còn việc cho Sơn", (3) rủi ro cho hạn 22:00 và ai đang giữ. Sau đó DỪNG; nếu không có gì cần làm thì cũng dừng, đừng tự tìm thêm việc.
+~~~~
+
+## Prompt 46 — 07/12 14:34, review draft of #191, hand-in items, message draft (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5 (repo NguyenTienMinh2510/clubflow, tôi là TruongSn). Hạn nộp hôm nay 07/12 22:00. Giờ vào việc cuối.
+
+Lập danh sách việc rồi làm. Nếu một lệnh bị auto mode chặn hoặc lỗi, đừng thử lại nhiều lần: gom các lệnh chỉ đọc vào một script ngắn và đưa tôi lệnh "! bash ..." để tôi tự chạy.
+
+1. Xác nhận #188 đã merge chưa (tôi vừa tự chạy lệnh merge). Báo commit main mới và CI main.
+2. Review #191 (chỉ ĐỌC và SOẠN, không approve, không comment, không merge): đọc diff, đối chiếu với #100, #102 và quy ước repo, kiểm số liệu/tham chiếu trong đó có đúng với main và các PR đã merge không, kiểm AI-LOG/brief của Anh có nhất quán không. Soạn nội dung review dạng nháp (ý chính, vấn đề nếu có, kết luận nên approve hay yêu cầu sửa) và đưa tôi đọc. Tôi sẽ tự approve.
+3. Kiểm hạng mục nộp trong #124 trên main: tag final, checks/gates-final.txt, checks/ci-runs.png, hai zip, SELF_ASSESSMENT_REPORT, đo npm test dưới 5 phút. Mục nào còn thiếu, ai giữ, phần nào tôi hỗ trợ được (ví dụ chạy npm test trên máy có PostgreSQL để đo thời gian). Chỉ đề xuất, không tự làm hộ Minh.
+4. Xem nhanh #192 (đang bị yêu cầu sửa) và #193 (chưa review): tác giả, nội dung, có ảnh hưởng hồ sơ nộp không, có cần tôi review không.
+5. Soạn sẵn (chưa gửi) một tin nhắn ngắn tiếng Việt cho Minh và Anh, nêu đúng việc còn lại của từng người dựa trên hiện trạng thật.
+
+Báo ngắn tiếng Việt: (a) #188, (b) bản nháp review #191, (c) hạng mục nộp còn thiếu, (d) #192/#193, (e) tin nhắn nháp. Phần nào cần tôi làm thì ghi rõ "TÔI LÀM". Sau đó DỪNG, nếu không còn việc cho Sơn thì nói "không còn việc cho Sơn" rồi dừng, đừng tự tìm thêm việc. Không push/merge/đóng/comment/approve gì ngoài những gì tôi đã tự chạy.
+~~~~
+
+## Prompt 47 — 07/12 14:51, approve the review of #191 (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5. Tôi (TruongSn) DUYỆT: approve PR #191 theo bản review bạn đã soạn (review191.md), không cần tôi đọc lại.
+
+Làm tuần tự, lập danh sách việc:
+1. Kiểm ngay lúc này: head của #191 và 4 check. Nếu head vẫn là f001cb0231e85d10d34b2e10d2a05c9786133cb2 và cả bốn check SUCCESS thì approve:
+   gh api repos/NguyenTienMinh2510/clubflow/pulls/191/reviews -f event=APPROVE -f commit_id=f001cb0231e85d10d34b2e10d2a05c9786133cb2 -F body=@review191.md
+   (Nếu head đã đổi: quét lại phần diff mới rồi approve theo head mới nếu vẫn ổn. Nếu CI chưa xong: chờ rồi kiểm lại, tối đa vài lần. Nếu check đỏ hoặc phát hiện lỗi thật: DỪNG và báo tôi, không approve.)
+2. Trong nội dung review, thêm 1 dòng nit: mô tả PR ghi tới Prompt 44 và entry 34 nhưng diff đã tới Prompt 49 và entry 36.
+3. Xác nhận review đã được ghi (gh pr view 191 --json reviews,reviewDecision).
+Không merge #191, không làm gì khác. Báo kết quả 2-3 dòng rồi dừng.
+~~~~
+
+## Prompt 48 — 07/12 14:56, read-only status of the review PRs (Claude Code)
+
+~~~~text
+Chỉ ĐỌC, không làm gì lên GitHub. Anh (AnhPham2710apg) vừa nói đã review xong một PR nào đó. Kiểm lại hiện trạng thật của #191, #192, #193, #194, #186, #185: với mỗi PR cho biết trạng thái (mở/merged), reviewDecision, review mới nhất của từng người (ai, loại, lúc nào, trên commit nào), comment mới từ 07:00 UTC hôm nay, CI. Chỉ ra PR nào Anh vừa review/approve và PR nào đang chờ ai làm gì tiếp (merge, gộp lại, review lại). Nếu một review của Anh gắn với head cũ (head đã đổi) thì nói rõ. Báo ngắn bằng tiếng Việt rồi DỪNG. Nếu auto mode chặn lệnh thì gom vào một script và đưa tôi lệnh "! bash ..." để tôi chạy.
+~~~~
+
+## Prompt 49 — 07/12 15:18, scan for Sơn's remaining work (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5 (repo NguyenTienMinh2510/clubflow, tôi là TruongSn). Hạn nộp hôm nay 07/12 22:00.
+
+Nhiệm vụ: quét TOÀN BỘ repo và tìm mọi việc còn nợ của tôi mà tôi chưa làm. Lập danh sách việc rồi làm tuần tự. Nếu auto mode chặn lệnh, gom vào một script chỉ đọc và đưa tôi lệnh "! bash ...".
+
+1. Quét (chỉ đọc), mọi PR và issue mở, cộng PR merged/closed trong 24h qua:
+   - PR/issue có TruongSn là reviewer được yêu cầu, reviewer đã review nhưng head đã đổi (review cũ), hoặc nằm trong hồ sơ PA4/PA5 mà tôi chưa review.
+   - PR/issue assign cho TruongSn; PR tôi là tác giả còn mở.
+   - Mention/comment/review có nhắc tôi (@TruongSn) chưa trả lời, kể cả comment trên dòng code và review yêu cầu sửa trên PR của tôi.
+   - Issue có checklist hoặc "Reviewer PR: Sơn" hay tên Sơn/TruongSn trong danh sách việc (#100, #101, #102, #113, #114, #124, #125 và các issue PA4/PA5 khác).
+   - Việc sau merge: nhánh, tag, file hồ sơ (AI-LOG, brief, báo cáo) liên quan phần của tôi (24127233) chưa khớp main.
+   - Mới có #195 và #196: ai viết, có cần tôi không.
+2. Với từng mục, phân loại: (a) tôi cần review, (b) tôi cần approve lại vì head đổi, (c) tôi cần merge (chỉ PR của tôi đủ approve), (d) tôi cần trả lời, (e) việc của người khác, (f) không còn việc.
+3. Tôi DUYỆT SẴN: với mục (a)/(b), nếu tôi là reviewer được yêu cầu, CI xanh, và quét diff không thấy lỗi thật thì approve đúng head (gh api .../reviews -f event=APPROVE -f commit_id=<SHA đầy đủ> kèm review ngắn). Với mục (c), merge bằng --merge --match-head-commit <SHA> nếu đủ approve, CI xanh, mergeable. CI đỏ/chưa xong, head vừa đổi, hoặc có điểm nghi ngờ thì DỪNG mục đó và báo tôi. Mọi việc khác (comment, đóng issue, push, tạo PR) chỉ ĐỀ XUẤT kèm lệnh, chưa chạy.
+4. Sau khi làm, kiểm lại bằng gh rằng review/merge đã được ghi.
+
+Báo ngắn tiếng Việt: (1) bảng việc của tôi: mục / loại / đã làm hay chưa / lý do, (2) việc đề xuất cần tôi quyết, (3) nếu không còn việc cho tôi thì nói rõ "không còn việc cho Sơn" và danh sách ai đang giữ phần còn lại. Rồi DỪNG.
+~~~~
+
+## Prompt 50 — 07/12 15:26, question about the AI log (Claude Code)
+
+~~~~text
+nãy giờ bạn có cập nhật vô AI-LOG trog quá trình làm không vậy
+~~~~
+
+## Prompt 51 — 07/12 15:26, entry 41, brief and PR (Claude Code)
+
+~~~~text
+Tiếp tục PA4/PA5. Tôi (TruongSn) DUYỆT: soạn entry AI-LOG 41 (và phần brief tương ứng) cho các phiên hôm nay 07/12, rồi push nhánh mới và mở 1 PR vào main, không merge. Nhưng TRƯỚC KHI push phải cho tôi xem bản nháp và chờ tôi nói "ok".
+
+Lập danh sách việc rồi làm:
+1. Liệt kê từ lịch sử phiên thực tế (không bịa, không đoán) mọi việc AI đã làm cho tôi từ sau entry 40: quét trạng thái repo, merge #188 (lệnh tôi tự chạy bằng "! ..." vì auto mode chặn), review và approve #191 (kèm nit về Prompt 49 và entry 36), review và approve #196, quét toàn repo tìm việc còn nợ, và bất cứ việc nào khác (ví dụ chạy thử web, đo npm test) NẾU đã thực sự làm. Mỗi mục ghi: ai yêu cầu, Claude Code làm gì, tôi duyệt gì, kết quả, và chỗ AI sai hoặc tôi phải sửa nếu có.
+2. Từ origin/main mới nhất tạo nhánh docs/son-ai-log-41. Thêm entry 41 vào ai-log/pa4/AI-LOG-24127233.md đúng định dạng entry 36-40, và thêm các prompt thật sự đã dùng vào brief/pa4/brief-24127233.md, đánh số nối tiếp.
+3. Chạy format:check, kiểm diff chỉ gồm dòng mới. Commit cục bộ, đưa tôi xem git diff và danh sách ở bước 1. DỪNG chờ tôi.
+4. Sau khi tôi nói "ok": push chỉ nhánh này, mở PR vào main (mô tả ngắn: chỉ thêm AI-LOG entry 41 và brief, không đổi code, Refs #124), kết thúc bằng:
+   🤖 Generated with [Claude Code](https://claude.com/claude-code)
+   https://claude.ai/code/session_01RV9BG7de71gktH6n5LmmhX
+   Gán assignee TruongSn, yêu cầu review AnhPham2710apg (hai lệnh riêng; bị từ chối thì bỏ qua). Theo dõi CI. Không merge.
+Báo ngắn tiếng Việt, nêu rõ PR này không chặn #193 nhưng phải vào main trước tag final.
+~~~~
