@@ -1,0 +1,15 @@
+{
+  "head": "b858f0c722c23bef0e2ada7974fbf6e958d99435",
+  "checks": [
+    {
+      "name": "S4 application ownership/auth/write denials preserve every public table and upload hash",
+      "passed": true
+    },
+    {
+      "name": "S1 route04 injection and invalid sort are safe with normal search control",
+      "passed": true
+    }
+  ],
+  "humanExecution": false,
+  "fullPublicTableSnapshots": true
+}
