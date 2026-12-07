@@ -37,4 +37,3 @@ Run them individually in this order, rather than pasting all seven together. The
 R4 here is the note-isolation portion of the rule; the independent automated probe additionally checks a real Submitted→Shortlisted transition on a new same-applicant pair. S4 whole-public-DB/file-hash invariance and the HTML refusal control are automated evidence, not results of these manual requests. Do not label either as student-run until it actually happens. An S5 UUID response alone does not prove disk containment; inspect the dedicated uploads directory and the saved automated snapshot evidence too.
 
 After each case, record the exact command, actual status, a short description of the body and pass/not checked/fail in issue101. Never paste bearer tokens into GitHub. The final manual checklist remains pending until Anh has read and reported the results.
-
