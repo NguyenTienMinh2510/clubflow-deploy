@@ -529,6 +529,22 @@ Tool: Codex desktop. Exact request:
 ok thực hiện đi
 ```
 
+## Prompt 50 — 7 December 2026: refresh final integration plan
+
+Tool: Codex desktop. Exact request:
+
+```text
+Check repo Lists tasks and makes a plan
+```
+
+## Prompt 51 — 7 December 2026: execute final integration reviews
+
+Tool: Codex desktop. Exact request:
+
+```text
+ok thực hiện đi
+```
+
 ## Nguyễn Tiến Minh (24127079)
 
 The exact prompts I gave the assistant for PA#4 and PA#5, in order. Prompt text inside `text` blocks is unchanged (Vietnamese).
