@@ -19,7 +19,14 @@ $executive=Login-Demo 'exec@clubflow.test' 'exec-demo'
 $student=Login-Demo 'studenta@clubflow.test' 'studenta-demo'
 function Upload-Case([string]$Token,[string]$Windows,[string]$Filename='sample.pdf',[string]$Type='application/pdf'){
  $pdf=Join-Path $repoRoot 'mock/data/cv.pdf'
- curl.exe --silent --show-error --write-out "`nHTTP %{http_code}`n" -X POST "$base/api/applications" -H "Authorization: Bearer $Token" -F 'campaignId=sab-2026' -F 'positionId=p-content' -F 'email=synthetic@clubflow.test' -F 'phone=0901234511' -F 'statement=Manual synthetic X1 request.' -F "windowIds=$Windows" -F "cv=@$pdf;filename=$Filename;type=$Type"
+ # curl reads the field's exact JSON bytes from a file, avoiding native argument quote loss.
+ $windowFile=[System.IO.Path]::GetTempFileName()
+ try {
+  [System.IO.File]::WriteAllText($windowFile,$Windows,[System.Text.UTF8Encoding]::new($false))
+  curl.exe --silent --show-error --write-out "`nHTTP %{http_code}`n" -X POST "$base/api/applications" -H "Authorization: Bearer $Token" -F 'campaignId=sab-2026' -F 'positionId=p-content' -F 'email=synthetic@clubflow.test' -F 'phone=0901234511' -F 'statement=Manual synthetic X1 request.' -F "windowIds=<$windowFile" -F "cv=@$pdf;filename=$Filename;type=$Type"
+ } finally {
+  Remove-Item -LiteralPath $windowFile
+ }
 }
 switch($Rule){
  'R2' { $other=Login-Demo 'studentb@clubflow.test' 'studentb-demo'; Upload-Case $other '["w-0900"]' }
