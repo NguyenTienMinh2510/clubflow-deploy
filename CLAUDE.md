@@ -2,7 +2,7 @@
 
 Quy tắc cho mọi assistant và mọi thành viên làm ClubFlow (đồ án cuối kỳ của lớp) trong repo này. Đề gốc: `docs/clubflow/ClubFlow-final-project-brief.pdf`. Mỗi mốc (PA#<N>) có rubric, kế hoạch và danh sách task trong `docs/pa<N>/`; rubric của mốc hiện tại chính là đề bài. Task và hạn là GitHub issues trên project board của https://github.com/NguyenTienMinh2510/clubflow. Hướng dẫn chung cho người: `README.md`.
 
-Mốc hiện tại: **PA#3 — Front end in React**, hạn 30/11/2026, 22:00 (`docs/pa3/PA3-rubric-react-front-end.pdf`; kế hoạch và task trong `docs/pa3/PA3-meeting-prep.md`).
+Mốc hiện tại: **PA#4 — Back end in Express** và **PA#5 — Harness and AI dossier**, cùng hạn 07/12/2026, 22:00 (`docs/pa4/PA4-rubric-express-back-end.pdf`; rubric PA#5 trên Classroom; kế hoạch và task trong `docs/pa4/PA4-PA5-meeting-prep.md`). Nhóm nộp trước 18:00.
 
 ## Ngôn ngữ
 
