@@ -1,0 +1,30 @@
+# Main checks and assigned document reviews — 7 December2026
+
+AI-assisted work by Anh with Codex desktop, Git/GitHub CLI, Node/real HTTP, PostgreSQL17 and Chrome/Playwright. Only Anh's evidence/brief/log files change. Application source, existing tests, contracts, schema, seed and teammate records are unchanged.
+
+## Integration and checks
+
+Owned PR186 was approved by Son at exacta003557 with green CI, then author-merged as b858f0c722c23bef0e2ada7974fbf6e958d99435. Main CI47731574621 passed. Local branch deletion was refused because an existing worktree uses it; that worktree/history was retained. All runtime checks below used b858f0c.
+
+- Existing corrected X1 probe, unchanged from main-crosscheck-dec06/x1-main.mjs:20 grouped checks pass again. Receipt x1-main-results.json. These cover R2/R3/R4 and limited S4/S5 controls as previously documented.
+- extended.mjs:5 additional grouped checks pass, covering route04 injection/invalid-sort/valid search controls, bytes-only S5 with real PDF/traversal name/octet-stream, actual assigned assessment validation/submission/read/duplicate controls, and application/assessment ownership denials. snapshot() discovers **every public table**, compares full-row JSON sorted by row JSON, and hashes every dedicated upload before/after denials. The table name interpolation is limited to discovered names matching /^[a-z_]+$/; this is read-only review code. DB checks_dec07 and separate uploads only. No production SQL state edits.
+- ui/browser.mjs: existing C1/C3/C4 production script, byte-copied from integration-dec04,11 checks pass at360/768/1280; no pageerrors, external requests or page overflow. Indexed real400 keeps input and shows the correct field error. New build passed with the existing >500kB bundle warning. Representative C1/C3/C4 screenshots inspected.
+- restart.mjs:3 checks (one per width), same-secret API restart without seed preserves session and campaign response; rotating the secret makes an actual Preview request401, clears storage, redirects with the server reason, and successful login returns to editor. No pageerrors. These are local automated checks, not student manual execution or full C1–C11 integration.
+
+Tooling corrections are disclosed: extended.mjs initially sent only one window and got400; corrected to the contract's three windows, preserving the initial partial receipt. The restart probe initially waited for the detail endpoint instead of the Preview endpoint and timed out; corrected only that response selector. The initial screenshot caught a transition, so the successful rerun uses reduced motion and waits350ms before capture. No product fix is claimed for these runner errors. A manual-preparation helper initially used node -e, which exposed seed.js's existing argv assumption; it now invokes a real temporary module file. No source fix was made.
+
+The existing PostgreSQL cluster was not accepting connections on its old port63686 (Windows bind permission denied); it was started on free loopback port59684, with fresh task databases. PostgreSQL was left running for the two prepared manual APIs. Only probe-owned API/browser/preview children were stopped.
+
+## Assigned reviews
+
+- PR185 exactfbe3a18: requested changes after independently reading all18 failed CI logs. The claimed8 missing-route-only runs include two mixed f2d9f22 runs, each with11 failures and a placeholder. Actual categories:6 missing-route-only,2 mixed missing-route/placeholder,10 placeholder-only. ci-audit.json retains extracted failed assertions and run IDs; raw logs can be fetched with gh run view ID --log-failed. The audit script's initial classification used the author's grouping; it was corrected after reading the mixed runs, without altering the extracted observations.
+- PR189 exactfe28ab2: approved after reading the full diff and independently replaying each11 section on fresh seed/new Express instance with the original checker:39/39 examples,0 FAIL. docs189 contains checker receipts/output; docs-check.mjs records the runner. Review inputs were temporarily written as untracked review189-*.md to docs/api for the original checker, then moved outside the repo; no existing contract was edited or temporary input committed. R8/S2 and exhaustive header/value checking are outside this replay.
+- PR190 exactb822200: requested changes for the incorrect non-merge commit count and the combined duplicate/NUL500 claim. At the document's base df83d70, git log --since=2026-12-01T00:00:00+07:00 --no-merges --format=%an gives199 (Minh90,Son70,Anh39), not166. Duplicate rows were wrongly accepted200; NUL returned500. The proposed92 total adds correctly but remains the team's decision. Rubric and issue122/124 records were read; no claim to independently replay every historical test version.
+
+Exact review bodies are retained. No teammate PR was merged or directly edited.
+
+## Completion limits and manual work
+
+Issue100 has the requested current-main C1/C3/C4 and session/restart evidence, subject to Son's review of this checkpoint. Issue102's incidents and R1 row already exist; this checkpoint appends the remaining personal prompt/log records. Issue101 remains open: automated assessment/S4/S5/S1 coverage is now added, but Minh explicitly requested one request per rule that Anh personally sends and reads. manual-walkthrough.md and manual-requests.ps1 prepare that work without claiming it happened. The prepared APIs use separate synthetic databases; case execution is still pending.
+
+Replay: set DATABASE_URL/JWT_SECRET/UPLOAD_DIR to an isolated DB/uploads, REVIEW_BACKEND to the checkout, REVIEW_HEAD to its SHA and REVIEW_OUTPUT to the desired receipt. extended.mjs seeds and mutates only this disposable data. The UI runner needs the existing Playwright installation via PLAYWRIGHT_MODULE and Chrome, plus npm run build in client; run from repo root. restart.mjs additionally uses REVIEW_OUTPUT as an output directory. docs-check.mjs needs its fixed reviewed commit in Git and writes temporary checker input in docs/api; move those untracked inputs outside the repo afterwards. Do not run these against a shared/demo database.

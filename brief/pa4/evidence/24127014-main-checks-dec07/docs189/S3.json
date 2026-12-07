@@ -1,0 +1,53 @@
+{
+ "base": "http://127.0.0.1:61318",
+ "examples": [
+  {
+   "where": "review189-S3.md:3",
+   "request": "GET /api/auth/me",
+   "expected": 401,
+   "status": 401,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/auth/me",
+  "GET /api/campaigns",
+  "GET /api/campaigns/:campaignId",
+  "GET /api/executive/campaigns/:campaignId",
+  "PUT /api/executive/campaigns/:campaignId/draft",
+  "POST /api/executive/campaigns/:campaignId/preview",
+  "POST /api/executive/campaigns/:campaignId/publish",
+  "POST /api/executive/campaigns/:campaignId/close-applications",
+  "GET /api/executive/campaigns/:campaignId/interview-setup",
+  "GET /api/executive/campaigns/:campaignId/interviewers",
+  "GET /api/executive/campaigns/:campaignId/rooms",
+  "PUT /api/executive/campaigns/:campaignId/interview-setup",
+  "POST /api/applications",
+  "GET /api/applications",
+  "GET /api/applications/statistics",
+  "GET /api/applications/export.csv",
+  "GET /api/applications/:id",
+  "GET /api/applications/:id/cv",
+  "PATCH /api/applications/:id/note",
+  "PATCH /api/applications/:id/screening",
+  "GET /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/generate",
+  "PATCH /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/confirm",
+  "GET /api/interviews",
+  "GET /api/interviews/:id",
+  "GET /api/interviews/:id/assessment",
+  "POST /api/interviews/:id/assessment",
+  "GET /api/campaigns/:campaignId/results",
+  "PATCH /api/campaigns/:campaignId/results",
+  "POST /api/campaigns/:campaignId/results/publish",
+  "GET /api/notifications"
+ ],
+ "covered": [
+  "GET /api/auth/me"
+ ],
+ "fails": 0
+}
