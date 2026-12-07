@@ -1,0 +1,9 @@
+
+server	UNKNOWN STEP	2026-12-04T09:57:42.6930680Z # Subtest: R4 shortlisting A01 leaves A02 unchanged — human assertion pending
+server	UNKNOWN STEP	2026-12-04T09:57:42.6960547Z not ok 61 - R4 shortlisting A01 leaves A02 unchanged — human assertion pending
+server	UNKNOWN STEP	2026-12-04T09:57:42.6974481Z   error: 'PA5 human assertion is pending; this test must not pass as an unfinished checkpoint'
+server	UNKNOWN STEP	2026-12-04T09:58:02.2256216Z # tests 84
+server	UNKNOWN STEP	2026-12-04T09:58:02.2257548Z # pass 83
+server	UNKNOWN STEP	2026-12-04T09:58:02.2258169Z # fail 1
+
+
