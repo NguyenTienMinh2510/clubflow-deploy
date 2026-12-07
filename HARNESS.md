@@ -69,6 +69,7 @@ Rules file: `CLAUDE.md` (`AGENTS.md` points tools to it). List: `git log --follo
 | 2026-12-01 | `da0f9a8` | Next steps come from the session hook | AI log P4-24127079-06 |
 | 2026-12-01 | `7ed5e77` | Server stack, commands and never list for PA#4 | PA#4 rubric (rules file needs the server part); AI log P4-24127079-12 |
 | 2026-12-04 | `4582fdf` | The hook refuses placeholder assertions, `.skip`, `.only`, `todo` | Incident 8; AI log P4-24127079-27 |
+| 2026-12-07 | `3ae25ec` | Current milestone changed from PA#3 to PA#4 and PA#5 | The opening line was out of date since 01/12; team decision on 07/12, found while scoring the PA#5 self-assessment |
 
 Rows that come from an incident: `4b17053` (incident 2) and `4582fdf` (incident 8). Rows that come from an AI log entry: every row naming one.
 
