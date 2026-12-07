@@ -9,7 +9,7 @@ Two local APIs were prepared on exact mainb858f0c, with separate synthetic Postg
 
 Current machine session metadata is `%LOCALAPPDATA%/clubflow-manual-dec07/session.json`; it stores owned PIDs/URLs, no token/secret. If these services have stopped, inspect that metadata before restarting; preparation refuses to reseed an existing database with tables. No shared/demo data is used.
 
-From the repository root in PowerShell7:
+From the repository root in Windows PowerShell5.1 or PowerShell7:
 
 ```powershell
 $caseScript='./brief/pa4/evidence/24127014-main-checks-dec07/manual-requests.ps1'
@@ -37,3 +37,4 @@ Run them individually in this order, rather than pasting all seven together. The
 R4 here is the note-isolation portion of the rule; the independent automated probe additionally checks a real Submitted→Shortlisted transition on a new same-applicant pair. S4 whole-public-DB/file-hash invariance and the HTML refusal control are automated evidence, not results of these manual requests. Do not label either as student-run until it actually happens. An S5 UUID response alone does not prove disk containment; inspect the dedicated uploads directory and the saved automated snapshot evidence too.
 
 After each case, record the exact command, actual status, a short description of the body and pass/not checked/fail in issue101. Never paste bearer tokens into GitHub. The final manual checklist remains pending until Anh has read and reported the results.
+

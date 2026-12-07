@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][ValidateSet('R2','R3','R4','R8','S4','S5','S1')][string]$Rule)
 # AI-prepared requests. Run one selected rule yourself and read the actual status/body.
-# This file does not claim that the student has run it. PowerShell 7 required.
+# This file does not claim that the student has run it. Supports PowerShell 5.1 and 7.
 $ErrorActionPreference='Stop'
 $repoRoot=(Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
 $session=Get-Content (Join-Path $env:LOCALAPPDATA 'clubflow-manual-dec07/session.json') -Raw | ConvertFrom-Json
@@ -9,11 +9,27 @@ function Login-Demo([string]$Email,[string]$Password){
  (Invoke-RestMethod -Method Post -Uri "$base/api/auth/login" -ContentType 'application/json' -Body (@{email=$Email;password=$Password}|ConvertTo-Json)).token
 }
 function Request([string]$Method,[string]$Path,[string]$Token,$Body=$null){
- $requestArgs=@{Method=$Method;Uri="$base$Path";Headers=@{Authorization="Bearer $Token"};SkipHttpErrorCheck=$true}
+ $requestArgs=@{Method=$Method;Uri="$base$Path";Headers=@{Authorization="Bearer $Token"};UseBasicParsing=$true}
+ $supportsHttpErrors=(Get-Command Invoke-WebRequest).Parameters.ContainsKey('SkipHttpErrorCheck')
+ if($supportsHttpErrors){$requestArgs.SkipHttpErrorCheck=$true}
  if($null -ne $Body){$requestArgs.ContentType='application/json';$requestArgs.Body=$Body|ConvertTo-Json -Depth 12}
- $r=Invoke-WebRequest @requestArgs
- Write-Host "$Method $Path -> $($r.StatusCode)"
- $r.Content
+ try {
+  $r=Invoke-WebRequest @requestArgs
+  $status=[int]$r.StatusCode
+  $content=$r.Content
+ } catch {
+  # Windows PowerShell throws on HTTP 4xx; display the actual response instead.
+  $httpResponse=$_.Exception.Response
+  if($supportsHttpErrors -or $null -eq $httpResponse){throw}
+  $status=[int]$httpResponse.StatusCode
+  $content=$_.ErrorDetails.Message
+  if([string]::IsNullOrWhiteSpace($content)){
+   $reader=[System.IO.StreamReader]::new($httpResponse.GetResponseStream())
+   try {$content=$reader.ReadToEnd()} finally {$reader.Dispose()}
+  }
+ }
+ Write-Host "$Method $Path -> $status"
+ $content
 }
 $executive=Login-Demo 'exec@clubflow.test' 'exec-demo'
 $student=Login-Demo 'studenta@clubflow.test' 'studenta-demo'
