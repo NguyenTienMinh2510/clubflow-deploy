@@ -2294,3 +2294,1172 @@ Entry IDs are `P3-24127233-<n>`; prompts are in `brief/pa3/brief-24127233.md`.
 **Commit / publication:** Commit only these owned personal files/evidence on docs/49-final-responsibility-audit from actual main5722030, push normally, open the required peer-reviewed documentation follow-up and request Minh. Final content/publication identifiers are reported in the PR and verified GitHub handoff; no self-referential hash or future approval is invented. This mandatory log follow-up is necessary after the independently approved #82 merge.
 
 **Publication follow-up:** Published initial audit content 3c881997734ba5028a3968e1ab8c4f81f7815170 by normal push and opened [PR #85](https://github.com/NguyenTienMinh2510/clubflow/pull/85). Published the author-merge handoff on [#84](https://github.com/NguyenTienMinh2510/clubflow/pull/84#issuecomment-7252847065) and the concrete aggregation/submission handoff on [#51](https://github.com/NguyenTienMinh2510/clubflow/issues/51#issuecomment-7252847295). Both identify the exact merged #82 and official #84 verdict, current #83 gaps, distinct author/reviewer responsibilities and inaccessible sources. This final personal-record follow-up preserves all prior history, records actual publications and still requires Minh's approval of the resulting final head. No additional runtime test or final submission claim is introduced.
+
+## PA4
+
+Entries from `ai-log/pa4/` grouped by member, unchanged except for one detail: the made-up connection string of P4-24127079-05 (a hook test) is described in words, because the team hook refuses a URL with a password; the source file keeps it. The PA#2 and PA#3 sections above are preserved as submitted.
+
+### Phạm Nhựt Anh (24127014)
+
+#### P4-24127014-01 — Preparation, assigned reviews and schema handoff
+
+Date: 1 December 2026 (UTC+7). Tool: Codex desktop, PowerShell/Git/GitHub CLI, Node and the unchanged lecturer checker; bundled Python/pypdf for original PA4/PA5 source requirements. Asked for: Prompt 1.
+Kept: proposed scope of #93-#102 and current 02/03 semantics, canonical C4 setup, stable IDs, separate draft/public state and owner boundaries. Merged #86 after Son's exact-head approval of 0c16da0 as main 275a814; removed the old feature branch. Started an independent #58 prep branch without editing submitted PA3 records.
+Changed: added an English preparation record with route/schema invariants, three R1 HTTP test designs, meaningful red-test requirements, exact verified PA2/PA3 incident cards, honest evidence gaps and meeting questions. No server/test/schema/contract implementation exists or is claimed in this batch.
+Reviews/checks: approved exact #89 000b6bd after workflow/package inspection and two real successful GitHub checks. Its CI starts on 1 December, not retrospectively in PA3. #90 at da0f9a8 has supplied tests 4/4 passing, but a separate probe shows MERGE advice with pending/in-progress/cancelled CI; requested changes in review 6124910634. Official hook documentation confirms exec_command can match Bash; did not invent an unsupported-matcher finding or claim local hooks ran.
+Contract baseline: original PA3 normal mock freshly started for each file; --strict-values --only 02-campaigns.md and --only 03-interview-setup.md each pass 32/32 with exit 0. Raw outputs/JSON/request logs saved. This is mock baseline acceptance only; PA4 DB/seed/backend remain unimplemented and #94 is not marked done.
+Incident provenance: inspected PA2 657a9bd -> 3216e7c focus fix and historical log; PA3 a0a3c75 defect, d13978a regression and 3ddd97b fix. No historical browser replay or CI red run was fabricated. No task was reported as manually performed by the student.
+Rejected: implementing proposed stack/schema before confirmation, manufacturing a red gate, loosening assertions, silently renumbering unrelated IDs, writing shared files or calling all PA5 evidence complete. New dependencies and human work remain meeting decisions.
+Commit: this preparation/log checkpoint. #58 gets the required four-part delivery comment; #93 stays open until the agreed schema incorporates it. Remaining backend tasks wait for the actual interfaces, then follow separate contract/test/code commits.
+
+#### P4-24127014-02 — Additional assigned harness reviews
+
+Date: 1 December 2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI and Git Bash in isolated synthetic staged-index fixtures. Asked for: Prompt 1; review requests #127/#129 arrived during the same preparation session.
+Checks/results: #127 exact 540a587 has executable mode 100755. Seven synthetic fixtures match expected allow/block behavior; the detected fake key is also printed verbatim by the failure output. Requested redaction and a regression in review 6124998500. No actual credential was used, no workspace hook installed and no project CI-red incident claimed. Raw fixture-result JSON is saved without credential contents.
+#129 exact b55f659: read all seven HARNESS sections, confirmed local lint/build scripts already exist at 4f484e4 before CI commit 000b6bd, and traced incident 1 to the recorded Codex/Playwright-assisted reproduction. Requested accurate local-versus-CI provenance and detector/actor wording in review 6124998768. Explicit TODO gaps are not rejected as if this skeleton were a final dossier. Corrected a review wording typo from nine-row to seven-section PA5 requirements; the findings were unchanged.
+Changed: appended these current review results to the preparation handoff and own growing log. Backend/schema/contracts/tests/client and shared harness files remain untouched.
+Rejected: treating a protective hook's raw credential echo as safe, claiming a synthetic gate fixture is a real project incident, assigning old local gate history to a new CI commit, or claiming manual student work from assistant-run browser automation. Fixes remain with Minh; re-review needs the corrected heads.
+Commit: this additional assigned-review record; no application test rerun is needed for own documentation changes.
+
+#### P4-24127014-03 — Re-review fixes and independent PA4 contract checkpoint (#94)
+
+- **Date / Tool:** 1 December 2026 (UTC+7); Codex desktop with PowerShell, Git/GitHub CLI, Python orchestration, Node's test runner and Git Bash for isolated hook fixtures.
+- **Asked for:** Prompt 2, accepting the preceding task execution plan. Begin with the three requested re-reviews, then complete dependency-ready PA4 work in issue order. Preserve the original prompt and all earlier entries.
+- **Kept:** existing endpoint shapes, all HTTP example blocks and IDs, role/error semantics, C4 as the only setup writer, stable position/window identities, independent public and working-draft state, and explicit empty room selection. The #94 branch starts from main 20d83cf. Existing personal brief/log text is carried forward unchanged from PR #130 at 7356ecb; that PR still requires Son's review.
+- **Changed:** contracts 02/03 now describe persistence across PA4 server restarts, fresh-seed preconditions, target-server authentication bootstrap and mock-specific versus database storage responsibilities. Removed obsolete claims that the PA3 mock is unimplemented. Corrected 03's misleading wording that it runs after 02: it now explicitly runs independently. Added dated Changes entries. No new endpoint, schema representation, dependency or lifecycle override was introduced. The extra studentB application requires no allocated-ID renumbering in these two files because neither sequence creates an application or asserts a newly allocated application/interview ID.
+- **Review #90:** inspected exact ba5ba8e and ran the supplied suite independently: 9/9 pass, zero skips. The prior unsafe MERGE advice is corrected for pending, cancelled, failed and absent checks; the new re-review-wait behavior also passes. Approved in review 6131818261. This is code/test review, not a claim that workspace hooks were installed or executed.
+- **Review #127:** inspected exact 0fe6a22 and ran the supplied suite under Git Bash in disposable repositories: 3/3 pass. The synthetic API key and DB password are rejected without printing their values; ordinary code passes. Approved in review 6131818859. No real credential was used and core.hooksPath was not changed.
+- **Review #129:** inspected exact 9138e12. The skeleton now separates local gate introduction 4f484e4 from CI integration 000b6bd, and accurately identifies the account-switch reproduction as AI-assisted headless Chromium/Playwright rather than manual student work or a maintained automatic gate. Approved in review 6131819408. Remaining TODOs still require real final evidence; approval does not certify the finished PA5 dossier.
+- **Checks:** unmodified tools/contract-check.mjs with --strict-values --only; ran 03 first against its own fresh normal mock process, stopped it, then ran 02 against another fresh process. Both exit 0, 32/32 examples each, zero FAIL lines. Compared every fenced HTTP block byte-for-byte after newline normalization with main: unchanged. git diff --check passes. Raw outputs, request logs, JSON summaries and exact review links are in brief/pa4/evidence/24127014-contracts-94/. No UI/source behavior changed, so no new browser acceptance run is claimed.
+- **Rejected / limits:** did not treat mock success as Express/PostgreSQL acceptance, weaken assertions, alter original tools, renumber unrelated IDs, edit Minh's schema/shared rules, merge another author's PR, or invent a red R1 test caused only by a missing server/import. At this checkpoint main has no server/ and #115/#119/#121 remain open. Issue bodies mark assignments agreed, while the main meeting minutes still say decisions are unresolved; record this discrepancy rather than fill in the minutes ourselves. #93 is delivered but remains open until incorporated into schema. #95–#101 wait for their actual dependencies. #102 remains ongoing, including the BACKEND R1 row and HARNESS contributions after their shared foundations are available. Any work recorded as Tool: none must actually be performed by the student.
+- **Commit:** contract checkpoint 25c84fdcca73650068535e83f2e68f085291c01c; subsequent evidence/log commit on docs/94-pa4-campaign-setup-contracts. PR approval and merge are separate from local completion.
+
+#### P4-24127014-04 — Review M-1/M-2 and resolve contract review wording
+
+- **Date / Tool:** 2 December 2026 (UTC+7); Codex desktop, Git/GitHub CLI, Node/npm, Python/pypdf for the original PA4 rubric, local PostgreSQL 17.7 and an isolated database. Prompt 3.
+- **Kept:** Minh's ownership of shared schema/config/helpers/CI. Detached worktrees at exact #133 769aa2a and #134 cc5470c. No teammate source or original lecturer tools changed. Existing personal logs remain append-only.
+- **Changed:** synced the published #94 branch by merging main f2175ca, enabled the merged team pre-commit hook via core.hooksPath, then addressed Minh's non-blocking #131 wording comments in f1e9d7b. Replaced remaining obsolete registration/A3 status claims with current registration and historical PA3 evidence references. All HTTP blocks remain identical; added Changes entries dated 2 December. This is documentation correction, not a new API behavior.
+- **Review #132:** exact 8b2116f, only eight meeting-table conclusion rows changed, consistent with coordinator's issue assignments and referenced plan. CI green; approved. This does not claim that proposed human work has already occurred.
+- **Review #133:** exact 769aa2a, npm ci --ignore-scripts succeeds; lint exit 0; original six tests pass on a new isolated PostgreSQL 17.7 database, including repeat seed and required accounts/notes/room selection. Schema contains the A-0 working_draft/public separation and canonical setup relations. Approved foundation only: resource routers are not mounted and no R1/API acceptance is claimed. #93 remains pending incorporation into main.
+- **Review #134:** exact cc5470c. Reproduced all 40 changed source/test files by formatting M-1 originals with the new Prettier config; every result matches, so these edits are formatting-only. Client format:check/lint/build and server format:check/lint pass. Original server tests 6/6 pass on the isolated database. Client retains three existing shared lint warnings and a bundle-size warning. GitHub client/server CI checks are successful; merge remains the author's responsibility after #133.
+- **Checks / evidence:** raw successful outputs, 40-file equivalence results and exact approval links in brief/pa4/evidence/24127014-foundation-review-dec02/. Initially attempted Docker, but the postgres:17 pull timed out and Docker subsequently became unavailable. Used a separately initialized loopback-only PostgreSQL 17.7 data directory instead; never reset an existing project database. Discarded an interrupted client output containing NUL bytes and reran the client gates to obtain complete successful output. No interrupted output is cited as a pass.
+- **Interpretation correction:** the PA4 rubric's written-first test criterion prohibits a test that would PASS merely because a route is absent; it requires a successful request in the same test. A new test that expects 400 plus a valid 200 control can legitimately be red on the route-less foundation, but that red result proves only missing HTTP behavior, not isolated validation failure. Earlier notes were too restrictive when treating any missing-route red result as inherently invalid. Keep the positive control and identify the actual failure cause, without manufacturing a different baseline.
+- **Rejected / remaining:** no fabricated human assertion, Tool: none entry, manual student browser check, CI red history or backend completion. Do not rewrite old entries to hide the earlier interpretation; this correction is appended. #95 still needs its actual HTTP tests; #98 awaits #119; #100 awaits #121. #130 still awaits Son. Updated #131 must be reviewed at its new head; no author merge is presumed.
+- **Commit:** contract wording f1e9d7b; this evidence/log checkpoint. Review URLs in review-approvals.json.
+
+#### P4-24127014-05 — Record the verified PA3 Close regression in HARNESS (#102)
+
+- **Date / Tool / request:** 2 December 2026; Codex desktop, Git/source inspection; Prompt 3.
+- **Kept:** the existing HARNESS skeleton and other members' incidents. The #102 branch starts from latest main f2175ca and carries forward the pending #131 personal records as a dependency, without editing older entries.
+- **Changed:** filled Incident 3 with the a0a3c75 working-draft/Close defect, d13978a red browser regression, 3ddd97b fix and exact P3 log references. Distinguished the teammates' initial report, subsequent automatic reproduction and local gate from CI history. Existing server-derived-state rules already cover the principle, so recorded the specific regression rather than invent a new CLAUDE rule.
+- **Checks:** git show confirms the three commits and regression/fix order; inspected P3-24127014-30/31 and the script assertions. Historical red counts are [0,0] versus [1,1]; the subsequent green run is attributed to the original log, not claimed as rerun today. git diff --check passes. No application behavior changed.
+- **Rejected / remaining:** no fabricated CI gate, manual student test or alteration of a teammate's record. BACKEND R1 documentation and genuine student-authored work remain pending; #102 is not complete.
+- **Commit:** this incident's own docs(harness) commit, separate from the PA2 incident.
+
+#### P4-24127014-06 — Record the PA2 focus incident and own release gate (#102)
+
+- **Date / Tool / request:** 2 December 2026; Codex desktop, historical source/log inspection; Prompt 3.
+- **Changed:** added a separate HARNESS incident for the 657a9bd native-date focus defect, automated B3 traversal and 3216e7c focus-within fix. Correctly labeled the PA2 log's historical P4-prefixed entry; no milestone/date was changed. Filled only Anh's team row and assigned his C3 early-Close confirmation gate, explicitly marking the student walkthrough pending.
+- **Checks:** inspected 3216e7c's page-scoped CSS diff and original PA2 log, which records two missing outlines before the fix and 32/32 reachable controls with no missing ring afterward. Original log explicitly reports no manual user edits. git diff --check passes; no source/UI change or new historical replay is claimed.
+- **Kept / rejected:** kept other members' records and shared TODO gaps. Rejected inventing a human completion, Tool: none entry, CI run or retroactive rule amendment. The Early Close row defines responsibility and the required confirmation; it is not evidence that the student performed the check today.
+- **Remaining:** #102 stays open for real R1 BACKEND evidence and genuine student work. This commit is separate from incident 3 as the issue requires.
+- **Commit:** this PA2 incident's docs(harness) commit.
+
+#### P4-24127014-07 — Commit and execute the R1 HTTP red baseline (#95)
+
+- **Date / Tool / request:** 2 December 2026; Codex desktop, Node's test runner and an isolated PostgreSQL 17.7 database; Prompt 3.
+- **Kept:** exact contract field/error semantics, original lecturer tools, schema/seed/helpers, existing foundation tests and peer-review workflow. Branch test/95-r1-campaign-publish starts at main f2175ca and merges the reviewed #133/#134 foundations and pending own records as explicit dependencies; teammate commits are preserved, not reauthored.
+- **Changed:** added server/test/r1-campaign-publish.test.js in f6a2da8 before implementation: three tests named R1 first, for absent name/title, closesAt before opensAt, and absent position quota. Each test resets through the shared seed, saves a working draft, captures before/after Executive and public state, requires the appropriate field error and unchanged state, and sends a valid publish control before assertions. A uniform error response cannot pass. No skipped/only/todo tests.
+- **Checks:** first committed file ran against the actual createApp: all 3 R1 tests fail with HTTP 404 versus expected 400 because no campaign router is mounted. This is the explicit red cause, not a claim that implemented validation was exercised. A preliminary run overlapped dependency installation and failed on missing pg; discarded it and reran only after npm ci completed. Only the real 3-test HTTP run is stored as red evidence.
+- **Formatting / current gates:** merged reviewed #134, then formatted only the new test in b76027e; no assertion changed or was removed. npm ci --ignore-scripts succeeds, format:check/lint pass. Full npm test: 9 tests, 6 foundation pass / 3 R1 fail, exit 1. Raw outputs and both checkpoint summaries are in brief/pa4/evidence/24127014-r1-red/. Do not label this branch green or merge it standalone.
+- **Rejected / remaining:** no fake server behavior to manufacture a validation red, no weakened positive control, no alternate test app, no implementation mixed into the first test commit and no fabricated Tool: none entry. #96 must implement after f6a2da8 and prove these unchanged tests green; #97 and downstream R7/S1/client work remain open. The student-authored assertion responsibility is still genuine work to be performed, not attributed to this assistant-written file.
+- **Commit:** red tests f6a2da8; formatting b76027e; this subsequent evidence/log commit. Review the tests as a checkpoint; merge only a later approved green implementation that carries their original history.
+
+#### P4-24127014-08 — Correct HARNESS incident classification after review
+
+Date: 2 December 2026. Tool: Codex desktop. Asked for: Prompt 4.
+Changed: addressed Minh's changes-requested review on #135. Restored the reserved Incident 3 automatic-gate TODO; renumbered the human-reported Close issue and one-off keyboard check as incidents 4/5 and updated Anh's team-row references. Their original detection provenance remains unchanged. The earlier placement was incorrect: adding a regression after a teammate report does not establish that an automatic gate first caught the incident.
+Checks: inspected the review, headings and references; git diff --check passes. No source behavior, older log entry, teammate incident or original rubric changed. No new test run is claimed for this documentation correction.
+Kept/rejected: kept accurate original history and missing-evidence disclosure. Did not fill the reserved slot with a deliberate R1 test-first failure or fabricate an assistant error/automatic detector. #102 remains ongoing; genuine student work remains pending.
+Commit: this separate correction checkpoint on #102, followed by re-review request to Minh and Son.
+
+#### P4-24127014-09 — Campaign API implementation and assigned auth/schedule reviews
+
+- **Date / Tool / request:** 2 December 2026; Codex desktop, Git/GitHub CLI, Node/Express, original lecturer checker and an isolated PostgreSQL 17.7 database; Prompt 4.
+- **Kept:** original f6a2da8 R1 tests and their red history; contract-before-code ordering; fixed seed/schema/config/auth/error-handler ownership; existing role middleware; no extra package. #96 branch created from main 58379ba, carrying the pending #136 tests/personal records and reviewed #137 auth dependency. No published history rewritten.
+- **Changed:** additional state tests committed first at 238bbc5; implementation 6f313b4 adds server-owned validation adapted from reviewed PA3 semantics, parameterized transactional campaign data access, seven contract-02 routes and their app mount. Working draft is stored separately in JSONB; Preview never persists/allocates IDs; Publish atomically validates and replaces content/positions while preserving canonical setup; UUID position IDs remain stable after save; Close preserves configured deadline/applications and is idempotent. Read/write transactions lock schedule then campaign rows. Applied #135 incident-classification correction to the inherited dossier; no fake automatic-gate incident.
+- **Checks:** format:check/lint clean. Full npm test 27/27, zero skips. Separate Node process reads saved draft/new position IDs without reseeding. Original f6a2da8 test file replayed byte-for-byte against implemented routes: 3/3 pass; scratch file removed. No existing test, contract, seed or mock edits after implementation. Evidence at brief/pa4/evidence/24127014-campaign-api/.
+- **Contract result / remaining:** strict 02 against fresh real backend is 26/32, NOT complete acceptance. Fixed own public unknown-ID wording found in the first run. Remaining two 401 and three 403 message mismatches plus malformed-JSON message/fields shape originate in shared helpers/handler. Reported exact differences to Minh in #96 comment 7350843846; did not edit his source, weaken foundation tests or revise contract to hide failures. #96 remains open until resolved and reviewed.
+- **Auth review #137:** exact 30b1a34: npm ci --ignore-scripts, format/lint, 20/20 tests and strict 01 checker 5/5 on real server. Approved review 6154103595. #93 data handoff closed only after #133's schema was actually merged to main 0f1b988; no route completion was inferred from that handoff.
+- **Schedule review #138:** exact 8c0011a: supplied format/lint and 32/32 tests pass. Independent two-transaction HTTP probe demonstrates loadContext reading slot duration before waiting on schedule lock: concurrent canonical duration 20->30, then Generate still returns 201 with 20-minute rows. Requested changes in review 6154309381, with deterministic reproduction and recommendation to read canonical settings after acquiring the serialization lock. No teammate implementation/assertion changed.
+- **Rejected / limits:** no synthetic response adapter, alternate test app, incomplete-output PASS, handler duplication, schema alteration or hidden contract relaxation. #97/#98/#99/#100/#101 remain pending; #102 needs real BACKEND evidence and genuine student work. Basic confirmed-state checking in this route does not claim shared R7 integration complete. No Tool: none or manual student browser check was fabricated.
+- **Commit:** tests 238bbc5; implementation 6f313b4; inherited HARNESS correction 0635993; this subsequent evidence/log commit. PR review/CI/merge outcomes are checked separately.
+
+#### P4-24127014-10 — Synchronize reviewed campaign branch with main
+
+Date: 3 December 2026 (UTC+7). Tool: Codex desktop; Prompt 5.
+Minh's review of #140 at ca55f38 confirms the six shared error-convention mismatches belong to him and will be fixed test-first in a separate PR; nothing is changed in the contract on Anh's side. He instructs git merge origin/main and identifies the only conflict as Anh's own AI log. Merged main 7f7d88b at 79e6b9f, verifying every main log entry already exists verbatim in the branch before preserving its complete entries 01–09. No entry removed, edited or renumbered; no source/assertion change and no published history rewrite. The conflict is resolved, not left in the working tree.
+The previous authorized batch merged approved #131 at 3393d13 and corrected #135 at b5ff11a after exact-head approvals and successful CI; #93 was closed only after schema incorporation. #140 implementation remains 27/27 unit tests and 26/32 strict contract acceptance pending Minh's shared fix, not complete acceptance. New review requests #138 (fixed race) and #139 (Confirm) will be checked separately. No fresh runtime result or human-work completion is claimed by this synchronization entry.
+Commit: this synchronization record; underlying main merge 79e6b9f.
+
+#### P4-24127014-11 — Verify fixed schedule and Confirm dependencies
+
+Date: 3 December 2026. Tool: Codex desktop; Prompt 5.
+#138 exact 9a508ed: reviewed lock-before-canonical-read fix and the new test-first regression; local format/lint and 33/33 tests pass. Approved review 6160954857, resolving prior P1. #139 exact 833f52b: format/lint and 39/39 pass; reviewed Confirm readiness/transaction/shared assertNotConfirmed, approved review 6160955194. Consumers must preserve schedule-first locking and integrate the helper in the same transaction; no completed 02/03 integration is claimed yet.
+An exploratory SQL-only status probe produced a rejected application in a confirmed schedule, but contract 04 explicitly prohibits switching an already Shortlisted application to Rejected. Discarded that unreachable fixture as a review finding rather than invent a requirement. No teammate code/test/contract was edited. Raw valid test outputs and approval URLs are in brief/pa4/evidence/24127014-setup-api/. Tool:none or human completion is not invented.
+Commit: this review/evidence checkpoint; no source change to Minh's PRs.
+
+#### P4-24127014-12 — Implement canonical interview setup (#97)
+
+Date: 3 December 2026. Tool: Codex desktop, PostgreSQL 17.7 test database, actual HTTP/Node processes, original checker; Prompt 5.
+Kept: campaign #140 dependency and original R1 assertions, schema/seed/helper ownership, read-only campaign setup assertions, schedule-before-campaign lock order and named resource wrappers. Branch starts from latest main and carries the pending campaign prerequisites without rewriting history.
+Changed: test commit 5dc7cc9 before implementation af6af47. Added GET/PUT setup and safe room/interviewer catalogues, transactional SQL replacement, explicit empty room persistence, indexed validation, published-position catalogue checks, first-application date/window locks and conservative draft-state availability-extension policy. Reused the existing pure time/window validators; no mock runtime import, new package or shared handler edit. For unpublished campaigns, compatibility uses their saved draft closing date.
+Unexpected gate result: initial npm test was 31/32. The new date-change fixture shifted offered windows but left interviewer availability on the previous date; field validation correctly returned 400 before the intended state lock. Corrected only the request fixture at b99ac36 by shifting availability too. Retained all 409/state-preservation/positive-control assertions. No contract rule or API precedence changed. The original erroneous fixture and its output remain inspectable; do not claim every original setup fixture is flawless or that the initial unexpected run passed.
+Checks: corrected full suite 32/32, zero skips; format/lint clean. Two independent Node processes, no reseed between, confirm roomIds=[] persists, catalogue stays complete and public setup projection matches. Fresh strict 03: 24/32; separately fresh strict 02: 26/32. Remaining failures are the acknowledged shared authentication/body-error conventions, not hidden by changed contracts/assertions. Evidence includes initial red, unexpected red, corrected green, restart result and strict failures.
+Rejected/remaining: no weakening expected status, disabling checks, overriding time/seed, alternate API app or fabricated human check. #97 is a reviewable implementation checkpoint, not full accepted completion while shared errors remain. #98 shared helper integration is next. Requested the student to author one S1 assertion in chat for genuine non-delegated work; no answer/Tool:none is presumed.
+Commit: tests 5dc7cc9, implementation af6af47, fixture b99ac36, this subsequent evidence/log commit.
+
+#### P4-24127014-13 — Integrate shared R7 guards for campaign/setup (#98)
+
+Date: 3 December 2026. Tool: Codex desktop, original node:test suites and isolated PostgreSQL; Prompt 5.
+Kept: reviewed M-5 #139 at 833f52b and fixed M-4 history, original R1/setup assertions, transaction boundaries and schedule-first lock order. #98 branch starts from main and carries #140/#141 plus the reviewed dependencies; no teammate code is edited or reauthored.
+Changed: contract-first 06e6792 aligns only the isolated Confirmed-state message with Minh's integration instruction, before caller code. Test-first 8d0f71a adds actual mutation-after-Confirm/state-preservation and observed lock-queue tests. Initial two tests are red on the old local message; the earlier basic guards already rejected writes, so no missing-lock bug is fabricated. Implementation 3aa9247 replaces inline confirmed checks with assertNotConfirmed inside the same transaction for draft/preview/publish/Close/setup writes. Existing exclusive schedule locking precedes the shared check to avoid SHARE-to-UPDATE upgrade deadlocks.
+Checks: unchanged new tests are green; full suite 53/53, no skips; format/lint pass. Tests send successful controls and actual Generate/Confirm; fixtures change only Submitted A12/A13 to Rejected, respecting contract 04. Concurrent test observes Confirm waiting first and setup write waiting second, then confirms 200/409 after release with unchanged setup. Fresh strict 02 is 26/32 and 03 is 24/32, the known shared-convention gaps acknowledged by Minh; no full contract PASS is claimed. Raw red/green/strict results are in brief/pa4/evidence/24127014-r7-consumers/.
+Rejected/remaining: no assertion weakening, synthetic server response, duplicated handler, schema change, caller check outside the transaction or fictitious human work. PR merge follows dependency review and shared fixes. The student has now supplied an S1 assertion; it will be applied verbatim under #99 with separate authoring/application provenance, not retroactively attributed to this R7 code.
+Commit: contract 06e6792, tests 8d0f71a, code 3aa9247, this evidence/log checkpoint.
+
+#### P4-24127014-14 — Student-authored assertion (non-delegated contribution)
+
+Date: 3 December 2026. Tool: none for the student's authoring of the one assertion and explanation in chat (Prompt 6). The student supplied exactly `assert.equal(injected.status, 404);` and explained that a parameterized unknown campaign ID remains literal data and therefore returns 404 instead of leaking records or raising SQL syntax errors. This records authoring provenance only: Codex mechanically inserted the line and wrote/ran the surrounding test. No manual editor/browser action or authorship of the whole file is claimed. The original response, including its Vietnamese explanation, is preserved verbatim in the brief.
+Evidence: server/test/s1-campaign-setup.test.js, the assertion directly after the student-author comment; applied in 133bc30. This genuine student contribution was received after the earlier entries that correctly recorded it as pending.
+
+#### P4-24127014-15 — S1 audit and additional HTTP coverage (#99)
+
+Date: 3 December 2026. Tool: Codex desktop for audit, surrounding test harness, mechanical application and execution; Prompt 5 plus the student contribution in Prompt 6.
+Kept: the student's assertion unchanged and existing production SQL parameterization. Contracts 02/03 have no search/filter/sort query inputs, so no unsupported endpoint/parameter is invented. The source audit lists fixed SQL identifiers/order clauses and bound campaign/content/setup values.
+Changed: additional real-HTTP tests 133bc30 cover injected path IDs for public/Executive/setup/catalogue resources, successful route controls, unchanged database IDs and SQL-like campaign names persisted as private text without changing public content. Only the single attributed assertion and its explanation are student-authored; all other code/application/checks are AI-assisted.
+Checks: targeted S1 suite 2/2 pass; format:check/lint clean. Existing combined suite was 53/53 before adding this file; do not claim a new local 55-test run that was not performed. Raw targeted output and provenance are in brief/pa4/evidence/24127014-s1/; audit is brief/pa4/S1-audit-24127014.md. No production SQL, original tool, contract, schema, seed or existing test changed. Parameterization already existed, so these tests are additional coverage, not fabricated test-first security-red evidence; team S1 written-first auth evidence remains in #137.
+Rejected/remaining: no blacklist replacing bound queries, no fake red gate, no blanket quote rejection, and no attribution of AI-written harness/execution to Tool:none. Merge depends on #140/#141/#142 and peer review. Broader strict contract gaps remain assigned to Minh's shared error conventions.
+Commit: test/audit/student assertion 133bc30; this subsequent evidence/log checkpoint.
+
+#### P4-24127014-16 — Document a genuine automatic-gate incident (#102)
+
+Date: 3 December 2026. Tool: Codex desktop; Prompt 5/6.
+Changed: filled the reserved HARNESS automatic-gate incident with the unexpected maintained npm-test failure of the assistant's inconsistent date-change fixture: source 5dc7cc9, implemented candidate af6af47, actual 400 versus intended 409, correction b99ac36, then 32/32. This is explicitly a test-fixture error, not a production lock defect, initial human report, one-off keyboard check or deliberate missing-route baseline. Raw unexpected and corrected outputs were already preserved in #141's evidence.
+Kept: original source/history and every assertion; existing PA2/PA3 incidents stay 4/5. No teammate incident or historical log rewritten. No new CLAUDE rule or CI failure is invented; existing validation precedence and no-weaken rules explain why the fixture was corrected. Updated own team-row references and recorded the actual student-authored assertion/explanation, with Codex's mechanical application/harness/execution separated.
+Checks: inspected 5dc7cc9/af6af47/b99ac36 and saved outputs; diff check passes. This documentation change needs no new runtime replay. Requested peer review to assess the evidence; do not claim the entire HARNESS or team submission is complete.
+Commit: this incident's separate docs(harness) checkpoint.
+
+#### P4-24127014-17 — Prepare the owned BACKEND R1 contribution (#102)
+
+Date: 3 December 2026. Tool: Codex desktop; Prompt 5.
+Changed: prepared brief/pa4/BACKEND-R1-24127014.md with the R1 implementation files, exact test command/names, negative/positive controls, saved/public-state semantics, red-before-code provenance and original-file green replay. Minh remains owner of the shared root BACKEND.md; this is a ready contribution for his assembly, not a claim that the root submission document exists or is finished.
+Kept: honest distinction between R1 pass, combined tests, targeted S1 coverage and incomplete strict contract acceptance. No human execution, new test run, CI history or completed hand-in fabricated. Diff check passes; only documentation changed.
+Commit: this contribution checkpoint, separate from the automatic-gate incident.
+
+#### P4-24127014-18 — Review shared error fixes and attempt the prep synchronization
+
+Date: 3 December 2026. Tool: Codex desktop, Git/GitHub CLI, Node/npm and an isolated PostgreSQL 17.7 cluster; Prompts 7–9.
+Kept: original contracts/checker, append-only personal records and teammate ownership. Reviewed exact #145 baf07b0: test-only 682641a precedes source fix 47899fe. Inspected all defaults and malformed-JSON response shape; explicit bad-token and oversized-body behavior stay unchanged.
+Checks: independent format:check/lint pass. Full local suite is 39/40: unchanged S2 child-start test exceeded its existing five-second limit during the loaded run. Preserved that failure, then ran the unchanged foundation suite 7/7 and isolated S2 1/1 successfully. Four exact-head GitHub checks were successful. Approved #145 with those precise limits; no new local 40/40 claim, test weakening or full strict-resource acceptance. Raw outputs are in brief/pa4/evidence/24127014-errors-review/.
+Prep #130: in a separate worktree, merged main de1eb0b and resolved only the two own add/add files after programmatically proving each entire older-side text is contained in main. The commit was blocked by the existing hook detecting a DB URL in Minh's historical log at ai-log/pa4/AI-LOG-24127079.md:56. Did not print its value, bypass the hook or edit the teammate's record. Posted the blocker on #130; resolved merge remains uncommitted in the isolated prep worktree, not pushed. Existing whitespace in inherited raw evidence was observed, not rewritten.
+Remaining: Minh authors/merges #145; afterward synchronize resource branches and rerun independent fresh-seed strict 02/03 before requesting acceptance. #140 remains changes-requested; approvals on downstream PRs do not remove their dependencies. #136 remains a historical red checkpoint, not a standalone merge candidate. No teammate PR was merged.
+Commit: this review/evidence checkpoint, before the separate client evidence commit.
+
+#### P4-24127014-19 — Independent real-API C1/C3/C4 browser checkpoint (#100)
+
+Date: 3 December 2026. Tool: Codex desktop, Playwright/Chrome and Vite preview against real Express/PostgreSQL; Prompt 9 continuing Prompt 5. Applied ui-ux-pro-max guidance for responsive layout, labels and errors beside fields; repository rules take precedence. No app source/design change or package installation for the client.
+Changed: added a reproducible evidence runner, result JSON and screenshots. At 360/768/1280, directly opened C1 and protected C3/C4, used real sign-in, saved/reloaded a private draft without changing public content, published, and saved/reloaded roomIds:[]. A two-actor stale-position workflow produced a real indexed C4 400 with retained input and correct inline error/ARIA linkage. The runner blocks external requests and saves no token.
+Checks: final run exits successfully: 11 checks, zero page errors, zero external requests, one h1 and labelled controls, no horizontal overflow. Visually inspected representative C3-360, C4-768, C1-1280 and indexed-400 screenshots. Initial assertions passed but preview cleanup hung; fixed the runner cleanup only and reran the whole script cleanly. A subsequent formatter pass is whitespace-only; syntax check passes. Evidence is in brief/pa4/evidence/24127014-real-api-ui/. Source is unchanged from 43b43b0; the d343a72 main merge brings teammate documentation only.
+Limits: this is a partial #100 checkpoint. Shared #121 401 handling remains pending, as do integrated final restart/secret-rotation checks and #101's actual Son routes. Did not modify shared helper/layout, original tools/contracts/mock, another member's log or claim manual student testing. #100/#102 are not closed merely because this evidence is ready.
+Commit: this separate client verification checkpoint, after f1f994b review/log commit.
+
+#### P4-24127014-20 — Recheck campaign acceptance after author-merged #145
+
+Date: 3 December 2026. Tool: Codex desktop, Git, original lecturer checker and owned isolated PostgreSQL 17.7; Prompt 10 (Checks repo, lists my tasks for PA4 and make a plan to do it properly.) followed by Prompt 11 (ok do it).
+Changed: merged current main 494a22c into published #140 using merge commit 60ebf88, preserving history and ownership. This brings Minh's author-merged shared error fix, not a campaign-side workaround. Carried forward own already-published prompts/log entries unchanged to keep this checkpoint current.
+Checks: from a fresh strict02 database seed and separate actual server process, unchanged strict contract 02 now passes 32/32, exit 0 and zero FAIL lines. Raw outputs are in brief/pa4/evidence/24127014-campaign-strict-dec03/. Earlier 26/32 output remains preserved; did not relabel it or edit any expected response/checker/seed. This is a resource acceptance rerun, not a new full combined suite or browser run. Request Son's review at the updated head; #96 is not closed before integration.
+Commit: this acceptance evidence checkpoint after the separate dependency merge.
+
+#### P4-24127014-21 — Recheck interview setup acceptance after #145
+
+Date: 3 December 2026. Tool: Codex desktop, Git, original lecturer checker and owned isolated PostgreSQL 17.7; Prompt 11.
+Changed: merged main 494a22c into published #141 using e8affd7, preserving source/history and incorporating Minh's author-merged shared error fix. Carried forward current own records unchanged; no teammate log/source rewritten.
+Checks: fresh dedicated strict03 seed, new actual server process and unchanged --strict-values --only 03-interview-setup.md pass 32/32, exit 0, zero FAIL lines. Ran independently of contract 02. Earlier 24/32 evidence is retained. No contract/assertion/checker/schema/seed or implementation change to manufacture a pass, and no new combined suite/browser acceptance claimed. Evidence is brief/pa4/evidence/24127014-setup-strict-dec03/. Request Son's acceptance review at the updated head before integrating #97.
+Commit: this evidence checkpoint after the separate dependency merge.
+
+#### P4-24127014-22 — Review results API #150 and report a real malformed-input defect
+
+Date: 3 December 2026. Tool: Codex desktop, Git/GitHub CLI, real HTTP/Node and isolated PostgreSQL 17.7; Prompt 11.
+Checks: read exact #150 86816c8 source/tests/contract07; supplied results suite independently passes 4/4. Dedicated review150 DB/uploads in the owned loopback-only cluster; installed dependencies reused through a junction with unchanged package requirements. Own probe first sends a valid pass decision (200), then decision:[pass] (500 SERVER_ERROR), and reads the unchanged prior decision after rollback. Raw outputs, JSON and probe are in brief/pa4/evidence/24127014-results-review-dec03/.
+Finding: String(item.decision) allows an array through the enum check; PostgreSQL rejects its array literal through the existing decision CHECK. Contract requires an indexed 400 for the wrong JSON type. Requested changes from Minh with a regression/valid control before an exact-string fix. Did not edit teammate implementation, contract, constraint or tests. Other supplied fixtures use SQL setup plus actual Generate/Confirm, so did not claim complete 02/03/04 integration or applicant result projection from route04.
+Integration: #145 is now author-merged; own #140/#141 strict acceptance reruns are recorded separately in entries20/21. Attempting to bring #141 into #147 conflicted only in own brief/log; aborted cleanly under CLAUDE.md, reported to Minh and requested preservation-union guidance. This documentation checkpoint copies forward existing own records with a containment assertion; it does not resolve that merge or change app source. #130 remains blocked by the shared hook/history issue; its prep artifact is absent from main, so it was not falsely closed as redundant.
+Commit: this separate review evidence checkpoint; session #151 review continues independently.
+
+#### P4-24127014-23 — Review shared session expiry #151 and reproduce a stale-401 race
+
+Date: 3 December 2026. Tool: Codex desktop, ui-ux-pro-max responsive/error guidance, Playwright/Chrome, Vite preview and owned isolated PostgreSQL; Prompt 11.
+Checks: exact #151 7f2b887 npm ci/build succeed; lint has the three existing warnings. Positive invalid-session, visible server reason, wrong-password401 and successful return-to-editor behavior pass at360/768/1280 with no horizontal overflow. Visually inspected sign-in evidence. Separate targeted race rotates the actual backend secret, holds its real Preview401, signs out/relogs successfully, observes a new stored session, then releases the unchanged old response: the new session is erased and sign-in is shown. Zero page errors. Requested changes: bind expiry to the failed request token, ignore stale failures and add a regression before fixing. No teammate source edited.
+Provenance: raw outputs/screenshots/runner and full dist hash manifest plus actual DB isolation receipt are in brief/pa4/evidence/24127014-session-review-dec03/. Final race-only JSON explicitly carries the three earlier positive records; it does not claim those viewports reran in that invocation. Earlier probe full-navigation/fixed-URL/readiness assumptions caused runner failures; corrected only the test runner, kept disclosure and did not call them product defects. Shared #121 and full #100 stay pending the actual fix/integrated checks. No human walkthrough or student-authored assertion is attributed to this assistant-run evidence.
+Commit: this separate session-review evidence checkpoint after the results review; dependency acceptance remains on the separately pushed #140/#141 branches.
+
+#### P4-24127014-24 — Execute authorized delivery checks and review corrected blockers
+
+Date: 3 December 2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI, Node, Chrome/Playwright, Vite preview, installed PostgreSQL 17 and PDF inspection tools. Asked for: Prompts 12/13; implement the delivery plan, explicitly restricted by the user to Anh-owned edits.
+
+Kept: created a separate loopback-only disposable PostgreSQL cluster and dedicated databases; rechecked existing owner fixes without editing their implementations. Full local backend suite at ca4b04c passes 55/55, zero skip/fail, 121.83 seconds. Strict contract02 at 706b7fd and contract03 at a88e2b1 each pass 32/32 from separate fresh seeds. Exact current PR heads: results #150 267f941 tests5/5; seed #152 7626797 foundation8/8; clock #153 87b4c2b confirm6/6; each server format/lint passes. Session #151 81385a7 helper3/3/build/lint pass (existing three lint warnings and bundle-size warning). Actual production-browser expiry/wrong-password/return checks pass at360/768/1280; the real delayed old-secret401 no longer clears the newer token; zero page errors. Visually inspected all three sign-in widths. Submitted approvals #150/#151/#152/#153 as assigned reviewer; authors still merge.
+
+Changed: added reusable strict/browser replay runners and evidence under brief/pa4/evidence/24127014-plan-implementation-dec03/; appended an explicitly dated R1 contribution correction instead of rewriting earlier results. Reviews include exact heads and distinguish isolated fixture tests from integrated acceptance. Read #154 and requested correction of its two human-review claims to AI-assisted Codex/Playwright provenance. Read the rubric-only #155 PDF (12 pages rendered; first page and full contact sheet inspected) and approved its addition without modifying the lecturer file or claiming independent Classroom-byte verification.
+
+Rejected: cross-owner code/shared-document edits after the user selected Anh-only scope; merging stacked #141/#147 to bypass outstanding changes-requested #140; weakening tests/contracts/checker/seed; editing teammate logs; final-main, manual student walkthrough or submission claims. Son re-review, conflicting own branches, route04/06 integration, #101 cross-check and shared dossier/submission remain pending. Existing #130 add/add-resolution checkpoint and hook blocker were inspected, not bypassed.
+
+Tooling corrections: unavailable python command stopped runner generation; used Node instead. Optional PyMuPDF extraction was unavailable; used installed pypdf/Pillow and Poppler, not a new dependency. Recursive generated-upload cleanup was rejected by automatic approval review; a narrower deletion of only the three known seeded sample PDF files succeeded. Replay runners now require upload paths outside evidence. No existing uploaded file was deleted.
+
+Checks: node --check on both new runners; no source/contract/mock/schema/existing-test modifications. Raw targeted tests, strict checker output/JSON, browser screenshots/results and a remaining-task handoff are in the evidence README. Full-suite/session-unit totals were observed in tools, not misrepresented as complete raw logs.
+
+Commit: this dedicated owned evidence/contribution checkpoint, preserving the prior two local review commits.
+
+#### P4-24127014-25 — Integrate the approved owned PR chain and check main
+
+Date: 4 December 2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI, Node, Chrome/Playwright and isolated PostgreSQL17. Asked for: Prompts14–16; execute the updated plan and continue, keeping the existing Anh-only edit scope.
+
+Kept: verified live approvals/CI/head before each owner merge. #140 merged6607056, #141 bf7dcd5, #142 0db38dc, #143 e394662, #144 f21bad7; main CI passed after each. Published branch refreshes use merge commits ce06b5b/6f97596/5aae67d/7b26648/5af03cf. Only personal log/prompt conflicts were resolved; a block-level union asserts every original entry from both sides survives, following Minh’s preserve-both guidance. Existing teammate changes were inherited unchanged from main, not manually edited.
+
+Checks: on integrated main e394662, full backend62/62 with no fail/skip in236.45 seconds; unchanged strict contract02 and03 each32/32 on separate fresh seeds. Client12/12/build/lint pass with existing warnings; format passes pinned Prettier3.10.1. Real production browser C1/C3/C4 at360/768/1280:11 checks, no page errors/external requests; indexed server400/retained input/ARIA and empty saved rooms survive reload. Representative screenshots inspected. Application/server/test source is identical between that head, later doc-only #144 and refreshed #147; no unsupported full C1–C11 claim.
+
+Changed: approved corrected #154 provenance and #157 nine-section scaffold after independently reproducing R5/R6/R7/S3 on mainbf7dcd5. Posted #156 consumer review with a real-HTTP negative/positive control for its fixed window; route04 remains404, so no whole-file runtime acceptance. Added exact-head receipts/raw backend output/contract output/browser evidence and updated the owned R1 contribution. #147 carries the new checkpoint before final integration.
+
+Rejected: editing shared BACKEND.md/CI/hook or Son’s routes; weakening existing tests/contract/seed; merging any red head; rewriting pushed history or personal records. #130 pending historical merge still fails the hook on Minh’s log line56: verified without printing the matched value, did not bypass, reset that worktree or edit his log. #101/#100/team final gates remain explicitly pending.
+
+Tooling: the cached client dependencies lacked Prettier. Automatic approval review rejected removing the shared dependency junction; instead installed only the existing lockfile into a separate temporary tools directory, and checked with the same pinned3.10.1 tool. No dependency/lockfile changed. An initial #156 probe parsed the Bearer placeholder; corrected only the evidence runner to read the JSON body after headers, then reran successfully.
+
+Evidence: brief/pa4/evidence/24127014-integration-dec04/. git diff of docs/api/mock/application source/existing tests is empty for this new checkpoint. Separate full raw client output is not claimed.
+
+Commit: this owned integration evidence/contribution checkpoint; merge receipts and final CI are verified through GitHub.
+
+#### P4-24127014-26 — Recover the missing original preparation without shared-log edits
+
+Date: 4 December 2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI and Node. Asked for: Prompts17/18; execute the scoped current-task plan.
+Kept: PR160 is not merge-ready: its current CI is83/84 because a designated human assertion remains pending. Do not write it for Son or remove the guard to manufacture green. #101 final-main cross-check still depends on the integrated implementation.
+Changed: read-only comparison of original #130 head00c54f3 with main proves both original AI-log entries and the prompt are already retained. Created docs/58-prep-archive-recovery from current main and recovered the ten missing owned preparation/evidence files byte for byte; original dates/content/outputs remain unchanged. Added a manifest of original Git blob IDs and containment checks, plus a dated explanation. Old branch/commits/pending merge worktree stay untouched. Replacement needs Son’s review; the old PR can be closed only as superseded, never falsely marked merged.
+Rejected: editing Minh’s historical log, bypassing or weakening the hook, rewriting pushed commits, deleting the old worktree, dropping records, updating archival proposals as if written today, claiming a new historical mock/CI/human check or backend acceptance. The replacement avoids introducing any unrelated shared-log changes; it does not exempt the recovered files from the normal hook.
+Checks: ten working files match original bytes; both old personal-record files are already covered entry-by-entry on main. Staged blob IDs must match the manifest, normal pre-commit hook and diff check must pass. No new backend/browser run is claimed for this archive-only change.
+Commit: this owned archival recovery checkpoint; cross-check preflight work remains separate.
+
+#### P4-24127014-27 — Prepare an independent X1 candidate probe while waiting for main integration
+
+Date: 4 December2026 (UTC+7). Tool: Codex desktop, Node/real HTTP and dedicated loopback PostgreSQL17. Asked for: Prompt18, under the retained Anh-only scope.
+Kept: PR160 head1503e83 remains83/84 in CI due to Son’s pending human assertion. That test/source was not edited, its guard was not removed, and no assistant assertion was credited as a human contribution. Final #101 cross-check must still run after the reviewed implementation is on main.
+Changed: added an independent replayable candidate-only probe and JSON receipt:20 grouped R2/R3/R4/S4/S5 plus Confirmed-lock controls pass. Real submitted-to-shortlisted isolation is checked on a newly created studentB pair; A01/A02 uses same-target/no-note-leak controls because the seed already shortlists A01. Confirmed CV permissions are prepared entirely through screening/Close/setup/Generate/Confirm APIs after a fresh seed, not SQL state edits. No existing tests, contract, source, schema or dependency changed.
+Checks: exact candidate1503e83, independent disposable DB/uploads, real HTTP and seeded-role tokens through the existing helper. First run’s Executive list query lacked required campaignId and stopped at400; corrected only the probe URL, then reran successfully. Full receipt and coverage limits are in brief/pa4/evidence/24127014-x1-preflight-dec04/. Syntax and normal hook checks apply to this evidence commit. No main/assessment/UI/full-S4/human acceptance claim.
+Other scoped progress: #130 is now closed only as superseded by #161. Its ten original artifacts are byte-preserved and original personal records already exist on main; the replacement’s CI is green but requires Son’s review. Old branch/history/pending merge were left untouched. The old disposable cluster could not restart because transient data subdirectories were missing, so a new separate temporary cluster was initialized; no old database was repaired/deleted or production data used.
+Rejected: merging red #160 or another author’s PR, guessing completed human work, changing seed/tests to pass, declaring #101 complete from an unmerged candidate, weakening the hook or editing teammate logs.
+Commit: this owned X1 preflight evidence checkpoint; Prompt17/18 records are carried verbatim from the separate archival-recovery branch so this checkpoint is self-contained.
+
+#### P4-24127014-28 — Correct X1 evidence and complete assigned reviews
+
+Date: 5 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI, Node/real HTTP/PostgreSQL17 and Git Bash staged-index fixtures. Asked for: Prompts19/20, retaining Anh-only edits.
+Kept: #161 approved/CI green and author-merged atc622def; main CI passed. No rebuilt Son stack merged and no lecturer confirmation invented.
+Changed: addressed Son’s valid #162 finding: the old four refusal cases only compared IDs/filenames despite broader wording. Added full-column snapshots of applications and application_windows plus SHA256 of each dedicated upload file before/after each refusal. Fresh replay on unchanged candidate1503e83 passes20 grouped checks; preserved original receipt as results-dec04.json, new receipt declares coverage. S4 denial controls remain explicitly status-only, not full state invariance. No production/contract/seed/existing-test change.
+Reviews: #182 exact6beff7e complete foundation/schedule files independently23/23 with zero skips,57.57 seconds, disposable database; approved after reading full diff/history. #168 exact380e84f approved after document/source/X3 comparison, without endorsing reconstructed chronology or inventing historical replay. #169 exact4582fdf: nine isolated hook fixtures; seven match intent, but valid test.skip/test.only with whitespace before parenthesis pass. Requested changes with two concrete repros and positive controls, no teammate-hook edit. Evidence under brief/pa4/evidence/24127014-day05-reviews/.
+Checks: snapshot replay20/20 on dedicated fresh-seeded DB/uploads; syntax/diff/normal hook checks for this checkpoint; raw #182 output and #169 fixture outcomes retained. Old worktree/history untouched, original personal entries retained.
+Rejected: weakening tests/checker/contract, labelling AI assertions as human, broadening the corrected evidence to all tables/S4/assessment/UI/main, changing Minh’s files or merging another author’s PR. #162 needs Son re-review before merge; #101 still awaits integrated main and remaining coverage.
+Commit: this owned evidence correction, followed by a normal main merge if needed to carry current personal records; no rewritten pushed history.
+
+#### P4-24127014-29 — Re-review the corrected hook whitespace gate
+
+Date: 5 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI, Node and Git Bash. Asked for: Prompts21/22; execute the updated Anh-scoped tasks.
+Kept: #162 corrected headf5046e1 has green CI and is already waiting for Son’s re-review; no newer finding or approval was invented, and the PR was not merged. Rebuilt Son stack still waits for lecturer confirmation.
+Checks: exact #169 head7c8c7f4, test-first626f1d4 then fix7c8c7f4; independent complete scripts/pre-commit.test.mjs5/5, zero skip,15.50 seconds; sh syntax check passes. Whitespace/tab .skip/.only cases are blocked while real assertions, timeout guard and skip-in-string/regex controls remain allowed. Windows replay explicitly adds Git/bin to PATH for sh; does not claim shell auto-discovery was repaired.
+Changed: submitted approve on corrected #169 and retained raw test output in brief/pa4/evidence/24127014-hook-rereview-dec05/. This personal record carries forward existing pending #162 entries27/28 and prompts19/20 without losing any main entry. It neither imports #162’s runner into main nor claims peer acceptance.
+Rejected: re-editing another member’s hook/tests, merging another author’s PR or an unapproved #162, broadening the line-based scanner into a claimed full JS parser, inventing a lecturer decision or calling a GitHub review a manual student check. No new backend/browser run was needed for this hook-only re-review.
+Commit: this owned review/log checkpoint; source, contract, schema and existing tests remain unchanged.
+
+#### P4-24127014-30 — Integrate owned evidence and cross-check actual main
+
+Date: 6 December2026 (UTC+7). Tool: Codex desktop, Git/GitHub CLI, Node/HTTP/PostgreSQL17 and Chrome/Playwright. Asked for: Prompts23/24; execute the current plan with Anh-only edits.
+
+Kept: #162 approved/green and author-merged98a0f08, main CI47604910123 passed. #183 refreshed through a merge commit a62418e preserving both personal-record histories and byte-validating other staged imports against main, normal hook retained; approved/green and author-mergedc8e22c4. Main CI receipt is in the evidence. A wrong head pin in one merge attempt was safely rejected and replaced with the exact GitHub SHA. Local branch deletion after merge was refused because its worktree still uses it; that worktree/history was retained.
+
+Checks: actual main98a0f08 applications probe20 grouped checks passed, with corrected full-column/file-hash refusal snapshots. No source/contract/seed/existing-test edits. S4 denials remain status-only; assessment/full C1–C11/final101/manual acceptance remain unclaimed. Server/client/contracts/mock source is identical between98a0f08 and doc-onlyc8e22c4. Dedicated DB/uploads only; user manual-demo services left alone.
+
+Changed: approved #184 exact1502c79 after diff/build and independent six C8/C9 render checks at360/768/1280 with real Conflict/Unassigned data on main backend; inspected all six screenshots. No pageerrors/page overflow, table scrolling stays in its wrapper and HH:MM remains readable. First runner used a nonexistent time-element selector; corrected only the probe and preserved that failure. Applied the available ui-ux-pro-max review guidance for contained table scrolling.
+
+Review185 exact39d1755: requested changes to the blanket classification of18 red CI runs as tests before code; independently read run47311223309 at1503e83,83/84 with sole pending-human-assertion failure although route04 code exists. Asked for count scope/cutoff and separate expected/placeholder/regression classifications, without claiming a complete CI-history audit. Lecturer had not replied; Minh's22:00 team decision is recorded as a team decision, not lecturer approval.
+
+Rejected: teammate source/log/HARNESS edits, merging teammate PRs, weakening gates/tests, attributing AI checks to manual student work, declaring101 closed before assessment coverage. Evidence: brief/pa4/evidence/24127014-main-crosscheck-dec06/; normal syntax/diff/hook checks apply to this evidence-only checkpoint.
+
+Commit: this owned integrated-main evidence and assigned-review checkpoint; peer review by Son is still required before merging it.
+
+### Nguyễn Tiến Minh (24127079)
+
+Entry IDs are `P4-24127079-<n>`; prompts are in `brief/pa4/brief-24127079.md`.
+
+##### P4-24127079-01 · Read PA#5 requirements and draft HARNESS.md
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI.
+**Asked for:** Prompts 1–4: explain what PA#5 grades about the rules file, what `HARNESS.md` holds, whether `CLAUDE.md` must change after each incident, what a human gate is and where self-review goes; then write a `HARNESS.md` skeleton.
+**Kept:** The PA#5 reading comes from `docs/pa4/PA4-PA5-meeting-prep.md` (sections 2.2 and 8); the PA#5 rubric PDF is not in the repository. A `HARNESS.md` skeleton with the 7 sections. Filled only what has a source: the team table, the two existing client gates, all 17 `CLAUDE.md` commits from `git log --follow`, two incidents (PA#3 wrong page after switching accounts: bug `953fa40`, caught by Anh in a browser while reviewing #55, fixed in `ae160ae` and `184d15f`; PA#2 personal log deleted in `85b1129`, caught by Minh), and the merge-to-`main` human gate. Everything else is `TODO`.
+**Changed:** Most "Why" cells in the rules timeline were left `TODO` instead of guessed from commit subjects.
+**Rejected:** Nothing.
+**Checks:** `git log origin/main --follow -- CLAUDE.md AGENTS.md`; search of `ai-log/pa2/`, `ai-log/pa3/` and `AI-LOG.md` for incidents; `gh pr view 55`; no `.github/workflows/` on any branch.
+**Pending:** `HARNESS.md` is not committed yet.
+
+##### P4-24127079-02 · CI for the client gates and a next-step reminder in CLAUDE.md
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm.
+**Asked for:** Prompts 5–7: make the assistant tell each member what to do next (review, fix after review, merge); set up CI and lint; push, open the pull requests and create their issues.
+**Kept:** `.github/workflows/ci.yml` runs `npm ci`, `npm run lint` and `npm run build` in `client/` on every push and pull request (`000b6bd`, PR #89, issue #91). `CLAUDE.md` → *Git → Việc tiếp theo*: at the start of a session and after each push the assistant runs `gh` and lists the PRs to review, to fix, to merge or missing a reviewer (`ffa6faf`, PR #90, issue #92). This is the reason for rules-timeline row `ffa6faf`: open PRs waited for their authors, not an assistant mistake.
+**Changed:** The reminder finds PRs to review by the review pairs (author login) and not only by `review-requested:@me`, because #86 and #88 had no reviewer requested. The lint gate was already there (`oxlint`, `client/.oxlintrc.json`), so nothing was added to it.
+**Rejected:** Nothing.
+**Checks:** `npm run lint` exit 0 with 3 existing warnings; `npm run build` passed; CI runs `46568310707` (push) and `46568334498` (pull request) both success; the `gh pr list` commands in the new section ran on the repository and found #88 `APPROVED`.
+**Pending:** The branch names have no issue number (`chore/ci-client-gates`, `docs/next-step-reminder`), because the issues were created after the PRs; renaming would close the PRs. CI starts in PA#4, so there is no PA#3 run. Formatter and server tests come with M-2.
+
+##### P4-24127079-03 · PA#4 and PA#5 tasks as issues
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), GitHub CLI, Node.js.
+**Asked for:** Prompt 8: create the PA#4 and PA#5 tasks.
+**Kept:** Minh chose to create them before the meeting, each marked as a proposal to settle in the meeting, with a new milestone and board. Milestone PA#5 (due 2026-12-07 22:00 UTC+7); board "ClubFlow · PA#4–PA#5" (project 6) linked to the repository. Issues #93–#124 for A-0…A-9, S-0…S-11, M-1…M-10 from section 6 of the meeting prep, with assignee, milestone, phase deadline, dependencies and PR reviewer; #91 and #92 moved to milestone PA#5 and the board.
+**Changed:** Minh asked whether the incident and harness work belongs to everyone. The assistant had copied A-9 and S-11 from the task table only and left out the parts from sections 8.2–8.5 that each member does (one `docs(harness)` commit per incident, their human gate, one task with `Tool: none`, rules lines through Minh), and gave Minh no personal PA#5 task. A-9 (#102) and S-11 (#114) were extended and M-11 (#125) was created.
+**Rejected:** Nothing.
+**Checks:** `gh project item-list 6` lists #91–#124; issue bodies read back after the edit.
+**Pending:** After the meeting, edit the issues it changes and remove the proposal line; close #58 and #59.
+
+##### P4-24127079-04 · Which changes count for PA#5, and this log
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git.
+**Asked for:** Prompt 9: whether the tasks and the `CLAUDE.md` change count as harness changes; then write this brief and log and commit them on PR #90's branch.
+**Kept:** Counts for PA#5: `ffa6faf` (rules timeline, criteria 1 and 6) and `000b6bd` (gate, criteria 2 and 6). Does not count: issues, board and milestone, which are not in Git. This entry is the AI log entry that row `ffa6faf` points to.
+**Changed:** Nothing.
+**Rejected:** Nothing.
+**Checks:** None beyond reading the files back.
+
+##### P4-24127079-05 · Team pre-commit hook
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI.
+**Asked for:** Prompts 10–11: allow the assistant to commit the brief and AI log, push them to PR #90, add the hook rule for the whole team, then log this turn.
+**Kept:** `git config hooks.allowAgentMarkdown true` in Minh's clone; `425c46e` pushed to PR #90. Issue #126 and PR #127: `.githooks/pre-commit` blocks a commit on `main`, a real `.env`, `node_modules/`, `client/dist/`, key-like strings and Postgres URLs with a password, and new Markdown from an assistant outside `brief/`, `ai-log/`, `docs/`, `tasks/`, `results/`, `checks/` and the hand-in files (`856e2e4`). `CLAUDE.md` → *Git* and `README.md` setup step 4 tell each member to run `git config core.hooksPath .githooks` and never `--no-verify` (`540a587`). In Minh's clone, `.git/hooks/pre-commit` calls the team hook, so his global hooks still run.
+**Changed:** The assistant first committed the hook and the `CLAUDE.md`/`README.md` lines together; before pushing it split them, because PA#5 wants each rules-file and gate change as its own commit. The push-permission check of Minh's global hook was not copied to the team hook. The first chaining hook in `.git/hooks/pre-commit` failed on branches without `.githooks/` (this log commit was refused); it now runs the team hook only when the file exists.
+**Rejected:** To test "commit on main" in a temporary worktree, the assistant ran `git checkout -B main origin/main`, which moved Minh's local `main` from `20a6401` to `60232ff`. Found by reading `git reflog show main`; `git merge-base --is-ancestor 20a6401 origin/main` showed no commit was lost. A test should not move a real branch.
+**Checks:** In a temporary worktree the hook blocked `.env`, a made-up PostgreSQL URL (user `u`, password `secret`, host `h`, database `db`), `client/dist/x.js`, a commit on `main`, and an assistant's new `notes.md` (with `hooks.allowAgentMarkdown=false`); it let through ordinary code, `ai-log/pa4/x.md` and `BACKEND.md`. Both commits of #127 passed the hook.
+**Pending:** Anh's review of #89, #90 and #127; after #127 merges, Anh and Sơn run `git config core.hooksPath .githooks`.
+
+##### P4-24127079-06 · Team hook notice, HARNESS.md PR, session hook for next steps
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Codex CLI, Git, GitHub CLI, Node.js.
+**Asked for:** Prompts 12–14: tell Anh and Sơn about the team hook; push PR #90; commit `HARNESS.md` on a new branch and open a PR; make the "next steps" show up, as a SessionStart hook for Claude Code and Codex; push and tell Anh and Sơn.
+**Kept:** Comment on #127 for Anh and Sơn (what the hook blocks, how to turn it on). Issue #128 and PR #129 for the `HARNESS.md` skeleton (`b55f659`). Minh saw no next steps: the `CLAUDE.md` rule from `ffa6faf` only worked when the assistant remembered it. `scripts/next-steps.mjs` (`bac85f2`) reads `gh pr list` and prints, per open PR, REVIEW / CI ĐỎ / SỬA THEO REVIEW / MERGE / CHỜ CI / CHƯA CÓ REVIEWER / XUNG ĐỘT; `.claude/settings.json` runs it at SessionStart and after `git push` / `gh pr` commands, `.codex/hooks.json` does the same for Codex. `CLAUDE.md` now points to the hook (`da0f9a8`). Comment on #90 for Anh and Sơn.
+**Changed:** Run by hand, the script hung waiting on stdin; it now reads stdin only with `--hook`. The command filter regex lost its backslashes when edited with `sed`; rewritten with the editor and checked. A test name referred to Minh as "he"; renamed to neutral wording.
+**Rejected:** Nothing.
+**Checks:** In this session the hook output appeared at the start and after `git push`. `codex exec --dangerously-bypass-hook-trust` answered "Không có PR chờ bạn." without running a command, so the hook text reached Codex.
+
+##### P4-24127079-07 · Review fixes on #90, #127, #129; merge #89
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js.
+**Asked for:** Prompts 15–16: fix Anh's review of #90 and reply; fix the reviews of #127 and #129; merge #89.
+**Kept:** #90: Anh found that the script said MERGE while CI was pending or cancelled. Test first (`5ce4c2f`, 3 of 8 tests red on the old code), then `ciState()` that says MERGE only when every check finished green (`1ae33fd`, 8/8 pass). #127: Anh found that the hook printed the secret it refused. Test first (`9b0c948`), then the hook prints only `file:line: <kind>` (`0fe6a22`, 3/3 pass). #129: gate dates split into local (`4f484e4`) and CI (`000b6bd`), and incident 1's detector named as Anh's Playwright run during the #55 review, not a maintained gate (`9138e12`). Replies on each PR and review re-requested. #89 merged with a merge commit after Anh's approval (`20d83cf`).
+**Changed:** The two bugs Anh found were written by the assistant and passed the assistant's own checks; both were caught by human review, not by a gate. They are candidates for `HARNESS.md` → *Self-review*.
+**Rejected:** Nothing.
+**Checks:** `node --test scripts/next-steps.test.mjs` 8/8; `node --test scripts/pre-commit.test.mjs` 3/3; CI on #89 green before merge.
+
+##### P4-24127079-08 · Board views for PA#4–PA#5
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), GitHub CLI (GraphQL), Orca browser.
+**Asked for:** Prompt 17: add views to project 6 like the PA#3 board, finishing in Minh's signed-in browser what the API cannot set.
+**Kept:** Fields Phase (G0–G6 from the meeting prep), Start date, Target date; Status gets "In review". All 37 items have a phase, dates and status. Views: Danh sách (grouped by Phase), Việc của Anh / Sơn / Minh, Đang review, PA#5 · Harness, Roadmap (grouped by Phase, Start → Target date), Tiến độ (board by Status, swimlanes by Assignees), each sorted by Target date.
+**Changed:** The first script set visible fields on the Roadmap view and GitHub refused it ("Roadmap views do not support visible fields"); Roadmap was updated without them. Grouping, sorting, swimlanes and roadmap dates cannot be set through the API, so they were set in the browser and saved.
+**Rejected:** Nothing.
+**Checks:** The saved settings of all 8 views read back through GraphQL; screenshot of Tiến độ.
+
+##### P4-24127079-09 · Tasks settled, prep issues closed, this log
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), GitHub CLI, Git.
+**Asked for:** Prompt 18: the meeting settled the tasks, so they are no longer proposals; close #58 and #59; log this turn.
+**Kept:** Issues #93–#125: the "Đề xuất … Họp đổi gì thì sửa issue này" line now reads "Đã chốt trong họp PA#4–PA#5", and "Hạn đề xuất" reads "Hạn". #58 and #59 closed as completed with a comment pointing to #93–#125. Brief prompts 12–18 and entries 06–09 on PR #90's branch.
+**Changed:** Nothing.
+**Rejected:** Nothing.
+**Checks:** Issue #95 body read back; `gh issue list` shows #58 and #59 closed.
+**Pending:** Anh re-approves #90, #127, #129, then merge them; after #127, Anh and Sơn run `git config core.hooksPath .githooks`.
+
+##### P4-24127079-10 · Re-review state in the next-step hook
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js.
+**Asked for:** Prompt 19: push the log; make the hook say "wait for re-review" instead of "fix after review" once the reviewer has been asked again.
+**Kept:** Test first (`d634e63`, red on the old code), then the change (`ba5ba8e`): changes requested plus a pending review request gives CHỜ REVIEW LẠI; without a request, SỬA THEO REVIEW now ends with the `gh pr edit --add-reviewer` command. Pushed to PR #90.
+**Changed:** Nothing.
+**Rejected:** Nothing.
+**Checks:** `node --test scripts/next-steps.test.mjs` 9/9; on the open PRs, #90, #127 and #129 showed CHỜ REVIEW LẠI (AnhPham2710apg).
+
+##### P4-24127079-11 · Merges, team notice, review of #131
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js.
+**Asked for:** Prompts 20–21: read the repository notifications; merge #90; bring `main` into #127 and #129, then merge them; ask Anh and Sơn to turn on the hook; review #131; tell Sơn about the three strict-mode FAILs.
+**Kept:** Anh re-approved #90, #127 and #129. #90 merged (`7ec899e`) with CI green. `origin/main` merged into #127 (`71b84aa`) and #129 (`c14f87a`) without conflicts, CI green on both, then merged (`52e9b9a`, `f2175ca`). Board items #92, #126, #128 set to Done. Comment on #127 with the one-time `git config core.hooksPath .githooks`. #131 approved after re-running `contract-check --strict-values`: 03 alone 32/32, 02 alone 32/32, all files 143/146. The 3 FAILs (`04-applications.md:564`, `:633`, `06-assessments.md:233`) are the same on `main`: the examples show no body and the answers are PDF/CSV, which the checker reports only under `--strict-values`. Explained to Sơn on #104, with a sentence to add to 04/06.
+**Changed:** The first comparison run tried a worktree on `main` while `main` was checked out and failed; rerun on a detached `origin/main`.
+**Rejected:** Nothing.
+**Checks:** `gh pr checks` green before each merge; `node --test` 12/12 on the merged #127 branch; checker output above.
+
+##### P4-24127079-12 · Minutes table, M-1 server foundation, M-2 formatter and CI
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, npm, Docker (postgres:17), Node.js.
+**Asked for:** Prompt 23: fill the minutes table of `docs/pa4/PA4-PA5-meeting-prep.md` section 10; build M-1 (#115) and M-2 (#116). Minh answered that the meeting settled every row as proposed, that the 04/06 columns follow the contract until Sơn confirms them (#103), and that a local `postgres:17` container is used.
+**Kept:**
+- Minutes: each row says "Chốt theo đề xuất" with the section it comes from, owner and date (`8b2116f`, branch `docs/115-meeting-minutes`).
+- M-1 (`server/115-foundation`): package with `express`, `pg`, `jsonwebtoken`, `multer`, `bcryptjs`, dev `oxlint`, installable with `npm ci --ignore-scripts` (`2477047`); config as the only env reader, exiting without `DATABASE_URL`/`JWT_SECRET`, error shape, pool with `withTransaction`, HS256 auth middleware (`3046ddd`); test helper and foundation tests committed before the seed existed (`68b1539`, red: module not found); schema and seed from `mock/data` plus studentB's A13 and A01's note (`b19d30c`); server section in `CLAUDE.md` (`7ed5e77`).
+- M-2 (`chore/116-formatter-ci`, on top of M-1): prettier for `client/` (`format:check` failed on 41 files) then a format-only commit; `endOfLine: auto` so Windows CRLF clones pass; the same for `server/` (3 files); CI runs `format:check` for the client and a server job with a `postgres:17` service running `npm ci --ignore-scripts`, `format:check`, `lint`, `test`.
+**Changed:** The first minutes edit used a script whose end marker did not match and would have deleted 61 lines after the table; seen in `git diff --stat` before any push, the local commit undone, and the table edited row by row. The first seed test expected only A01 to have a note; `mock/data` already gives A12 one, so the assertion was corrected in its own commit (`2e80131`) before the seed commit, still checking A01's note exactly. An `eslint-disable` comment the assistant wrote in `errors.js` was replaced by naming the parameter `_next`, because disabling a lint rule lowers the PA#5 gate score. The 404 message first printed the path without `/api`; fixed before commit.
+**Rejected:** Adding the CI format step before the reformat to get a red run: PA#5 forbids reddening a gate on purpose. The formatter's red is the local `format:check` result of the commit before each reformat.
+**Checks:** `npm test` 6/6 on the seeded and on an empty database; `npm run seed` twice; `npm run lint`; `npm run format:check` in both folders; client `npm run build`; the server answered 404/400 in the error shape and exited 1 without its variables.
+**Pending:** Sơn confirms the 04/06 columns (#103) and Anh the 02/03 representation; contract IDs after A13 (Sơn, #104); the CI server job runs for the first time when the #116 branch is pushed.
+
+##### P4-24127079-13 · Global next-step hook (outside the repository)
+
+**Date:** 2026-12-01 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Codex CLI, Node.js.
+**Asked for:** Prompt 22: a next-step hook for every project, not only GitHub.
+**Kept:** A script in Minh's home folder reports unfinished git work, the last "Next Step" of `task_plan.md`, tasks without results and GitHub PR states, and is silent otherwise; registered for Claude Code and Codex. Nothing in this repository changed except the ignored `task_plan.md`.
+**Changed:** Codex started from Orca reads its own home folder, so the first registration was never called; found with a temporary log and fixed. `task_plan.md` here repeats "Next Step"; the script first read the oldest one and now reads the last.
+**Rejected:** Nothing.
+**Checks:** The script's own tests 4/4; a Codex run in a scratch repository received "Git: 1 file đã sửa chưa commit."
+
+##### P4-24127079-14 · Review of Anh's PRs, merges of #132–#134, M-3 auth (01)
+
+**Date:** 2026-12-02 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 24: check Anh's open PRs; request changes on #135; re-review #131; merge what can be merged; build M-3 (#117): auth tests red first, then 01.
+**Kept:**
+- #135: changes requested. Its incidents cite real commits, but it renamed the slot reserved for an incident caught by an automatic gate, and neither of its incidents was caught by one (PA5 rubric, Self-review needs at least one).
+- #131: re-approved at `924d6e1` after reading the commits pushed since the first approval (`f1e9d7b` changes wording only; no `http` block, endpoint or field changed; cited evidence files exist).
+- #132, #133, #134 merged with merge commits after approval and green CI (`58379ba` on `main`). #131 left for Anh to merge as its author.
+- M-3 on `auth/117-sign-in`: `server/test/auth.test.js` committed first (`af3d7b2`), red with 13 failures because no auth router existed (404); S2 was already green from M-1's `config.js`. Then `src/routes/auth.js`, `src/data/users.js` and the mount in `app.js` (`a82d87d`): parameterised lookup, bcrypt compare (also for an unknown e-mail), token role from the account, `/me` refuses a valid token for a missing account. No CORS middleware.
+**Changed:** S2 test passes `JWT_SECRET=''` to the child process, because an unset variable would be filled from `server/.env`; an empty value counts as missing.
+**Rejected:** Nothing.
+**Checks:** `npm test` 20/20; `npm run lint`; `npm run format:check`; `git diff -- server/test docs/api server/db mock` empty after the code commit; `curl` sign-in from `https://attacker.example` gave 200 with no `Access-Control-*` header, wrong password gave the 401 shape; `node tools/contract-check.mjs --base http://localhost:3099 --only 01-auth.md` 5/5 on the real server after `npm run seed`.
+
+##### P4-24127079-15 · PR #137 for M-3, M-4 draft schedule (05 generate and Save Changes)
+
+**Date:** 2026-12-02 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 25: push `auth/117-sign-in` and open its PR; build M-4 (#118): R5/R6 tests red first, then GET, generate and PATCH of `05-schedule.md`.
+**Kept:**
+- PR #137 opened (`Closes #117`, reviewer Anh); CI client and server green.
+- `server/test/schedule.test.js` committed first (`f8540f9`), red with 12 failures, all 404 or a missing body because no schedule router existed. Each case starts from a fresh seed and changes only what it needs through SQL (no availability for the Content interviewer, one selected room, A01/A02 limited to 09:20–09:40). With A12 shortlisted, generation must give exactly the draft printed in 05.
+- `a156b36`: rules in `src/schedule.js` (no HTTP or SQL), reads and writes in `src/data/schedule.js` inside one transaction that locks the schedule row, routes in `src/routes/schedule.js`. Confirm and the read-only locks are left for M-5 (R7).
+**Changed:**
+- The contract's Conflict example names one overlapping interview. Moving A01 and A02 to 09:00 also overlaps A03 (same interviewer) and A04 (same room), and the mock names only the first clash it finds, so A01 might not name A02. The reason now lists every overlapping interview and everything shared. With a single clash the text is the same as the contract.
+- The first version loaded the data with `Promise.all` on one transaction client; `pg` warned that this is deprecated. The queries now run one after another.
+- The branch was first made from `main`, then rebased onto `auth/117-sign-in` before its first push, so the two branches do not conflict on `app.js` and the log files. The `app.js` conflict (two mount lines) kept both.
+**Rejected:** Nothing.
+**Checks:** `npm test` 32/32 after the rebase; `npm run lint`; `npm run format:check`; `git diff -- server/test docs/api server/db mock` empty after the code commit. `curl` on the real server after `npm run seed`: generate gave the eight rows of 05 without A12 (still Pending Review in the seed) and A08 Unassigned with the contract reason; moving A02 to 09:20 made A01 and A02 Conflict naming each other. The full `05` example file was not run: it needs Close Applications (02), the setup PUT (03) and A12's Shortlist (04) from Anh's and Sơn's routes.
+
+##### P4-24127079-16 · PR #138 for M-4, re-review of #135, M-5 Confirm and lock (05, R7)
+
+**Date:** 2026-12-02 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 26: push `schedule/118-generate-patch` and open its PR; update progress; re-review #135, where Anh requested my review; build M-5 (#119): R7 tests red first, then Confirm and `assertNotConfirmed`.
+**Kept:**
+- PR #138 opened (`Refs #118`, reviewer Anh, stacked on #137); CI green. `progress.md` (git-ignored) updated.
+- #135 approved at `0acf323`: the reserved Incident 3 automatic-gate slot is back, the Close and focus incidents are now 4/5 with their provenance unchanged, and CI is green.
+- `server/test/confirm.test.js` committed first (`f2a7868`), red with six failures: confirm answered 404 and `assertNotConfirmed` did not exist. The tests check the exact refusal messages (open campaign, Pending Review, Shortlisted without a row, Conflict), the 401/403/404/409 cases, Confirm then the 409 locks on generate, PATCH and a second Confirm, and the helper before and after Confirm.
+- `bb9ad40`: `confirmProblems` in `src/schedule.js` (BR-13 in the mock's order), `confirmSchedule` and `assertNotConfirmed` in `src/data/schedule.js`, `POST /schedule/confirm` in `src/routes/schedule.js`. Confirm runs in one transaction with the schedule row locked `FOR UPDATE`. `assertNotConfirmed` takes `FOR SHARE`, so a write in another route waits for a Confirm in progress. "Accepts applications" uses `config.appToday`, not the machine clock.
+**Changed:**
+- My first R7 test expected "A13 (Nguyễn Hoài An)", copied from the contract example. In the seed A13 belongs to studentB, Lý Gia Hân. Fixed in a separate commit (`c0f7d21`), still an exact match; the code was not changed to fit.
+- The contract groups "A01 and A02 (Nguyễn Hoài An) are in Conflict"; the server names each row, as the mock does. The test checks each row by itself.
+**Rejected:** Writing tests now for the 409 lock on the campaign, setup and application routes: those routes (02, 03, 04) do not exist yet, so the tests could only fail with 404. Anh and Sơn add the lock test when they call `assertNotConfirmed`.
+**Checks:** `npm test` 38/38; `npm run lint`; `npm run format:check`; `git diff -- server/test docs/api server/db mock` empty for the code commit. `curl` on the real server after `npm run seed`: confirm gave 409 with the four problems; after closing applications and rejecting A08, A12 and A13 through SQL, generate gave 201 and confirm gave 200 `confirmed` with seven rows; a PATCH then gave 409 "The schedule is confirmed and read-only." Re-seeded afterwards.
+**Commit:** `f2a7868`, `c0f7d21`, `bb9ad40` and this log entry.
+
+##### P4-24127079-17 · PR #139 for M-5, fix for Anh's P1 review of #138 (lock before read)
+
+**Date:** 2026-12-02 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 27: push `schedule/119-confirm` and open its PR; read Anh's change requests; fix #138.
+**Kept:**
+- PR #139 opened (`Refs #119`, reviewer Anh, stacked on #138).
+- Anh's P1 on #138 is right: `loadContext` read `campaigns.slot_minutes` before `SELECT … FROM schedules … FOR UPDATE`, so a Generate that waited for a setup save used the length it read before the wait and saved 20-minute interviews while the campaign said 30.
+- `0aea22a`: regression test committed red (201 instead of 400). A second connection holds the schedule row `FOR SHARE` as a setup save would; the test waits until generate is blocked on the lock (`pg_stat_activity`), changes the length to 30 and commits. Generate must answer 400 `slotMinutes` and leave no draft. Control: a 30-minute request answers 201 against that setup.
+- `fix(schedule)` commit: `loadContext` now takes the schedule row lock first and reads everything after it. GET, Generate and PATCH all use `loadContext`. Lock order everywhere: `schedules`, then the rest; `assertNotConfirmed` on #139 follows it.
+**Changed:** The control cannot expect 30-minute interviews to be placed: the seed's windows are 20 minutes long. It checks that every row is Unassigned with the "30-minute interview" reason instead, which proves the request ran against the current setup.
+**Rejected:** Nothing.
+**Checks:** `npm test` 33/33 on the M-4 branch; `npm run lint`; `npm run format:check`; no change under `server/test docs/api server/db mock` in the fix commit.
+**Commit:** `0aea22a`, the fix commit and this log entry.
+
+##### P4-24127079-18 · Reviews of #140–#144, merges of #137–#139, shared error messages match the contracts
+
+**Date:** 2026-12-02 to 2026-12-03 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 28: review #140–#144; merge #137, #138 and #139; resolve the conflicts on Anh's #130 and #136; then fix the shared error messages that made the strict contract runs of 02 and 03 fail.
+**Kept:**
+- #140–#144 approved for the shared parts. The strict 02 run gave 26/32 and the strict 03 run 24/32; every failure came from my `src/errors.js`, not from Anh's routes.
+- #137, #138 and #139 merged after approval and green CI; `main` at `ec54776` passed `npm test` 39/39.
+- `682641a`: tests committed red (2 failures). A missing token must answer 401 "Sign in first.", a wrong role 403 "Your role may not do this.", and a malformed JSON body 400 "The body is not valid JSON." with `fields: {}`. These are the messages in contracts 02, 03, 04 and 06 and in the mock.
+- `47899fe`: the defaults of `unauthenticated()` and `forbidden()` and the malformed-JSON branch of `errorHandler` now use those messages.
+**Changed:** The old foundation test only checked that `fields.body` existed for malformed JSON. It now checks the whole body, because the contracts give `fields: {}`.
+**Rejected:**
+- Resolving the conflicts on #130 and #136 myself: they are Anh's branches. Minh chose to leave a comment with the steps instead (close #136 as superseded by #140; run `git merge origin/main` on #130).
+- Changing "Your session is not valid. Sign in again." for a bad or expired token: contract 01 shows "…" for that case and no example checks the text.
+**Checks:** `npm test` 40/40; `npm run lint`; `prettier --check`; no change under `docs/api server/db mock`. The test commit changes only `server/test/foundation.test.js`.
+**Commit:** `682641a`, `47899fe` and this log entry.
+
+##### P4-24127079-19 · Reviews #146–#149, M-6 results route (07, R8), M-7 sign-out on 401
+
+**Date:** 2026-12-03 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker), Playwright MCP.
+**Asked for:** Prompt 29: team progress; review #146, #147, #148, #149; close #118 and #119 (#138 and #139 are merged PRs, nothing to close); M-6 (R8 results tests, then route 07); M-7 (client: 401 clears the token and returns to sign-in with a message).
+**Kept:**
+- Approved #146 (contract 04/06 matches the three decisions in #104; asked Sơn to leave Draft so the contract merges before routes; suggested the own-list lookup for #106), #147 (only C1/C3/C4 evidence on top of the #140→#144 chain; merge after it), #148 (R2 red tests with a positive control and a DB/file snapshot) and #149 (Sơn's own brief/log only).
+- `cacfb0e`: `server/test/results.test.js` committed red, 4/4 failing with 404. Expected rows, names and order came from running the existing 05 generate on the seed, not from the new code.
+- `73d04ef`: `server/src/routes/results.js` and two mounts in `app.js`. PATCH and Publish lock the campaign's `results` row `FOR UPDATE`, so two Publish requests serialize; Publish writes the status and one notification per row in one transaction; `publishedAt`/`createdAt` come from `config.appToday`.
+- M-7 on its own branch `client/121-session-401` (`7f2b887`): `api.js` calls a handler set by `AuthProvider` when a request that carried a token gets 401; `AuthProvider` signs out and keeps the server's message; `RequireRole` passes it to sign-in, which shows it. The C8/C9/C11 screens already show `error.message` through `ErrorState`; its network text now says "server" instead of "mock".
+**Changed:** First test draft guessed the row order and two applicant names; replaced with the values the seed and 05 actually produce before any route code existed. Anh's review of #150 (P1): `decision: ["pass"]` passed `String()` and pg sent the array as SQL, so the answer was 500. Regression test `3a36a79` committed red, then `19b88a5` requires `typeof decision === "string"`; also merged `origin/main` into the branch, keeping both log entries in order (main's Prompt 28 / entry -18 first, this one renumbered to 29 / -19). `npm test` 45/45.
+**Rejected:** Tests for the `result` field on an application (04 is Sơn's route, not on main yet).
+**Checks:** `npm test` 43/43; `npm run lint`; `npm run format:check`. `contract-check --only 07-results.md` 12/12, and 12/12 with `--strict-values`, on the real server (`APP_TODAY=2026-11-07T12:00:00+07:00`) after preparing nine confirmed interviews (02/03/04 effects through SQL because those routes are not merged; 05 through its routes). Client `npm run lint`, `npm run build`. Browser on `vite preview` + real server: a forged token on `/applicant/notifications` went to `/sign-in` with "Your session is not valid. Sign in again." and `clubflow.auth` removed; signing in as studentA returned to `/applicant/notifications`, no horizontal overflow at 1048 px. Not yet checked: C1–C11 end to end (needs 02/03/04/06 routes) and 360/768 px for the sign-in notice.
+**Commit:** `cacfb0e`, `73d04ef`, `7f2b887` (M-7 branch) and this log entry. M-7 was first committed on the M-6 branch by mistake; it was moved to its own branch and removed from the M-6 branch with `git rebase --onto` before pushing, with Minh's approval.
+
+##### P4-24127079-20 · Merge #145, seed CV size equals the shared PDF (#104 decision 3)
+
+**Date:** 2026-12-03 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 30: merge #145; open the seed PR for `cv_size_bytes` decided in #104.
+**Kept:**
+- #145 merged (approved, CI green, mergeable checked first).
+- `dde751a`: test in `server/test/foundation.test.js` committed red: the seed stored `[1258291, 695]` while the shared `seed-cv.pdf` is 695 bytes.
+- `0cdcf57`: `server/src/seed.js` reads the size of `mock/data/cv.pdf` once and writes it to every application's `cv_size_bytes`.
+**Changed:** Nothing.
+**Rejected:** Editing the `sizeBytes` of A01/A02 in `docs/api/04-applications.md`: that file is Sơn's and is open in #146; he updates it with a `## Changes` line after this merges.
+**Checks:** `npm test` 41/41; `npm run lint`; `npm run format:check`; `git diff main -- docs/api mock` empty.
+**Commit:** `dde751a`, `0cdcf57` and this log entry.
+
+##### P4-24127079-21 · #151 review fix, confirmedAt from APP_TODAY, #106 answer, harness incidents 6–7
+
+**Date:** 2026-12-03 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, npm, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 31: resolve the log conflict on #150; renumber the #152 entry; answer #106 and correct its description; list the team's remaining work and mine; then fix #151, use APP_TODAY for confirmedAt, and write my harness part.
+**Kept:**
+- #106: comment and description now say a duplicate is `409 CONFLICT` "You already applied for this position." with no ID in the body; the client finds the old application through its own list (contract 04, #146).
+- #151 (Anh's P1: a late 401 for an old token erased a newer session): `43fdde8` client test red first, `952e71d` signs out only when the request's token is the stored one; reading the saved session moved to `client/src/lib/session.js`. `origin/main` merged into the branch.
+- `schedule/119-confirmed-at-app-today`: `fef0c50` test red first (confirmedAt must equal APP_TODAY), `87b4c2b` `confirmSchedule` writes `config.appToday` instead of `now()`, matching `publishedAt` in 07.
+- `HARNESS.md` section 5: Incident 6 (`d87b0a2`, array decision gave 500, caught by Anh's review of #150) and Incident 7 (`c1671ad`, late 401, caught by Anh's review of #151), one commit each.
+**Changed:** Incident numbers start at 6 because Anh's #144 fills Incident 3; appending after Incident 5 avoids editing the lines #144 changes.
+**Rejected:**
+- Writing the nine sections of `BACKEND.md`: the PA4 rubric that defines them is not in the repository, and inventing section names would be guessing. Waiting for the rubric from Minh.
+- An incident for the global commit hook that refused the `Co-Authored-By` trailer: it is Minh's personal hook, not a project gate, and the trailer breaks no project rule.
+**Checks:** client `node --test test/*.test.mjs` 12/12, `npm run lint` (three existing warnings), `npm run build`, `prettier --check`; server `npm test` 40/40 on the confirmedAt branch, lint and format clean.
+**Commit:** `43fdde8`, `952e71d`, `fef0c50`, `87b4c2b`, `d87b0a2`, `c1671ad` and this log entry.
+
+##### P4-24127079-22 · PA4 rubric, two corrected decisions, standalone 05/07, BACKEND.md
+
+**Date:** 2026-12-03 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 32: add the PA4 rubric and the contract-check README to the repository; push the waiting branches; then choose the best way out of the conflicts the rubric showed.
+**Kept:**
+- Rubric added as `docs/pa4/PA4-rubric-express-back-end.pdf` (#155). The downloaded `contract-check-README.md` is byte-identical to `tools/contract-check-README.md`, so nothing changed there. Pushed and opened #153 (confirmedAt) and #154 (harness incidents).
+- Decisions posted on #104 and #106: R3's 409 carries the id of A01 in the message, error shape unchanged ("You already applied for this position (A01)."); one `APP_TODAY` (2026-10-20T10:00:00+07:00) for every contract file and for C1–C11, and `06` drops the interview-end check (assessment after Confirm, by the assigned interviewer, once — rubric R8).
+- `ab83d89`, `0d0f99e`: `05-schedule.md` and `07-results.md` now run alone on a fresh seed, starting with preparation requests through 04/02/03/05, each with a `## Changes` line; 07's example times are `APP_TODAY`.
+- `8d9ca51`: `BACKEND.md` with the nine rubric sections; my rows R5–R7, R8 (results), S2, S3 with checks; Anh's and Sơn's rows left as TODO for them.
+**Changed:**
+- My earlier #106 answer (no id in the 409) contradicted rubric R3; corrected on #106 and #104 and in the issue description.
+- My #104 decision 1 (a separate `APP_TODAY` for 06) does not survive grading, which keeps `.env.example` values for every file; replaced.
+- Running the BACKEND checks on the real server changed three drafted lines: R5 gives seven Proposed rows plus A08 Unassigned (not eight); the R7 message holds only right after R5; S2 needs `JWT_SECRET` removed from `server/.env`, because `env -u` is refilled by `src/config.js` (the server started).
+**Rejected:** Checking 07's preparation requests as passing: on `main` the 02/03/04 routes answer 404; only the 12 results examples were run (12/12 PASS, state prepared by SQL).
+**Checks:** `contract-check --only 07-results.md` on a temporary worktree of #150: preparation 4×404 and 2×409 as expected, 12/12 results examples PASS. On `main` after `npm run seed`: R5 201 (7 proposed, A08 unassigned with reason), R6 200 (A01 and A02 conflict naming each other), R7 409 with the documented message when run after R5 alone, S3 401 without `Access-Control-Allow-Origin`, `' OR '1'='1` sign-in 401, S2 exit 1 with the message. `git log --all -p` secret grep: 6 hits, none a real secret (documented in BACKEND.md).
+**Commit:** `6635b8f`, `ab83d89`, `0d0f99e`, `8d9ca51` and this log entry.
+
+##### P4-24127079-23 · Review of Sơn's #158, fix of #156 after his review
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI.
+**Asked for:** Prompt 33: read Sơn's GitHub notifications; review #158; fix #156 as Sơn's review asked.
+**Kept:**
+- #158 approved: two of Sơn's own files (`ai-log/pa4/AI-LOG-24127233.md` +12, `brief/pa4/brief-24127233.md` +132), additions only, CI green, mergeable.
+- `156bc53` on #156: `docs/api/07-results.md:154` window `w-1140` now ends at `2026-11-07T12:00:00+07:00` instead of `2026-10-20T10:00:00+07:00` (before its start, so the setup preparation would answer 400). Commented on #156 and requested Sơn's re-review.
+**Changed:** The next-steps hook listed #156 as "fixed, waiting re-review"; the head was still `0d0f99e`, the one Sơn reviewed, so the fix had not been made.
+**Rejected:** Treating missing spaces in Sơn's AI-log entry (`APPROVE140 at706b7fd`) as a blocker on #158: a nit, consistent with his earlier entries.
+**Checks:** `git diff --check origin/main...origin/docs/59-son-p6-reviews-checkpoint` clean; `git diff --numstat` shows 0 deletions. Every `w-1140` in `03-interview-setup.md` and `05-schedule.md` ends at 12:00; after the fix no window in `07-results.md` ends on 2026-10-20. `contract-check` for 07 not rerun: the 02/03/04 routes are not on `main`.
+**Commit:** `156bc53` and this log entry.
+
+##### P4-24127079-24 · BACKEND.md R1 and S1 rows after Anh's review of #157
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 34: merge `origin/main` into `docs/124-backend-md` and push; fix my open PRs as their reviews ask.
+**Kept:**
+- #156: the only change request (Sơn, `0d0f99e`) was already fixed by `156bc53`; Anh confirmed the fix over real HTTP. Nothing more to change; it waits for Sơn's re-review and Sơn's route 04.
+- #154: approved, no open comment.
+- #157: Anh's approval asked to fold his R1 and S1 contributions into `BACKEND.md` once #140–#144 reached `main`. They had, so the R1 row names `validateCampaign`, the publish route and `writeCampaign` with the three `r1-campaign-publish.test.js` tests; the S1 row adds the campaign/setup SQL and the two `s1-campaign-setup.test.js` tests. 04 stays TODO for Sơn.
+**Changed:** Wrote the rows from the test names and sources on `main`, not from Anh's brief, after checking the cited files exist there.
+**Rejected:** Copying Anh's provenance notes (red commits, CI links) into `BACKEND.md`; they stay in his brief.
+**Checks:** After `git merge origin/main`: `node --test --test-concurrency=1 test/r1-campaign-publish.test.js test/s1-campaign-setup.test.js test/auth.test.js` in `server/`: 19/19 pass. `git diff --check` clean.
+**Commit:** The BACKEND.md commit and this log entry.
+
+##### P4-24127079-25 · Merges #154/#156, board sync, reminders, reviews of #146/#148
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 35: merge #154; update the plan files and the team's issues; remind every PR waiting for review or merge; push #157 and ask Anh to re-review; handle Sơn's new notifications (merge #156, review #146 and #148, acknowledge #103).
+**Kept:**
+- Merged #154 (`2b3bd9c`) and #156 (`d315edf`, after Sơn's approval at `156bc53`), each with `--match-head-commit`.
+- Closed #95–#99 (Anh) with one evidence comment each and moved them to Done on board 6.
+- Reminder comments on #158, #147, #156, #130, #146, #148; re-review request to Anh on #157.
+- #157 conflict with main was only in my brief/AI-log: merge `36720bc` keeps main's Prompt 31 / entry 21 before Prompt 32–34 / entries 22–24.
+- Approved #146 at `37ef382`: 409 message with A01/A14, one `APP_TODAY` matching `server/.env.example`, no interview-end guard in 06, seed CV 695 bytes, `## Changes` lines present.
+- Approved #148 at `0e91f46` as a red checkpoint: multipart fields match 04's curl examples; each refusal case runs a valid Student B control first, so a missing route cannot pass.
+- Acknowledged Sơn's S-0 handoff on #103.
+**Changed:** Suggested (not blocking) that #148's closed-intake case use `POST /api/executive/campaigns/:campaignId/close-applications` instead of an SQL update.
+**Rejected:** Merging #157 on Anh's earlier approval: the R1/S1 rows came after it. Closing #121/#125: their done criteria need routes 04/06 and the #157 merge.
+**Checks:** On `main` after #140–#144: `npm test` 62/62; contract-check on fresh seeds `02-campaigns.md` 32/32, `03-interview-setup.md` 32/32. #157 merge: `git diff --numstat` against both parents shows additions only. #146: `git diff --check` clean; no `2026-11-07T12:00` clock left in 04/06 except the w-1140 window end. Re-read every closed issue: one comment each, no duplicates after GitHub connection errors.
+**Commit:** `36720bc`; `9ff3b89` drops the stale S1 sign-in line from `BACKEND.md` section 9 after Anh approved #157 at `36720bc`; and this log entry.
+
+##### P4-24127079-26 · Merge #157, reviews of #160 and #159, X3 cross-check of Anh's R1/R7
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, curl, Node.js, PostgreSQL 17 (local Docker).
+**Asked for:** Prompt 36: merge #157; review Sơn's #160 (route 04) and #159 (logs); do M-9 #123 (send Anh's R1 and campaign-side R7 requests by hand). PA4/PA5 deadline: 2026-12-07.
+**Kept:**
+- Merged #157 (`54eee8e`) after Anh's approval at `36720bc`; the later commits only removed the stale S1 line he asked for.
+- Approved #160 at `1503e83` (code only; merge after Sơn's R4 assertion and green CI) and #159 (Sơn's own logs, additions only).
+- #123: results posted as an issue comment. R1 on `main` `54eee8e`: three refusals 400 with the right field, public and executive campaign byte-identical afterwards, valid publish 200. R7 campaign side on #160 head (route 04 needed to reach Confirmed through the API): draft, preview, publish, close-applications and setup each 409 "The schedule is confirmed and read-only.", state unchanged.
+**Changed:** The first R7 run sent `{}` to Generate and skipped the setup step, so Confirm was never reached; rerun on a fresh seed with 05's generate body and 07's setup preparation.
+**Rejected:** Reaching Confirmed on `main` with SQL; closing #123 before R7 is rerun on `main` after #160 merges.
+**Checks:** #160 head: `npm test` 83/84 (only the R4 human-assertion guard fails), contract-check on fresh seeds 04 38/38, 05 17/17, 07 18/18, 01 5/5, 02 32/32, 03 32/32; lint and format clean.
+**Commit:** This log entry.
+
+##### P4-24127079-27 · R4 placeholder guard: decision on #106, incident draft, hook rule
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI.
+**Asked for:** Prompt 37: explain why #160's R4 guard is a problem; decide the fix; record it as a PA5 lesson if PA5 asks for one; review #167; add a hook so it cannot happen again.
+**Kept:**
+- #106 decision posted: no extra commit removing the guard. Sơn rebuilds #160 and #163–#166 on new branches whose first commit of the R3/R4 test holds his real assertion; `622ccbe` never reaches `main`.
+- PA5 criterion 3 needs real incidents with a fix commit, so the incident is a draft on #114 for Sơn ("Incident 8"), to go into `HARNESS.md` once the rebuild has hashes.
+- #167 approved at `ef0d1a6` (Sơn's own three files), noting that the #106 decision replaces "remove `assert.fail`" from my #160 review.
+- PR #169: `a14ea9f` hook check 5 in `.githooks/pre-commit`, `4582fdf` the matching `CLAUDE.md` line.
+**Changed:** A first idea blocked every `assert.fail(`; `schedule.test.js:288` and `r7-campaign-setup-lock.test.js:116` use it as a real timeout guard, so the hook blocks `assert.fail` only with pending/todo/placeholder/not written/later, plus the marker, `.skip`, `.only` and `todo`. The hook comment first cited "HARNESS.md, Incident 8", which does not exist yet; changed to #106.
+**Rejected:** Writing Incident 8 into `HARNESS.md` now (no fix commit yet; PA5 forbids invented incidents). Removing the guard with a later commit (counts as weakened under the PA4 rubric).
+**Checks:** Hook in a temporary repo: PASS for a real assertion, the timeout guard and the string `'skip this slot'`; BLOCK for the R4 placeholder, the marker comment, `test.skip(`, `{ only: true }`, `{ todo: 'later' }`. `sh -n` clean; both PR #169 commits passed the hook.
+**Commit:** `a14ea9f`, `4582fdf` (PR #169) and this log entry.
+
+##### P4-24127079-28 · X2 findings fixed (#182), reviews of Sơn's #176–#181, S5 decision on #109
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local).
+**Asked for:** Prompt 38: read Sơn's X2 cross-check (#113), fix the findings in my files, review the PRs Sơn requested from me, answer his comments.
+**Kept:**
+- PR #182 (`fix/113-x2-findings`, reviewer Anh), test first: `3cfc811` red (duplicate `applicationId` in PATCH schedule answered 200; NUL character answered 500), `2498b1d` fix (`src/routes/schedule.js` refuses the second row as `rows[i].applicationId`; `src/errors.js` maps pg `22021`/`22P05` to `400 VALIDATION_ERROR`, which also covers Sơn's routes 04/06), `6beff7e` names both tests in `BACKEND.md` R6/S1.
+- Approved #176 (`defParamCharset: 'utf8'`, red test first), #177 (client follows contracts 04/06), #179 (all 11 cited commits exist on origin), #180 twice (re-approved after `a6548f1`), #181 (mock 04 duplicate message now matches the contract). Commented on draft #178: drop the two *Not done* lines once #182 merges.
+- #113: answered that both findings are fixed in #182. #109: posted my agreement with Sơn's S5 plan after checking the PA4 rubric text ("The third is stored under a name the server makes up, inside UPLOAD_DIR").
+**Changed:** The #177 review asked for mock 04 to send the ID in the duplicate message; Sơn did it in #181.
+**Rejected:** Running the contract check with a command that killed every `node` process (denied by the permission check); it was rerun killing only the started server's PID.
+**Checks:** `npm test` 64/64 (62/64 at the red commit), `npm run lint`, prettier clean. Contract-check on fresh seeds: 01 5/5; 05 12/17 and 07 9/18, the same failing lines as `main` without the fix (route 04 screening is not on `main`). #180: scanned the diff for secrets, only local/EXAMPLE values.
+**Commit:** `3cfc811`, `2498b1d`, `6beff7e` (PR #182) and this log entry.
+
+##### P4-24127079-29 · Merges of #168/#182/#169, hook fix, merge decision at 22:00
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI.
+**Asked for:** Prompt 39: push, update review requests and my task list, merge #168 and #182, fix #169, watch Google Classroom for the lecturer's answer on #106 and decide at 22:00 if none came.
+**Kept:**
+- #168 merged (`abaae04`), #182 merged (`75c6b8e`), #169 fixed and merged (`6da1933`).
+- #169 review fix: `626f1d4` adds hook tests for `.skip (`, `.only (` and a tab before the parenthesis (red), `7c8c7f4` widens check 5 to `\.(skip|only|todo)[ \t]*\(`.
+- No answer from the lecturer by 22:00 05/12 (the question was posted at 00:01). Decision on #106: merge the rebuilt chain #170→#174, then #176→#177→#181, with merge commits and green CI; if the lecturer answers later, follow with new commits. Sơn merged #170 (`50086ef`).
+- Checked that the merge commits on #172–#181 are clean (`git merge-tree --write-tree` gives the branch's tree) and approved them again at their heads.
+**Changed:** The hook refused my own first commit of the hook test: a fixture key contained "placeholder" next to `assert.fail(`. The key was renamed; the hook was not bypassed.
+**Rejected:** `--no-verify` for that commit.
+**Checks:** `node --test scripts/pre-commit.test.mjs` red at `626f1d4`, green at `7c8c7f4`; CI green on #169 before merge.
+**Commit:** `626f1d4`, `7c8c7f4` (PR #169) and this log entry.
+
+##### P4-24127079-30 · M-9 R7 on main, M-8 pre-integration, M-7 table fix, #178 review, HARNESS.md
+
+**Date:** 2026-12-05 to 2026-12-06 (UTC+7).
+**Tool:** Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node.js, PostgreSQL 17 (local), Playwright (Chromium), Vite preview.
+**Asked for:** Prompt 40: M-9, M-7, M-8; review #178; fill `HARNESS.md` (M-11); prepare the hand-in (M-10); brief and log.
+**Kept:**
+- M-9: R7 tests run again on `main` after #170, passing; #123 closed.
+- S5 (#109): the server checks only the `%PDF-` bytes, not the file name or the declared type; Minh chose to drop the type check. Posted on #109; Sơn adds the commits to #171 before merging.
+- #178 (`BACKEND.md`): request changes (R4 test name; S5 rows for uploads, *Not done*, the sixth test and the example).
+- M-8 pre-integration on #181's head merged with `main` (local worktree, not pushed): server `npm test` 109/109; contracts 01–07 each on a fresh seed, 0 FAIL; `--strict-values` differs only on the PDF/CSV bodies the contract does not write out; Anh's C1/C3/C4 script 11/11, Sơn's C5/C6/C7/C10 script 34/34, my C2/C8/C9/C11 walk 9/9 (restart without seed keeps the confirmed schedule and published results; a new `JWT_SECRET` returns the open page to sign-in with the server's message). Results posted on #122.
+- M-7 (branch `client/121-real-api`): `146ece0` keeps schedule tables readable at 360/768 px, `1502c79` removes "PA#3 … mock API" from the footer.
+- `HARNESS.md`: gates table filled from the Git history and the CI runs (18 red runs, all at `npm test`), how to run from a clean clone, reasons for every rules-file row, incidents 1–2 completed, incidents 11 (tables) and 12 (X2 findings) added, human gates, section 7.
+**Changed:** The first walk assertion expected "2 Conflict"; the draft really had 5, so it compares with the API count. The first CSS fix only stopped the letter-by-letter breaking; row headers and the Conflict reason still squeezed the other columns, so cells got minimum widths and the reason a readable width.
+**Rejected:** Killing every `node` process between runs (denied by the permission check); only the started PIDs were stopped. A footer naming the club ("for SAB"): the app is for one club but the text needs no name.
+**Checks:** client `npm run lint` (0 errors, 2 known warnings), `prettier --check src`, `npm run build`; the three browser scripts above after the CSS change; screenshots of C8/C9 at 360/768/1280 looked at.
+**Commit:** `146ece0`, `1502c79` (branch `client/121-real-api`), the `HARNESS.md` commit and this log entry.
+
+### Nguyễn Trường Sơn (24127233)
+
+#### P4-24127233-01 — Prep for issue #59 (PA4/PA5 meeting)
+
+**Date:** 2026-11-30 (UTC+7).
+**Tool:** Claude Code, Git. `gh` was not authenticated, so no GitHub issue was read or written.
+**Asked for:** Exact Prompt 1 in `brief/pa4/brief-24127233.md`: find what Sơn must do now for PA4, preparation only, on a new branch.
+**Kept:** Reading of `docs/pa4/PA4-PA5-meeting-prep.md` (sections 6.2 and 9) and contracts `04`, `06`; the draft `docs/pa4/PA4-PA5-son-prep.md` (routes, columns, test names, evidence, questions).
+**Changed:** Nothing in `docs/api/`, `mock/`, `server/` or shared files. Branch `docs/59-son-pa4-prep` from `main`.
+**Rejected:** No backend, schema, test or contract work (prep rules forbid it). Not verified: whether the evidence listed as missing in section 4 of the prep draft is truly absent in git history; to be checked by Sơn before posting.
+**Checks:** `git diff -- docs/api mock` empty. Seed facts (A01–A12, A01 note empty, `I-A01`/`I-A02`) read from `mock/data/` and `docs/api/04`, `06`. No app run, since nothing executable changed.
+**Commit:** this entry, the prompt and the prep draft, one commit on `docs/59-son-pa4-prep`; the prep text still has to be posted on #59 by Sơn before 2026-12-01 22:00.
+
+#### P4-24127233-02 — Phase 0 audit, recorded during P1
+
+**Date:** 2026-12-03 (UTC+7). This dated entry records the immediately preceding Phase 0 conversation; it was not written during that read-only audit.
+**Tool:** Codex (exact served model identifier unavailable), Git, PowerShell, Node.js, GitHub connector and authenticated GitHub CLI. GitNexus CLI skill used for the system-requested index-only refresh.
+**Asked for:** Exact Prompt 2 in the personal PA4 brief: read-only repository/issue/PR/evidence audit, with an explicitly authorized safe main synchronization exception.
+**Kept:** Existing work branches, published commits, project source, teammate files and historical records. No issue/PR/comment/review mutation or code implementation.
+**Changed:** After a clean-tree/no-ahead/no-divergence check, switched from mock/36-applications-assessments at 3a136c9f3f1a9bcd1ebc566c9389197e1faa1814 to main and fast-forwarded local main from 119cddc to ec54776d87bfc01664e23abd49a1239472bf66fc. Final main/origin-main divergence 0/0. Updated ignored GitNexus index metadata as required by the system; no tracked project edit. Reported #59 closed, #103–#114 open, M-1/M-2/M-3 files present, and the eight open PRs including #88 without CI and #136 as a failing RED-only checkpoint.
+**Rejected:** No implementation of the recommended actions, no invented rubric access, test results, human work or historical log changes. Official PA4/PA5 rubric files were absent locally; the report used the meeting document's rubric tables and disclosed the lack of independent Classroom verification. RED due to missing routes was not treated as proof that validation caught an implementation defect.
+**Checks:** Git status/branches/remotes/fetch/log, gh api user (TruongSn), next-steps, issues #59/#103–#117 with comments/timeline, metadata/reviews/comments/threads for #88/#130/#136/#140–#144, and actual schema/seed/helper/auth/workflow files on origin/main. Actions API showed 60 runs, first 46568310707 on 01/12 at 000b6bd; failures 46800747224/46800833343 belonged to #136, with the test step failing after format/lint passed. Main run 47011351493 succeeded. Verified Son's PA3 numeric-input failure evidence and fix 4b92361; P3-24127233-29 describes a harness assertion correction. No DB seed/reset/test or app run. Initial sandbox network failures were resolved with approved elevated read/fetch commands. Final tracked/staged diff empty.
+**Commit:** No commit was created in Phase 0. Its exact prompt and this entry are first recorded in the subsequent P1 documentation commit, as now explicitly requested; this does not change the historical fact that Phase 0 was read-only apart from synchronization and system-required index metadata.
+
+#### P4-24127233-03 — Prepare PR #88 locally after reviewer feedback
+
+**Date:** 2026-12-03 (UTC+7).
+**Tool:** Codex (exact served model identifier unavailable), Git, PowerShell, Node.js, npm, GitHub connector/CLI; GitNexus CLI skill for index-only metadata refresh. Attribution follow-up: the original Prompt 1/entry P4-24127233-01 recorded Claude Code only; its exact historical model is unknown and has not been guessed or inserted into that entry.
+**Asked for:** Exact Prompt 3 in the personal PA4 brief: synchronize existing pushed PR #88 with main, evaluate actual feedback, preserve historical prep/prompts/logs, record Phase 0 and P1, verify and commit locally; stop before publication.
+**Kept:** Original commit 66db0da88838d086dad3595eaf746c13d97166dd and all original text in the three PR files. Teammate/shared/root aggregate files and code match origin/main. No #103–#114 implementation; no contract, schema, seed or tests edited.
+**Changed:** Verified .githooks/pre-commit before enabling local core.hooksPath=.githooks. Created the local tracking branch for existing remote docs/59-son-pa4-prep and merged origin/main ec54776 without conflict as 8f4f3346e23e0f2e96e602164167a5488f715c8b. Prep-only follow-up commit 5738ead clarifies the R4 seed assumption, defers explicit unknown-sort validation/Changes to #104 before #110, distinguishes finalized decisions/new seed from original prep and records attribution limits. Effective Git identity already used 24127233@student.hcmus.edu.vn; no identity rewrite. Appended exact Phase 0/P1 prompts and dated log entries separately from the preserved history.
+**Rejected:** No guessed historical Claude model, no retrospective edits to Prompt 1/entry 01, no rebase/amend/force-push. Review 6117790824 approved only old head 66db0da; no claim that this approval covers new local changes. Sort contract work remains deferred rather than silently implemented in prep. No database tests because the helper seeds DATABASE_URL and no isolated test DB was identified. No push, issue closure, GitHub comment, review or merge into main.
+**Checks:** Fresh fetch and gh identity TruongSn; remote PR OPEN/non-draft/base main, head 66db0da, APPROVED, MERGEABLE, no CI. Read actual conversation/review feedback, not just Phase 0 summary. Local merge had no conflicts. npm ci client and npm ci --ignore-scripts server succeeded. npm.cmd run format:check and lint passed in both directories; client lint emitted three existing warnings. npm.cmd run build passed with the existing chunk-size warning. node --test scripts/next-steps.test.mjs scripts/pre-commit.test.mjs passed 12/12, using synthetic hook fixtures in temporary repositories. git diff --check passed. Initial sandbox writes to .git were denied, then succeeded with approved elevation; initial npm.ps1 gate invocations were blocked by PowerShell policy before execution, so commands were rerun with npm.cmd without changing policy. Prefix, exact-prompt, allowed-file and complete-diff checks are performed before the accompanying documentation commit; their final observed results are reported in the P1 response. Server npm test/seed and browser/contract checks not run: only documentation changed and no safe test DB was identified.
+**Commit:** Synchronization 8f4f334; prep clarification 5738ead. This entry and Prompts 2/3 accompany the separate docs(log) commit that records the audit and PR preparation. Its actual SHA is reported after commit creation, not guessed or inserted self-referentially. Remote PR remains at 66db0da until a later authorized push; new-head CI and Minh's re-review remain required before merge.
+
+**Validation follow-up (2026-12-03, before publication):** LF-normalized content checks passed for all three historical prefixes, both complete verbatim prompt blocks, UTF-8 decoding, the exact three-file diff against origin/main, and ancestry of both 66db0da and origin/main. The first comparison script reached Node through PowerShell's legacy stdin encoding and corrupted its in-memory expected Unicode strings; the files themselves remained correct. Reran the validator with ASCII Unicode escapes and it passed without changing prompt text. Full diff remains additions-only. The prep commit passed the enabled pre-commit hook; the accompanying records commit must also pass it. No configured root Markdown formatter is present, so original Markdown formatting is retained; client/server configured format gates passed without reformatting these historical files.
+
+#### P4-24127233-04 — Authorized publication of PR #88 (pre-publication checkpoint)
+
+**Date:** 2026-12-03 (UTC+7).
+**Tool:** Codex (exact served model identifier unavailable), Git, PowerShell, Node.js, authenticated GitHub CLI/connector.
+**Asked for:** Exact Prompt 4 in the personal PA4 brief: publish the existing PR branch normally, request Minh's re-review, read actual CI and next-steps; do not merge or implement other issues.
+**Kept:** All prior prep/prompt/log text and published commit history. No code, contract, schema, seed, teammate or root aggregate changes.
+**Changed:** Appended the exact publication prompt and this dated entry before publication. This required documentation commit advances the local HEAD beyond the user-specified eff48a9 baseline; the original baseline remains an ancestor. Publication and review-request outcomes are not yet known at this checkpoint and will be read back and reported in the session response.
+**Rejected:** No force-push, rebase, amend, PR merge, issue closure, approval of another PR or #103–#114 implementation. Old approval at 66db0da is not evidence that Minh reviewed the new HEAD. No premature CI/re-review success claim.
+**Checks:** Preflight observed a clean tree on docs/59-son-pa4-prep at exact eff48a97324463ba5802853457783fa434c4ce23, enabled core.hooksPath=.githooks and effective email 24127233@student.hcmus.edu.vn. Fresh fetch left origin/main at ec54776d87bfc01664e23abd49a1239472bf66fc and the remote PR branch at expected 66db0da88838d086dad3595eaf746c13d97166dd; gh identity TruongSn. PR #88 OPEN, no checks, APPROVED on the old head, no current review request. Initial complete diff contains only the three authorized documentation files. Before push, verify preserved prefixes/exact prompt, ancestry, whitespace and exact file scope, and commit through the enabled hook. No DB tests/reset/seed; P1's code gates are historical results, not rerun claims for this docs-only session.
+**Commit:** This entry and Prompt 4 accompany a new docs(log) publication-record commit. Its actual SHA, push receipt, CI and reviewer-request state will be reported after observation, without a self-referential or guessed commit hash. At this checkpoint push and re-review are pending actions explicitly authorized by Prompt 4.
+
+
+#### P4-24127233-05 — S-0 verification
+
+**Date:** 2026-12-03
+**Tool:** Codex (exact served model identifier unavailable); Git, Node.js, PowerShell, GitHub; Documents and GitNexus CLI skills
+**Asked for:** Exact Prompt 5: verify S-0 and prepare handoff only.
+**Kept:** Schema, seed, contracts, code, tests, PR #88 and all published history.
+**Changed:** Safely switched clean PR branch ac28fe5 to main ec54776; main already current; prepared schema mappings and comment in the P2 response only. System-requested ignored index refresh.
+**Rejected:** No redundant assessments.application_id; no implementation, publication, commit or invented tests.
+**Checks:** Static contract/schema/seed/config/schedule/PO inspection. applicationId derived through interviews; A14 only expected; fixed appToday does not advance at Confirm; PDF 695 bytes vs A01/A02 metadata 1258291. No DB/test run; final main clean.
+**Commit:** None; P2 draft retained for later authorized canonical recording.
+
+#### P4-24127233-06 — S-0 publication and independent review
+
+**Date:** 2026-12-03
+**Tool:** Codex (exact served model identifier unavailable); Git, GitHub connector/CLI, PowerShell, Node.js; gitnexus-review skill
+**Asked for:** Exact Prompt 6: publish #103 handoff and independently review #140 without submitting PR review.
+**Kept:** Main ec54776, PR #88 ac28fe5, teammate code/contracts/schema/seed/tests and historical canonical personal files.
+**Changed:** Published authorized Vietnamese handoff comment 7365232997 on #103 with Minh mention; read back body and OPEN issue state. Reviewed detached checkout at 2a9cb5dfca708512cdfed795dd1fcb4de1a8c734, merge-base 7f7d88b. Prepared review draft only.
+**Rejected:** No PR review submission, approval, merge, issue closure, code change or push. Six strict failures are genuine shared error-contract defects, not checker limitations or stale expectations. RED 404 history is not proof of validation defect detection.
+**Checks:** Reviewed 34-file merge-base diff, #96, contracts02/03 and R1 history. CI46994647211 logs at target HEAD show27/27 pass,0skip; client/server CIgreen. Independently reproduced six HTTP error mismatches with DB access forbidden and connection count0; pure validator controls and target-server format/lint passed. No isolated DB verified; full DB suite/strict32 sequence not rerun. Source whitespace check passed; raw evidence txt has whitespace warnings. Target-head PDG/index, context, upstream impact, explain and controls inspected; no taint findings does not prove safety. Initial JSON API comment failed400 without creating comment, retry body-file succeeded; first module-loader probe failed before HTTP, corrected probe succeeded. Initial index registry write denied then authorized refresh succeeded. No canonical brief/log files created.
+**Commit:** None. Comment URL https://github.com/NguyenTienMinh2510/clubflow/issues/103#issuecomment-7365232997. Proposed review decision BLOCKED pending shared error fix and strict rerun; not submitted.
+
+#### P4-24127233-07 — S-1 contract draft
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact runtime model identifier not exposed, no model version invented.
+**Asked for:** Publish the verified PR #140 shared-dependency review, recheck pending dependencies, and update only owned contracts 04/06 for S-1 (#104); stop before contract commit/push.
+**Kept:** Existing endpoint signatures, authorization/privacy, error shapes, now >= interview-end rule, canonical I-<applicationId> mapping, original 06 HTTP examples and historical Changes entries. Existing P2/P2.1 drafts retained.
+**Changed:** Submitted REQUEST_CHANGES review 6162642495 on PR #140 HEAD 2a9cb5dfca708512cdfed795dd1fcb4de1a8c734, assigning shared error dependency to Minh. Created api/104-pa4-applications-assessments-contract at ec54776d87bfc01664e23abd49a1239472bf66fc. Updated PA4 seed/IDs/statistics, upload and sort examples, fresh-seed preparation, note restore, exact binary limitation and explicit clock/413 blockers in contracts. Prepared BACKEND handoff only.
+**Rejected:** No shared error edits assigned to Anh; no fake binary JSON, mock/seed/schema/checker/code/test edits, invented clock endpoint/Confirm time advance, fabricated allocator or PA4 runtime success; no canonical brief/log copies while #88 is unmerged.
+**Checks:** Git identity TruongSn, clean initial tree, hooks configured .githooks, fetched/synchronized main. PR #88 open at ac28fe5 with successful CI run 47016500419 and Minh re-review pending; #103 open without Minh acknowledgement; initially no shared error fix PR was found. Final fetch discovered PR #145, open/unmerged at baf07b0e6b8e23478e51f8d6c01b15a44c869922, created after the #140 review; its 47899fe fix changes the three shared error conventions as requested. CI run 47020545216 is completed/success. It has not been integrated into main or #140, so strict 02 acceptance is not claimed. PR #140 CI run 46994647211 success (27/27 tests observed in logs previously), strict 26/32 remains separate evidence. Static parser/registered endpoint validation: 38 examples in 04, 27 in 06; original 40 HTTP wire blocks of 06 and historical Changes preserved. In-memory model from actual seed literals plus server pure scheduling functions confirms 3 statistics snapshots, 9 canonical rows, no Confirm problems. Original unchanged mock at separate ephemeral port/process per run: 04 normal 35/38, strict 30/38; 06 normal 26/27, strict 25/27. Failures correspond to absent PA4 studentB/A13, resulting IDs/counts, and 3 body-less binary strict limitations. No SQL or PA4 HTTP suite run: no verified isolated database and 04/06 routes absent on main. git diff --check and hook shell syntax pass. next-steps produced no output in sandbox; no queue success claimed.
+**Assistant corrections:** Ad hoc validation code initially reused a mutated in-memory seed addition and later incorrectly assumed each curl form had a CV (including negative auth/missing-file cases). Corrected these local verifier assumptions; final static/state checks pass. No production code/test assertions changed.
+**Commit:** None. No staging, commit or push authorized for this checkpoint. Pending full #104 acceptance: Minh clock/413/seed-CV decisions and implementation/integration.
+
+#### P4-24127233-08 — S-1 Draft PR and isolated baseline
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact runtime model identifier not exposed.
+**Asked for:** P3.1: audit/publish the owned S-1 contract draft, prepare a verified isolated PostgreSQL17 baseline, preserve academic records, and plan R2/R3/R4 without implementing the tests/routes.
+**Kept:** All 30 original executable pairs in 04 (fixture-only updates audited), all 20 original pairs/40 HTTP blocks in 06 unchanged, historical Changes entries, endpoint signatures, authorization/privacy/error shapes, clock and 413 pending decisions. Original P2/P2.1/P3 drafts preserved byte-for-byte.
+**Changed:** Created contract-only commit 9f0d000cf54f07e75048f2dea953165a310766a0; normal push to api/104-pa4-applications-assessments-contract; opened Draft PR #146 with Refs #104 and requested Minh review. Posted exactly one checkpoint comment on #104: https://github.com/NguyenTienMinh2510/clubflow/issues/104#issuecomment-7365902131. Created durable local backup outside .gitnexus and prepared an isolated PG17.11 cluster, unique database and uploads directory. Prepared test plan only.
+**Rejected:** No speculative contract changes during final audit; no route/test implementation, schema/seed/mock/checker/shared edits, force push, PR ready transition, merge, issue closure or other review approval. No 404-only RED checkpoint presented as business-rule detection. No human assertion code or human contribution claim.
+**Checks:** Full raw diff read: +204/-34 in 04, +132/-6 in 06 =336/40. Parser comparisons: 04 30->38 pairs; 06 20->27 pairs (40->54 HTTP blocks); no existing HTTP/sh pair converted to text, existing T16 text wire block unchanged. Three statistics snapshots and nine canonical assignments revalidated. Git whitespace/pre-commit hook passed; committed/published diff has only the two owned contract files and final tracked working tree is clean. Native PostgreSQL17.11 available; Docker daemon unavailable. Before any seed, verified newly initialized PGDATA, exact data_directory, loopback-only listener, unique DB with zero public tables, and separate uploads. Maintained server npm test passed 39/39, 0 fail/skip, on current-main server code; cluster stopped afterward. This is baseline, not 04/06 acceptance. PR #146 CI run 47022755581 completed/success for client and server, including maintained format/lint/build/test steps. #88 remains open/unmerged with Minh requested. R3 issue #106 requires A01 in duplicate body while contract 04 explicitly uses own-list lookup; decision reported, contract not silently changed.
+**Assistant corrections:** First native pg_ctl startup in sandbox failed with restricted-token error87; no seed ran. Second attempt started a new cluster but isolation guard rejected inet text 127.0.0.1/32 before seed; stopped it. Used PostgreSQL host(inet_server_addr()) for the same exact-loopback check in a third fresh cluster; all guards passed, then baseline ran. Test-summary parser initially expected TAP # lines; extracted actual spec-reporter info lines from retained raw output without rerunning or editing tests.
+**Commit:** 9f0d000cf54f07e75048f2dea953165a310766a0 — docs(api): adapt applications and assessments contracts for PA4; only docs/api/04-applications.md and docs/api/06-assessments.md. Brief/log drafts intentionally not committed while #88 remains unmerged.
+
+#### P4-24127233-09 — Prep merge and local RED checkpoint
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact runtime model identifier unavailable.
+**Asked for:** Exact Prompt 9: merge the approved prep PR, integrate pending records, prepare local R2/R3/R4 RED tests and stop for the human-written assertion.
+**Kept:** Published history, existing canonical entries 01–04 and the original pending drafts are preserved; no production code, seed or contract was changed.
+**Changed:** Merged #88 using merge commit de1eb0b after checking its exact-head approval, green checks and clean merge state, then synchronized main. Integrated Prompts 5–9 and log records on a dedicated documentation branch; prepared separate local test worktrees for #105/#106. Posted clarification comment 7366096328 on #106 without inventing a duplicate-body field.
+**Rejected:** No #107 implementation, other PR approval/merge, issue closure, RED branch push or test commit. The R4 A02 comparison is reserved for Son, with an explicit unfinished-test guard and no human contribution claimed.
+**Checks:** A fresh PostgreSQL17.11 cluster and three databases/upload directories passed isolation guards before seed; baseline npm test passed 39/39, while branches #105/#106 retained 39 existing passes and had 8/4 new failures, all missing-route 404s. No business-rule RED, setup failure, skipped test or existing regression was observed; both branches passed lint/format and the cluster stopped. PowerShell initially selected the blocked npm.ps1 shim, so the same maintained scripts were run via npm.cmd without changing execution policy.
+**Commit:** This documentation-only commit on docs/59-son-pa4-pending-records; unfinished #105/#106 tests remain local and uncommitted.
+
+**Follow-up (2026-12-03):** Minh subsequently decided in #104 comment 7366220535 that 06 starts after a fresh seed with APP_TODAY=2026-11-07T12:00:00+07:00, while 04 retains the default clock, oversized CV errors remain 400 (no 413), and a separate Minh PR will align seed CV metadata to 695 bytes. These decisions are recorded without changing contracts/seed in P4; the duplicate-body clarification on #106 and the human-written R4 assertion remain pending.
+
+
+#### P4-24127233-10 — Interrupted batch peer review
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact served model identifier unavailable; Git, Node.js, PowerShell and GitHub connector; gitnexus-review for the batch review sessions.
+**Asked for:** Complete the assigned batch queue, submit actual evidence-based reviews and preserve exact Prompt 10.
+**Kept:** All teammate code/history, the documentation branch and both unfinished test worktrees.
+**Changed:** Submitted COMMENT on #136 at 71e071b and prepared batch findings, pure setup probes and isolated runtime evidence; five first reviews remained unsubmitted at interruption.
+**Rejected:** No standalone RED merge, invented business-rule detection, approval based only on CI, or fabricated human contribution.
+**Checks:** Saved PostgreSQL 17.11 runs: #136 = 6 passes/3 missing-route failures; #140 = 27/27; #141 = 32/32; #142 = 53/53; #143/#144 = 55/55; #145 = 40/40, no skips. Runner verified separate new databases/uploads before seed and stopped the cluster; full evidence/provenance and the existing #136 review are referenced in Prompt 10–12 outcomes.
+**Commit:** No session documentation commit before interruption; recorded retrospectively from actual transcript, raw evidence and verified GitHub submission, not invented as contemporaneous work.
+
+
+#### P4-24127233-11 — Read-only recovery
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact served model identifier unavailable; Git, Node.js, PowerShell and GitHub connector; gitnexus-review for the batch review sessions.
+**Asked for:** Inspect the interrupted project state, return a concise Vietnamese recovery report and stop; preserve exact Prompt 11.
+**Kept:** Every branch/worktree, local evidence, existing commit and review; the recovery made no filesystem or GitHub mutation.
+**Changed:** Recovered the completed P4 and partial batch checkpoints, checked live review submissions and identified unfinished R4 plus pending documentation and dependency work.
+**Rejected:** No reset/stash/clean/worktree removal, overwrite, test rerun, commit/push/merge or review submission during recovery.
+**Checks:** Observed 11 branches/12 worktrees; main clean at de1eb0b, tests #105/#106 untracked with checkpoint hashes, docs branch clean at b3d5fd9. Verified 60 existing manifest entries, GitHub CI/reviews and decisions; the recovery report is a historical snapshot before resumed submissions.
+**Commit:** None during recovery; this authorized resumed session appends the historical record without rewriting entries 01–09.
+
+
+#### P4-24127233-12 — Resume and finish five peer reviews
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact served model identifier unavailable; Git, Node.js, PowerShell and GitHub connector; gitnexus-review for the batch review sessions.
+**Asked for:** Reuse existing evidence, finish and submit reviews for #130/#141/#142/#143/#144, record all three sessions, run next-steps and stop; exact Prompt 12 preserved.
+**Kept:** Existing prompts/logs/evidence and docs commits; unfinished tests and human R4 assertion; #146 and #107.
+**Changed:** Submitted and read back REQUEST_CHANGES on #130, COMMENT on #141 and APPROVE on #142/#143/#144, each anchored to the unchanged HEAD verified immediately before submission. Exact full HEADs, review URLs, bodies and remaining dependencies are in the brief outcomes table and local resumed-review receipt.
+**Rejected:** No duplicate #136/#140 review, PR merge/push, successful-suite rerun, shared source edit, or claim that inherited strict gaps are new defects in the current delta.
+**Checks:** Reused 32/32, 53/53, 55/55 and 55/55 only after HEAD/worktree/reflog/isolation matching; rechecked CI, issue criteria, diffs and threads. Exact #141 graph/PDG source checks completed; #142 registry refresh failed EPERM and its graph coverage is explicitly unclaimed. next-steps ran silently under blocked gh networking; connector search verified zero outstanding review requests, with #130/#140/#141 follow-up still pending.
+**Commit:** Documentation-only forward commit on docs/59-son-pa4-pending-records after prefix/prompt/hash/scope/whitespace verification; no push. Actual commit SHA is reported after creation, not guessed.
+
+
+#### P4-24127233-13 — P5 canceled initial attempt
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact model unavailable.
+**Asked for:** Initial P5 prompt, then explicit user stop.
+**Kept:** All files, branches and evidence.
+**Changed:** Read-only inspection and an asynchronous assertion question only; stopped on the user reply.
+**Rejected:** No implementation, edits, commits, publication or invented human work.
+**Checks:** Confirmed assertion absent and read latest104/106/seed facts; no tests ran.
+**Commit:** None during canceled attempt; recorded retrospectively in this documentation commit.
+
+#### P4-24127233-14 — P5 daily checkpoint
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact model unavailable; Git, Node.js, PostgreSQL17.11 and GitHub CLI.
+**Asked for:** Exact Prompt14: complete independent P5 publication, preserve human assertion and stop at handoff.
+**Kept:** Documentation commits fc7d3e9/b3d5fd9/d40a5d7, historical prompts/logs, contracts wire examples and unfinished human contribution.
+**Changed:** Published contract98ecf65 to Draft146 and re-requested Minh; R2 commit6e63b9c on separate branch/Draft PR. Prepared discriminating A02 fixture without generating the human comparison;106 remains uncommitted/unpublished.
+**Rejected:** No107 implementation, PR merge, repeated peer reviews, error extension, unverified seed metadata change or Tool:none claim.
+**Checks:** Fresh isolated baseline39/39;10539pass/8missing-route failures;10639pass/4missing-route failures,0skip and cluster stopped. Lint/format and contract wire-preservation/whitespace checks passed; raw runtime evidence is in local-evidence/pa4-24127233/p5/runtime. Actual PR URLs and live CI observations accompany the publication receipt; no full04/06 acceptance claimed.
+**Commit:** This append-only documentation commit; no guessed self-referential SHA.
+
+
+#### P4-24127233-15 — P5.1 review the new browser evidence
+
+**Date:** 2026-12-03
+**Tool:** OpenAI Codex; exact model unavailable; Git/GitHub, Node.js and image inspection; gitnexus-review workflow adapted to artifact-only scope.
+**Asked for:** Exact Prompt15: review147 relative to reviewed144, submit evidence-based review, append records to149 and stop.
+**Kept:** Existing records, all test worktrees and local evidence; human R4 comparison untouched.
+**Changed:** Submitted APPROVE on147 at93ae7e667f968146eee023233367e288658a6c7c after immediate HEAD verification: https://github.com/NguyenTienMinh2510/clubflow/pull/147#pullrequestreview-6165044370. Appended this prompt/log on the existing149 branch without rewriting prior entries.
+**Rejected:** No full-stack re-audit, unrelated successful-suite rerun, claimed independent browser replay, fabricated human work,107 implementation, merge or issue closure.
+**Checks:** Client/server CI green; syntax/scoped whitespace and artifact consistency checks pass (11checks,57responses,9PNG widths), with direct representative image inspection. Source/contracts match144;400 coverage is1280only and no build digest is stamped in results, so approval is limited to the documented partial evidence and dependencies. Review receipt and structural report are preserved in local-evidence/pa4-24127233/p5.1.
+**Commit:** This append-only documentation commit; normal push and Minh re-review requested afterward, with actual receipt reported after observation.
+
+
+#### P4-24127233-16 — P6 resolve review follow-ups and merge approved records
+
+**Date:** 2026-12-04 (UTC+7; session crossed midnight from 3 December).
+**Tool:** OpenAI Codex; exact served model unavailable; Git/GitHub connector and CLI, PowerShell, Node.js; gitnexus-review adapted to follow-up scope.
+**Asked for:** Exact Prompt16: reuse evidence, complete140/141/156 and new assigned reviews, merge149 only if eligible, preserve tests/history and stop.
+**Kept:** All historical records, branches/worktrees and evidence; #106 untracked human-assertion checkpoint byte-for-byte; #146 and #107 untouched.
+**Changed:** APPROVE140 at706b7fd (review6174559714); APPROVE141 ata88e2b1 (6174561164); REQUEST_CHANGES156 at0d0f99e (6174563336). Actual URLs/full SHAs in Prompt16 outcomes. Merged149 at55c240036e2f4d7aafdb8bdec05ba0b838e9f3a3 after live approval/CI/thread/rule checks, with expected HEAD and merge method. Moved clean docs worktree to new branch before repository automatic deletion of the old remote; original local branch preserved. Safely fast-forwarded main and new docs branch.
+**Rejected:** No repeated full audit/successful DB suite, approval from CI alone, unverified runtime acceptance05/07, human assertion,107 implementation,146 edit, teammate merge, reset/force/clean/worktree removal or rewrite of old entries.
+**Checks:** Merged145 ancestry and unchanged prior implementations/assertions/tools/contracts/seed/schema; author strict02/03 artifacts each32/32. New actual HTTP shared-error probes6/6 and8/8 with zero DB calls. Exact156 setup validator returns400 for bad last-window end; canonical-noon positive control passes. Both140/141 current CI green.149 exact-head approval6167564830, green checks, CLEAN/MERGEABLE, no threads; policy APIs403/404 limitation recorded, ordinary merge accepted without bypass. Queue empty after submissions;130 unchanged,156 author fix pending. Latest104/106 decisions and merged152 recorded as future work only. Root index refreshed; candidate graph registry EPERM limitation explicit. Initial verifier hash typo corrected; original106 SHA unchanged. Exact transcript prompt/hash, history-prefix/UTF-8/two-file/whitespace checks.
+**Commit:** New documentation branch docs/59-son-p6-reviews-checkpoint, append-only two-file commit with enabled hook; actual commit/publication receipt reported only after observation. No further merge authorized in this checkpoint.
+
+
+#### P4-24127233-17 — P7 read-only planning
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** OpenAI Codex; exact served model identifier unavailable; Git/GitHub connector and CLI.
+**Asked for:** Exact Prompt17: refresh fromP6, produce priorities and a progress tracker, read-only and stop.
+**Kept:** P6 evidence,all17worktrees and original humanR4 file/hash.
+**Changed:** No repository/GitHub changes; created session-only P7 plan/tracker, with12implementation issues pending final acceptance.
+**Rejected:** No execution, reviews, merges, issue closure or fabricated progress.
+**Checks:**87notifications47unread/40read unchanged; live origin45commits ahead; new156 correction,158 eligibility,104/106 decisions and dependency statuses.
+**Commit:** Recorded retrospectively with Prompt17 in this owned documentation checkpoint.
+
+#### P4-24127233-18 — P8–P9 collaboration, contracts and RED preparation
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** OpenAI Codex; exact served model identifier unavailable; Git/GitHub, Node.js, PostgreSQL17.11; gitnexus-review scoped to contract follow-up and gitnexus-cli index-only refresh.
+**Asked for:** Exact Prompt18: sync, review156/merge158, finalize146, prepareR2/R3/R4 without human assertion, communicate103, persist tracker and stop before107.
+**Kept:** All17worktrees, original RED commit6e63b9c, original106 backup and entireR4 block/marker/guard; previous records and shared docs.
+**Changed:** APPROVE156 (https://github.com/NguyenTienMinh2510/clubflow/pull/156#pullrequestreview-6186034215); merge158 at3e131d2e27b357c65f7740583c80c59aad50ba24; pushed146 37ef382140d0246266b4180077ba5baa1ae297b0, Ready and Minh re-review requested; pushed stronger R2 controls at0e91f46abac225eac51878a3aaf1c4780d8470fa to Draft148; updated R3 exact error locally; one103 follow-up7406708648; durable tracker, receipts, exact prompts and owned documentation.
+**Rejected:** No107/production code, mock/checker/schema/shared edits, RED-only merge, human assertion or false Tool:none. No146 merge using old approval98ecf65; no full04/06 or05/07 runtime claim. Initial PowerShell UTF8 JSON payload was rejected HTTP400 before a review was created; switched to BOM-free Node JSON and verified one actual submitted review. Initial GraphQL syntax error was replaced by narrow REST/thread queries. Restricted index-registry write was retried with authorized index-only escalation and succeeded. These tool-format issues are not claimed as repository validation-gate incidents.
+**Checks:** Independent156 actualHTTP200/400,9canonical windows and unchanged setup; exact-head158 approval/4greenCI/no threads. Original checker parses65pairs with strict response-change allow-list; date/seed/setup consistency and whitespace pass. Targeted isolatedPG R2=0/8pass,R3/R4=0/4pass,allHTTP404,0skip; no meaningful business-rule RED yet; both lint/format and syntax pass; PG stopped. R4block unchanged; marker line157. At latest snapshot146CI green, latest-head approval absent; no new assigned review request. Full SHAs and raw provenance in Prompt18/evidence.
+**Commit:** Contract37ef382 and R2control0e91f46 plus their normal main integration commits; this separate append-only personal documentation commit follows. Publication/CI receipt is recorded only after observation; no guessed self-referential SHA.
+
+
+**Subsequent observed publication/acceptance:** Documentation b51fd98 was pushed as159; its client/server CI passed. Later polling found Minh approval on exact146 HEAD37ef382 (https://github.com/NguyenTienMinh2510/clubflow/pull/146#pullrequestreview-6186247473). Rechecked4greenCI/clean/mergeable/zero threads/merge method and merged146 at 8c8573b2c02e1d41f870d6f4d78bb5398c5fecee with expected SHA and no bypass; fast-forwarded main. This supersedes the earlier snapshot-only waiting status, not the runtime acceptance limitation. Minh acknowledged103 (7406835924), so its handoff tracker is DONE while issue remains Open; no issue closure. Minh independently merged156 at d315edf. HumanR4/107 remain untouched; this append-only correction and updated159 snapshot require Minh re-review.
+
+
+#### P4-24127233-19 — P10 Applications API
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** OpenAI Codex (exact served model unavailable), Git/GitHub, Node.js, PostgreSQL17.11; gitnexus-work impact/detect gates.
+**Asked for:** Exact Prompt19: implement107, realHTTP verification, preserve tests/human checkpoint, publish and stop before P11.
+**Kept:** Original R2 ancestry, written-first test commits, both identical human marker/guard files,17worktrees and contracts/shared docs.
+**Changed:** Implemented8 routes with role/ownership projections, lifecycle locks, validation, transactional UUID PDF storage/cleanup, CV privacy, filtering/sort/statistics/CSV; Draft160 and one screening handoff.
+**Rejected:** No fabricated R2/R3 rule RED, weak/skipped tests, human assertion, Tool:none, binary strict PASS,107 acceptance/merge/closure or108–111 implementation.
+**Checks:** Reads3/3,operations7/7,R2=8/8,R3=2/2,regression83/84(only human guard),0skip;04normal38/38,strict36/38 with binary limitation;05strict17/17,07strict18/18. Dedicated PG17.11 empty before seed,loopback/uploads isolated,stopped;lint/format and scope checks pass. Genuine q RED atffe0c74 corrected1503e83. Runtime reports/raw regression and contract receipts accompany this record.
+**Commit:** Tests622ccbe/61ca9eb/ffe0c74; implementationf2d9f22/57f8b8/1503e83. Documentation follows separately in159; actual publication receipt retained locally.
+
+#### P4-24127233-20 — Resume P10 and finalize checkpoint
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** OpenAI Codex, Git/GitHub CLI and Node.js; reused immutable runtime evidence.
+**Asked for:** Exact Prompt20: recover handoff/tracker/dirty work and complete remaining P10 before P11.
+**Kept:** Clean candidate1503e83 and all17worktrees; original106 file SHA-256 unchanged. User reply ok contains no assertion; human guard remains.
+**Changed:** Corrected inherited P8 tracker values, verified CI failure log, added durable latest-checkpoint pointer, exact prompts/append-only own logs/portable evidence to159.
+**Rejected:** No unnecessary PG restart/full-suite repetition with unchanged server/contracts, unsupported acceptance or P11 scope.161/162 review requests recorded pending.
+**Checks:** CI job144966775807 has83pass/1human-guard failure; latest160 remains Draft,no approval,Minh requested. Original/resume prompt hashes, prior-document byte prefixes, all source/evidence pins,17worktrees and scoped diff checked. Previous auto-review usage-limit interruption is recorded as an unexecuted final read, not a repository defect or unsafe-action verdict.
+**Commit:** Separate owned documentation commit in159; no source changes during recovery.
+
+
+#### P4-24127233-21 — P11 G3 backend scope
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** OpenAI Codex (exact served model unavailable), Git/GitHub CLI, Node.js, PostgreSQL 17.11. The session was interrupted near the end; this entry was written during recovery from its tracker, journal and reports.
+**Asked for:** Exact Prompt 21: reviews #161/#162, finalize P10, implement #109, #110, #111, #108, publish stacked PRs, stop before #112/#113.
+**Kept:** Contracts, mock, schema, seed, the human R4 marker and guard, all worktrees and history.
+**Changed:** APPROVE #161 and REQUEST_CHANGES #162; S5 tests (#163), S1 tests (#164), R8 tests then the four contract 06 routes (#165), S4 matrix (#166); all Draft and stacked on #160.
+**Rejected:** No fabricated rule-level RED, artificial defect, human assertion, merge of incomplete work, #112 or #113. The first S1 and S4 runs failed because of harness/fixture mistakes; the harness was corrected to the contract and those runs are not counted as product RED.
+**Checks:** S5 5/5, S1 3/3, R8 0/9 (missing routes, 404) then 9/9, S4 5/5 with 312 GET checks; full regression 105/106, 0 skip, only the human guard fails.
+**Commit:** 92fda8b, 147e194, c8d9952, d512cc1, c970959.
+
+#### P4-24127233-22 — Recover P11 and close the G3 checkpoint
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI and Node.js.
+**Asked for:** Exact Prompt 22: verify local and GitHub state, finish PR descriptions, receipts and records, check reviews and merges, verify the R4 assertion.
+**Kept:** All implementation heads, existing test reports (no suite or database was rerun), the R4 file (SHA-256 b0db989a…7bf327 in both copies), previous log and brief bytes.
+**Changed:** Appended receipts to the descriptions of #160 and #163–#166 and read them back; refreshed GitHub and CI snapshots; added Prompts 21/22, these entries, the P11 checkpoint and portable evidence.
+**Rejected:** No R4 assertion written, guard not removed, no PR marked ready or merged, no force-push, no Codex process killed, no #112 or #113.
+**Checks:** Server CI logs of #163–#166 each show exactly one failure, the human guard (89, 92, 101 and 106 tests); no review request pending for TruongSn; no personal PR has the approval needed to merge.
+**Commit:** This documentation commit in #159.
+
+#### P4-24127233-23 — Explain the R4 Human Gate
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5).
+**Asked for:** Exact Prompt 23: explain the unfinished R4 test and how to write the missing assertion, without writing it.
+**Kept:** Test file, marker and guard; no commit or push.
+**Changed:** Nothing in the repository. The assistant explained the rule and variables, recommended deep equality, and gave an analogous example about two books. It reported that the PA4 rubric does not require typed code (the human assertion is a team decision for PA5) and that the guard in 622ccbe is a grading risk.
+**Rejected:** The assistant did not write the R4 assertion.
+**Checks:** Both file copies identical; rubric Tests criterion read from the PDF.
+**Commit:** Recorded with entry 24.
+
+#### P4-24127233-24 — Raise the temporary-guard risk
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), GitHub CLI.
+**Asked for:** Exact Prompt 24: verify the supplied assertion, record contributions, ask Minh about the guard, update records.
+**Kept:** Test file (SHA-256 b0db989a…7bf327), marker, guard, history and the five Draft PRs.
+**Changed:** Commented on #106 (https://github.com/NguyenTienMinh2510/clubflow/issues/106#issuecomment-7417202319) and updated these records.
+**Rejected:** The prompt referred to an assertion that was not in the message or in any copy of the file, so none was verified or credited. No human contribution is claimed yet. Guard not removed, nothing merged.
+**Checks:** Hash and marker lines in the main checkout and worktree 106; comment read back unchanged.
+**Commit:** This documentation commit in #159.
+
+#### P4-24127233-25 — P11.1 R4 assertion verification
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17.11. For the assertion itself the user reports guidance from ChatGPT (assertion and error messages); Claude Code had earlier explained the rule and given an analogous example (entry 23). This is AI-guided work by the user, not "Tool: none".
+**Asked for:** Exact Prompt 25: verify the assertion the user inserted, resolve blockers where agreed, complete acceptance where gates allow, update records.
+**Kept:** The user's line byte for byte: `assert.deepStrictEqual(afterA02, beforeA02, 'A02 must remain unchanged after shortlisting A01');`. It replaced the assert.fail line in the untracked copy in worktree 106 (SHA-256 ba46faaf…19853e). The guard stays in every committed branch.
+**Changed:** Added three throwaway verification worktrees under .local-test/p11-1, a backup and patch of the edited file, a follow-up comment on #106, a note on #160, and these records.
+**Rejected:** No guard removal in any branch, no commit of the assertion to implementation branches, no Ready, merge or retarget, no history rewrite, no P12–P14. Minh has not replied on #106.
+**Checks:** R3/R4 4/4; full 84/84 at 1503e83 and 106/106 at c970959, 0 skip; a deliberately broken screening update fails at the user's assertion message; Prettier and oxlint pass on the file. Contract receipts reused because server code is unchanged. Committed-branch CI stays red on the guard.
+**Commit:** This documentation commit in #159.
+
+#### P4-24127233-26 — R4 contribution, merge 159 and BACKEND rows
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI.
+**Asked for:** Exact Prompt 26: record the contribution briefly, check #106, finish what is eligible, report real blockers.
+**Human contribution:** Son directly wrote and inserted the R4 assertion into the test file, with AI guidance (not "Tool: none"). With it in place of the guard, the regression run by Claude Code passed (84/84 at 1503e83, 106/106 at c970959) and the assertion caught the fault in the mutation check.
+**Kept:** Guard in all committed branches; earlier log entries unchanged.
+**Changed:** Merged #159 after Minh's approval of 242bea9 (merge 7eea299) and deleted its remote branch; drafted Son's BACKEND.md rows for R2–R4, R8 assessment, S1, S4, S5 and Uploads as a contribution file for Minh.
+**Rejected:** No guard removal, no Ready or merge of #160/#163–#166, no edit of the shared BACKEND.md. Minh approved the code of #160 and wrote to remove assert.fail, but said the #106 guard question would be answered separately; no answer yet.
+**Checks:** Merged parent equals the approved head. Row references checked against names in c970959.
+**Commit:** This documentation commit.
+
+#### P4-24127233-27 — Minh's decision on the R4 guard
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), GitHub CLI.
+**Asked for:** Exact Prompt 27: check Minh's reply; replace the guard in a separate commit on server/107-applications-api once Minh confirms that plan.
+**Kept:** All branches, PRs, history (including 622ccbe) and the user's edited test file.
+**Changed:** Records only.
+**Rejected:** No commit on server/107-applications-api: Minh (#106, 2026-12-04T16:41:52Z) rejected the removal commit and instead decided to rebuild #107 and the stacked branches on new branches so 622ccbe never reaches main. That plan was not executed: it conflicts with the instruction not to recreate test-first evidence, so Son must decide first.
+**Checks:** Latest #106 comments, #160 review and PR states read.
+**Commit:** This documentation commit in #167.
+
+#### P4-24127233-28 — Rebuild the backend stack after the R4 placeholder
+
+**Date:** 2026-12-04 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17.11.
+**Asked for:** Exact Prompt 28: option 2, rebuild #107 and the stacked branches per Minh's decision on #106, with full disclosure.
+**Incident (self-review):** In #160 the assistant of that session (OpenAI Codex) committed the R4 test with a placeholder assert.fail (622ccbe). The rubric reruns the first committed version against the final code, so removing it later would look like weakening. It was noticed by Claude Code while explaining the Human Gate (entry 23). Fix: rebuilt branches. #169 (hook refusing placeholder assertions) is Minh's proposed rule.
+**Kept:** Old branches, commits, closed PRs, reviews and evidence; server, db, contract and mock trees identical to the old stack; Son's assertion line byte for byte.
+**Changed:** New branches and PRs #170–#174; the R3/R4 test file has the assertion instead of the placeholder, no name suffix, and a provenance comment. Closed #160 and #163–#166 with links. Merged #167 (GitHub recorded the approval at 601403d; the review text names ef0d1a6, the difference is Son's Prompt 27 and log entry).
+**Rejected:** No force-push, rebase, amend, fake dates or artificial defect. The rebuilt order is not claimed as the real development order: the assertion was written by Son with AI guidance on 2026-12-04, after the implementation. Not "Tool: none". No merge of #170–#174; no P12.
+**Checks:** Replay red 0/4, 0/8, 0/9; full 84/84 and 106/106; contracts 38/38, 17/17, 27/27, 18/18 (strict 04 36/38, 06 26/27 for binary bodies); Prettier, oxlint, CI green.
+**Commit:** cfae0fd to 2d85b49 on the new branches; this documentation commit.
+
+#### P4-24127233-29 — Cross-check X2 and client on the real API
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17, Playwright.
+**Asked for:** Exact Prompt 29: merge #175, keep #170–#174 waiting for the lecturer, cross-check Minh's rules (#113), connect C5/C6/C7/C10 to the real API (#112), documentation (#114), audit and report.
+**Kept:** The stack #170–#174 unmerged at its approved heads; Minh's code; contracts and mock.
+**Changed:** Merged #175. Ran X2 and posted the result on #113 as AI-run. Opened Draft #176 (CV file names read as UTF-8; red `4719470`, fix `d3f050a`) and Draft #177 (open the existing application on the server's duplicate message, remove the PA#3 end-time text, real-API browser walk).
+**Rejected:** No claim that the cross-check was done by hand; #113 stays open. The later loading/Retry checks were added after the code and are not claimed as test-first. NUL probes of the submission fields were invalid and are not used.
+**Checks:** X2 on main `0d00fd5`: 76 PASS, 5 FAIL, 3 N/A; on `2d85b49`: 79 PASS, 5 FAIL. Server 107/107, contract 04 38/38, client unit tests 12/12, lint, format and build; real-API walk 27/31 before changes, 29/31 at the red commit, 34/34 after. PA#3 mock walks: C7 5/5 and C10 7/7 screen steps; their mock contract step fails 16 examples in 04/06/07 (no mock or contract change in #177). No separate mock walk for C5/C6.
+**Commit:** `4719470`, `d3f050a`, the three client commits of #177, evidence `e949d4d`.
+
+#### P4-24127233-30 — PA5 documents, resume and open findings
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI and Node.js.
+**Asked for:** Exact Prompt 30: finish the unfinished work, handle the `nul.mjs` file name safely, check #106 before any merge, continue #112–#114.
+**Kept:** All evidence; no file with content was lost. #170 not merged although the hook suggested it: no answer from the lecturer on #106.
+**Changed:** Draft #178 (Son's BACKEND.md rows and checks), #179 (HARNESS incidents 8–10 and Son's rows). Renamed the evidence copy `nul.mjs` (a reserved Windows device name that Git could not add) to `probe-nul-byte.mjs`, same SHA-256. Raised the S5 conflict on #109.
+**Rejected:** The user rejected one proposed command that renamed by copying and then removing the old file; it was replaced by a plain rename. No change to the S5 rule, its test or contract 04 without a decision.
+**Checks:** BACKEND.md check requests replayed with contract-check, one fresh seed each: 30/30. The rubric's third S5 case (a real PDF named `../../index.js` must be stored) is **not met**: the server answers 400.
+**Self-review:** S4, S5 and the S1 application tests were written after the implementation and passed when added, so they do not meet "written first"; history is not rearranged. The R4 assertion was written by Son with AI guidance, also after the implementation, so it is not `Tool: none`. The earlier `assert.fail` placeholder is Incident 8 and the search-length (combining accents) defect is Incident 9 in HARNESS.md.
+**Commit:** This records commit; #178, #179 heads.
+
+#### P4-24127233-31 — S5 waiting on a decision; isolated manual cross-check
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17.
+**Asked for:** Exact Prompt 31: Son agrees with fixing S5 once Minh agrees; follow up the X2 findings; prepare an isolated manual cross-check; check gates of #170–#180.
+**Kept:** Contract 04, the S5 test and the server code (Minh had not answered on #109); #170–#174 unmerged (no lecturer answer on #106).
+**Changed:** Added Son's agreement on #109 and asked Minh about the two X2 findings on #113. Replaced the earlier manual steps, which would have seeded whatever database `server/.env` pointed at, with scripts bound to a private cluster and added the confirm-then-read-only path.
+**Rejected:** No S5 change without the agreed decision; no fix in Minh's files.
+**Checks:** Rubric S5 text and contract 04 line 69 compared again. The new scripts were rehearsed on main `0d00fd5`: confirm 200 then three 409s; duplicate row still 200; NUL still 500; no CORS header. No test suite was rerun.
+**Commit:** This documentation commit in #180.
+
+#### P4-24127233-32 — Son's manual cross-check recorded; review follow-ups
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js.
+**Asked for:** Exact Prompt 32: check Son's comment on #113, update records and evidence, record what could not be checked, follow Minh's replies and continue eligible work.
+**Kept:** Son's result comment unchanged; no rerun of the cross-check; contract 04, the S5 test and #170–#174 unchanged.
+**Changed:** Copied Son's comment and a PostgreSQL log excerpt into the X2 evidence. Opened Draft #181 (stacked on #177): mock duplicate message now carries the application ID (`fb2ae1a` red, `ab8634e` fix), as the #177 review asked. Merged #179 after Minh's approval (`ccd1ba5`).
+**Human work:** Son ran R5, R6, R7, S1, S2 and S3 by hand and wrote the results (https://github.com/NguyenTienMinh2510/clubflow/issues/113#issuecomment-7430650726). The scripts and guide were prepared by Claude Code and Son also compared results with ChatGPT, so this is not `Tool: none`.
+**Results (Son's):** R5, S2, S3 PASS; R7 PASS for what main offers; R6 and S1 partial: a repeated applicationId answers 200, a NUL byte answers 500. The log excerpt shows the NUL error at 09:50:46.
+**Not checked:** route 04 is not on main, so application changes after Confirm and S1 on application search/filter/sort remain; R7 preconditions were set with SQL.
+**Rejected:** The two "Not done" lines in #178 stay until Minh's fix is merged (branch not pushed when checked). #170 not merged: no lecturer answer on #106.
+**Checks:** Mock tests 39/39 (red 18/19 before the fix); mock contract-check 153/169, same 16 FAIL lines as before.
+**Commit:** This documentation commit in #180.
+
+#### P4-24127233-33 — Merge #180 and check the remaining gates
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI and Node.js.
+**Asked for:** Exact Prompt 33: refresh GitHub, merge #180 if its gates hold, verify and update #178 after #182 merges, follow #106/#109, merge by dependency, update records. Codex works separately in read-only mode.
+**Kept:** #170–#174, #176, #177, #181 unmerged; contract 04 and the S5 test; Minh's files; the two "Not done" lines in BACKEND.md.
+**Changed:** Merged #180 at approved head `a6548f1` (`5bad6be`) and repointed the guide links in the #113 comment to that commit. Merged main into the #178 branch and added this record there instead of opening another documentation PR.
+**Rejected:** No merge of #182 (Minh's, waiting for Anh) and no early edit of the BACKEND.md lines.
+**Checks:** #180 approval on the head, CI success, merge state clean before merging. No test or contract run.
+**Commit:** This commit in #178.
+
+#### P4-24127233-34 — S5 rule changed to match the rubric
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17.
+**Asked for:** Exact Prompt 34: apply Minh's approved S5 fix, contract first and test first, merge it down the stack, verify, request review, no backend merge.
+**The rule changed:** contract 04 no longer requires a `.pdf` file name, because PA#4 rubric S5 stores a real PDF named `../../index.js` under a server name. Decision: https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7431134522
+**Changed:** `f8bb8d4` contract and `## Changes`; `3c9cc71` red test; `42558ba` removes the one extension condition. The committed case "rejects a traversal filename ending in index.js" (asserted 400, from `54b8e07`) was replaced by "a real PDF named ../../index.js is stored under a server name". Merged down into #172, #173, #174, #176, #177 and #181 without force push.
+**Not weakened:** the first committed version of this test file still contains the 400 case and fails that one case on the final code. The justification is the contract `## Changes` line and this entry; the history is not rearranged. The S5 tests of `54b8e07` were written after the implementation; only the new case was red first.
+**Rejected:** No change to the part-type check, size limit, authorization, path containment, server-made names or client validation: not part of the approval.
+**Checks:** Red 4 pass / 1 fail (400 instead of 201). A first red attempt was a syntax error in the generated test and was discarded. After the fix S5+R2 13/13; full server suite at `e328039` 107/107, 0 skipped; contract 04 38/38, 06 27/27; lint and format pass. HTTP: default curl upload named index.js 201; declared application/javascript 400; HTML named cv.pdf 400; no token on a CV 401.
+**Open:** a real PDF declared as a type other than application/pdf is still refused, while the rubric says the declared type is not relied on. Raised on #109.
+**Commit:** Evidence and BACKEND.md S5 text in #178.
+
+#### P4-24127233-35 — Evening checkpoint: reviews #162 and #183, X2 fixes verified
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17.
+**Asked for:** Exact Prompt 35: re-review #162, review #183, verify the two X2 fixes of #182 only, update #113 and #178, follow #109 and the stack, records.
+**Kept:** #113 open; #170–#174, #176, #177, #181 unmerged; the part-type check and the mock; no merge of another author's PR.
+**Changed:** Approved #162 at `f5046e1` and #183 at `4ea03b6` (merge #162 first; the two branches conflict in Anh's log files). Merged main into the #178 branch (one conflict, BACKEND.md row S1, both sides kept) and removed the two *Not done* lines of the fixed findings.
+**Found:** Minh's approvals of #171–#174, #176, #177 and #181 are all dated before the S5 commits, although the GitHub API reports some of them on the new head SHA; they are not counted as a review of S5. No answer on #109 about the declared type, none from the lecturer on #106.
+**Rejected:** No full X2 replay; no mock or contract change; no early closing of #113.
+**Checks:** AI-run, evidence in `brief/pa4/evidence/24127233-p13/`: X2 targeted 8/8 and the two #182 tests 2/2 on main `75c6b8e`; #162 runner 20/20 clean and fails on three injected faults that the old runner misses; hook tests 5/5 for #183.
+**Commit:** This commit in #178.
+
+#### P4-24127233-36 — Merge #170 on the team's decision, stop at #171
+
+**Date:** 2026-12-05 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17.
+**Asked for:** Exact Prompt 36: merge the stack in order under Minh's new decision, only where every gate holds on the current head, test main after each merge, finish #113 after the backend stack is in.
+**Team decision:** Minh, 22:00 on 5 December: https://github.com/NguyenTienMinh2510/clubflow/issues/106#issuecomment-7440048877 . The team merges the rebuilt stack **although the lecturer has not answered**, because the deadline is 7 December 22:00. Minh sent the question as a private comment on the PA#4 Classroom post at 00:01 on 5 December. If the lecturer answers later, the team follows with further commits, without rewriting history.
+**Rubric simulation (Minh's, on `2d85b49`, #106):** the first committed R2, R3/R4, R8 and applications read/operations files fail at their first commit and pass on the final code; the S1 applications, S4 and S5 files had no failing case at their first commit.
+**Risk of the rebuilt history:** the earlier test commit `622ccbe` stays on the closed old branches (not in main) and the lecturer may count it; S4 and S5 have only tests written after the code; the R4 assertion was written after the code with AI guidance (see the stack PRs); once #171 merges, the first S5 file still has one case that fails on the final code (entry 34).
+**Changed:** Retargeted #171 to main, then merged #170 (`50086ef`, merge commit; its branch deleted). Marked #171 ready and requested Minh's review. Comment on #106.
+**Rejected:** #171 not merged: Minh's approval is for `54b8e07`, the head is `42558ba`. #172–#174, #176, #177, #181 also changed after their approvals were sent. #178 stays last. #113 route 04 checks not run: the backend stack is not fully merged. Old branches of #160/#163–#166 kept.
+**Checks:** AI-run, `brief/pa4/evidence/24127233-p15/`: `npm test` on a trial merge of #170 and on main `50086ef` (same tree), 86/86, 0 skipped, new cluster; CI on `50086ef` success.
+**Commit:** This commit in #178.
+
+#### P4-24127233-37 — S5 without the declared-type check, review of #186, sync of the stack
+
+**Date:** 2026-12-06 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17, curl. The code, tests, review text and these records were written by the assistant from the user's Prompt 37; the user did not write or run them. No human contribution is claimed.
+**Asked for:** Exact Prompt 37 (see the brief): complete S5 on #171 in the order Minh set, review #186, merge the stack in order once approved, mock 04 in a separate PR, finish #113 and #178.
+**Requirement change (honest record):** On 2026-12-06 Minh dropped the check of the declared type (https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7441795101), because rubric S5 says the server checks `%PDF-`, "not its name or its declared type". Two days earlier the contract and `createApplication` required `application/pdf`. Earlier S5 tests and the earlier commits are not rewritten.
+**Kept:** All older S5 tests and every earlier commit of #171. The HTML-named-`cv.pdf` case still answers 400 and now says `type: 'application/pdf'` in its call. Magic-byte check, 5 MB limit, authorization, server-made UUID file name and path containment unchanged; client validation untouched.
+**Changed:** On #171, four commits, no force push: `63d8f36` contract 04 (`cv`: non-empty, starts `%PDF-`, at most 5,242,880 bytes, name and declared type not checked, `## Changes` line with the decision link); `7a3c6b3` red test (a real PDF named `../../index.js` declared `application/octet-stream` must give 201, one UUID file with the exact bytes, GET CV `application/pdf`) and the UUID regex now escapes the dot (`\.pdf$`, Minh's non-blocking note); `a2e9153` removed the `file.mimetype` condition; `363905e` Prettier. Merged each parent into its child #172, #173, #174, #176, #177, #181 (clean merges `2eb3b13`, `cb20a47`, `fcb966a`, `46f2e7b`, `8525fde`, `ba925e2`, pushed as fast-forwards). Reviewed #186 at `a003557`: APPROVE. Mock 04 on branch `mock/109-s5-declared-type` (`16d32c8` red test, `7440673` fix); no PR yet because #181 is not in main. BACKEND.md: R4 test name, the six S5 test names, section 6, "Not done" now "Nothing.", new octet-stream example.
+**Rejected:** Merging anything: Minh's approval of #171 is for `42558ba`, not `363905e`; GitHub still shows `APPROVED` and the hook says MERGE, but that approval predates the four commits. The children's approvals name the old heads. No claim that `%PDF-` proves a valid PDF: it is a check of the first five bytes only, so a damaged file that starts with `%PDF-` is stored. Mock 04 cannot read a real PDF structure either; it checks the same five bytes.
+**Checks:** AI-run. RED at `7a3c6b3`: S5 5/6 pass, 1 fails with `400 !== 201`. GREEN at `a2e9153`: S5 6/6. Full server at `363905e` (also after the Prettier commit): 90/90, 0 skipped. Stack tip `46f2e7b`: 108/108. Lint and Prettier pass. `contract-check --only 04-applications.md` on the seeded server: 38/38. Real curl with `application/octet-stream`: 201, stored under a UUID name, GET CV bytes identical to the original; the HTML test file: 400. Mock: 40/40 after the fix; `contract-check --only 04-applications.md` on the mock 35/38 before and after the change (the same three examples fail on the base: A13 and A14 do not exist in the mock's data). Evidence: `brief/pa4/evidence/24127233-p16/`.
+**Not done yet:** merges #171 to #181 (waiting for Minh), a test run on main after each merge, the mock PR, the X2 parts left in #113 (R7 mutations after Confirm, S1 search, NUL handling), final review of #178.
+**Commit:** This documentation commit in #178.
+
+#### P4-24127233-38 — Merge the stack, mock PR, X2 remainder, final checks on main
+
+**Date:** 2026-12-06 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17, Playwright (Chromium). Everything below was run and written by the assistant from Prompt 38; the X2 checks of this entry are AI-run, **not** Sơn's own hand-sent checks, and no human contribution is claimed.
+**Asked for:** Exact Prompt 38: merge #171–#181 in order, open the mock PR, finish the X2 remainder, verify main, update #178.
+**Gates before each merge:** head equal to the head Minh approved (`363905e`, `2eb3b13`, `cb20a47`, `fcb966a`, `46f2e7b`, `8525fde`, `ba925e2`), `MERGEABLE`, `APPROVED`, not Draft, CI `SUCCESS`; each child was retargeted to `main` (and marked Ready) after its parent merged; merged with `--merge --match-head-commit`; no branch deleted, no force push, #160/#163–#166 untouched.
+**Merges (merge commits) and `npm test` on that exact main, isolated PostgreSQL 17:** #171 `5121643` 92/92; #172 `a10197c` 95/95; #173 `6ce780a` 104/104; #174 `45b2781` 109/109; #176 `eeb36c7` 110/110; #177 `799d58a` 110/110; #181 `da93563` 110/110. 0 skipped, 0 cancelled each time.
+**Mock:** merged main into `mock/109-s5-declared-type` (`e248e1c`), mock tests 40/40, opened #187 with Minh as reviewer. Its text states the mock limits: it checks only the five bytes `%PDF-` and stores nothing on disk.
+**X2 remainder (#113), main `da93563`, `brief/pa4/evidence/24127233-p17/x2-rest.*`:** 42/42 checks. S1 on application search, filter and sort: injection strings in `q` match nothing and change no table (a real `q=Linh` returns one row); injected `sortBy`/`sortOrder` are 400; users stays 16. NUL on 04/06 routes (query values, ids, JSON bodies, multipart statement, assessment comment): 400, never 500, no table changed; a NUL inside `q` returns an empty 200 list (not an error, accepted as correct because it matches nothing). R7: edits before Confirm 200; after Confirm note, clear note, same-target and changing screening and a new application are all 409 with no table changed. The first script versions were fixed before the final run (missing `campaignId`, a wrong total, an unreachable assessment case); only the last run is kept.
+**Final checks on main `da93563`:** server 110/110; client tests 12/12, Prettier clean, `oxlint` 0 errors (3 existing warnings), production build passes (existing chunk-size warning); real-API browser run `test/real-api-browser.cjs` C5, C6, C7, C10: 34/34, 0 page errors, with screenshots at 360/768/1280. Contract checker: 01–05 124/124 in one run; 04 38/38 on a fresh seed; 06 27/27 and 07 18/18 each alone on a fresh seed with the clock their headers require. The first whole-sequence run (`contract-full.json`, 156/169) is kept: 06 and 07 failed there because the contract says to run them alone, not after 05; it is not a server defect.
+**Not done / limits:** #113 is not closed: its way of working is "gửi tay", so Sơn must send the requests listed in `GUIDE-for-Son.md` and write the result. The browser run and the other main checks are AI-run. %PDF- is a signature check only. S4 and S5 tests were written after the code; `622ccbe` stays on the closed old branches.
+**Rejected:** Editing HARNESS.md (Minh's file, PR #185). Reading it: line 26 still describes only the 2026-12-05 S5 assertion change; the 2026-12-06 change added a test and tightened one regex and weakened none, which Minh may want in that line.
+**Commit:** This documentation commit in #178.
+
+#### P4-24127233-39 — Merge #187, resolve the #178 review, correct the contract 06 clock, issue acceptance
+
+**Date:** 2026-12-06 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Node.js, PostgreSQL 17, curl. All work below was run and written by the assistant from Prompt 39. The hand-sent X2 results on #113 (https://github.com/NguyenTienMinh2510/clubflow/issues/113#issuecomment-7453997635) are Sơn's own and are not part of this entry; no Human Gate is claimed here.
+**Asked for:** Exact Prompt 39 (see the brief).
+**Correction of entry 38:** Entry 38 says contract 06 was run "with the clock their headers require", and `evidence/24127233-p17/contract-06.json` was run with `APP_TODAY=2026-11-07T12:00:00+07:00`. That was wrong: `docs/api/06-assessments.md` on main (line 130, the decision of #104 on 2026-12-03) requires the shared default `APP_TODAY=2026-10-20T10:00:00+07:00` for every file. Entry 38 is not rewritten; that file stays as the record of the wrong run. The right run is `brief/pa4/evidence/24127233-p18/contract-06-default-clock.json`: fresh seed, main `3e40794`, clock 2026-10-20T10:00:00+07:00 for the whole file, no clock change, expected responses untouched: **27/27 answered as written, 0 FAIL.** The 07 run of entry 38 already used the default clock (18/18).
+**Merge:** #187 (mock S5), head `e248e1c` equal to Minh's approval, `MERGEABLE`, CI `SUCCESS`, base main, merge commit `3e40794`. Main after it: server 110/110, 0 skipped; mock tests 40/40. Mock contract 04 stays at the known 35/38 baseline (A13 and A14 are not in the mock's data: the same three examples fail before and after).
+**#178 review (Minh, `d4f3375`):** (1) `BACKEND.md:663`: the `curl` block with `\n` written as text is now a multi-line block ending each line in a backslash like the others, and the `application/octet-stream` block next to it has the same form. Both blocks were extracted from the file and run against a fresh isolated server (placeholders replaced by a real token and the sample PDF): both created an application and two UUID-named files appeared in the upload directory (`evidence/24127233-p18/backend-md-s5-blocks-run.txt`; the status code was cut from the saved output, the created application ids A14 and A15 are in it). (2) The sentence "Rows marked TODO are still being written by their owner." is removed. HARNESS.md untouched.
+**Issue acceptance:** #104 meets its criteria (contracts 04 and 06 with `## Changes` lines, each file alone from a fresh seed: 04 38/38, 06 27/27, 07 18/18) and was closed. #105: re-ran the first R2 file at `48c6658`: 8/8 fail, every one with `404` for the missing route (`evidence/24127233-p18/r2-red-48c6658.txt`); it passes on main; closed. #106 stays open (the first-written R3/R4 file was not re-run today, the lecturer is still silent, S4 and S5 tests were written after the code). #113 stays open until Minh confirms. #114 stays open until #178 merges.
+**Rejected:** Merging #178 (no approval of the new head yet); closing #106, #113 or #114; rewriting entry 38.
+**Commit:** This documentation commit in #178.
