@@ -46,3 +46,42 @@
   min-width: 0;
   width: 100%;
 }
+
+:is(.schedule-page, .confirm-page, .results-page) .card > p {
+  margin-block: var(--space-3);
+}
+:is(.schedule-page, .confirm-page, .results-page) .btn-row[role='group'] {
+  gap: var(--space-3);
+}
+:is(.schedule-page, .confirm-page, .results-page) .btn-row .badge {
+  padding: var(--space-2) var(--space-3);
+}
+:is(.schedule-page, .confirm-page, .results-page) .table-wrap .row-reason {
+  max-width: 36ch;
+  white-space: normal;
+}
+.schedule-page .schedule-fields {
+  gap: var(--space-3);
+}
+.results-page td .btn-row .btn {
+  min-width: 5rem;
+}
+
+.results-page .btn[data-decision='pass'][aria-pressed='true'] {
+  color: var(--status-success-text);
+  background: var(--status-success-bg);
+  border-color: currentColor;
+}
+.results-page .btn[data-decision='fail'][aria-pressed='true'] {
+  color: var(--status-danger-text);
+  background: var(--status-danger-bg);
+  border-color: currentColor;
+}
+.results-page [data-decision][aria-pressed='true']::before {
+  content: '✓';
+  margin-inline-end: var(--space-1);
+}
+.schedule-page .row-reason,
+.confirm-page .row-reason {
+  overflow-wrap: anywhere;
+}

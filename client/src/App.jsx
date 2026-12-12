@@ -1,3 +1,4 @@
+import { useState, useRef } from 'react'
 import { motion } from 'motion/react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
@@ -8,6 +9,7 @@ import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
 import InterviewAssessment from './pages/InterviewAssessment.jsx'
 import CampaignEditor from './pages/CampaignEditor.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
+import { BrandMark, HeroRecruitmentIllustration, WorkspaceArt, WorkflowIcon } from './components/Illustrations.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
 import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
@@ -24,7 +26,7 @@ export default function App() {
   const { pathname } = useLocation()
   return (
     <>
-      <Header />
+      <Header key={pathname} />
       <main className="container">
         {/* Screen change: a short fade and rise; the content is in the DOM at once */}
         <motion.div
@@ -184,7 +186,17 @@ export default function App() {
   )
 }
 
+function initialsOf(name = '') {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (!parts.length) return 'U'
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+}
+
 function Header() {
+  const { pathname } = useLocation()
+  const [expanded, setExpanded] = useState(false)
+  const toggle = useRef(null)
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
   const out = () => {
@@ -193,100 +205,253 @@ function Header() {
   }
   return (
     <header className="site-header">
-      <nav className="container nav" aria-label="Main">
+      <nav
+        className="container nav"
+        aria-label="Main"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && expanded) {
+            setExpanded(false)
+            toggle.current?.focus()
+          }
+        }}
+      >
         <Link className="brand" to={user ? HOME[user.role] : '/'}>
-          ClubFlow
+          <BrandMark />
+          <span>ClubFlow</span>
         </Link>
         {user ? (
-          <div className="nav-user">
-            <NavLink to={HOME[user.role]} end>
-              Home
-            </NavLink>
-            {user.role === 'executive' && <NavLink to="/executive/applications">Applications</NavLink>}
-            {user.role === 'executive' && <NavLink to="/executive/results">Results</NavLink>}
-            {user.role === 'applicant' && <NavLink to="/applicant/applications">My applications</NavLink>}
-            {user.role === 'applicant' && <NavLink to="/applicant/notifications">Notifications</NavLink>}
-            {user.role === 'interviewer' && <NavLink to="/interviewer/interviews">My interviews</NavLink>}
-            <span className="nav-name">
-              {user.name}
-              <span className="nav-role">{ROLE_NAME[user.role]}</span>
-            </span>
-            <button className="btn" type="button" onClick={out}>
-              Sign out
+          <>
+            <button
+              ref={toggle}
+              className="btn nav-toggle"
+              type="button"
+              aria-controls="role-navigation"
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? 'Close menu' : 'Menu'}
             </button>
-          </div>
+            <div
+              className="nav-panel"
+              id="role-navigation"
+              data-open={expanded}
+              onClick={(event) => {
+                if (event.target.closest('a')) setExpanded(false)
+              }}
+            >
+              <div className="nav-links">
+                <NavLink to={HOME[user.role]} end>
+                  Home
+                </NavLink>
+                {user.role === 'executive' && (
+                  <>
+                    <NavLink
+                      to="/executive/campaign"
+                      className={({ isActive }) => (isActive || pathname.endsWith('/edit') ? 'active' : '')}
+                    >
+                      Campaign
+                    </NavLink>
+                    <NavLink
+                      to="/executive/interview-setup"
+                      className={() => (pathname.endsWith('/interview-setup') ? 'active' : '')}
+                    >
+                      Setup
+                    </NavLink>
+                    <NavLink to="/executive/applications">Applications</NavLink>
+                    <NavLink to="/executive/schedule">Schedule</NavLink>
+                    <NavLink to="/executive/results">Results</NavLink>
+                  </>
+                )}
+                {user.role === 'applicant' && (
+                  <>
+                    <NavLink to="/campaign">Campaign</NavLink>
+                    <NavLink to="/applicant/applications">My applications</NavLink>
+                    <NavLink to="/applicant/notifications">Notifications</NavLink>
+                  </>
+                )}
+                {user.role === 'interviewer' && <NavLink to="/interviewer/interviews">My interviews</NavLink>}
+              </div>
+              <div className="nav-user">
+                <span className="nav-account">
+                  <span className="nav-avatar" aria-hidden="true">
+                    {initialsOf(user.name)}
+                  </span>
+                  <span className="nav-name">
+                    {user.name}
+                    <span className="nav-role">{ROLE_NAME[user.role]}</span>
+                  </span>
+                </span>
+                <button className="btn" type="button" onClick={out}>
+                  Sign out
+                </button>
+              </div>
+            </div>
+          </>
+        ) : pathname === '/sign-in' ? (
+          <Link className="back-campaign" to="/campaign">
+            View campaign
+          </Link>
         ) : (
-          <NavLink className="btn" to="/sign-in">
-            Sign in
-          </NavLink>
+          <div className="nav-user">
+            <NavLink className="btn btn-primary" to="/sign-in">
+              Sign in
+            </NavLink>
+          </div>
         )}
       </nav>
     </header>
   )
 }
 
-// The role's landing page; each step adds its link here.
+const ROLE_GROUPS = {
+  executive: [
+    {
+      heading: '01  Campaign setup',
+      cards: [
+        {
+          title: 'Campaign editor',
+          desc: 'Configure campaign dates, instructions, positions, quotas, and publish status.',
+          to: '/executive/campaign',
+          cta: 'Open campaign editor',
+        },
+        {
+          title: 'Interview setup',
+          desc: 'Assign interviewers to positions, configure rooms, windows, and slot duration.',
+          to: '/executive/interview-setup',
+          cta: 'Open interview setup',
+        },
+      ],
+    },
+    {
+      heading: '02  Applications and interviews',
+      cards: [
+        {
+          title: 'Application screening',
+          desc: 'Review CVs, filter and sort applications, record internal notes, and shortlist.',
+          to: '/executive/applications',
+          cta: 'Review applications',
+        },
+        {
+          title: 'Interview scheduling',
+          desc: 'Generate a draft schedule, inspect conflicts or unassigned slots, and save changes.',
+          to: '/executive/schedule',
+          cta: 'Manage schedule draft',
+        },
+        {
+          title: 'Confirm interview schedule',
+          desc: 'Verify zero conflicts and lock the campaign schedule for interviewers and applicants.',
+          to: '/executive/schedule/confirm',
+          cta: 'Review & confirm schedule',
+        },
+      ],
+    },
+    {
+      heading: '03  Final decisions',
+      cards: [
+        {
+          title: 'Results & publication',
+          desc: 'Record Pass or Fail decisions per application and publish official notifications.',
+          to: '/executive/results',
+          cta: 'Open results',
+        },
+      ],
+    },
+  ],
+  applicant: [
+    {
+      heading: 'Your applications and updates',
+      cards: [
+        {
+          title: 'Published campaign',
+          desc: 'Browse open club positions, requirements, and submit your PDF CV and availability.',
+          to: '/campaign',
+          cta: 'Browse open positions',
+        },
+        {
+          title: 'My applications',
+          desc: 'Track screening status, confirmed interview time and room, and published results.',
+          to: '/applicant/applications',
+          cta: 'View my applications',
+        },
+        {
+          title: 'Notifications',
+          desc: 'Read official recruitment result updates for each of your submitted applications.',
+          to: '/applicant/notifications',
+          cta: 'Open notifications',
+        },
+      ],
+    },
+  ],
+  interviewer: [
+    {
+      heading: 'Interview schedule',
+      cards: [
+        {
+          title: 'My interviews',
+          desc: 'View your assigned interview schedule, inspect candidate CVs, and submit assessments.',
+          to: '/interviewer/interviews',
+          cta: 'Open my interviews',
+        },
+      ],
+    },
+  ],
+}
+
+// The role's landing page; structured as a clear workflow hub.
 function RoleHome({ role }) {
   const { data, error, loading, reload } = useApi('/api/auth/me')
+  const groups = ROLE_GROUPS[role] || []
+
   return (
     <section className="page">
-      <h1>{ROLE_NAME[role]} home</h1>
-      {role === 'executive' && (
-        <p>
-          <Link className="btn" to="/executive/campaign">
-            Campaign editor
-          </Link>
-        </p>
-      )}
-      {role === 'executive' && (
-        <p>
-          <Link className="btn" to="/executive/applications">
-            Application screening
-          </Link>
-        </p>
-      )}
-      {role === 'executive' && (
-        <p>
-          <Link className="btn" to="/executive/schedule">
-            Interview scheduling
-          </Link>
-        </p>
-      )}
-      {role === 'applicant' && (
-        <p>
-          <Link className="btn" to="/applicant/applications">
-            My applications
-          </Link>
-        </p>
-      )}
-      {loading ? (
-        <Loading label="Loading your account" lines={2} />
-      ) : error ? (
-        <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
-      ) : (
-        <p>
-          Signed in as {data.user.name} ({data.user.email}).
-        </p>
-      )}
-      {role === 'executive' && (
-        <p>
-          <Link className="btn" to="/executive/interview-setup">
-            Interview setup
-          </Link>
-        </p>
-      )}
-      {role === 'interviewer' && (
-        <p>
-          <Link className="btn" to="/interviewer/interviews">
-            My interviews
-          </Link>
-        </p>
-      )}
-      {role === 'executive' && (
-        <Link className="btn" to="/executive/schedule/confirm">
-          Confirm interview schedule
-        </Link>
-      )}
+      <div className="hub-banner">
+        <div className="hub-banner-copy">
+          <p className="eyebrow">{ROLE_NAME[role]} workspace</p>
+          <h1>{data?.user?.name ? 'Welcome, ' + data.user.name : ROLE_NAME[role] + ' home'}</h1>
+          {loading ? (
+            <Loading label="Loading your account" lines={2} />
+          ) : error ? (
+            <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
+          ) : (
+            <p className="lead">
+              {
+                {
+                  executive: 'Set up your campaign, review candidates and publish results.',
+                  applicant: 'Find a position, track your applications and check your interview times.',
+                  interviewer: 'Review assigned candidates and record your assessments.',
+                }[role]
+              }
+            </p>
+          )}
+        </div>
+        <div className="hub-banner-visual">
+          {role === 'executive' ? (
+            <HeroRecruitmentIllustration />
+          ) : (
+            <WorkspaceArt kind={role === 'applicant' ? 'document' : 'calendar'} />
+          )}
+        </div>
+      </div>
+
+      {groups.map((group) => (
+        <section className="hub-group" key={group.heading}>
+          <div className="hub-group-header">
+            <h2>{group.heading}</h2>
+          </div>
+          <div
+            className={`hub-grid ${group.cards.length === 1 ? 'hub-single' : group.cards.length >= 3 ? 'hub-grid-3' : ''}`}
+          >
+            {group.cards.map((card) => (
+              <Link className="hub-card" key={card.to} to={card.to}>
+                <WorkflowIcon path={card.to} />
+                <h3>{card.title}</h3>
+                <p>{card.desc}</p>
+                <span className="hub-card-cta">{card.cta} →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </section>
   )
 }

@@ -1,3 +1,4 @@
+import SelectControl from '../components/SelectControl.jsx'
 import './ReviewPages.css'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -444,14 +445,14 @@ function Field({ id, label, error, options, ...props }) {
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {options ? (
-        <select id={id} {...aria} {...props}>
+        <SelectControl id={id} {...aria} {...props}>
           <option value="">Select {label.toLowerCase()}</option>
           {options.map(({ value, label }) => (
             <option key={value} value={value}>
               {label}
             </option>
           ))}
-        </select>
+        </SelectControl>
       ) : (
         <input id={id} {...aria} {...props} />
       )}

@@ -1,3 +1,4 @@
+import SelectControl from '../components/SelectControl.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorState, Loading } from '../components/States.jsx'
@@ -28,14 +29,14 @@ function InterviewDetail({ interviewId }) {
       ) : detail.error ? (
         <ErrorState error={detail.error} onRetry={detail.reload} title="Interview unavailable" />
       ) : (
-        <>
+        <div className="assessment-layout">
           <section className="card" aria-labelledby="interview-applicant">
             <h2 id="interview-applicant">{detail.data.interview.applicant.name}</h2>
             <InterviewInformation interview={detail.data.interview} />
             <InterviewCV applicationId={detail.data.interview.applicationId} />
           </section>
           <Assessment interview={detail.data.interview} path={path} />
-        </>
+        </div>
       )}
     </section>
   )
@@ -379,7 +380,7 @@ function AssessmentForm({ interview, path, initial }) {
       </fieldset>
       <div className="field">
         <label htmlFor="assessment-recommendation">Recommendation (optional)</label>
-        <select
+        <SelectControl
           id="assessment-recommendation"
           value={values.recommendation}
           disabled={busy}
@@ -389,7 +390,7 @@ function AssessmentForm({ interview, path, initial }) {
           <option value="">No recommendation</option>
           <option value="pass">Pass</option>
           <option value="fail">Fail</option>
-        </select>
+        </SelectControl>
         {fieldError('recommendation')}
       </div>
       <button className="btn btn-primary" type="submit" disabled={busy || needsReconcile}>

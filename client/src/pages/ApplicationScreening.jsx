@@ -1,3 +1,4 @@
+import SelectControl from '../components/SelectControl.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -233,6 +234,14 @@ function ScreeningWorkspace({ campaign }) {
       ) : (
         <p>Screening is editable until the schedule is Confirmed, including after intake closes.</p>
       )}
+      <p>Statistics and CSV cover all matching applications in this campaign, before pagination.</p>
+      {stats.loading ? (
+        <Loading label="Loading application statistics" lines={2} />
+      ) : stats.error ? (
+        <ErrorState error={stats.error} onRetry={stats.reload} title="Statistics could not be loaded" />
+      ) : (
+        stats.data && <Statistics counts={stats.data} />
+      )}
       <fieldset className="screening-filters" disabled={busy}>
         <legend>Search and filters</legend>
         <div className="screening-query">
@@ -310,15 +319,8 @@ function ScreeningWorkspace({ campaign }) {
           </button>
         </div>
       </fieldset>
-      <p>Statistics and CSV cover all matching applications in this campaign, before pagination.</p>
-      {stats.loading ? (
-        <Loading label="Loading application statistics" lines={2} />
-      ) : stats.error ? (
-        <ErrorState error={stats.error} onRetry={stats.reload} title="Statistics could not be loaded" />
-      ) : (
-        stats.data && <Statistics counts={stats.data} />
-      )}
-      <div className="btn-row">
+      <div className="screening-export btn-row">
+        <h2>Applications</h2>
         <button
           className="btn"
           type="button"
@@ -445,7 +447,7 @@ function Select({ label, value, onChange, options, error }) {
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <select
+      <SelectControl
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -457,7 +459,7 @@ function Select({ label, value, onChange, options, error }) {
             {text}
           </option>
         ))}
-      </select>
+      </SelectControl>
       {error && (
         <span id={`${id}-error`} className="field-error">
           {error}

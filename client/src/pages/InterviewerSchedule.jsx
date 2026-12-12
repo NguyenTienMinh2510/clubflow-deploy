@@ -17,7 +17,7 @@ export default function InterviewerSchedule() {
       ) : error ? (
         <ErrorState error={error} onRetry={reload} title="Your interview schedule could not be loaded" />
       ) : !data.interviews.length ? (
-        <EmptyState title="No assigned Confirmed interviews">
+        <EmptyState icon="schedule" title="No assigned Confirmed interviews">
           <p>Your interviews will appear after the Executive confirms the schedule and assigns you.</p>
         </EmptyState>
       ) : (

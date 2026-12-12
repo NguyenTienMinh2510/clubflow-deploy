@@ -112,6 +112,7 @@ function CampaignResults({ campaign }) {
                         <button
                           className="btn"
                           type="button"
+                          data-decision="pass"
                           aria-pressed={row.decision === 'pass'}
                           disabled={Boolean(action)}
                           onClick={() => update('pass', row.applicationId)}
@@ -121,6 +122,7 @@ function CampaignResults({ campaign }) {
                         <button
                           className="btn"
                           type="button"
+                          data-decision="fail"
                           aria-pressed={row.decision === 'fail'}
                           disabled={Boolean(action)}
                           onClick={() => update('fail', row.applicationId)}
@@ -178,7 +180,7 @@ export function Notifications() {
           </article>
         ))
       ) : (
-        <EmptyState title="No notifications yet">
+        <EmptyState icon="notifications" title="No notifications yet">
           <p>Your published results will appear here.</p>
         </EmptyState>
       )}

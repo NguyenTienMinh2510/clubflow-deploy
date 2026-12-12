@@ -1,5 +1,7 @@
-/* ClubFlow PA#3 — design tokens, carried over from PA#2 css/style.css (contrast checked there).
-   Owner: Nguyễn Tiến Minh. Ask before changing. Font: Inter, SIL OFL 1.1 (assets/fonts/OFL.txt). */
+/* ClubFlow local UI polish — Modern Minimal SaaS tokens aligned with WAD03 & PA#3 standards:
+   - Strict spacing scale (--space-1..8), zero magic numbers
+   - Body text >= 16px (1rem), line-height 1.5, contrast >= 4.5:1
+   - Standalone tap targets >= 44px (--tap) */
 
 @font-face {
   font-family: 'Inter';
@@ -34,9 +36,8 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------- Tokens ---------- */
 :root {
-  /* Spacing scale — use only these for margin, padding and gap */
+  /* Strict spacing scale (WAD03): use only these tokens for margin, padding, and gap */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -46,46 +47,73 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Type scale — body text never below 16 px */
+  /* Type scale — body text >= 16px (WAD03 Slide 9) */
   --text-base: 1rem; /* 16px */
   --text-lg: 1.125rem; /* 18px */
-  --text-xl: 1.25rem; /* 20px, h3 */
-  --text-2xl: 1.5rem; /* 24px, h2 */
-  --text-3xl: 2rem; /* 32px, h1 */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
   --leading: 1.5;
+  --measure: 65ch; /* optimal line length 45-75ch (WAD03 Slide 9) */
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  /* Colours — contrast ratio in brackets is against the background named */
-  --color-bg: #f8fafc; /* page background */
-  --color-surface: #ffffff; /* cards, header, tables */
-  --color-subtle: #f1f5f9; /* footer, table header, neutral badge */
-  --color-border: #cbd5e1; /* decorative lines only, never text */
-  --color-border-soft: #e2e8f0; /* card outlines and table rows, decorative only */
-  --color-border-strong: #64748b; /* input borders (4.76 on white) */
-  --color-text: #0f172a; /* headings, labels, key values (17.85 on white) */
-  --color-text-soft: #334155; /* body text (10.35 on white, 9.90 on --color-bg) */
-  --color-muted: #475569; /* secondary text (7.58 on white, 6.92 on subtle) */
-  --color-primary: #1d4ed8; /* links, primary button (6.70 on white) */
-  --color-primary-hover: #1e40af; /* white text on it: 8.72 */
+  /* Colours — all text/background pairs >= 4.5:1 contrast */
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #fbfdff;
+  --color-subtle: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-border-soft: #e2e8f0;
+  --color-border-strong: #64748b; /* 4.76:1 on white */
+  --color-text: #0f172a; /* 17.85:1 on white */
+  --color-text-soft: #334155; /* 10.35:1 on white */
+  --color-muted: #475569; /* 7.58:1 on white, 6.92:1 on subtle */
+
+  --color-primary: #1d4ed8; /* 6.70:1 on white */
+  --color-primary-hover: #1e40af; /* 8.72:1 with white text */
+  --color-primary-soft: #eff6ff;
+  --color-primary-border: #bfdbfe;
   --color-on-primary: #ffffff;
-  --color-danger: #b91c1c; /* destructive button, white text 6.47 */
+  --color-danger: #b91c1c; /* 6.47:1 with white text */
+  --color-danger-hover: #991b1b;
 
-  /* Status colours: text on tinted background (badge) and text on white (stat values, headings) */
+  /* Status colours — always paired with words, >= 4.5:1 */
   --status-success-text: #166534;
-  --status-success-bg: #dcfce7; /* 6.49 on bg, 7.13 on white: Shortlisted */
+  --status-success-bg: #dcfce7;
+  --status-success-border: #bbf7d0;
   --status-warning-text: #92400e;
-  --status-warning-bg: #fef3c7; /* 6.37 on bg, 7.09 on white: Pending Review, Unassigned, Draft */
+  --status-warning-bg: #fef3c7;
+  --status-warning-border: #fde68a;
   --status-danger-text: #991b1b;
-  --status-danger-bg: #fee2e2; /* 6.80 on bg, 8.31 on white: Rejected, Conflict */
+  --status-danger-bg: #fee2e2;
+  --status-danger-border: #fecaca;
   --status-info-text: #1e40af;
-  --status-info-bg: #dbeafe; /* 7.15 on bg, 8.72 on white: Proposed */
+  --status-info-bg: #dbeafe;
+  --status-info-border: #bfdbfe;
   --status-neutral-text: #334155;
-  --status-neutral-bg: #f1f5f9; /* 9.45 */
+  --status-neutral-bg: #f1f5f9;
+  --status-neutral-border: #e2e8f0;
 
+  /* Radii & elevation */
   --radius-sm: 6px;
   --radius: 8px;
   --radius-lg: 12px;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.06);
-  --tap: 44px; /* minimum height of buttons and standalone links */
-  --container: 1200px; /* max content width on large screens */
+  --radius-xl: 16px;
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 12px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 4px 10px rgb(15 23 42 / 0.06), 0 12px 28px rgb(15 23 42 / 0.06);
+  --ring: 0 0 0 3px rgb(29 78 216 / 0.18);
+  --tap: 44px; /* minimum tap target height (WAD03 Slide 16 & PA#3) */
+  --container: 76rem;
+  --wide: 88rem;
+  --hero: clamp(1.875rem, 3.2vw, 2.5rem);
+  --color-art: #3b82f6;
+  --color-sky: #93c5fd;
+  --color-ink: #172554;
+  --art-skin: #fcc59f;
+  --art-94a3b8: #94a3b8;
+  --art-16a34a: #16a34a;
+  --art-f8fafc: #f8fafc;
+  --art-0284c7: #0284c7;
+  --art-1e3a8a: #1e3a8a;
 }

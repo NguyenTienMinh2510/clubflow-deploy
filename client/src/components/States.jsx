@@ -3,6 +3,7 @@
 //   if (error) return <ErrorState error={error} onRetry={reload} />
 //   if (!rows.length) return <EmptyState title="No applications yet">…</EmptyState>
 import { motion } from 'motion/react'
+import { EmptyTrayIllustration, WorkflowIcon } from './Illustrations.jsx'
 
 const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.2, ease: 'easeOut' } }
 
@@ -36,9 +37,10 @@ export function ErrorState({ error, onRetry, title = 'This could not be loaded' 
   )
 }
 
-export function EmptyState({ title, children }) {
+export function EmptyState({ title, children, icon }) {
   return (
     <div className="state state-empty">
+      {icon ? <WorkflowIcon path={icon} /> : <EmptyTrayIllustration />}
       <h2>{title}</h2>
       {children}
     </div>

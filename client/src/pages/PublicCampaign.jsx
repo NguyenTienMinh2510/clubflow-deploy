@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CommunityArt } from '../components/Illustrations.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { HOME, useAuth } from '../lib/auth.jsx'
@@ -24,40 +25,62 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
 
   return (
     <section className="page campaign-public">
-      <h1>{campaign?.name || 'Recruitment campaign'}</h1>
       {loading ? (
-        <Loading label="Loading the recruitment campaign" />
+        <>
+          <h1>Recruitment campaign</h1>
+          <Loading label="Loading the recruitment campaign" />
+        </>
       ) : error ? (
-        <ErrorState error={error} onRetry={reload} title="The campaign could not be loaded" />
+        <>
+          <h1>Recruitment campaign</h1>
+          <ErrorState error={error} onRetry={reload} title="The campaign could not be loaded" />
+        </>
       ) : !campaign ? (
-        <EmptyState title="No published campaign">
-          <p>Recruitment details will appear here when a campaign is published.</p>
-        </EmptyState>
+        <>
+          <h1>Recruitment campaign</h1>
+          <EmptyState title="No published campaign">
+            <p>Recruitment details will appear here when a campaign is published.</p>
+          </EmptyState>
+        </>
       ) : (
         <>
-          <div className="campaign-overview">
-            <div className="campaign-introduction">
-              <p className="campaign-club">{campaign.club}</p>
-              <p>
+          <div className="campaign-hero">
+            <div className="campaign-hero-copy">
+              <div className="campaign-hero-meta">
+                <span className="campaign-club">{campaign.club}</span>
                 <StatusBadge
                   status={campaign.acceptingApplications ? 'shortlisted' : 'neutral'}
                   label={campaign.acceptingApplications ? 'Applications open' : 'Not accepting applications'}
                 />
-              </p>
-              <p className="campaign-copy">{campaign.description}</p>
+              </div>
+              <h1>{campaign.name}</h1>
+              <p className="campaign-copy lead">{campaign.description}</p>
               {!user && campaign.acceptingApplications && (
-                <p>Choose a position below. Sign in with an Applicant account to continue your application.</p>
+                <p className="campaign-hint">
+                  Choose a position below. Sign in with an Applicant account to submit your application.
+                </p>
               )}
               {user && user.role !== 'applicant' && (
-                <p>
+                <p className="campaign-hint">
                   Applications are submitted from an Applicant account.{' '}
                   <Link to={HOME[user.role]}>Go to your home page</Link>.
                 </p>
               )}
+              {campaign.positions.length > 0 && (
+                <a className="btn btn-primary" href="#campaign-positions">
+                  Explore positions <span aria-hidden="true">↓</span>
+                </a>
+              )}
             </div>
+            <div className="campaign-hero-visual">
+              <CommunityArt />
+            </div>
+          </div>
+
+          <div className="campaign-info-grid">
             <section className="card campaign-dates" aria-labelledby="campaign-timeline">
               <h2 id="campaign-timeline">Recruitment timeline</h2>
-              <p>All dates and times use Vietnam time.</p>
+              <p className="muted">All dates and times use Vietnam time (UTC+7).</p>
               <dl>
                 <div>
                   <dt>Applications open</dt>
@@ -85,17 +108,24 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
                 </div>
               </dl>
             </section>
+
+            <section className="campaign-instructions" aria-labelledby="application-instructions">
+              <h2 id="application-instructions">How to apply</h2>
+              <p className="campaign-copy">{campaign.instructions}</p>
+            </section>
           </div>
-          <section className="campaign-instructions" aria-labelledby="application-instructions">
-            <h2 id="application-instructions">How to apply</h2>
-            <p className="campaign-copy">{campaign.instructions}</p>
-          </section>
-          <section aria-labelledby="campaign-positions">
+
+          <section className="campaign-positions-section" aria-labelledby="campaign-positions">
             <div className="campaign-section-heading">
-              <h2 id="campaign-positions">Open positions</h2>
-              <p>
+              <div>
+                <h2 tabIndex={-1} id="campaign-positions">
+                  Open positions
+                </h2>
+                <p className="muted">Review requirements and apply to the role that fits you best.</p>
+              </div>
+              <span className="badge badge-info">
                 {campaign.positions.length} {campaign.positions.length === 1 ? 'position' : 'positions'}
-              </p>
+              </span>
             </div>
             {campaign.positions.length ? (
               <div className="campaign-position-grid">
@@ -107,14 +137,16 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
                       key={position.id}
                       aria-labelledby={`position-${position.id}`}
                     >
-                      <p className="campaign-department">{position.department}</p>
+                      <div className="campaign-position-top">
+                        <span className="campaign-department">{position.department}</span>
+                        <span className="badge badge-neutral">Target: {position.quota}</span>
+                      </div>
                       <h3 id={`position-${position.id}`}>{position.title}</h3>
-                      <p>
-                        Recruitment target: <strong>{position.quota}</strong>
-                      </p>
                       <p className="campaign-copy">{position.description}</p>
-                      <h4>Requirements</h4>
-                      <p className="campaign-copy">{position.requirements}</p>
+                      <div className="campaign-requirements">
+                        <h4>Requirements</h4>
+                        <p className="campaign-copy">{position.requirements}</p>
+                      </div>
                       <div className="campaign-position-action">
                         {!campaign.acceptingApplications ? (
                           <button className="btn" type="button" disabled>
@@ -129,7 +161,7 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
                             Apply
                           </Link>
                         ) : (
-                          <p>Use an Applicant account to apply.</p>
+                          <p className="muted">Use an Applicant account to apply.</p>
                         )}
                       </div>
                     </article>

@@ -71,6 +71,12 @@ In C8, save the draft before choosing **Continue to schedule confirmation**. Aft
 
 Any other path shows the not-found screen.
 
+### UI review (#204)
+
+The header groups links by role and collapses into a keyboard-accessible menu on smaller screens. Each role starts on its existing home route. Shared CSS keeps visible fieldset titles inside the panel. SelectControl retains the native select. The sign-in shortcuts only fill the documented demo accounts in Vite development mode.
+
+Campaign and interview setup use native disclosure groups. Validation opens the groups containing errors. The application form keeps its three steps mounted so the selected CV survives Back. Only the final submission sends the multipart request. Routes, API fields and dependencies are unchanged. See the [screenshots and review checklist](checks/ui/204-preview.md).
+
 ## 5. Product owner decisions
 
 Answers under the post "ClubFlow — questions for the product owners" (https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/) and the product owners' business description v1.1 (`docs/clubflow/ClubFlow_Business_Description-v1.1.docx`).

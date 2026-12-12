@@ -1,25 +1,65 @@
-# ClubFlow UI review · #204
+# ClubFlow · Review #204
 
-Local review only. Compare with [the baseline](204-before.md). Matching images end in -after.png. C5 has additional c5-cv and c5-times captures for the second and third steps. All 51 after images cover widths of 360, 768 or 1280 CSS px. All use the real seeded API. The preview database is separate from the database used for submitting applications.
+So sánh với fdc14b4. Các ảnh dùng Chrome và API Express trên PostgreSQL riêng với dữ liệu demo. [Bảng gốc và cách chuẩn bị dữ liệu](204-before.md). C3 mở khung giờ dùng cùng ảnh gốc C3. Ba bước C5 so với form gốc một trang.
 
-| Desktop measurement | Original | Default preview | All editable groups open |
-|---|---:|---:|---:|
-| C3 height | 4212 | 2016 | 2798 |
-| C4 height | 5417 | 3059 | 3782 |
-| C7 top edge difference between Page size and Clear filters | 28 | 0 | — |
+## Phạm vi để duyệt
 
-## How to explain the changes
+| # | Màn / route | Chủ màn | Thay đổi và lý do | Mức | F | Ảnh trước |
+|---|---|---|---|---|---|---|
+| 1 | C1 `/` | Anh | Căn thông tin chiến dịch và nút Apply để dễ so sánh các vị trí. | 0 | F1 | [360](./c1-360-before.png) · [768](./c1-768-before.png) · [1280](./c1-1280-before.png) |
+| 2 | C2 `/sign-in` | Minh | Thêm chọn nhanh tài khoản demo khi chạy dev, vẫn phải bấm Sign in. | 1 | F2 | [360](./c2-360-before.png) · [768](./c2-768-before.png) · [1280](./c2-1280-before.png) |
+| 3 | C3 `/executive/campaign` | Anh | Ghép các trường liên quan thành hai cột, thu gọn nút. Ở 1280px nút Add position rộng 1168px. | 1 | F3 | [360](./c3-360-before.png) · [768](./c3-768-before.png) · [1280](./c3-1280-before.png) |
+| 4 | C3 `/executive/campaign` | Anh | Dùng details cho từng Position. Mở mục mới và tất cả mục lỗi, giữ Save as Draft, Preview, Publish Campaign và Close Applications. | 1 | F3 | [360](./c3-360-before.png) · [768](./c3-768-before.png) · [1280](./c3-1280-before.png) |
+| 5 | C4 `/executive/interview-setup` | Anh | Gom ngày và slot, xếp Start/End/Remove cùng hàng khi đủ chỗ, chia lưới phòng và vị trí để giảm cuộn. | 1 | F4 | [360](./c4-360-before.png) · [768](./c4-768-before.png) · [1280](./c4-1280-before.png) |
+| 6 | C4 `/executive/interview-setup` | Anh | Nhóm interviewer và availability, cho thu gọn từng người. Mở đúng nhóm lỗi, giữ một lần Save và các khóa hiện tại. | 1 | F4 | [360](./c4-360-before.png) · [768](./c4-768-before.png) · [1280](./c4-1280-before.png) |
+| 7 | C5 `/applicant/apply?campaignId=sab-2026&positionId=p-content` | Sơn | Ba bước trong một form cố định (thông tin → CV và động lực → lịch và tóm tắt). Giữ file, lỗi từng ô, focus, 400, 409. Next/Back không gửi request. Chỉ Submit application tạo đơn. | 1 | F5 | [360](./c5-360-before.png) · [768](./c5-768-before.png) · [1280](./c5-1280-before.png) |
+| 8 | C6 `/applicant/applications` | Sơn | Căn trạng thái và nút xem từng đơn, giữ A01 và A02 riêng. | 0 | F6 | [360](./c6-360-before.png) · [768](./c6-768-before.png) · [1280](./c6-1280-before.png) |
+| 9 | C7 `/executive/applications` | Sơn | Chia hai nhóm lọc và căn Clear filters với Page size. Nút hiện cao hơn ô 28px ở 1280px. | 1 | F7 | [360](./c7-360-before.png) · [768](./c7-768-before.png) · [1280](./c7-1280-before.png) |
+| 10 | C7 `/executive/applications?campaignId=sab-2026&applicationId=A01` | Sơn | Thu gọn thao tác CV và note trong drawer, giữ danh sách và bộ lọc URL. | 0 | F7 | [360](./c7-drawer-360-before.png) · [768](./c7-drawer-768-before.png) · [1280](./c7-drawer-1280-before.png) |
+| 11 | C7 `/executive/applications?campaignId=sab-2026&applicationId=A13` | Sơn | Căn hàng nút quyết định khi đơn còn chờ duyệt. | 0 | F7 | [360](./c7-pending-360-before.png) · [768](./c7-pending-768-before.png) · [1280](./c7-pending-1280-before.png) |
+| 12 | C8 `/executive/schedule` | Minh | Căn nhóm thao tác lịch và hàng Edit để dễ quét bảng. | 0 | F8 | [360](./c8-360-before.png) · [768](./c8-768-before.png) · [1280](./c8-1280-before.png) |
+| 13 | C8 `/executive/schedule` | Minh | Tăng khoảng cách giữa trạng thái và lý do Conflict, Unassigned, giữ chi tiết từng buổi. | 0 | F8 | [360](./c8-conflict-360-before.png) · [768](./c8-conflict-768-before.png) · [1280](./c8-conflict-1280-before.png) |
+| 14 | C9 `/executive/schedule/confirm` | Minh | Phân cấp tóm tắt và nút Approve & Confirm Schedule. | 0 | F9 | [360](./c9-360-before.png) · [768](./c9-768-before.png) · [1280](./c9-1280-before.png) |
+| 15 | C9 `/executive/schedule/confirm` | Minh | Tách rõ lý do chưa thể xác nhận khỏi bảng tổng hợp. | 0 | F9 | [360](./c9-conflict-360-before.png) · [768](./c9-conflict-768-before.png) · [1280](./c9-conflict-1280-before.png) |
+| 16 | C10 `/interviewer/interviews/I-A01` | Sơn | Thu gọn Recommendation và Submit Assessment, giữ nhóm điểm tùy chọn. | 0 | F10 | [360](./c10-360-before.png) · [768](./c10-768-before.png) · [1280](./c10-1280-before.png) |
+| 17 | C11 `/executive/results` | Minh | Căn trạng thái, lựa chọn từng đơn và Publish Results để tránh nhầm dòng. | 0 | F11 | [360](./c11-360-before.png) · [768](./c11-768-before.png) · [1280](./c11-1280-before.png) |
+| 18 | Header và trang chủ từng vai | Minh | Bố trí link theo vai, Menu thu gọn, nhận diện tài khoản và nhóm thao tác. | 2 | F2 | [Executive](exec-1280-before.png) · [Applicant](applicant-1280-before.png) · [Interviewer](interviewer-1280-before.png) |
+| 19 | CSS, components dùng chung | Minh | Chuẩn hóa token, legend, select và minh họa trạng thái rỗng. | 2 | F1–F11 | [Thông báo](notifications-1280-before.png) · [Lịch](list-1280-before.png) |
 
-- C3/C4 use native details and summary. Each position or interviewer keeps the same identity and fields. After validation, revealFormErrors opens groups containing errors and focuses the first invalid control. Save and publish still use the original endpoints.
-- C5 keeps the existing values in SubmissionForm. The step selects one visible fieldset. Hidden fieldsets stay mounted so file selection survives Back. Next runs existing checks and filters errors by step. Only the last step constructs FormData and sends a POST. A 400 redirects focus within the form to the first affected step. This is in-memory navigation only.
-- C7 separates search from sort and pagination. CSS Grid aligns Clear filters with Page size. The existing URL and drawer logic are unchanged. The remaining changes are scoped to page styles.
-- To repeat the review, start from a fresh seed, use the same cases as the baseline, and measure document.documentElement.scrollHeight at a viewport height of 900. Check keyboard order and a closed group with an invalid field. Recheck saved data after reload.
+## Ảnh đối chiếu
 
-## Checks and limitations
+| Màn hình | 360 px | 768 px | 1280 px |
+|---|---|---|---|
+| c1 | [Trước](c1-360-before.png) · [Sau](c1-360-after.png) | [Trước](c1-768-before.png) · [Sau](c1-768-after.png) | [Trước](c1-1280-before.png) · [Sau](c1-1280-after.png) |
+| c2 | [Trước](c2-360-before.png) · [Sau](c2-360-after.png) | [Trước](c2-768-before.png) · [Sau](c2-768-after.png) | [Trước](c2-1280-before.png) · [Sau](c2-1280-after.png) |
+| exec | [Trước](exec-360-before.png) · [Sau](exec-360-after.png) | [Trước](exec-768-before.png) · [Sau](exec-768-after.png) | [Trước](exec-1280-before.png) · [Sau](exec-1280-after.png) |
+| applicant | [Trước](applicant-360-before.png) · [Sau](applicant-360-after.png) | [Trước](applicant-768-before.png) · [Sau](applicant-768-after.png) | [Trước](applicant-1280-before.png) · [Sau](applicant-1280-after.png) |
+| interviewer | [Trước](interviewer-360-before.png) · [Sau](interviewer-360-after.png) | [Trước](interviewer-768-before.png) · [Sau](interviewer-768-after.png) | [Trước](interviewer-1280-before.png) · [Sau](interviewer-1280-after.png) |
+| c3 | [Trước](c3-360-before.png) · [Sau](c3-360-after.png) | [Trước](c3-768-before.png) · [Sau](c3-768-after.png) | [Trước](c3-1280-before.png) · [Sau](c3-1280-after.png) |
+| expanded | [Trước](c3-360-before.png) · [Sau](expanded-360-after.png) | [Trước](c3-768-before.png) · [Sau](expanded-768-after.png) | [Trước](c3-1280-before.png) · [Sau](expanded-1280-after.png) |
+| c4 | [Trước](c4-360-before.png) · [Sau](c4-360-after.png) | [Trước](c4-768-before.png) · [Sau](c4-768-after.png) | [Trước](c4-1280-before.png) · [Sau](c4-1280-after.png) |
+| c5 | [Trước](c5-360-before.png) · [Sau](c5-360-after.png) | [Trước](c5-768-before.png) · [Sau](c5-768-after.png) | [Trước](c5-1280-before.png) · [Sau](c5-1280-after.png) |
+| c5-cv | [Trước](c5-360-before.png) · [Sau](c5-cv-360-after.png) | [Trước](c5-768-before.png) · [Sau](c5-cv-768-after.png) | [Trước](c5-1280-before.png) · [Sau](c5-cv-1280-after.png) |
+| c5-times | [Trước](c5-360-before.png) · [Sau](c5-times-360-after.png) | [Trước](c5-768-before.png) · [Sau](c5-times-768-after.png) | [Trước](c5-1280-before.png) · [Sau](c5-times-1280-after.png) |
+| c6 | [Trước](c6-360-before.png) · [Sau](c6-360-after.png) | [Trước](c6-768-before.png) · [Sau](c6-768-after.png) | [Trước](c6-1280-before.png) · [Sau](c6-1280-after.png) |
+| c7 | [Trước](c7-360-before.png) · [Sau](c7-360-after.png) | [Trước](c7-768-before.png) · [Sau](c7-768-after.png) | [Trước](c7-1280-before.png) · [Sau](c7-1280-after.png) |
+| c7-drawer | [Trước](c7-drawer-360-before.png) · [Sau](c7-drawer-360-after.png) | [Trước](c7-drawer-768-before.png) · [Sau](c7-drawer-768-after.png) | [Trước](c7-drawer-1280-before.png) · [Sau](c7-drawer-1280-after.png) |
+| c7-pending | [Trước](c7-pending-360-before.png) · [Sau](c7-pending-360-after.png) | [Trước](c7-pending-768-before.png) · [Sau](c7-pending-768-after.png) | [Trước](c7-pending-1280-before.png) · [Sau](c7-pending-1280-after.png) |
+| c8 | [Trước](c8-360-before.png) · [Sau](c8-360-after.png) | [Trước](c8-768-before.png) · [Sau](c8-768-after.png) | [Trước](c8-1280-before.png) · [Sau](c8-1280-after.png) |
+| c8-conflict | [Trước](c8-conflict-360-before.png) · [Sau](c8-conflict-360-after.png) | [Trước](c8-conflict-768-before.png) · [Sau](c8-conflict-768-after.png) | [Trước](c8-conflict-1280-before.png) · [Sau](c8-conflict-1280-after.png) |
+| c9 | [Trước](c9-360-before.png) · [Sau](c9-360-after.png) | [Trước](c9-768-before.png) · [Sau](c9-768-after.png) | [Trước](c9-1280-before.png) · [Sau](c9-1280-after.png) |
+| c9-conflict | [Trước](c9-conflict-360-before.png) · [Sau](c9-conflict-360-after.png) | [Trước](c9-conflict-768-before.png) · [Sau](c9-conflict-768-after.png) | [Trước](c9-conflict-1280-before.png) · [Sau](c9-conflict-1280-after.png) |
+| list | [Trước](list-360-before.png) · [Sau](list-360-after.png) | [Trước](list-768-before.png) · [Sau](list-768-after.png) | [Trước](list-1280-before.png) · [Sau](list-1280-after.png) |
+| c10 | [Trước](c10-360-before.png) · [Sau](c10-360-after.png) | [Trước](c10-768-before.png) · [Sau](c10-768-after.png) | [Trước](c10-1280-before.png) · [Sau](c10-1280-after.png) |
+| c11 | [Trước](c11-360-before.png) · [Sau](c11-360-after.png) | [Trước](c11-768-before.png) · [Sau](c11-768-after.png) | [Trước](c11-1280-before.png) · [Sau](c11-1280-after.png) |
+| notifications | [Trước](notifications-360-before.png) · [Sau](notifications-360-after.png) | [Trước](notifications-768-before.png) · [Sau](notifications-768-after.png) | [Trước](notifications-1280-before.png) · [Sau](notifications-1280-after.png) |
 
-- Client format, lint and production build passed. Three existing warnings in auth.jsx and useApi.js remain. Vite reported a 506.10 kB JavaScript chunk. Server format and lint ran, 110/110 server tests and 5/5 hook tests passed (Git sh on PATH).
-- Chrome checked C3/C4 error reveal and focus, post-confirm read-only buttons, and C5 keyboard navigation, invalid email, Enter, non-PDF, oversized PDF, invalid header, 301 words, two windows, Back and file retention. Browser-intercepted 400/409 responses tested error recovery. No POST occurred between steps. The actual API duplicate test returned 409.
-- Real flow in Chrome on a separate seed included sign-in, missing campaign name, draft, preview, publish, setup save, A14/A15 submission and duplicate opening A14. Double clicks resulted in one POST per attempt.
-- Continued through the real API with A08 marked rejected via the confirm test fixture convention to avoid its seeded unassigned row. Checked statistics, search/sort, export and CV responses, note update, screening, closing, generation, same-applicant conflict, refused confirmation, correction, confirmation, applicant interview, assigned interviewer CV and assessment, published results and two notifications. A14 passed and A15 failed. This combines automation and a fixture. A complete human rehearsal is pending.
-- C1 production build with normal, slow, empty and error mocks made one request in each case. The fresh mock contract checker returned 153/169, with all 33 endpoints represented. Three 404s in 04-applications involve A13/A14 (mock starts with A01–A12). Thirteen 409s in 06-assessments and 07-results involve repeated setup operations. No edits to mock, docs/api, tools, server or BACKEND.md.
-- No PR, issue post or peer approval. Keep the original final build for the official demo.
+[Đang tải](notifications-loading.png) · [Mất kết nối](notifications-error.png) · [Sau Retry](notifications-1280-after.png). Chrome trì hoãn rồi chặn request thông báo để kiểm tra lỗi, sau đó cho Retry gọi API thật.
+
+## Kiểm tra lại
+
+- C3 và C4 dùng details và summary. Để trống một trường ở nhóm thứ hai, đóng nhóm rồi gửi. revealFormErrors mở nhóm và đưa focus về ô lỗi. Kiểm tra cả trạng thái khóa sau Confirm.
+- C5 giữ các fieldset trong cùng form. Chọn PDF, quay lại rồi đi tiếp để kiểm tra tên file. Next và Back không gửi đơn. Submit tạo một POST cho mỗi lần thử. Lỗi 400 quay về bước tương ứng. Lỗi 409 cho mở đơn cũ.
+- C7 ở 1280 px, Page size và Clear filters đều bắt đầu tại y=709 và cao 48 px. So sánh màn có drawer và màn còn chờ duyệt ở cả ba kích thước.
+- 69 trạng thái/kích thước sau chỉnh sửa không tràn ngang toàn trang và không phát hiện chữ hiển thị dưới 16 px trong header và main. Bảng dữ liệu có vùng cuộn riêng.
+- Kịch bản tự động dùng Chrome và API thật, áp dụng fixture A08 của server/test/confirm.test.js trên DB kiểm thử. Cần diễn tập thủ công trên máy demo. Giữ tag final cho bản đã nộp.
