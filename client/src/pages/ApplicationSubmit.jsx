@@ -70,6 +70,12 @@ function SubmissionContext({ campaignId, positionId }) {
   )
 }
 
+const steps = [
+  { title: 'Your information', names: ['email', 'phone'] },
+  { title: 'CV and motivation', names: ['cv', 'statement'] },
+  { title: 'Availability', names: ['windowIds'] },
+]
+
 function SubmissionForm({ campaign, position, profile }) {
   const { token } = useAuth()
   const [values, setValues] = useState({
@@ -79,8 +85,9 @@ function SubmissionForm({ campaign, position, profile }) {
     windowIds: [],
     cv: null,
   })
-  const [tried, setTried] = useState(false),
-    [serverFields, setServerFields] = useState({})
+  const [step, setStep] = useState(0)
+  const [checkedThrough, setCheckedThrough] = useState(-1)
+  const [serverFields, setServerFields] = useState({})
   const [fileError, setFileError] = useState(''),
     [error, setError] = useState(null)
   const [busy, setBusy] = useState(false),
@@ -90,8 +97,13 @@ function SubmissionForm({ campaign, position, profile }) {
   const pending = useRef(false),
     fileVersion = useRef(0),
     formRef = useRef(null)
-  const validation = tried ? validateApplication(values, campaign.interviewWindows) : {}
-  const fields = { ...validation, ...(fileError ? { cv: fileError } : {}), ...serverFields }
+  const validation = validateApplication(values, campaign.interviewWindows)
+  const visibleErrors = Object.fromEntries(
+    steps
+      .slice(0, checkedThrough + 1)
+      .flatMap(({ names }) => names.filter((name) => validation[name]).map((name) => [name, validation[name]])),
+  )
+  const fields = { ...visibleErrors, ...(fileError ? { cv: fileError } : {}), ...serverFields }
   const disabled = busy || !campaign.acceptingApplications || campaign.interviewWindows.length < 3
   function change(name, value) {
     setValues((current) => ({ ...current, [name]: value }))
@@ -105,7 +117,7 @@ function SubmissionForm({ campaign, position, profile }) {
     change('cv', file)
     setFileError('')
     const version = ++fileVersion.current
-    if (tried && file && !validateApplication({ ...values, cv: file }, campaign.interviewWindows).cv) {
+    if (checkedThrough >= 1 && file && !validateApplication({ ...values, cv: file }, campaign.interviewWindows).cv) {
       const message = await pdfContentError(file)
       if (fileVersion.current === version) setFileError(message)
     }
@@ -122,29 +134,43 @@ function SubmissionForm({ campaign, position, profile }) {
       setDuplicateError(failure)
     }
   }
-  async function submit(event) {
-    event.preventDefault()
+  function showStep(index, invalid = false) {
+    setStep(index)
+    requestAnimationFrame(() => {
+      const panel = formRef.current?.querySelector('fieldset:not([hidden])')
+      const target = invalid ? panel?.querySelector('[aria-invalid="true"]') : panel?.querySelector('legend')
+      target?.focus()
+    })
+  }
+  function firstError(errors) {
+    return steps.findIndex(({ names }) => names.some((name) => errors[name]))
+  }
+  async function advance() {
     if (pending.current || disabled || created || duplicate) return
     pending.current = true
-    setBusy(true)
-    setTried(true)
-    setServerFields({})
+    setCheckedThrough((previous) => Math.max(previous, step))
     setError(null)
     setDuplicateError(null)
+    const finalStep = step === steps.length - 1
     try {
-      const invalid = validateApplication(values, campaign.interviewWindows)
-      if (!invalid.cv) {
+      const invalid = { ...validation }
+      if (step >= 1 && !invalid.cv) {
+        setBusy(true)
         const message = await pdfContentError(values.cv)
         if (message) invalid.cv = message
         setFileError(message)
       }
-      if (Object.keys(invalid).length) {
-        // Focus the first invalid field after React renders its message.
-        requestAnimationFrame(() =>
-          formRef.current?.querySelector('input[aria-invalid="true"], textarea[aria-invalid="true"]')?.focus(),
-        )
+      const index = firstError(invalid)
+      if (index >= 0 && index <= step) {
+        showStep(index, true)
         return
       }
+      if (!finalStep) {
+        showStep(step + 1)
+        return
+      }
+      setBusy(true)
+      setServerFields({})
       const body = new FormData()
       for (const key of ['email', 'phone', 'statement']) body.append(key, values[key])
       body.append('campaignId', campaign.id)
@@ -156,6 +182,9 @@ function SubmissionForm({ campaign, position, profile }) {
     } catch (failure) {
       setError(failure)
       setServerFields(failure.fields || {})
+      const index = firstError(failure.fields || {})
+      if (index >= 0) showStep(index, true)
+      else requestAnimationFrame(() => formRef.current?.querySelector('[role="alert"]')?.focus())
       // The mock says it without the ID, the PA#4 server adds it: "…position (A01)."
       if (failure.status === 409 && failure.message.startsWith('You already applied for this position'))
         await findDuplicate()
@@ -163,6 +192,10 @@ function SubmissionForm({ campaign, position, profile }) {
       pending.current = false
       setBusy(false)
     }
+  }
+  function submit(event) {
+    event.preventDefault()
+    if (step === steps.length - 1) advance()
   }
   const attrs = (name, help) => ({
     id: `application-${name}`,
@@ -199,7 +232,7 @@ function SubmissionForm({ campaign, position, profile }) {
     )
   return (
     <>
-      <div className="card form">
+      <div className="card form application-intro">
         <h2>{position.title}</h2>
         <p>
           {campaign.name} · {position.department}
@@ -230,9 +263,21 @@ function SubmissionForm({ campaign, position, profile }) {
         </div>
       ) : null}
       <form ref={formRef} className="form" onSubmit={submit} noValidate aria-busy={busy}>
-        <fieldset className="card form" disabled={busy || Boolean(duplicate)}>
-          <legend>Applicant information</legend>
-          <div className="application-form-grid">
+        <p className="application-step-label" aria-live="polite">
+          Step {step + 1} of {steps.length} · {steps[step].title}
+        </p>
+        <ol className="application-steps" aria-label="Application progress">
+          {steps.map(({ title, names }, index) => (
+            <li key={title} aria-current={index === step ? 'step' : undefined} className={index < step ? 'past' : ''}>
+              <span>{index < step ? 'Completed' : `Step ${index + 1}`}</span>
+              <strong>{title}</strong>
+              {names.some((name) => fields[name]) && <span className="field-error">Check this step</span>}
+            </li>
+          ))}
+        </ol>
+        <fieldset hidden={step !== 0} className="card form" disabled={busy || Boolean(duplicate)}>
+          <legend tabIndex={-1}>Applicant information</legend>
+          <div className="application-form-grid application-identity">
             {[
               ['name', 'Full name'],
               ['studentId', 'Student ID'],
@@ -243,6 +288,8 @@ function SubmissionForm({ campaign, position, profile }) {
                 <input id={`application-profile-${key}`} value={profile[key]} readOnly />
               </div>
             ))}
+          </div>
+          <div className="application-form-grid">
             <div className="field">
               <label htmlFor="application-email">Email</label>
               <input
@@ -270,8 +317,8 @@ function SubmissionForm({ campaign, position, profile }) {
           </div>
           <p>Only email and phone can be changed for this application. Your account profile stays unchanged.</p>
         </fieldset>
-        <fieldset className="card form" disabled={busy || Boolean(duplicate)}>
-          <legend>CV and motivation</legend>
+        <fieldset hidden={step !== 1} className="card form" disabled={busy || Boolean(duplicate)}>
+          <legend tabIndex={-1}>CV and motivation</legend>
           <div className="field">
             <label htmlFor="application-cv">CV (PDF)</label>
             <p id="application-cv-help">
@@ -301,12 +348,13 @@ function SubmissionForm({ campaign, position, profile }) {
           </div>
         </fieldset>
         <fieldset
+          hidden={step !== 2}
           className="card form"
           disabled={busy || Boolean(duplicate)}
           aria-invalid={fields.windowIds ? true : undefined}
           aria-describedby={`application-windows-help${fields.windowIds ? ' application-windowIds-error' : ''}`}
         >
-          <legend>Interview availability</legend>
+          <legend tabIndex={-1}>Interview availability</legend>
           <p id="application-windows-help">
             Choose at least three distinct windows. All times are Vietnam time; your interview is assigned later.
           </p>
@@ -336,9 +384,16 @@ function SubmissionForm({ campaign, position, profile }) {
           </div>
           <p>{values.windowIds.length} selected</p>
           {fieldError('windowIds')}
+          <div className="application-summary">
+            <strong>Application summary</strong>
+            <p>
+              {position.title} · {values.cv?.name} · {wordCount(values.statement)} words · {values.windowIds.length}{' '}
+              windows
+            </p>
+          </div>
         </fieldset>
         {error && !duplicate && (
-          <div className="alert" role="alert">
+          <div className="alert" role="alert" tabIndex={-1}>
             <p>{error.message}</p>
             {Object.entries(serverFields)
               .filter(([key]) => !['email', 'phone', 'cv', 'statement', 'windowIds'].includes(key))
@@ -355,16 +410,38 @@ function SubmissionForm({ campaign, position, profile }) {
             onRetry={findDuplicate}
           />
         )}
-        {busy && <p role="status">Submitting your application. Please wait.</p>}
+        {busy && <p role="status">{step === 2 ? 'Submitting your application. Please wait.' : 'Checking your CV…'}</p>}
         <div className="btn-row">
-          <button className="btn btn-primary" type="submit" disabled={disabled || Boolean(duplicate)}>
-            {busy
-              ? 'Submitting…'
-              : error && error.status !== 400 && error.status !== 409
-                ? 'Retry submission'
-                : 'Submit application'}
-          </button>
-          <Link className="btn" to="/applicant/applications">
+          {step > 0 && (
+            <button
+              className="btn"
+              type="button"
+              disabled={busy || Boolean(duplicate)}
+              onClick={() => showStep(step - 1)}
+            >
+              Back
+            </button>
+          )}
+          {step < 2 ? (
+            <button
+              key="next"
+              className="btn btn-primary"
+              type="button"
+              disabled={disabled || Boolean(duplicate)}
+              onClick={advance}
+            >
+              Next
+            </button>
+          ) : (
+            <button key="submit" className="btn btn-primary" type="submit" disabled={disabled || Boolean(duplicate)}>
+              {busy
+                ? 'Submitting…'
+                : error && error.status !== 400 && error.status !== 409
+                  ? 'Retry submission'
+                  : 'Submit application'}
+            </button>
+          )}
+          <Link className="application-return" to="/applicant/applications">
             Back to My applications
           </Link>
         </div>

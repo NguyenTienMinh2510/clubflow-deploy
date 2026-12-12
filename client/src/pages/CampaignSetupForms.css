@@ -1,0 +1,101 @@
+:is(.campaign-editor, .interview-setup) :is(fieldset, .field, .form, .field input, select) {
+  min-width: 0;
+  margin: 0;
+}
+:is(.campaign-editor, .interview-setup) .field {
+  align-content: start;
+}
+:is(.campaign-editor, .interview-setup) .form > .btn {
+  justify-self: start;
+  max-width: 100%;
+}
+:is(.campaign-editor, .interview-setup) p {
+  margin-block: 0;
+}
+:is(.campaign-editor, .interview-setup) .section-number {
+  color: var(--color-primary);
+  margin-right: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+:is(.campaign-editor, .interview-setup) .editor-group {
+  padding-block: var(--space-2);
+  min-width: 0;
+}
+.editor-group summary {
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.editor-group summary::marker {
+  color: var(--color-primary);
+}
+.editor-group[open] summary {
+  border-bottom: 1px solid var(--color-border-soft);
+  margin-bottom: var(--space-4);
+}
+.editor-group > fieldset {
+  border: 0;
+  padding: 0 0 var(--space-3);
+}
+.editor-group > fieldset > .form {
+  border: 0;
+  padding: 0;
+}
+.interview-setup form > fieldset {
+  border: none;
+  padding: 0;
+}
+.interview-setup form > fieldset > legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+}
+.setup-options,
+.setup-add {
+  display: grid;
+  gap: var(--space-3);
+}
+.setup-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.setup-checkbox {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.setup-checkbox:has(:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-subtle);
+}
+.setup-range {
+  background: var(--color-bg);
+}
+.setup-range .btn {
+  color: var(--color-danger);
+}
+.setup-overview {
+  align-items: center;
+}
+:is(.campaign-editor, .interview-setup) :is(summary, select, textarea):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .setup-add {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+@media (min-width: 1024px) {
+  .interview-setup .setup-range {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 23%);
+    align-items: start;
+  }
+  .interview-setup .setup-range > .btn {
+    margin-top: calc(1.5rem + var(--space-1));
+    justify-self: end;
+  }
+}

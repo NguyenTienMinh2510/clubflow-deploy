@@ -1,3 +1,4 @@
+import './ReviewPages.css'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge.jsx'
@@ -48,7 +49,7 @@ export default function InterviewScheduling() {
   const campaign = data?.campaigns[0]
 
   return (
-    <section className="page form">
+    <section className="page schedule-page form">
       <h1>Interview scheduling</h1>
       {loading ? (
         <Loading label="Loading campaigns" />

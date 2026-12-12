@@ -1,3 +1,4 @@
+import './ReviewPages.css'
 // C2: sign in with a demo account (docs/api/01-auth.md), then back to the page asked for or the role's home.
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
@@ -77,7 +78,7 @@ export default function SignIn() {
   )
 
   return (
-    <section className="page page-narrow">
+    <section className="page sign-in-page page-narrow">
       <h1>Sign in</h1>
       <p>Use your ClubFlow account. Each role opens its own home page.</p>
       <form className="card form" onSubmit={submit} noValidate>

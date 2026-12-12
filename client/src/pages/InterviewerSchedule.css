@@ -94,3 +94,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.interview-form #assessment-recommendation {
+  width: 100%;
+  max-width: 26rem;
+}
+.interview-form > .btn {
+  justify-self: start;
+}

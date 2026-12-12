@@ -1,3 +1,4 @@
+import { revealFormErrors } from './revealFormErrors.js'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
@@ -5,6 +6,7 @@ import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 import './InterviewSetup.css'
+import './CampaignSetupForms.css'
 
 const localTime = (value) => (value ? new Date(Date.parse(value) + 7 * 60 * 60 * 1000).toISOString().slice(0, 19) : '')
 const offsetTime = (value) => (value ? `${value.length === 16 ? value + ':00' : value}+07:00` : null)
@@ -158,12 +160,13 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
   }
   async function save(event) {
     event.preventDefault()
+    const element = event.currentTarget
     if (saving || readOnly) return
     setTried(true)
     setMessage('')
     setNotice('')
     setServerFields({})
-    if (Object.keys(validate(form, campaign)).length) return
+    if (Object.keys(validate(form, campaign)).length) return revealFormErrors(element)
     setSaving(true)
     try {
       const result = await api(path, { method: 'PUT', token, body: payload(form) })
@@ -173,6 +176,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
       setNotice('Interview setup saved. Campaign and scheduling reads use these saved values.')
     } catch (error) {
       setServerFields(error.fields || {})
+      if (error.fields) revealFormErrors(element)
       setMessage(error.message)
     } finally {
       setSaving(false)
@@ -213,16 +217,42 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
         <fieldset className="form" disabled={saving || readOnly}>
           <legend>Interview resources</legend>
           <div className="card form">
-            <h2>Candidate availability windows</h2>
-            <SetupField
-              name="interviewDate"
-              label="Interview date"
-              type="date"
-              value={form.interviewDate}
-              error={fields.interviewDate}
-              readOnly={setup.locks.interviewDate}
-              onChange={(e) => change('interviewDate', e.target.value)}
-            />
+            <h2>
+              <span className="section-number">01</span> Interview configuration
+            </h2>
+            <div className="setup-field-grid">
+              <SetupField
+                name="interviewDate"
+                label="Interview date"
+                type="date"
+                value={form.interviewDate}
+                error={fields.interviewDate}
+                readOnly={setup.locks.interviewDate}
+                onChange={(e) => change('interviewDate', e.target.value)}
+              />
+              <div className="field">
+                <label htmlFor="setup-slotMinutes">Slot length (minutes)</label>
+                <select
+                  id="setup-slotMinutes"
+                  value={form.slotMinutes}
+                  aria-invalid={fields.slotMinutes ? true : undefined}
+                  aria-describedby={fields.slotMinutes ? 'setup-slot-error' : undefined}
+                  onChange={(e) => change('slotMinutes', Number(e.target.value))}
+                >
+                  {[15, 20, 30].map((value) => (
+                    <option key={value} value={value}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
+                {fields.slotMinutes && (
+                  <p className="field-error" id="setup-slot-error">
+                    {fields.slotMinutes}
+                  </p>
+                )}
+              </div>
+            </div>
+            <h3>Candidate availability windows</h3>
             {!form.interviewWindows.length && (
               <EmptyState title="No offered windows">
                 <p>Add a window before saving this setup.</p>
@@ -275,27 +305,6 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
             >
               Add window
             </button>
-            <div className="field">
-              <label htmlFor="setup-slotMinutes">Slot length (minutes)</label>
-              <select
-                id="setup-slotMinutes"
-                value={form.slotMinutes}
-                aria-invalid={fields.slotMinutes ? true : undefined}
-                aria-describedby={fields.slotMinutes ? 'setup-slot-error' : undefined}
-                onChange={(e) => change('slotMinutes', Number(e.target.value))}
-              >
-                {[15, 20, 30].map((value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </select>
-              {fields.slotMinutes && (
-                <p className="field-error" id="setup-slot-error">
-                  {fields.slotMinutes}
-                </p>
-              )}
-            </div>
             <p>
               Appointments must fit a window selected by the applicant and the interviewer's availability; a longer slot
               may leave an application Unassigned.
@@ -308,23 +317,27 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
               Object.keys(fields).some((key) => key.startsWith('roomIds')) ? 'setup-room-errors' : undefined
             }
           >
-            <legend>Selected rooms</legend>
+            <legend>
+              <span className="section-number">02</span> Selected rooms
+            </legend>
             <p>Selecting no rooms is allowed. Scheduling will report that no selected room is available.</p>
             {!rooms.length && (
               <EmptyState title="No rooms available">
                 <p>The room catalogue is empty.</p>
               </EmptyState>
             )}
-            {rooms.map((room) => (
-              <label className="setup-checkbox" key={room.id}>
-                <input
-                  type="checkbox"
-                  checked={form.roomIds.includes(room.id)}
-                  onChange={() => change('roomIds', checked(form.roomIds, room.id))}
-                />
-                {room.name}
-              </label>
-            ))}
+            <div className="setup-options">
+              {rooms.map((room) => (
+                <label className="setup-checkbox" key={room.id}>
+                  <input
+                    type="checkbox"
+                    checked={form.roomIds.includes(room.id)}
+                    onChange={() => change('roomIds', checked(form.roomIds, room.id))}
+                  />
+                  {room.name}
+                </label>
+              ))}
+            </div>
             <div id="setup-room-errors">
               {Object.entries(fields)
                 .filter(([key]) => key.startsWith('roomIds'))
@@ -336,7 +349,9 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
             </div>
           </fieldset>
           <section className="form" aria-labelledby="setup-interviewers">
-            <h2 id="setup-interviewers">Interviewers and availability</h2>
+            <h2 id="setup-interviewers">
+              <span className="section-number">03</span> Interviewers and availability
+            </h2>
             {!form.assignments.length && (
               <EmptyState title="No assigned interviewers">
                 <p>Add an interviewer and select the positions they interview.</p>
@@ -345,158 +360,180 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
             {form.assignments.map((assignment, i) => {
               const person = interviewers.find((user) => user.id === assignment.interviewerId)
               return (
-                <fieldset className="card form" key={assignment.interviewerId}>
-                  <legend>{person?.name || 'Interviewer account unavailable'}</legend>
-                  {fields[`assignments[${i}].interviewerId`] && (
-                    <p className="field-error">{fields[`assignments[${i}].interviewerId`]}</p>
-                  )}
-                  <fieldset
-                    className="form"
-                    aria-invalid={
-                      Object.keys(fields).some((key) => key.startsWith(`assignments[${i}].positionIds`))
-                        ? true
-                        : undefined
-                    }
-                    aria-describedby={
-                      Object.keys(fields).some((key) => key.startsWith(`assignments[${i}].positionIds`))
-                        ? `setup-position-errors-${i}`
-                        : undefined
-                    }
-                  >
-                    <legend>Positions for {person?.name || assignment.interviewerId}</legend>
-                    {!campaign.positions.length && <p>No saved positions are available in this campaign catalogue.</p>}
-                    {campaign.positions.map((position) => (
-                      <label className="setup-checkbox" key={position.id}>
-                        <input
-                          type="checkbox"
-                          checked={assignment.positionIds.includes(position.id)}
-                          onChange={() =>
-                            changeAssignment(
-                              i,
-                              (a) => ({ ...a, positionIds: checked(a.positionIds, position.id) }),
-                              '.positionIds',
-                            )
-                          }
-                        />
-                        {position.title}
-                      </label>
-                    ))}
-                    <div id={`setup-position-errors-${i}`}>
-                      {Object.entries(fields)
-                        .filter(([key]) => key.startsWith(`assignments[${i}].positionIds`))
-                        .map(([key, value]) => (
-                          <p className="field-error" key={key}>
-                            {value}
-                          </p>
-                        ))}
-                    </div>
-                  </fieldset>
-                  <h3>Availability for {person?.name || assignment.interviewerId}</h3>
-                  {!assignment.availability.length && (
-                    <p>No availability entered. This interviewer cannot receive an appointment yet.</p>
-                  )}
-                  {assignment.availability.map((range, j) => (
-                    <fieldset className="form setup-range" key={j}>
-                      <legend>Availability {j + 1}</legend>
-                      <div className="setup-field-grid">
-                        {['start', 'end'].map((side) => (
-                          <SetupField
-                            key={side}
-                            name={`assignments[${i}].availability[${j}].${side}`}
-                            label={`${person?.name || assignment.interviewerId} availability ${j + 1} ${side}`}
-                            type="datetime-local"
-                            step="1"
-                            value={range[side]}
-                            error={fields[`assignments[${i}].availability[${j}].${side}`]}
-                            onChange={(e) =>
-                              changeAssignment(
-                                i,
-                                (a) => ({
-                                  ...a,
-                                  availability: a.availability.map((r, index) =>
-                                    index === j ? { ...r, [side]: e.target.value } : r,
-                                  ),
-                                }),
-                                `.availability[${j}].${side}`,
-                              )
-                            }
-                          />
+                <details
+                  className="card editor-group"
+                  key={assignment.interviewerId}
+                  open={i === 0 || !setup.assignments.some((item) => item.interviewerId === assignment.interviewerId)}
+                >
+                  <summary>
+                    {person?.name || 'Interviewer account unavailable'} · {assignment.positionIds.length}{' '}
+                    {assignment.positionIds.length === 1 ? 'position' : 'positions'} · {assignment.availability.length}{' '}
+                    {assignment.availability.length === 1 ? 'time range' : 'time ranges'}
+                    {Object.keys(fields).some((key) => key.startsWith(`assignments[${i}]`)) && (
+                      <span className="field-error"> · Check fields</span>
+                    )}
+                  </summary>
+                  <fieldset className="form">
+                    <legend className="visually-hidden">{person?.name || 'Interviewer account unavailable'}</legend>
+                    {fields[`assignments[${i}].interviewerId`] && (
+                      <p className="field-error">{fields[`assignments[${i}].interviewerId`]}</p>
+                    )}
+                    <fieldset
+                      className="form"
+                      aria-invalid={
+                        Object.keys(fields).some((key) => key.startsWith(`assignments[${i}].positionIds`))
+                          ? true
+                          : undefined
+                      }
+                      aria-describedby={
+                        Object.keys(fields).some((key) => key.startsWith(`assignments[${i}].positionIds`))
+                          ? `setup-position-errors-${i}`
+                          : undefined
+                      }
+                    >
+                      <legend>Positions for {person?.name || assignment.interviewerId}</legend>
+                      {!campaign.positions.length && (
+                        <p>No saved positions are available in this campaign catalogue.</p>
+                      )}
+                      <div className="setup-options">
+                        {campaign.positions.map((position) => (
+                          <label className="setup-checkbox" key={position.id}>
+                            <input
+                              type="checkbox"
+                              checked={assignment.positionIds.includes(position.id)}
+                              onChange={() =>
+                                changeAssignment(
+                                  i,
+                                  (a) => ({ ...a, positionIds: checked(a.positionIds, position.id) }),
+                                  '.positionIds',
+                                )
+                              }
+                            />
+                            {position.title}
+                          </label>
                         ))}
                       </div>
+                      <div id={`setup-position-errors-${i}`}>
+                        {Object.entries(fields)
+                          .filter(([key]) => key.startsWith(`assignments[${i}].positionIds`))
+                          .map(([key, value]) => (
+                            <p className="field-error" key={key}>
+                              {value}
+                            </p>
+                          ))}
+                      </div>
+                    </fieldset>
+                    <h3>Availability for {person?.name || assignment.interviewerId}</h3>
+                    {!assignment.availability.length && (
+                      <p>No availability entered. This interviewer cannot receive an appointment yet.</p>
+                    )}
+                    {assignment.availability.map((range, j) => (
+                      <fieldset className="form setup-range" key={j}>
+                        <legend>Availability {j + 1}</legend>
+                        <div className="setup-field-grid">
+                          {['start', 'end'].map((side) => (
+                            <SetupField
+                              key={side}
+                              name={`assignments[${i}].availability[${j}].${side}`}
+                              label={`${person?.name || assignment.interviewerId} availability ${j + 1} ${side}`}
+                              type="datetime-local"
+                              step="1"
+                              value={range[side]}
+                              error={fields[`assignments[${i}].availability[${j}].${side}`]}
+                              onChange={(e) =>
+                                changeAssignment(
+                                  i,
+                                  (a) => ({
+                                    ...a,
+                                    availability: a.availability.map((r, index) =>
+                                      index === j ? { ...r, [side]: e.target.value } : r,
+                                    ),
+                                  }),
+                                  `.availability[${j}].${side}`,
+                                )
+                              }
+                            />
+                          ))}
+                        </div>
+                        <button
+                          className="btn"
+                          type="button"
+                          onClick={() =>
+                            changeAssignment(
+                              i,
+                              (a) => ({ ...a, availability: a.availability.filter((_, index) => index !== j) }),
+                              '.availability',
+                            )
+                          }
+                        >
+                          Remove availability {j + 1} for {person?.name || assignment.interviewerId}
+                        </button>
+                      </fieldset>
+                    ))}
+                    <div className="btn-row">
                       <button
                         className="btn"
                         type="button"
                         onClick={() =>
                           changeAssignment(
                             i,
-                            (a) => ({ ...a, availability: a.availability.filter((_, index) => index !== j) }),
+                            (a) => ({ ...a, availability: [...a.availability, { start: '', end: '' }] }),
                             '.availability',
                           )
                         }
                       >
-                        Remove availability {j + 1} for {person?.name || assignment.interviewerId}
+                        Add availability for {person?.name || assignment.interviewerId}
                       </button>
-                    </fieldset>
-                  ))}
-                  <button
-                    className="btn"
-                    type="button"
-                    onClick={() =>
-                      changeAssignment(
-                        i,
-                        (a) => ({ ...a, availability: [...a.availability, { start: '', end: '' }] }),
-                        '.availability',
-                      )
-                    }
-                  >
-                    Add availability for {person?.name || assignment.interviewerId}
-                  </button>
-                  <button
-                    className="btn"
-                    type="button"
-                    onClick={() =>
-                      change(
-                        'assignments',
-                        form.assignments.filter((_, index) => index !== i),
-                      )
-                    }
-                  >
-                    Remove interviewer {person?.name || assignment.interviewerId}
-                  </button>
-                </fieldset>
+                      <button
+                        className="btn"
+                        type="button"
+                        onClick={() =>
+                          change(
+                            'assignments',
+                            form.assignments.filter((_, index) => index !== i),
+                          )
+                        }
+                      >
+                        Remove interviewer {person?.name || assignment.interviewerId}
+                      </button>
+                    </div>
+                  </fieldset>
+                </details>
               )
             })}
-            <div className="field">
-              <label htmlFor="setup-add-interviewer">Add interviewer</label>
-              <select
-                id="setup-add-interviewer"
-                value={newInterviewer}
-                onChange={(e) => setNewInterviewer(e.target.value)}
+            <div className="setup-add">
+              <div className="field">
+                <label htmlFor="setup-add-interviewer">Add interviewer</label>
+                <select
+                  id="setup-add-interviewer"
+                  value={newInterviewer}
+                  onChange={(e) => setNewInterviewer(e.target.value)}
+                >
+                  <option value="">Choose an interviewer</option>
+                  {interviewers
+                    .filter((user) => !form.assignments.some((a) => a.interviewerId === user.id))
+                    .map((user) => (
+                      <option key={user.id} value={user.id}>
+                        {user.name}
+                      </option>
+                    ))}
+                </select>
+              </div>
+              <button
+                className="btn"
+                type="button"
+                disabled={!newInterviewer}
+                onClick={() => {
+                  change('assignments', [
+                    ...form.assignments,
+                    { interviewerId: newInterviewer, positionIds: [], availability: [] },
+                  ])
+                  setNewInterviewer('')
+                }}
               >
-                <option value="">Choose an interviewer</option>
-                {interviewers
-                  .filter((user) => !form.assignments.some((a) => a.interviewerId === user.id))
-                  .map((user) => (
-                    <option key={user.id} value={user.id}>
-                      {user.name}
-                    </option>
-                  ))}
-              </select>
+                Add selected interviewer
+              </button>
             </div>
-            <button
-              className="btn"
-              type="button"
-              disabled={!newInterviewer}
-              onClick={() => {
-                change('assignments', [
-                  ...form.assignments,
-                  { interviewerId: newInterviewer, positionIds: [], availability: [] },
-                ])
-                setNewInterviewer('')
-              }}
-            >
-              Add selected interviewer
-            </button>
           </section>
         </fieldset>
         {message && (
@@ -505,16 +542,17 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
           </p>
         )}
         {notice && <p role="status">{notice}</p>}
-        <button className="btn btn-primary" type="submit" disabled={saving || readOnly}>
-          {saving ? 'Working…' : 'Save Interview Setup'}
-        </button>
-      </form>
-      <div className="form">
+        <div className="btn-row">
+          <button className="btn btn-primary" type="submit" disabled={saving || readOnly}>
+            {saving ? 'Working…' : 'Save Interview Setup'}
+          </button>
+
+          <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
+            Reload saved setup
+          </button>
+        </div>
         <p>Reloading the saved setup replaces unsaved settings.</p>
-        <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
-          Reload saved setup
-        </button>
-      </div>
+      </form>
     </>
   )
 }

@@ -235,76 +235,80 @@ function ScreeningWorkspace({ campaign }) {
       )}
       <fieldset className="screening-filters" disabled={busy}>
         <legend>Search and filters</legend>
-        <div className="field">
-          <label htmlFor="screening-search">Search applications</label>
-          <input
-            id="screening-search"
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
-            aria-describedby="screening-search-help screening-search-error"
+        <div className="screening-query">
+          <div className="field">
+            <label htmlFor="screening-search">Search applications</label>
+            <input
+              id="screening-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
+              aria-describedby="screening-search-help screening-search-error"
+            />
+            <span id="screening-search-help">Name, student ID, application ID or email</span>
+            <span id="screening-search-error" className="field-error">
+              {searchError || (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
+            </span>
+          </div>
+          <Select
+            label="Position"
+            value={query.positionId}
+            error={list.error?.fields?.positionId}
+            onChange={(value) => change({ positionId: value })}
+            options={[['', 'All positions'], ...campaign.positions.map((item) => [item.id, item.title])]}
           />
-          <span id="screening-search-help">Name, student ID, application ID or email</span>
-          <span id="screening-search-error" className="field-error">
-            {searchError || (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
-          </span>
+          <Select
+            label="Screening status"
+            value={query.status}
+            error={list.error?.fields?.status}
+            onChange={(value) => change({ status: value })}
+            options={[
+              ['', 'All statuses'],
+              ['submitted', 'Pending Review'],
+              ['shortlisted', 'Shortlisted'],
+              ['rejected', 'Rejected'],
+            ]}
+          />
         </div>
-        <Select
-          label="Position"
-          value={query.positionId}
-          error={list.error?.fields?.positionId}
-          onChange={(value) => change({ positionId: value })}
-          options={[['', 'All positions'], ...campaign.positions.map((item) => [item.id, item.title])]}
-        />
-        <Select
-          label="Screening status"
-          value={query.status}
-          error={list.error?.fields?.status}
-          onChange={(value) => change({ status: value })}
-          options={[
-            ['', 'All statuses'],
-            ['submitted', 'Pending Review'],
-            ['shortlisted', 'Shortlisted'],
-            ['rejected', 'Rejected'],
-          ]}
-        />
-        <Select
-          label="Sort by"
-          value={query.sortBy}
-          onChange={(value) => change({ sortBy: value })}
-          options={[
-            ['submittedAt', 'Submission time'],
-            ['applicantName', 'Applicant name'],
-            ['positionTitle', 'Position title'],
-            ['status', 'Screening status'],
-          ]}
-        />
-        <Select
-          label="Sort order"
-          value={query.sortOrder}
-          onChange={(value) => change({ sortOrder: value })}
-          options={[
-            ['asc', 'Ascending'],
-            ['desc', 'Descending'],
-          ]}
-        />
-        <Select
-          label="Page size"
-          value={String(query.pageSize)}
-          onChange={(value) => change({ pageSize: value })}
-          options={['10', '25', '50', '100'].map((value) => [value, value])}
-        />
-        <button
-          className="btn"
-          type="button"
-          onClick={() => {
-            setSearch('')
-            change({ q: '', positionId: '', status: '' })
-          }}
-        >
-          Clear filters
-        </button>
+        <div className="screening-order">
+          <Select
+            label="Sort by"
+            value={query.sortBy}
+            onChange={(value) => change({ sortBy: value })}
+            options={[
+              ['submittedAt', 'Submission time'],
+              ['applicantName', 'Applicant name'],
+              ['positionTitle', 'Position title'],
+              ['status', 'Screening status'],
+            ]}
+          />
+          <Select
+            label="Sort order"
+            value={query.sortOrder}
+            onChange={(value) => change({ sortOrder: value })}
+            options={[
+              ['asc', 'Ascending'],
+              ['desc', 'Descending'],
+            ]}
+          />
+          <Select
+            label="Page size"
+            value={String(query.pageSize)}
+            onChange={(value) => change({ pageSize: value })}
+            options={['10', '25', '50', '100'].map((value) => [value, value])}
+          />
+          <button
+            className="btn"
+            type="button"
+            onClick={() => {
+              setSearch('')
+              change({ q: '', positionId: '', status: '' })
+            }}
+          >
+            Clear filters
+          </button>
+        </div>
       </fieldset>
       <p>Statistics and CSV cover all matching applications in this campaign, before pagination.</p>
       {stats.loading ? (
