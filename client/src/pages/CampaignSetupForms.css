@@ -168,7 +168,7 @@
 .campaign-editor section[aria-labelledby='close-applications'] {
   border-color: var(--status-danger-border);
 }
-.campaign-editor section[aria-labelledby='close-applications'] .btn {
+.campaign-editor section[aria-labelledby='close-applications'] > .btn {
   color: var(--color-danger);
 }
 .campaign-editor form > .btn-row {

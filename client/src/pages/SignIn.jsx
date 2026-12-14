@@ -5,17 +5,6 @@ import { AuthPortalIllustration } from '../components/Illustrations.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
 
-const DEMO_ACCOUNTS = import.meta.env.DEV
-  ? [
-      { label: 'Executive', email: 'exec@clubflow.test', password: 'exec-demo' },
-      { label: 'Student B', email: 'studentb@clubflow.test', password: 'studentb-demo' },
-      { label: 'Student A', email: 'studenta@clubflow.test', password: 'studenta-demo' },
-      { label: 'Content', email: 'int-content@clubflow.test', password: 'int-content-demo' },
-      { label: 'Comms', email: 'int-comms@clubflow.test', password: 'int-comms-demo' },
-      { label: 'Events', email: 'int-events@clubflow.test', password: 'int-events-demo' },
-    ]
-  : []
-
 function check({ email, password }) {
   const errors = {}
   if (!email.trim()) errors.email = 'Enter your e-mail.'
@@ -40,12 +29,6 @@ export default function SignIn() {
     const next = { ...values, [e.target.name]: e.target.value }
     setValues(next)
     if (tried) setErrors(check(next))
-  }
-
-  const fillDemo = (account) => {
-    setValues({ email: account.email, password: account.password })
-    setErrors({})
-    setMessage('')
   }
 
   async function submit(e) {
@@ -124,26 +107,6 @@ export default function SignIn() {
               {sending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
-
-          {import.meta.env.DEV && (
-            <div className="demo-picker">
-              <p className="demo-picker-label">Quick-fill demo account</p>
-              <div className="demo-chips">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    disabled={sending}
-                    key={acc.email}
-                    type="button"
-                    className="demo-chip"
-                    onClick={() => fillDemo(acc)}
-                  >
-                    {acc.label}
-                  </button>
-                ))}
-              </div>
-              <p className="muted">Content, Comms and Events are interviewer accounts.</p>
-            </div>
-          )}
         </div>
       </div>
     </section>

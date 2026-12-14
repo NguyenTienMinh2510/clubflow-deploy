@@ -7,7 +7,7 @@ So sánh với fdc14b4. Các ảnh dùng Chrome và API Express trên PostgreSQL
 | # | Màn / route | Chủ màn | Thay đổi và lý do | Mức | F | Ảnh trước |
 |---|---|---|---|---|---|---|
 | 1 | C1 `/` | Anh | Căn thông tin chiến dịch và nút Apply để dễ so sánh các vị trí. | 0 | F1 | [360](./c1-360-before.png) · [768](./c1-768-before.png) · [1280](./c1-1280-before.png) |
-| 2 | C2 `/sign-in` | Minh | Thêm chọn nhanh tài khoản demo khi chạy dev, vẫn phải bấm Sign in. | 1 | F2 | [360](./c2-360-before.png) · [768](./c2-768-before.png) · [1280](./c2-1280-before.png) |
+| 2 | C2 `/sign-in` | Minh | Dùng form đăng nhập thủ công cho cả mock và Express, bỏ tài khoản điền sẵn. | 0 | F2 | [360](./c2-360-before.png) · [768](./c2-768-before.png) · [1280](./c2-1280-before.png) |
 | 3 | C3 `/executive/campaign` | Anh | Ghép các trường liên quan thành hai cột, thu gọn nút. Ở 1280px nút Add position rộng 1168px. | 1 | F3 | [360](./c3-360-before.png) · [768](./c3-768-before.png) · [1280](./c3-1280-before.png) |
 | 4 | C3 `/executive/campaign` | Anh | Dùng details cho từng Position. Mở mục mới và tất cả mục lỗi, giữ Save as Draft, Preview, Publish Campaign và Close Applications. | 1 | F3 | [360](./c3-360-before.png) · [768](./c3-768-before.png) · [1280](./c3-1280-before.png) |
 | 5 | C4 `/executive/interview-setup` | Anh | Gom ngày và slot, xếp Start/End/Remove cùng hàng khi đủ chỗ, chia lưới phòng và vị trí để giảm cuộn. | 1 | F4 | [360](./c4-360-before.png) · [768](./c4-768-before.png) · [1280](./c4-1280-before.png) |
@@ -63,3 +63,10 @@ So sánh với fdc14b4. Các ảnh dùng Chrome và API Express trên PostgreSQL
 - C7 ở 1280 px, Page size và Clear filters đều bắt đầu tại y=709 và cao 48 px. So sánh màn có drawer và màn còn chờ duyệt ở cả ba kích thước.
 - 69 trạng thái/kích thước sau chỉnh sửa không tràn ngang toàn trang và không phát hiện chữ hiển thị dưới 16 px trong header và main. Bảng dữ liệu có vùng cuộn riêng.
 - Kịch bản tự động dùng Chrome và API thật, áp dụng fixture A08 của server/test/confirm.test.js trên DB kiểm thử. Cần diễn tập thủ công trên máy demo. Giữ tag final cho bản đã nộp.
+
+## Sau review #205 · 14/12/2026
+
+- C3 — Mở Close Applications. Nút Confirm close dùng chữ trắng trên nền #b91c1c, kể cả khi còn nút Cancel cạnh bên. Xem ảnh [360](review-confirm-360.png), [768](review-confirm-768.png), [1280](review-confirm-1280.png).
+- C2 — Kiểm tra nhập tay trên mock và Express. Student B chỉ có trong dữ liệu của Express. Ảnh đăng nhập ở bảng trên đã được cập nhật.
+- C7 — Mở A01 và A13. Ở 768 và 1280 px, nút View nằm trọn trong bảng. Ở 360 px, cuộn ngang trong bảng đến cột Details. Mép phải còn khoảng 9 px. Kiểm tra thêm A01 ở 1024, 1200 và 1440 px.
+- C5 — Mở form, điền đến bước 3, dùng cửa sổ Executive đóng nhận đơn rồi gửi. [Sau 409](review-closed-409.png), form giữ PDF, nội dung và khung giờ. [Khi tải lại](review-closed-reload.png), thời gian đóng thực tế thay cho hạn cũ. Thực hiện trên DB thử nghiệm riêng vì không có chức năng mở lại.

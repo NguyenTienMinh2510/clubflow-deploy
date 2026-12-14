@@ -89,9 +89,11 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
                   </dd>
                 </div>
                 <div>
-                  <dt>Applications close</dt>
+                  <dt>{campaign.closedEarlyAt ? 'Applications closed early' : 'Applications close'}</dt>
                   <dd>
-                    <time dateTime={campaign.closesAt}>{timestamp.format(new Date(campaign.closesAt))}</time>
+                    <time dateTime={campaign.closedEarlyAt ?? campaign.closesAt}>
+                      {timestamp.format(new Date(campaign.closedEarlyAt ?? campaign.closesAt))}
+                    </time>
                   </dd>
                 </div>
                 <div>

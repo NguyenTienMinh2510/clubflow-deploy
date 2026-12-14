@@ -589,43 +589,6 @@ textarea:focus-visible {
   margin: 0 0 var(--space-2);
 }
 
-.demo-picker {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-soft);
-  display: grid;
-  gap: var(--space-3);
-}
-
-.demo-picker-label {
-  margin: 0;
-  font-weight: 650;
-  color: var(--color-text);
-}
-
-.demo-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.demo-chip {
-  min-height: var(--tap);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius);
-  background: var(--color-subtle);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.demo-chip:hover {
-  background: var(--color-primary-soft);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
 @media (min-width: 768px) {
   .auth-split {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
@@ -968,18 +931,6 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
   align-content: center;
   min-width: 0;
 }
-.demo-chips {
-  display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.demo-chip {
-  padding-inline: var(--space-2);
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  font-weight: 500;
-}
-.demo-chip:focus-visible,
 .nav-toggle:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--color-primary);
@@ -1053,8 +1004,5 @@ summary:focus-visible {
   }
   .hub-banner-visual {
     display: none;
-  }
-  .demo-chips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

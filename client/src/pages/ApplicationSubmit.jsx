@@ -91,6 +91,7 @@ function SubmissionForm({ campaign, position, profile }) {
   const dates = new Set(
     campaign.interviewWindows.flatMap((w) => [day.format(new Date(w.start)), day.format(new Date(w.end))]),
   )
+  const [closedDuringSubmission, setClosedDuringSubmission] = useState(false)
   const [step, setStep] = useState(0)
   const [checkedThrough, setCheckedThrough] = useState(-1)
   const [serverFields, setServerFields] = useState({})
@@ -110,7 +111,8 @@ function SubmissionForm({ campaign, position, profile }) {
       .flatMap(({ names }) => names.filter((name) => validation[name]).map((name) => [name, validation[name]])),
   )
   const fields = { ...visibleErrors, ...(fileError ? { cv: fileError } : {}), ...serverFields }
-  const disabled = busy || !campaign.acceptingApplications || campaign.interviewWindows.length < 3
+  const disabled =
+    busy || closedDuringSubmission || !campaign.acceptingApplications || campaign.interviewWindows.length < 3
   function change(name, value) {
     setValues((current) => ({ ...current, [name]: value }))
     setServerFields((current) => {
@@ -186,6 +188,9 @@ function SubmissionForm({ campaign, position, profile }) {
       const result = await api('/api/applications', { method: 'POST', token, body })
       setCreated(result.application)
     } catch (failure) {
+      if (failure.status === 409 && failure.message === 'This campaign is not accepting applications.') {
+        setClosedDuringSubmission(true)
+      }
       setError(failure)
       setServerFields(failure.fields || {})
       const index = firstError(failure.fields || {})
@@ -244,7 +249,19 @@ function SubmissionForm({ campaign, position, profile }) {
           {campaign.name} · {position.department}
         </p>
         <p>
-          Applications close <ApplicationTime value={campaign.closesAt} /> (Vietnam time).
+          {campaign.closedEarlyAt ? (
+            <>
+              Applications closed early on <ApplicationTime value={campaign.closedEarlyAt} /> (Vietnam time).
+            </>
+          ) : closedDuringSubmission ? (
+            'Applications are closed.'
+          ) : campaign.acceptingApplications ? (
+            <>
+              Applications close <ApplicationTime value={campaign.closesAt} /> (Vietnam time).
+            </>
+          ) : (
+            'Applications are not open.'
+          )}
         </p>
         <details open className="application-directions">
           <summary>Application instructions</summary>

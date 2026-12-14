@@ -73,7 +73,7 @@ Any other path shows the not-found screen.
 
 ### UI review (#204)
 
-The header groups links by role and collapses into a keyboard-accessible menu on smaller screens. Each role starts on its existing home route. Shared CSS keeps visible fieldset titles inside the panel. SelectControl retains the native select. The sign-in shortcuts only fill the documented demo accounts in Vite development mode.
+The header groups links by role and collapses into a keyboard-accessible menu on smaller screens. Each role starts on its existing home route. Shared CSS keeps visible fieldset titles inside the panel. SelectControl retains the native select. Sign in manually with an account for the active backend. The mock uses the accounts in section 3. For Express, see [BACKEND.md](BACKEND.md#3-demo-accounts).
 
 Campaign and interview setup use native disclosure groups. Validation opens the groups containing errors. The application form keeps its three steps mounted so the selected CV survives Back. Only the final submission sends the multipart request. Routes, API fields and dependencies are unchanged. See the [screenshots and review checklist](checks/ui/204-preview.md).
 
