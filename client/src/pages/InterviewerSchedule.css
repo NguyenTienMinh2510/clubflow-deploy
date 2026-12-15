@@ -94,3 +94,38 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.interview-form .select-control {
+  width: 100%;
+  max-width: 26rem;
+}
+.interview-form > .btn {
+  justify-self: start;
+}
+
+.assessment-layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+.assessment-layout > * {
+  min-width: 0;
+}
+.assessment-layout .interview-information {
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.assessment-layout .interview-information dd {
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.assessment-layout .interview-cv .btn {
+  max-width: 100%;
+}
+@media (min-width: 1024px) {
+  .assessment-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

@@ -1,0 +1,255 @@
+:is(.campaign-editor, .interview-setup) :is(fieldset, .field, .form, .field input, select) {
+  min-width: 0;
+  margin: 0;
+}
+:is(.campaign-editor, .interview-setup) .field {
+  align-content: start;
+}
+:is(.campaign-editor, .interview-setup) .form > .btn {
+  justify-self: start;
+  max-width: 100%;
+}
+:is(.campaign-editor, .interview-setup) p {
+  margin-block: 0;
+}
+:is(.campaign-editor, .interview-setup) .section-number {
+  color: var(--color-primary);
+  margin-right: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+:is(.campaign-editor, .interview-setup) .editor-group {
+  padding-block: var(--space-2);
+  min-width: 0;
+}
+.editor-group summary {
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.editor-group summary::marker {
+  color: var(--color-primary);
+}
+.editor-group[open] summary {
+  border-bottom: 1px solid var(--color-border-soft);
+  margin-bottom: var(--space-4);
+}
+.editor-group > fieldset {
+  border: 0;
+  padding: 0 0 var(--space-3);
+}
+.editor-group > fieldset > .form {
+  border: 0;
+  padding: 0;
+}
+.interview-setup form > fieldset {
+  border: none;
+  padding: 0;
+}
+.interview-setup form > fieldset > legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+}
+.setup-options,
+.setup-add {
+  display: grid;
+  gap: var(--space-3);
+}
+.setup-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.setup-checkbox {
+  min-height: var(--space-7);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.setup-checkbox:has(:checked) {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+}
+.setup-checkbox:has(:enabled):hover {
+  border-color: var(--color-primary);
+}
+.setup-checkbox:has(:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.setup-checkbox:has(:disabled) {
+  cursor: default;
+}
+.setup-range {
+  background: var(--color-bg);
+}
+.setup-range .btn {
+  color: var(--color-danger);
+}
+.setup-overview {
+  align-items: center;
+}
+:is(.campaign-editor, .interview-setup) :is(summary, select, textarea):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .setup-add {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+@media (min-width: 1024px) {
+  .interview-setup .setup-range {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 23%);
+    align-items: start;
+  }
+  .interview-setup .setup-range > .btn {
+    min-height: var(--space-7);
+    margin-top: calc(1.5rem + var(--space-2));
+    justify-self: end;
+  }
+}
+
+.editor-top,
+.setup-columns {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+.editor-top > *,
+.setup-columns > * {
+  min-width: 0;
+}
+.editor-saved .setup-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+.setup-overview dt,
+.editor-saved details p:not(.field-error) {
+  color: var(--color-muted);
+}
+.setup-overview dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+}
+.editor-saved summary {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.editor-saved .locked-windows {
+  margin-top: var(--space-3);
+}
+.editor-saved .locked-windows li {
+  padding-inline: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.editor-saved .setup-overview,
+.locked-windows li {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-subtle);
+}
+.editor-saved a {
+  font-weight: 600;
+}
+.editor-top textarea {
+  resize: vertical;
+}
+.position-target {
+  display: inline-block;
+  margin-left: var(--space-3);
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.campaign-editor section[aria-labelledby='close-applications'] {
+  border-color: var(--status-danger-border);
+}
+.campaign-editor section[aria-labelledby='close-applications'] > .btn {
+  color: var(--color-danger);
+}
+.campaign-editor form > .btn-row {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.locked-windows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.locked-windows li {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.setup-rooms .setup-options {
+  grid-template-columns: 1fr;
+}
+.setup-rooms strong {
+  color: var(--color-primary);
+}
+.setup-rooms p,
+.setup-columns p {
+  color: var(--color-muted);
+}
+.interview-setup .setup-range {
+  padding: var(--space-3);
+  min-width: 0;
+}
+.interview-setup .setup-range .field input {
+  padding-inline: var(--space-2);
+}
+.interview-setup .setup-range .btn {
+  max-width: 100%;
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .editor-top,
+  .setup-columns:has(.locked-windows) {
+    grid-template-columns: minmax(0, 68fr) minmax(0, 32fr);
+  }
+  .editor-top > fieldset:first-child .campaign-editor-grid > .field:has(textarea) {
+    grid-column: 1/-1;
+  }
+  .campaign-editor form > .btn-row .btn-primary {
+    margin-left: auto;
+  }
+  .editor-top .editor-saved .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .editor-top,
+  .setup-columns {
+    gap: var(--space-4);
+  }
+  .setup-range .btn {
+    white-space: normal;
+  }
+}
+
+.setup-checkbox input {
+  font: inherit;
+}
+.setup-rooms #setup-room-errors:empty {
+  display: none;
+}
+.setup-rooms legend {
+  font-size: var(--text-xl);
+}
+.interview-setup .editor-group .setup-range {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-soft);
+}
+@media (min-width: 768px) {
+  .interview-setup .locked-windows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

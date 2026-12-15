@@ -54,15 +54,28 @@ export default function MyApplications() {
                     </p>
                   </th>
                   <td>
+                    <span className="cell-label" aria-hidden="true">
+                      CV screening
+                    </span>
+
                     <ScreeningStatus status={application.status} />
                   </td>
                   <td>
+                    <span className="cell-label" aria-hidden="true">
+                      Interview
+                    </span>
                     <InterviewSummary interview={application.interview} />
                   </td>
                   <td>
+                    <span className="cell-label" aria-hidden="true">
+                      Final result
+                    </span>
                     <ApplicationResult application={application} />
                   </td>
                   <td>
+                    <span className="cell-label" aria-hidden="true">
+                      Details
+                    </span>
                     <Link className="btn" to={`/applicant/applications/${encodeURIComponent(application.id)}`}>
                       View {application.id}
                     </Link>

@@ -1,6 +1,7 @@
 // C2: sign in with a demo account (docs/api/01-auth.md), then back to the page asked for or the role's home.
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { AuthPortalIllustration } from '../components/Illustrations.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
 
@@ -77,21 +78,37 @@ export default function SignIn() {
   )
 
   return (
-    <section className="page page-narrow">
-      <h1>Sign in</h1>
-      <p>Use your ClubFlow account. Each role opens its own home page.</p>
-      <form className="card form" onSubmit={submit} noValidate>
-        {message && (
-          <p className="alert" role="alert">
-            {message}
-          </p>
-        )}
-        {field('email', 'E-mail', 'email', 'username')}
-        {field('password', 'Password', 'password', 'current-password')}
-        <button className="btn btn-primary" type="submit" disabled={sending}>
-          {sending ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
+    <section className="page sign-in-page">
+      <div className="auth-split">
+        <div className="auth-visual">
+          <div>
+            <p className="eyebrow">ClubFlow</p>
+            <p className="auth-title">Your next chapter starts here.</p>
+            <p>Find your team, meet candidates and manage interviews in one place.</p>
+          </div>
+          <AuthPortalIllustration />
+        </div>
+
+        <div className="auth-form-pane">
+          <div>
+            <h1>Sign in</h1>
+            <p className="muted">Use your ClubFlow account to continue.</p>
+          </div>
+
+          <form className="form" onSubmit={submit} noValidate>
+            {message && (
+              <p className="alert" role="alert">
+                {message}
+              </p>
+            )}
+            {field('email', 'E-mail', 'email', 'username')}
+            {field('password', 'Password', 'password', 'current-password')}
+            <button className="btn btn-primary" type="submit" disabled={sending}>
+              {sending ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
+        </div>
+      </div>
     </section>
   )
 }

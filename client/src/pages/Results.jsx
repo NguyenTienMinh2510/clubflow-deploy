@@ -1,3 +1,4 @@
+import './ReviewPages.css'
 import { useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
@@ -16,7 +17,7 @@ export default function Results() {
   const campaign = data?.campaigns[0]
 
   return (
-    <section className="page form">
+    <section className="page results-page form">
       <h1>Recruitment results</h1>
       {loading ? (
         <Loading label="Loading campaigns" />
@@ -111,6 +112,7 @@ function CampaignResults({ campaign }) {
                         <button
                           className="btn"
                           type="button"
+                          data-decision="pass"
                           aria-pressed={row.decision === 'pass'}
                           disabled={Boolean(action)}
                           onClick={() => update('pass', row.applicationId)}
@@ -120,6 +122,7 @@ function CampaignResults({ campaign }) {
                         <button
                           className="btn"
                           type="button"
+                          data-decision="fail"
                           aria-pressed={row.decision === 'fail'}
                           disabled={Boolean(action)}
                           onClick={() => update('fail', row.applicationId)}
@@ -177,7 +180,7 @@ export function Notifications() {
           </article>
         ))
       ) : (
-        <EmptyState title="No notifications yet">
+        <EmptyState icon="notifications" title="No notifications yet">
           <p>Your published results will appear here.</p>
         </EmptyState>
       )}

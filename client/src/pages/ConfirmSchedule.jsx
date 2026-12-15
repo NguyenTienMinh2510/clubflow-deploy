@@ -1,3 +1,4 @@
+import './ReviewPages.css'
 import { useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
@@ -16,7 +17,7 @@ export default function ConfirmSchedule() {
   const campaign = data?.campaigns[0]
 
   return (
-    <section className="page form">
+    <section className="page confirm-page form">
       <h1>Confirm interview schedule</h1>
       {loading ? (
         <Loading label="Loading campaigns" />
