@@ -5,7 +5,7 @@ Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric
 
 ## 0. Ba điều quyết định điểm
 
-1. **Laptop demo ở đúng tag `final` (`fdc14b4`).** Giám khảo chạy `git log -1 --format=%H` và `git status`. Trước khi lên: `git checkout final`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
+1. **Laptop demo ở đúng tag `demo` (`f01848f`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207); server không đổi. Giám khảo chạy `git log -1 --format=%H` và `git status`. Trước khi lên: `git checkout demo`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
 2. **Hai đơn của ví dụ phải tạo ngay trong buổi demo.** Seed đã có A01/A02 của `studentA`, nên demo dùng `studentB` nộp hai đơn mới (A14 Content, A15 Communications), giống video.
 3. **Lúc vấn đáp, assistant phải tắt.** Được dùng editor, terminal, `git show`, `git blame`, DevTools, chạy test. Nói "em chưa biết, em tra" rồi tra bằng công cụ thì được điểm; đoán bừa thì không.
 
@@ -23,14 +23,14 @@ Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric
 
 | Việc | Ai | Lệnh hoặc cách kiểm |
 |---|---|---|
-| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `final` | Minh, Sơn | `git fetch --tags && git checkout final && git status` |
+| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo` | Minh, Sơn | `git fetch --tags && git checkout demo && git status` |
 | PostgreSQL 17 chạy trên máy, không phụ thuộc mạng phòng | Minh, Sơn | `cd server && npm run seed && npm start` |
 | Front end đã build | Minh, Sơn | `cd client && npm run build && npx vite preview` |
 | 3 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn | Minh | exec, studentB, int-content |
 | DevTools mở tab Network ở cửa sổ Executive | Minh | |
 | File `cv.pdf` hợp lệ, một file không phải PDF, một PDF > 5 MB để thử lỗi | Sơn | để trên Desktop |
 | Sạc, adapter HDMI, thẻ sinh viên | cả 3 | |
-| Tập demo một lần từ máy tắt hẳn, bấm giờ ≤ 7 phút | cả 3 | tối 07/12 hoặc sáng 08/12 |
+| Tập demo một lần từ máy tắt hẳn, bấm giờ ≤ 7 phút | cả 3 | tối 28/12 hoặc sáng 29/12 |
 | Video dự phòng mở sẵn: `nop-PA6/…_main-flow.mp4` | Minh | |
 
 Tài khoản (đều ở `BACKEND.md` §3): `exec@clubflow.test / exec-demo`, `studentb@clubflow.test / studentb-demo`, `int-content@clubflow.test / int-content-demo`.
@@ -100,7 +100,7 @@ Rubric nói rõ: hỏi từ `git log --author`, một dòng bất kỳ trên mai
 
 Mỗi người tự làm 4 việc này, ghi câu trả lời ngắn vào giấy hoặc note riêng (không mang assistant vào):
 
-1. `git log final --author="<lọc>" --no-merges --oneline | head -40`, với `<lọc>`: Anh `24127014`, Minh `Tiến Minh`, Sơn `Truong Son\|Trường Sơn` (Sơn commit dưới tên không dấu, 24 commit bằng email noreply GitHub; lọc theo tên có dấu chỉ ra 1 commit). Chọn 8–10 commit quan trọng nhất, với mỗi cái trả lời được *đổi gì, vì sao, kiểm tra bằng gì, revert thì vỡ gì*.
+1. `git log demo --author="<lọc>" --no-merges --oneline | head -40`, với `<lọc>`: Anh `24127014`, Minh `Tiến Minh`, Sơn `Truong Son\|Trường Sơn` (Sơn commit dưới tên không dấu, 24 commit bằng email noreply GitHub; lọc theo tên có dấu chỉ ra 1 commit). Chọn 8–10 commit quan trọng nhất, với mỗi cái trả lời được *đổi gì, vì sao, kiểm tra bằng gì, revert thì vỡ gì*.
 2. Đi hết phần code mình sở hữu (bảng dưới), tự giải thích từng hàm bằng lời của mình.
 3. Đọc entry AI-LOG của mình và các incident trong `HARNESS.md` liên quan: AI sai ở đâu, check nào bắt được, sửa ở commit nào.
 4. Đọc qua phần của hai bạn kia đủ để trả lời câu hỏi kiểu "dòng này làm gì" trên main flow.
@@ -195,11 +195,11 @@ Mỗi người tự làm 4 việc này, ghi câu trả lời ngắn vào giấy 
 
 | Khi | Việc | Ai |
 |---|---|---|
-| Tối 07/12 | Đọc mục 5 phần mình; làm 5 việc ở đầu mục 5 | cả 3 |
-| Tối 07/12 | Cài và chạy thử laptop dự phòng ở `final` | Sơn |
-| Sáng 08/12 | Tập demo nguyên kịch bản mục 3 từ máy tắt hẳn, bấm giờ | cả 3 |
-| Sáng 08/12 | Hỏi chéo 15 phút: Anh hỏi Sơn, Sơn hỏi Minh, Minh hỏi Anh, dùng câu ở mục 5–6, assistant tắt | cả 3 |
-| 12:30 08/12 | Có mặt, seed, bật server, đăng nhập 3 cửa sổ | Minh |
+| Tối 28/12 | Đọc mục 5 phần mình; làm 5 việc ở đầu mục 5 | cả 3 |
+| Tối 28/12 | Cài và chạy thử laptop dự phòng ở `demo` | Sơn |
+| Sáng 29/12 | Tập demo nguyên kịch bản mục 3 từ máy tắt hẳn, bấm giờ | cả 3 |
+| Sáng 29/12 | Hỏi chéo 15 phút: Anh hỏi Sơn, Sơn hỏi Minh, Minh hỏi Anh, dùng câu ở mục 5–6, assistant tắt | cả 3 |
+| 12:45 29/12 | Có mặt, seed, bật server, đăng nhập 3 cửa sổ | Minh |
 
 ## 8. Checklist tự kiểm kiến thức (assistant tắt)
 
