@@ -1,6 +1,6 @@
 # PA#6 — Chuẩn bị demo và vấn đáp
 
-Buổi: thứ Ba 08/12/2026, 13:30–17:10, phòng TTTH 32. Rubric: `PA6-rubric-final-demo-and-oral.pdf` (Classroom).
+Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric-final-demo-and-oral.pdf` (Classroom).
 Điểm mỗi người = **build 40** (chung cả nhóm) + **giải thích 60** (riêng từng người).
 
 ## 0. Ba điều quyết định điểm
