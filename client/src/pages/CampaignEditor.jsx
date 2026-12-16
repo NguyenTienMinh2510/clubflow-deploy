@@ -1,3 +1,4 @@
+import { revealFormErrors } from './revealFormErrors.js'
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
@@ -5,6 +6,7 @@ import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 import './CampaignEditor.css'
+import './CampaignSetupForms.css'
 
 const inVietnam = (value) => (value ? new Date(Date.parse(value) + 7 * 60 * 60 * 1000).toISOString().slice(0, 19) : '')
 const offsetTime = (value) => (value ? `${value.length === 16 ? value + ':00' : value}+07:00` : null)
@@ -160,13 +162,14 @@ function Editor({ campaign, path, setCampaign }) {
   }
   async function submit(event) {
     event.preventDefault()
+    const element = event.currentTarget
     const operation = event.nativeEvent.submitter?.value || 'draft'
     if (sending || readOnly) return
     setTried(operation)
     setMessage('')
     setNotice('')
     setServerFields({})
-    if (Object.keys(errorsFor(form, operation === 'publish')).length) return
+    if (Object.keys(errorsFor(form, operation === 'publish')).length) return revealFormErrors(element)
     setSending(operation)
     try {
       const result = await api(`${path}/${operation}`, {
@@ -186,6 +189,7 @@ function Editor({ campaign, path, setCampaign }) {
       }
     } catch (error) {
       setServerFields(error.fields || {})
+      if (error.fields) revealFormErrors(element)
       setMessage(error.message)
     } finally {
       setSending(null)
@@ -252,65 +256,39 @@ function Editor({ campaign, path, setCampaign }) {
         </p>
       )}
       <form className="form" onSubmit={submit} noValidate>
-        <fieldset disabled={Boolean(sending) || readOnly} className="card form">
-          <legend>Campaign details</legend>
-          {field('club', 'Club name')}
-          {field('name', 'Campaign name')}
-          {field('description', 'Campaign description', { multiline: true })}
-          {field('instructions', 'Application instructions', { multiline: true })}
-          <div className="campaign-editor-grid">
-            {field('opensAt', 'Applications open (Vietnam time)', { type: 'datetime-local', step: '1' })}
-            {field('closesAt', 'Applications close (Vietnam time)', { type: 'datetime-local', step: '1' })}
-          </div>
-        </fieldset>
-        <fieldset className="card form">
-          <legend>Saved interview setup</legend>
-          <p>
-            C4 owns these values.{' '}
-            <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>
-              Open Interview Setup
-            </Link>{' '}
-            to change them.
-          </p>
-          <CampaignField
-            name="interviewDate"
-            label="Interview date"
-            type="date"
-            value={form.interviewDate || ''}
-            error={fields.interviewDate}
-            readOnly
-          />
-          <p>
-            {form.interviewWindows.length} offered windows · {campaign.slotMinutes} minute slots
-          </p>
-          <details open={Object.keys(fields).some((key) => key.startsWith('interviewWindows[')) || undefined}>
-            <summary>View saved offered windows</summary>
-            {form.interviewWindows.map((window, i) => (
-              <div className="campaign-editor-grid" key={window.id}>
-                <CampaignField
-                  name={`interviewWindows[${i}].start`}
-                  label={`Window ${i + 1} start`}
-                  value={window.start}
-                  error={fields[`interviewWindows[${i}].start`]}
-                  readOnly
-                />
-                <CampaignField
-                  name={`interviewWindows[${i}].end`}
-                  label={`Window ${i + 1} end`}
-                  value={window.end}
-                  error={fields[`interviewWindows[${i}].end`]}
-                  readOnly
-                />
-              </div>
-            ))}
-          </details>
-          {fields.interviewWindows && <p className="field-error">{fields.interviewWindows}</p>}
-          <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
-            Refresh saved setup
-          </button>
-        </fieldset>
+        <div className="editor-top">
+          <fieldset disabled={Boolean(sending) || readOnly} className="card form">
+            <legend>
+              <span className="section-number">01</span> Campaign details
+            </legend>
+            <div className="campaign-editor-grid">
+              {field('club', 'Club name')}
+              {field('name', 'Campaign name')}
+
+              {field('opensAt', 'Applications open (Vietnam time)', { type: 'datetime-local', step: '1' })}
+              {field('closesAt', 'Applications close (Vietnam time)', { type: 'datetime-local', step: '1' })}
+              {field('description', 'Campaign description', { multiline: true })}
+              {field('instructions', 'Application instructions', { multiline: true })}
+            </div>
+          </fieldset>
+          <fieldset className="card form editor-saved">
+            <legend>Saved interview setup</legend>
+            <p>
+              <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>
+                Open Interview Setup
+              </Link>{' '}
+              to change the date and offered windows.
+            </p>
+            <SavedWindows form={form} fields={fields} minutes={campaign.slotMinutes} />
+            <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
+              Refresh saved setup
+            </button>
+          </fieldset>
+        </div>
         <section className="form" aria-labelledby="editor-positions">
-          <h2 id="editor-positions">Positions</h2>
+          <h2 id="editor-positions">
+            <span className="section-number">02</span> Positions
+          </h2>
           {fields.positions && <p className="field-error">{fields.positions}</p>}
           {!form.positions.length && (
             <EmptyState title="No positions">
@@ -318,26 +296,51 @@ function Editor({ campaign, path, setCampaign }) {
             </EmptyState>
           )}
           {form.positions.map((position, i) => (
-            <fieldset className="card form" key={position.rowKey} disabled={Boolean(sending) || readOnly}>
-              <legend>Position {i + 1}</legend>
-              {['title', 'shortName', 'department', 'quota', 'description', 'requirements'].map((key) => (
-                <CampaignField
-                  key={key}
-                  name={`positions[${i}].${key}`}
-                  label={`${{ title: 'Title', shortName: 'Short name', department: 'Department', quota: 'Recruitment target', description: 'Description', requirements: 'Requirements' }[key]} — position ${i + 1}`}
-                  type={key === 'quota' ? 'number' : 'text'}
-                  {...(key === 'quota' ? { min: 1, step: 1 } : {})}
-                  multiline={key === 'description' || key === 'requirements'}
-                  value={position[key]}
-                  error={fields[`positions[${i}].${key}`]}
-                  onChange={(e) => changePosition(i, key, e.target.value)}
-                />
-              ))}
-              {fields[`positions[${i}].id`] && <p className="field-error">{fields[`positions[${i}].id`]}</p>}
-              <button className="btn" type="button" onClick={() => removePosition(i)}>
-                Remove position {i + 1}
-              </button>
-            </fieldset>
+            <details className="card editor-group" key={position.rowKey} open={i === 0 || !position.id}>
+              <summary>
+                Position {i + 1} · {position.title || 'New position'}{' '}
+                <span className="position-target">Target: {position.quota || '—'}</span>
+                {Object.keys(fields).some((key) => key.startsWith(`positions[${i}]`)) && (
+                  <span className="field-error"> · Check fields</span>
+                )}
+              </summary>
+              <fieldset className="form" disabled={Boolean(sending) || readOnly}>
+                <legend className="visually-hidden">Position {i + 1}</legend>
+                <div className="campaign-editor-grid">
+                  {['title', 'shortName', 'department', 'quota', 'description', 'requirements'].map((key) => (
+                    <CampaignField
+                      key={key}
+                      name={`positions[${i}].${key}`}
+                      label={
+                        <>
+                          {
+                            {
+                              title: 'Title',
+                              shortName: 'Short name',
+                              department: 'Department',
+                              quota: 'Recruitment target',
+                              description: 'Description',
+                              requirements: 'Requirements',
+                            }[key]
+                          }
+                          <span className="visually-hidden"> — position {i + 1}</span>
+                        </>
+                      }
+                      type={key === 'quota' ? 'number' : 'text'}
+                      {...(key === 'quota' ? { min: 1, step: 1 } : {})}
+                      multiline={key === 'description' || key === 'requirements'}
+                      value={position[key]}
+                      error={fields[`positions[${i}].${key}`]}
+                      onChange={(e) => changePosition(i, key, e.target.value)}
+                    />
+                  ))}
+                </div>
+                {fields[`positions[${i}].id`] && <p className="field-error">{fields[`positions[${i}].id`]}</p>}
+                <button className="btn" type="button" onClick={() => removePosition(i)}>
+                  Remove position {i + 1}
+                </button>
+              </fieldset>
+            </details>
           ))}
           <button className="btn" type="button" onClick={addPosition} disabled={Boolean(sending) || readOnly}>
             Add position
@@ -432,12 +435,93 @@ function CampaignField({ name, label, error, multiline, type = 'text', ...props 
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      {multiline ? <textarea {...attrs} rows={4} /> : <input type={type} {...attrs} />}
+      {multiline ? <textarea {...attrs} rows={3} /> : <input type={type} {...attrs} />}
       {error && (
         <p className="field-error" id={`${id}-error`}>
           {error}
         </p>
       )}
     </div>
+  )
+}
+
+const dayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' })
+const clockFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+function SavedWindows({ form, fields, minutes }) {
+  const { interviewDate, interviewWindows } = form
+  const day = interviewDate ? dayFormat.format(new Date(interviewDate + 'T00:00:00+07:00')) : null
+  return (
+    <>
+      <dl className="setup-overview">
+        <div>
+          <dt>Interview date</dt>
+          <dd
+            id="campaign-interviewDate"
+            tabIndex={-1}
+            aria-invalid={fields.interviewDate ? true : undefined}
+            aria-describedby={fields.interviewDate ? 'saved-date-error' : undefined}
+          >
+            {day || 'Not set'}
+          </dd>
+          {fields.interviewDate && (
+            <dd className="field-error" id="saved-date-error">
+              {fields.interviewDate}
+            </dd>
+          )}
+        </div>
+        <div>
+          <dt>Slot length</dt>
+          <dd>{minutes ? minutes + ' minutes' : 'Not set'}</dd>
+        </div>
+      </dl>
+      {interviewWindows.length > 0 && (
+        <details>
+          <summary>{interviewWindows.length} offered windows</summary>
+          <p>Vietnam time (UTC+7)</p>
+          <ol className="locked-windows">
+            {interviewWindows.map((window, i) => {
+              const key = 'interviewWindows[' + i + ']'
+              const errors = ['start', 'end'].filter((side) => fields[key + '.' + side])
+              const id = 'saved-window-' + i
+              return (
+                <li
+                  key={window.id}
+                  tabIndex={-1}
+                  aria-invalid={errors.length ? true : undefined}
+                  aria-describedby={errors.length ? id : undefined}
+                >
+                  {['start', 'end'].map((side) => {
+                    const value = new Date(window[side])
+                    const date = dayFormat.format(value)
+                    return (
+                      <time key={side} dateTime={window[side]}>
+                        {side === 'end' && ' – '}
+                        {date !== day && date + ' '}
+                        {clockFormat.format(value)}
+                      </time>
+                    )
+                  })}
+                  {errors.length > 0 && (
+                    <div id={id}>
+                      {errors.map((side) => (
+                        <p key={side} className="field-error">
+                          {side === 'start' ? 'Start' : 'End'} · {fields[key + '.' + side]}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </details>
+      )}
+      {fields.interviewWindows && <p className="field-error">{fields.interviewWindows}</p>}
+    </>
   )
 }

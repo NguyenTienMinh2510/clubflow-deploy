@@ -1,3 +1,4 @@
+import SelectControl from '../components/SelectControl.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -233,79 +234,6 @@ function ScreeningWorkspace({ campaign }) {
       ) : (
         <p>Screening is editable until the schedule is Confirmed, including after intake closes.</p>
       )}
-      <fieldset className="screening-filters" disabled={busy}>
-        <legend>Search and filters</legend>
-        <div className="field">
-          <label htmlFor="screening-search">Search applications</label>
-          <input
-            id="screening-search"
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
-            aria-describedby="screening-search-help screening-search-error"
-          />
-          <span id="screening-search-help">Name, student ID, application ID or email</span>
-          <span id="screening-search-error" className="field-error">
-            {searchError || (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
-          </span>
-        </div>
-        <Select
-          label="Position"
-          value={query.positionId}
-          error={list.error?.fields?.positionId}
-          onChange={(value) => change({ positionId: value })}
-          options={[['', 'All positions'], ...campaign.positions.map((item) => [item.id, item.title])]}
-        />
-        <Select
-          label="Screening status"
-          value={query.status}
-          error={list.error?.fields?.status}
-          onChange={(value) => change({ status: value })}
-          options={[
-            ['', 'All statuses'],
-            ['submitted', 'Pending Review'],
-            ['shortlisted', 'Shortlisted'],
-            ['rejected', 'Rejected'],
-          ]}
-        />
-        <Select
-          label="Sort by"
-          value={query.sortBy}
-          onChange={(value) => change({ sortBy: value })}
-          options={[
-            ['submittedAt', 'Submission time'],
-            ['applicantName', 'Applicant name'],
-            ['positionTitle', 'Position title'],
-            ['status', 'Screening status'],
-          ]}
-        />
-        <Select
-          label="Sort order"
-          value={query.sortOrder}
-          onChange={(value) => change({ sortOrder: value })}
-          options={[
-            ['asc', 'Ascending'],
-            ['desc', 'Descending'],
-          ]}
-        />
-        <Select
-          label="Page size"
-          value={String(query.pageSize)}
-          onChange={(value) => change({ pageSize: value })}
-          options={['10', '25', '50', '100'].map((value) => [value, value])}
-        />
-        <button
-          className="btn"
-          type="button"
-          onClick={() => {
-            setSearch('')
-            change({ q: '', positionId: '', status: '' })
-          }}
-        >
-          Clear filters
-        </button>
-      </fieldset>
       <p>Statistics and CSV cover all matching applications in this campaign, before pagination.</p>
       {stats.loading ? (
         <Loading label="Loading application statistics" lines={2} />
@@ -314,7 +242,85 @@ function ScreeningWorkspace({ campaign }) {
       ) : (
         stats.data && <Statistics counts={stats.data} />
       )}
-      <div className="btn-row">
+      <fieldset className="screening-filters" disabled={busy}>
+        <legend>Search and filters</legend>
+        <div className="screening-query">
+          <div className="field">
+            <label htmlFor="screening-search">Search applications</label>
+            <input
+              id="screening-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
+              aria-describedby="screening-search-help screening-search-error"
+            />
+            <span id="screening-search-help">Name, student ID, application ID or email</span>
+            <span id="screening-search-error" className="field-error">
+              {searchError || (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
+            </span>
+          </div>
+          <Select
+            label="Position"
+            value={query.positionId}
+            error={list.error?.fields?.positionId}
+            onChange={(value) => change({ positionId: value })}
+            options={[['', 'All positions'], ...campaign.positions.map((item) => [item.id, item.title])]}
+          />
+          <Select
+            label="Screening status"
+            value={query.status}
+            error={list.error?.fields?.status}
+            onChange={(value) => change({ status: value })}
+            options={[
+              ['', 'All statuses'],
+              ['submitted', 'Pending Review'],
+              ['shortlisted', 'Shortlisted'],
+              ['rejected', 'Rejected'],
+            ]}
+          />
+        </div>
+        <div className="screening-order">
+          <Select
+            label="Sort by"
+            value={query.sortBy}
+            onChange={(value) => change({ sortBy: value })}
+            options={[
+              ['submittedAt', 'Submission time'],
+              ['applicantName', 'Applicant name'],
+              ['positionTitle', 'Position title'],
+              ['status', 'Screening status'],
+            ]}
+          />
+          <Select
+            label="Sort order"
+            value={query.sortOrder}
+            onChange={(value) => change({ sortOrder: value })}
+            options={[
+              ['asc', 'Ascending'],
+              ['desc', 'Descending'],
+            ]}
+          />
+          <Select
+            label="Page size"
+            value={String(query.pageSize)}
+            onChange={(value) => change({ pageSize: value })}
+            options={['10', '25', '50', '100'].map((value) => [value, value])}
+          />
+          <button
+            className="btn"
+            type="button"
+            onClick={() => {
+              setSearch('')
+              change({ q: '', positionId: '', status: '' })
+            }}
+          >
+            Clear filters
+          </button>
+        </div>
+      </fieldset>
+      <div className="screening-export btn-row">
+        <h2>Applications</h2>
         <button
           className="btn"
           type="button"
@@ -441,7 +447,7 @@ function Select({ label, value, onChange, options, error }) {
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <select
+      <SelectControl
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -453,7 +459,7 @@ function Select({ label, value, onChange, options, error }) {
             {text}
           </option>
         ))}
-      </select>
+      </SelectControl>
       {error && (
         <span id={`${id}-error`} className="field-error">
           {error}

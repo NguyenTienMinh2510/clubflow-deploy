@@ -1,0 +1,87 @@
+.sign-in-page .form {
+  gap: var(--space-5);
+}
+.sign-in-page .field {
+  gap: var(--space-2);
+  min-width: 0;
+}
+.sign-in-page .field input {
+  width: 100%;
+  min-width: 0;
+}
+.sign-in-page .field-error {
+  margin: 0;
+}
+.sign-in-page h1 {
+  margin-bottom: var(--space-2);
+}
+:is(.schedule-page, .confirm-page, .results-page) .btn-row[role='group'] {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--color-border-soft);
+  margin-block: var(--space-4);
+}
+:is(.schedule-page, .confirm-page) .table-wrap .row-reason {
+  margin-top: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: var(--space-1) solid var(--color-border);
+  line-height: 1.5;
+}
+:is(.schedule-page, .confirm-page, .results-page) .table-wrap td {
+  vertical-align: middle;
+}
+:is(.schedule-page, .confirm-page, .results-page) .table-wrap + .btn-row,
+:is(.confirm-page, .results-page) .card > .btn-row:last-child {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-soft);
+}
+.results-page td .btn-row {
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+.schedule-page .schedule-fields {
+  align-items: start;
+}
+.schedule-page .schedule-fields :is(.field, input) {
+  min-width: 0;
+  width: 100%;
+}
+
+:is(.schedule-page, .confirm-page, .results-page) .card > p {
+  margin-block: var(--space-3);
+}
+:is(.schedule-page, .confirm-page, .results-page) .btn-row[role='group'] {
+  gap: var(--space-3);
+}
+:is(.schedule-page, .confirm-page, .results-page) .btn-row .badge {
+  padding: var(--space-2) var(--space-3);
+}
+:is(.schedule-page, .confirm-page, .results-page) .table-wrap .row-reason {
+  max-width: 36ch;
+  white-space: normal;
+}
+.schedule-page .schedule-fields {
+  gap: var(--space-3);
+}
+.results-page td .btn-row .btn {
+  min-width: 5rem;
+}
+
+.results-page .btn[data-decision='pass'][aria-pressed='true'] {
+  color: var(--status-success-text);
+  background: var(--status-success-bg);
+  border-color: currentColor;
+}
+.results-page .btn[data-decision='fail'][aria-pressed='true'] {
+  color: var(--status-danger-text);
+  background: var(--status-danger-bg);
+  border-color: currentColor;
+}
+.results-page [data-decision][aria-pressed='true']::before {
+  content: '✓';
+  margin-inline-end: var(--space-1);
+}
+.schedule-page .row-reason,
+.confirm-page .row-reason {
+  overflow-wrap: anywhere;
+}
