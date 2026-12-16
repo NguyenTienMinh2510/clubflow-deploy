@@ -92,7 +92,7 @@ curl -i http://localhost:3001/api/applications/statistics -H "Authorization: Bea
 curl -i http://localhost:3001/api/applications/A01/cv -H "Authorization: Bearer <token của int-events>"       # 403
 ```
 
-**B5 (beyond the brief), 4 điểm:** slide 1 ghi `GET /api/auth/me` (`docs/api/01-auth.md` l.85): sau reload client hỏi lại server người đang đăng nhập; token thiếu hoặc lạ → 401 và về sign-in. Rủi ro: giám khảo có thể coi đây là một phần F2. Minh chuẩn bị câu trả lời vì sao nó vượt brief (brief chỉ yêu cầu đăng nhập; kiểm tra phiên khi reload là nhóm thêm), và chỉ được chỗ gọi: `client/src/App.jsx:230` (`RoleHome` gọi `useApi('/api/auth/me')`) và `client/src/pages/ApplicationSubmit.jsx:41` (điền sẵn thông tin sinh viên).
+**B5 (beyond the brief), 4 điểm:** slide 1 ghi `GET /api/auth/me` (`docs/api/01-auth.md` l.85): sau reload client hỏi lại server người đang đăng nhập; token thiếu hoặc lạ → 401 và về sign-in. Rủi ro: giám khảo có thể coi đây là một phần F2. Minh chuẩn bị câu trả lời vì sao nó vượt brief (brief chỉ yêu cầu đăng nhập; kiểm tra phiên khi reload là nhóm thêm), và chỉ được chỗ gọi: `client/src/App.jsx:402` (`RoleHome` gọi `useApi('/api/auth/me')`) và `client/src/pages/ApplicationSubmit.jsx:42` (điền sẵn thông tin sinh viên).
 
 ## 5. Phần vấn đáp: mỗi người
 
@@ -142,14 +142,14 @@ Mỗi người tự làm 4 việc này, ghi câu trả lời ngắn vào giấy 
 **Trace:**
 - Nộp đơn (F5, R2, R3, S5): `ApplicationSubmit.jsx` (`application-form.mjs` chặn trước: PDF, 5 MB, 300 từ) → `POST /api/applications` multipart → `routes/applications.js` (multer `fileSize` 5 MB) → `createApplication` → kiểm `%PDF-` l.296 → trùng vị trí 409 l.303 (client bắt l.160, hiện nút Open existing application) → chiến dịch đóng 409 → `assertNotConfirmed` → ghi file `randomUUID().pdf` + dòng applications trong một transaction.
 - My applications (F6, S4): `MyApplications.jsx` → `GET /api/applications` → vai applicant: `rows` lọc `a.applicant_id=$2` (`server/src/data/applications.js` l.49).
-- Review (F7, R4): `ApplicationScreening.jsx` + `screening-query.mjs` (query trên URL nên đóng drawer giữ filter) → `GET /api/applications?…` (`filters` allow-list), `/statistics`, `/export.csv`, `/:id/cv` → Shortlist/Reject `PATCH /api/applications/:id/screening`, note `PATCH …/:id/note` (`ApplicationScreening.jsx` l.570) → `changeApplication` chỉ sửa đúng `id`.
+- Review (F7, R4): `ApplicationScreening.jsx` + `screening-query.mjs` (query trên URL nên đóng drawer giữ filter) → `GET /api/applications?…` (`filters` allow-list), `/statistics`, `/export.csv`, `/:id/cv` → Shortlist/Reject `PATCH /api/applications/:id/screening`, note `PATCH …/:id/note` (`ApplicationScreening.jsx` l.576) → `changeApplication` chỉ sửa đúng `id`.
 - Assessment (F10, R8): `InterviewerSchedule.jsx` → `GET /api/interviews` → `InterviewAssessment.jsx` → `POST /api/interviews/:id/assessment` → `authorize` (đúng interviewer, lịch đã confirm) → `createAssessment` (một lần).
 
 **Câu dễ bị hỏi:**
 - "Vì sao kiểm `%PDF-` mà không tin MIME hay tên file?" (test "S5 an HTML file named cv.pdf…").
 - "File lưu tên gì, ở đâu? Tên `../../index.js` thì sao?" (`randomUUID() + '.pdf'` ở `server/src/data/applications.js:312`, ghi vào `UPLOAD_DIR`; khi đọc kiểm `basename` và `realpath`).
 - "CV của interviewer bị chặn ở dòng nào?" (`applicationCv` nhánh `interviewer`).
-- "Trên màn F10, Load CV chỉ tải về chứ không hiện trong trang. Vì sao?" (`InterviewAssessment.jsx` ~l.130; rubric chỉ yêu cầu xem được CV được giao).
+- "Trên màn F10, Load CV chỉ tải về chứ không hiện trong trang. Vì sao?" (`InterviewAssessment.jsx` ~l.132; rubric chỉ yêu cầu xem được CV được giao).
 - AI-LOG/HARNESS: **incident 8** (Codex commit `622ccbe` có `assert.fail` giữ chỗ; xây lại chuỗi #170–#174 từ `cfae0fd`; thầy đã chấp nhận ngày 07/12, `622ccbe` không tính); entry P4-24127233-28; incident 9 (giới hạn độ dài tìm kiếm đếm sau khi bỏ dấu); incident 10 (tên CV tiếng Việt bị lỗi mã hoá); S5 đổi assertion vì rule đổi (#109, human gate).
 
 ### 5.3 Nguyễn Tiến Minh (24127079) — C2, C8, C9, C11; nền chung; route 01, 05, 07; R5, R6, R7, R8 kết quả; S1 sign-in, S2, S3; harness
@@ -236,7 +236,7 @@ Cách dùng: mỗi ô chỉ đánh dấu khi **nói thành lời** được câu
 - [ ] 8–10 commit của mình (`--author="Truong Son\|Trường Sơn"`): đổi gì, vì sao, kiểm bằng gì, revert thì vỡ gì.
 - [ ] Trace nộp đơn: `application-form.mjs` chặn trước → multer 5 MB → `%PDF-` → 409 trùng vị trí → 409 chiến dịch đóng → lưu file + dòng trong một transaction.
 - [ ] Vì sao kiểm `%PDF-` chứ không tin MIME hay tên file; file lưu tên gì, ở đâu; tên `../../x` bị chặn ở đâu khi đọc.
-- [ ] Nộp lại cùng vị trí: client bắt 409 ở `ApplicationSubmit.jsx` ~l.160, hiện nút Open existing application.
+- [ ] Nộp lại cùng vị trí: client bắt 409 ở `ApplicationSubmit.jsx` ~l.231, hiện nút Open existing application.
 - [ ] My applications chỉ thấy đơn của mình: dòng lọc `a.applicant_id=$2` (`data/applications.js` ~l.49).
 - [ ] Review: filter nằm trên URL (`useSearchParams`) nên đóng drawer vẫn giữ; allow-list trong `filters`; CSV export; pagination.
 - [ ] Shortlist A14 không đổi A15: `PATCH /:id/screening` → `changeApplication`; test R4 nào bảo vệ.
