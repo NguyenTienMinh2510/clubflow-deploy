@@ -79,6 +79,39 @@ const steps = [
 
 const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium' })
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', timeStyle: 'short' })
+
+function availability(windows, selected) {
+  const days = new Map()
+  const durations = new Set()
+  const ranges = []
+  for (const window of [...windows].sort((a, b) => Date.parse(a.start) - Date.parse(b.start))) {
+    const start = Date.parse(window.start)
+    const end = Date.parse(window.end)
+    const date = day.format(start)
+    const hour = clock.format(start).split(':')[0] + ':00'
+    if (!days.has(date)) days.set(date, new Map())
+    const hours = days.get(date)
+    if (!hours.has(hour)) hours.set(hour, [])
+    hours.get(hour).push(window)
+    durations.add((end - start) / 60000)
+    if (!selected.includes(window.id)) continue
+    const last = ranges.at(-1)
+    if (last?.end === start) last.end = end
+    else ranges.push({ start, end })
+  }
+  const text = ranges.map(({ start, end }) => {
+    const overnight = day.format(start) !== day.format(end)
+    const prefix = days.size > 1 || overnight ? `${day.format(start)} ` : ''
+    return `${prefix}${clock.format(start)} – ${overnight ? day.format(end) + ' ' : ''}${clock.format(end)}`
+  })
+  const count = `${selected.length} window${selected.length === 1 ? '' : 's'} selected`
+  return {
+    days,
+    minutes: durations.size === 1 ? [...durations][0] : null,
+    summary: text.length ? `${count}: ${text.join(', ')}` : count,
+  }
+}
+
 function SubmissionForm({ campaign, position, profile }) {
   const { token } = useAuth()
   const [values, setValues] = useState({
@@ -88,9 +121,7 @@ function SubmissionForm({ campaign, position, profile }) {
     windowIds: [],
     cv: null,
   })
-  const dates = new Set(
-    campaign.interviewWindows.flatMap((w) => [day.format(new Date(w.start)), day.format(new Date(w.end))]),
-  )
+  const { days, minutes, summary } = availability(campaign.interviewWindows, values.windowIds)
   const [closedDuringSubmission, setClosedDuringSubmission] = useState(false)
   const [step, setStep] = useState(0)
   const [checkedThrough, setCheckedThrough] = useState(-1)
@@ -401,49 +432,82 @@ function SubmissionForm({ campaign, position, profile }) {
             <p id="application-windows-help">
               Choose at least three distinct windows. All times are Vietnam time; your interview is assigned later.
             </p>
-            {dates.size === 1 && <strong>{[...dates][0]} · Vietnam time</strong>}
-            <div className="application-window-grid">
-              {campaign.interviewWindows.map((window) => (
-                <label className="application-window" key={window.id}>
-                  <input
-                    type="checkbox"
-                    name="availability"
-                    checked={values.windowIds.includes(window.id)}
-                    aria-invalid={fields.windowIds ? true : undefined}
-                    aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
-                    onChange={() =>
-                      change(
-                        'windowIds',
-                        values.windowIds.includes(window.id)
-                          ? values.windowIds.filter((id) => id !== window.id)
-                          : [...values.windowIds, window.id],
-                      )
-                    }
-                  />
-                  <span>
-                    {dates.size === 1 ? (
-                      <>
-                        <time dateTime={window.start}>{clock.format(new Date(window.start))}</time> –{' '}
-                        <time dateTime={window.end}>{clock.format(new Date(window.end))}</time>
-                      </>
-                    ) : (
-                      <>
-                        <ApplicationTime value={window.start} /> – <ApplicationTime value={window.end} />
-                      </>
-                    )}
-                  </span>
-                </label>
-              ))}
-            </div>
+
+            {[...days].map(([date, hours], index) => (
+              <div className="availability-day" key={date}>
+                <strong>{date} · Vietnam time</strong>
+                {index === 0 && minutes !== null && (
+                  <p className="availability-duration">
+                    Times shown are start times. Each window lasts {minutes} {minutes === 1 ? 'minute' : 'minutes'}.
+                  </p>
+                )}
+                {[...hours].map(([hour, windows]) => {
+                  const ids = windows.map((w) => w.id)
+                  const all = ids.every((id) => values.windowIds.includes(id))
+                  const action = all ? 'Clear' : 'Select all'
+                  return (
+                    <div key={hour} className="availability-hour">
+                      <div className="availability-heading">
+                        <strong>{hour}</strong>
+                        <button
+                          type="button"
+                          className="btn"
+                          aria-label={`${action} ${hour} windows on ${date}`}
+                          onClick={() =>
+                            change(
+                              'windowIds',
+                              all
+                                ? values.windowIds.filter((id) => !ids.includes(id))
+                                : [...new Set([...values.windowIds, ...ids])],
+                            )
+                          }
+                        >
+                          {action}
+                        </button>
+                      </div>
+                      <div
+                        className={minutes === null ? 'application-window-grid full-ranges' : 'application-window-grid'}
+                      >
+                        {windows.map((window) => {
+                          const start = clock.format(Date.parse(window.start))
+                          const range = `${start} – ${clock.format(Date.parse(window.end))}`
+                          return (
+                            <label className="application-window" key={window.id}>
+                              <input
+                                type="checkbox"
+                                name="availability"
+                                aria-label={range}
+                                checked={values.windowIds.includes(window.id)}
+                                aria-invalid={fields.windowIds ? true : undefined}
+                                aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
+                                onChange={() =>
+                                  change(
+                                    'windowIds',
+                                    values.windowIds.includes(window.id)
+                                      ? values.windowIds.filter((id) => id !== window.id)
+                                      : [...values.windowIds, window.id],
+                                  )
+                                }
+                              />
+
+                              <span>{minutes === null ? range : start}</span>
+                            </label>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ))}
             <p className="selection-total" role="status">
-              {values.windowIds.length} selected
+              {summary}
             </p>
             {fieldError('windowIds')}
             <div className="application-summary">
               <strong>Application summary</strong>
               <p>
-                {position.title} · {values.cv?.name} · {wordCount(values.statement)} words · {values.windowIds.length}{' '}
-                windows
+                {position.title} · {values.cv?.name} · {wordCount(values.statement)} words · {summary}
               </p>
             </div>
           </fieldset>
