@@ -23,7 +23,7 @@ Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric
 
 | Việc | Ai | Lệnh hoặc cách kiểm |
 |---|---|---|
-| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo` | Minh, Sơn | `git fetch --tags && git checkout demo && git status` |
+| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo` | Minh, Sơn | `git fetch origin tag demo && git checkout demo`, rồi `git rev-parse --short HEAD` ra `f01848f` và `git status` sạch (không dùng `git fetch --tags`: máy còn tag `final` cũ sẽ báo "would clobber existing tag" và dừng) |
 | PostgreSQL 17 chạy trên máy, không phụ thuộc mạng phòng | Minh, Sơn | `cd server && npm run seed && npm start` |
 | Front end đã build | Minh, Sơn | `cd client && npm run build && npx vite preview` |
 | 4 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn; cửa sổ studentA điền sẵn form Event Operations, chưa Submit (dùng cho F5) | Minh | exec, studentB, int-content, studentA |
@@ -44,12 +44,12 @@ Người cầm chuột: Minh. Ai sở hữu bước nào thì nói bước đó.
 | 1 | Sign in, mỗi vai về home riêng; mở URL của vai khác bị đưa về home của vai mình (`RequireRole`) | cả 3 | Minh | F2 |
 | 2 | Campaign editor: Publish khi thiếu tên → lỗi từng ô; Preview; Publish | Executive | Anh | F3 |
 | 3 | Interview setup: interviewer theo vị trí, khung giờ, phòng, slot 20 phút, Save | Executive | Anh | F4 |
-| 4 | Trang chiến dịch công khai; Apply → chuyển sang sign-in rồi quay lại form | Visitor → studentB | Anh | F1 |
-| 5 | Nộp Content (PDF, statement, ≥ 3 khung giờ) → A14; nộp Communications → A15; nộp lại Content → "You already applied…" rồi bấm **Open existing application A14** (rubric F5: "the same position again opens the existing application") | studentB | Sơn | F5 |
-| 6 | My applications: 3 dòng (A13 Event Operations có sẵn trong seed, A14, A15), chưa duyệt | studentB | Sơn | F6 |
-| 7 | Review: thống kê, search, filter, sort, CSV; drawer CV + statement cạnh list; note; Shortlist A14, A15; reload giữ nguyên | Executive | Sơn | F7, B2 |
+| 4 | studentB **Sign out** trước (cửa sổ đã đăng nhập sẵn); trang chiến dịch công khai; Apply → chuyển sang sign-in rồi quay lại form | Visitor → studentB | Anh | F1 |
+| 5 | Nộp Content (PDF, statement, khung giờ: **Select all hàng 09:00 và hàng 10:00**, 6 khung) → A14; nộp Communications (Select all hàng 09:00) → A15; nộp lại Content → "You already applied…" rồi bấm **Open existing application A14** (rubric F5: "the same position again opens the existing application") | studentB | Sơn | F5 |
+| 6 | My applications: 3 dòng (A13 Event Operations có sẵn trong seed); kiểm hai dòng mới A14, A15 đều Submitted | studentB | Sơn | F6 |
+| 7 | Review: thống kê, search, filter, sort, CSV; drawer CV + statement cạnh list; note; Shortlist A14, A15; **Reject A12 và A13** (còn đơn Submitted thì Confirm trả 409, `confirmProblems` `server/src/schedule.js:135`); reload giữ nguyên | Executive | Sơn | F7, B2 |
 | 8 | Close Applications (quyết định Q-03 của product owner) | Executive | Anh | F3 |
-| 9 | Generate Draft; Edit A14 trùng giờ A15 → Conflict ghi rõ "same applicant"; Confirm bị từ chối; Resolve, Save | Executive | Minh | F8 |
+| 9 | Generate Draft → A14 10:00, A15 09:20, **A08 Unassigned** (Hoàng Thảo Vy chỉ chọn 11:00–12:00, Phạm Minh Đức rảnh tới 11:00); Edit A14 sang 09:20 → Conflict "same applicant Lý Gia Hân"; Confirm → 409 liệt kê các dòng Conflict và A08; Resolve A14 về 10:00; Setup: availability Phạm Minh Đức đến 12:00, Save; Schedule: A08 **+ Assign Slot** 11:00, Phạm Minh Đức, Room A, Save → mọi dòng Proposed | Executive | Minh | F8 |
 | 10 | Approve & Confirm; lịch và chiến dịch read-only | Executive | Minh | F9 |
 | 11 | studentB thấy giờ, phòng phỏng vấn | studentB | Sơn | F6 |
 | 12 | Interviewer: chỉ thấy phỏng vấn của mình, Load CV, gửi một assessment | int-content | Sơn | F10 |
@@ -98,7 +98,7 @@ curl -i http://localhost:3001/api/applications/A01/cv -H "Authorization: Bearer 
 
 Rubric nói rõ: hỏi từ `git log --author`, một dòng bất kỳ trên main flow (kể cả code của bạn hoặc của AI), một entry trong `AI-LOG.md`/`HARNESS.md`, hoặc thứ demo vừa cho thấy. Commit dưới tên người khác là câu hỏi của người đó.
 
-Mỗi người tự làm 4 việc này, ghi câu trả lời ngắn vào giấy hoặc note riêng (không mang assistant vào):
+Mỗi người tự làm 5 việc này, ghi câu trả lời ngắn vào giấy hoặc note riêng (không mang assistant vào):
 
 1. `git log demo --author="<lọc>" --no-merges --oneline | head -40`, với `<lọc>`: Anh `24127014`, Minh `Tiến Minh`, Sơn `Truong Son\|Trường Sơn` (Sơn commit dưới tên không dấu, 24 commit bằng email noreply GitHub; lọc theo tên có dấu chỉ ra 1 commit). Chọn 8–10 commit quan trọng nhất, với mỗi cái trả lời được *đổi gì, vì sao, kiểm tra bằng gì, revert thì vỡ gì*.
 2. Đi hết phần code mình sở hữu (bảng dưới), tự giải thích từng hàm bằng lời của mình.
@@ -120,7 +120,7 @@ Mỗi người tự làm 4 việc này, ghi câu trả lời ngắn vào giấy 
 - Publish (F3, R1): `CampaignEditor.jsx` → `POST /api/executive/campaigns/:campaignId/publish` → `routes/campaigns.js` (vòng `draft/preview/publish`, `...executive`) → `writeCampaign` → `assertNotConfirmed` → `validateCampaign(…, publish=true)` → `400` kèm `fields` → client hiện lỗi cạnh từng ô; hợp lệ thì ghi bảng campaigns.
 - Close Applications (Q-03): `POST /api/executive/campaigns/:campaignId/close-applications` → `closeCampaign` → `accepting()` trả false → `createApplication` từ chối 409.
 - Setup (F4): `InterviewSetup.jsx` tải `GET …/interview-setup`, `/rooms`, `/interviewers` → Save `PUT …/interview-setup` → `writeSetup` → `validate` (khung giờ chồng nhau l.145, slot 15/20/30).
-- Trang công khai (F1): `PublicCampaign.jsx` → `GET /api/campaigns/:campaignId` (không cần token) → `publicView`; Apply chưa đăng nhập → guard ở `App.jsx` đưa sang sign-in kèm `from`.
+- Trang công khai (F1): `PublicCampaign.jsx:22–24` → `GET /api/campaigns` (không cần token), lấy `campaigns[0]` → `server/src/routes/campaigns.js:7` → `listCampaigns` → `publicView`. Apply chưa đăng nhập → `App.jsx` bọc route bằng `RequireRole`, logic giữ `from` ở `client/src/lib/auth.jsx` → sign-in rồi quay lại form; form gọi `GET /api/campaigns/:campaignId` (`ApplicationSubmit.jsx:41`, request của C5). Khi demo chỉ đúng hai request ở hai màn.
 
 **Câu dễ bị hỏi:**
 - "Publish thiếu trường bị từ chối ở đâu: front end, API hay cả hai?" → cả hai; chỉ ra hàm validate ở server và chỗ client hiện lỗi theo `fields`.
@@ -140,7 +140,7 @@ Mỗi người tự làm 4 việc này, ghi câu trả lời ngắn vào giấy 
 - Test: `r2-…`, `r3-r4-…`, `r8-assessments.test.js`, `s1-applications.test.js`, `s4-…`, `s5-…`, `applications-*.test.js`.
 
 **Trace:**
-- Nộp đơn (F5, R2, R3, S5): `ApplicationSubmit.jsx` (`application-form.mjs` chặn trước: PDF, 5 MB, 300 từ) → `POST /api/applications` multipart → `routes/applications.js` (multer `fileSize` 5 MB) → `createApplication` → kiểm `%PDF-` l.296 → trùng vị trí 409 l.303 (client bắt l.160, hiện nút Open existing application) → chiến dịch đóng 409 → `assertNotConfirmed` → ghi file `randomUUID().pdf` + dòng applications trong một transaction.
+- Nộp đơn (F5, R2, R3, S5): `ApplicationSubmit.jsx` (`application-form.mjs` chặn trước: PDF, 5 MB, 300 từ) → `POST /api/applications` multipart → `routes/applications.js` (multer `fileSize` 5 MB) → `createApplication` → kiểm `%PDF-` l.296 → trùng vị trí 409 l.303 (client bắt ở `ApplicationSubmit.jsx:231–232`, gọi `findDuplicate` l.164, hiện nút Open existing application) → chiến dịch đóng 409 → `assertNotConfirmed` → ghi file `randomUUID().pdf` + dòng applications trong một transaction.
 - My applications (F6, S4): `MyApplications.jsx` → `GET /api/applications` → vai applicant: `rows` lọc `a.applicant_id=$2` (`server/src/data/applications.js` l.49).
 - Review (F7, R4): `ApplicationScreening.jsx` + `screening-query.mjs` (query trên URL nên đóng drawer giữ filter) → `GET /api/applications?…` (`filters` allow-list), `/statistics`, `/export.csv`, `/:id/cv` → Shortlist/Reject `PATCH /api/applications/:id/screening`, note `PATCH …/:id/note` (`ApplicationScreening.jsx` l.576) → `changeApplication` chỉ sửa đúng `id`.
 - Assessment (F10, R8): `InterviewerSchedule.jsx` → `GET /api/interviews` → `InterviewAssessment.jsx` → `POST /api/interviews/:id/assessment` → `authorize` (đúng interviewer, lịch đã confirm) → `createAssessment` (một lần).
@@ -248,11 +248,11 @@ Cách dùng: mỗi ô chỉ đánh dấu khi **nói thành lời** được câu
 
 - [ ] 8–10 commit của mình (`--author="Tiến Minh"`), cả 4 commit chạm màn của bạn khác (`a82d87d`, `a156b36`, `73d04ef`, `3046ddd`).
 - [ ] Trace sign-in: bcrypt so mật khẩu (có hash giả khi không có user, vì sao), JWT HS256 8 giờ, `algorithms: ['HS256']` chặn `alg: none`.
-- [ ] Guard ở `App.jsx`: chưa đăng nhập → sign-in kèm `from`; sai vai bị chặn; reload gọi `/api/auth/me`; 401 → xoá phiên (incident 7).
+- [ ] Guard `RequireRole` (`client/src/lib/auth.jsx`, dùng trong `App.jsx`): chưa đăng nhập → sign-in kèm `from`; sai vai bị đưa về home của vai mình; reload gọi `/api/auth/me`; 401 → xoá phiên (incident 7).
 - [ ] `generateRows`: first fit Q-01, chỉ Shortlisted, thứ tự nộp, interviewer rồi phòng theo id.
 - [ ] `markConflicts`: chỉ đúng dòng so `applicant`; bỏ dòng đó thì test R5/R6 nào đỏ; lý do Conflict nêu buổi nào và trùng gì.
 - [ ] `unassignedReason`: các lý do; + Assign Slot đi qua `PATCH …/schedule` và `slotProblems`.
-- [ ] `confirmProblems`: 3 loại từ chối (Unassigned, Conflict, còn nhận đơn); sau Confirm read-only ở cả client và API.
+- [ ] `confirmProblems` (`server/src/schedule.js:130–142`): 5 loại từ chối (còn nhận đơn; đơn Submitted còn Pending Review; đơn Shortlisted chưa có dòng lịch; Conflict; Unassigned); sau Confirm read-only ở cả client và API.
 - [ ] `FOR SHARE` trong `assertNotConfirmed`: kịch bản ghi lọt nếu bỏ; test "R7 setup write queued behind a real Confirm…".
 - [ ] Results: Pass/Fail từng đơn, Publish trong transaction, tạo notification; applicant chỉ thấy kết quả khi đã publish (`data/applications.js` ~l.82).
 - [ ] B5 `GET /api/auth/me`: vì sao vượt brief, chỉ được `docs/api/01-auth.md` và 2 chỗ gọi.
