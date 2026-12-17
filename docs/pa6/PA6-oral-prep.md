@@ -26,7 +26,7 @@ Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric
 | Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo` | Minh, Sơn | `git fetch --tags && git checkout demo && git status` |
 | PostgreSQL 17 chạy trên máy, không phụ thuộc mạng phòng | Minh, Sơn | `cd server && npm run seed && npm start` |
 | Front end đã build | Minh, Sơn | `cd client && npm run build && npx vite preview` |
-| 3 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn | Minh | exec, studentB, int-content |
+| 4 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn; cửa sổ studentA điền sẵn form Event Operations, chưa Submit (dùng cho F5) | Minh | exec, studentB, int-content, studentA |
 | DevTools mở tab Network ở cửa sổ Executive | Minh | |
 | File `cv.pdf` hợp lệ, một file không phải PDF, một PDF > 5 MB để thử lỗi | Sơn | để trên Desktop |
 | Sạc, adapter HDMI, thẻ sinh viên | cả 3 | |
@@ -41,19 +41,19 @@ Người cầm chuột: Minh. Ai sở hữu bước nào thì nói bước đó.
 
 | # | Bước | Vai / cửa sổ | Người nói | F |
 |---|---|---|---|---|
-| 1 | Sign in, mỗi vai về home riêng; mở URL của vai khác bị chặn | cả 3 | Minh | F2 |
+| 1 | Sign in, mỗi vai về home riêng; mở URL của vai khác bị đưa về home của vai mình (`RequireRole`) | cả 3 | Minh | F2 |
 | 2 | Campaign editor: Publish khi thiếu tên → lỗi từng ô; Preview; Publish | Executive | Anh | F3 |
 | 3 | Interview setup: interviewer theo vị trí, khung giờ, phòng, slot 20 phút, Save | Executive | Anh | F4 |
 | 4 | Trang chiến dịch công khai; Apply → chuyển sang sign-in rồi quay lại form | Visitor → studentB | Anh | F1 |
 | 5 | Nộp Content (PDF, statement, ≥ 3 khung giờ) → A14; nộp Communications → A15; nộp lại Content → "You already applied…" rồi bấm **Open existing application A14** (rubric F5: "the same position again opens the existing application") | studentB | Sơn | F5 |
-| 6 | My applications: 2 dòng, trạng thái Submitted | studentB | Sơn | F6 |
+| 6 | My applications: 3 dòng (A13 Event Operations có sẵn trong seed, A14, A15), chưa duyệt | studentB | Sơn | F6 |
 | 7 | Review: thống kê, search, filter, sort, CSV; drawer CV + statement cạnh list; note; Shortlist A14, A15; reload giữ nguyên | Executive | Sơn | F7, B2 |
 | 8 | Close Applications (quyết định Q-03 của product owner) | Executive | Anh | F3 |
 | 9 | Generate Draft; Edit A14 trùng giờ A15 → Conflict ghi rõ "same applicant"; Confirm bị từ chối; Resolve, Save | Executive | Minh | F8 |
 | 10 | Approve & Confirm; lịch và chiến dịch read-only | Executive | Minh | F9 |
 | 11 | studentB thấy giờ, phòng phỏng vấn | studentB | Sơn | F6 |
 | 12 | Interviewer: chỉ thấy phỏng vấn của mình, Load CV, gửi một assessment | int-content | Sơn | F10 |
-| 13 | Results: Pass/Fail từng đơn, Publish Results | Executive | Minh | F11 |
+| 13 | Results: Pass/Fail **mọi** dòng (thiếu một dòng thì Publish báo "Cannot publish: no decision for …"), Publish Results → "Results are published and read-only.", nút Pass/Fail biến mất | Executive | Minh | F11 |
 | 14 | studentB: notification trong app + kết quả trên từng đơn | studentB | Minh | F11 |
 
 Tính năng flow không cho thấy mà giám khảo có thể hỏi thêm (rubric F1–F11 đòi đủ, thiếu một ý là F đó chỉ 1/2 điểm):
@@ -62,7 +62,7 @@ Tính năng flow không cho thấy mà giám khảo có thể hỏi thêm (rubri
 |---|---|---|---|
 | F2 | Sign out; đã sign out mở route bảo vệ → sign-in → quay lại đúng route | Cửa sổ studentB: Sign out, dán URL `My applications`, đăng nhập lại | Minh |
 | F3 | Thêm và xoá dòng vị trí; ngày đóng trước ngày mở bị từ chối từng ô | Làm ở bước 2 trước khi Publish | Anh |
-| F5 | Chiến dịch đã đóng: báo lỗi và giữ nguyên dữ liệu đã nhập | Sau bước 8, studentB mở form một vị trí khác, điền rồi Submit | Sơn |
+| F5 | Chiến dịch đã đóng: báo lỗi và giữ nguyên dữ liệu đã nhập | Không dùng studentB: đã nộp cả 3 vị trí, server kiểm "đã nộp" trước "đã đóng" (`server/src/data/applications.js` ~l.303) nên chỉ ra lỗi duplicate. Trước giờ demo, cửa sổ thứ 4 đăng nhập studentA, điền form Event Operations tới bước cuối, chưa Submit; sau bước 8 mới bấm Submit → "This campaign is not accepting applications." | Sơn |
 | F7 | Pagination; Reject một đơn seed; đóng drawer vẫn giữ filter | Ở bước 7 | Sơn |
 | F8 | Unassigned kèm lý do; + Assign Slot; export | Ở bước 9 | Minh |
 
