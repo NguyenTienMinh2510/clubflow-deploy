@@ -8,7 +8,7 @@ Team 24127014-24127079-24127233 · CSC13008 · 24KTPM1
 
 Draft of 22 December 2026, written on `main` `7fcc0d4`. The build we demo is tag `demo` (`f01848f`); `main` adds only documents on top of it (`git diff demo origin/main -- client server` is empty). The PA#5 self-assessment is the version of this file at tag `final`.
 
-**DRAFT — the shares in section 1 are a proposal; each member agrees on #211 before 26/12 22:00. Copy this content into the PA#6 template from Classroom and export it to PDF.**
+**DRAFT — the shares in section 1 are an equal split; each member agrees on #211 before 26/12 22:00. Copy this content into the PA#6 template from Classroom and export it to PDF.**
 
 Total we claim: **98 / 100** (build 60 + workflow 38).
 
@@ -16,9 +16,9 @@ Total we claim: **98 / 100** (build 60 + workflow 38).
 
 | Member | Features and server rules | PA#6 work | Share |
 |---|---|---|---:|
-| Phạm Nhựt Anh (24127014) | F1, F3, F4 (C1, C3, C4); routes 02, 03; R1, the setup locks of R7 | UI refinement #204/#205 (`4cb0463`, `dabd685`); reviews of #207 and #208; the demo video with the team's voices and its step 7.2 fix; the rubric correction on #208 | 29 % |
-| Nguyễn Trường Sơn (24127233) | F5, F6, F7, F10 (C5–C7, C10); routes 04, 06; R2–R4, R8 assessments, S4, S5 | Review of #208 with an isolated run (server 110/110, demo scenario 64/64 checks on `demo`); notes on #200; narration | 31 % |
-| Nguyễn Tiến Minh (24127079) | F2, F8, F9, F11 (C2, C8, C9, C11); the shared client; routes 01, 05, 07; R5–R8 results, S1–S3; rules file, hook, CI, `HARNESS.md` | C5 availability picker #206 (`0eddb3e`); demo script and timeline #208, #216; the screen recording; oral question sets; merging logs; this report | 40 % |
+| Phạm Nhựt Anh (24127014) | F1, F3, F4 (C1, C3, C4); routes 02, 03; R1, the setup locks of R7 | UI refinement #204/#205 (`4cb0463`, `dabd685`); reviews of #207 and #208; the demo video with the team's voices and its step 7.2 fix; the rubric correction on #208 | 33 % |
+| Nguyễn Trường Sơn (24127233) | F5, F6, F7, F10 (C5–C7, C10); routes 04, 06; R2–R4, R8 assessments, S4, S5 | Review of #208 with an isolated run (server 110/110, demo scenario 64/64 checks on `demo`); notes on #200; narration | 33 % |
+| Nguyễn Tiến Minh (24127079) | F2, F8, F9, F11 (C2, C8, C9, C11); the shared client; routes 01, 05, 07; R5–R8 results, S1–S3; rules file, hook, CI, `HARNESS.md` | C5 availability picker #206 (`0eddb3e`); demo script and timeline #208, #216; the screen recording; oral question sets; merging logs; this report | 34 % |
 
 Evidence for the shares, on `main` (non-merge commits, both e-mail identities of each member counted):
 
@@ -28,7 +28,7 @@ Evidence for the shares, on `main` (non-merge commits, both e-mail identities of
 | Sơn | 135 (28 %) | 9,051 (32 %) |
 | Minh | 233 (48 %) | 12,457 (44 %) |
 
-Minh's count includes coordination work (shared client, harness, merges of logs and reports). Anh's share is set above the commit count for the demo video and the UI work of #204/#205, whose screenshots and evidence are not code lines.
+We declare an equal split. Each member owns four features or three plus the setup locks, the server routes and tests behind them, and a part of the PA#6 hand-in. Minh's higher commit count comes mostly from coordination (the shared client, the harness, merges of logs and reports); Anh's demo video and the screenshots and evidence of #204/#205 are not code lines.
 
 ## 2. The final build — 60 points
 
