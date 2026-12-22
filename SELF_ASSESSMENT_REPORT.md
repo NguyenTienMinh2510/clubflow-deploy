@@ -1,31 +1,80 @@
-# Self-assessment — PA#5
+# Self-assessment — PA#6
 
-Submitted by:
+Team 24127014-24127079-24127233 · CSC13008 · 24KTPM1
+
 - 24127014 — Phạm Nhựt Anh
 - 24127079 — Nguyễn Tiến Minh
 - 24127233 — Nguyễn Trường Sơn
 
-Draft of 7 December 2026, written on main `faa260a` and the open hand-in PRs. The harness is described in `HARNESS.md`; this report points to its sections. The PA#4 self-assessment is the version of this file at tag `pa4`.
+Draft of 22 December 2026, written on `main` `7fcc0d4`. The build we demo is tag `demo` (`f01848f`); `main` adds only documents on top of it (`git diff demo origin/main -- client server` is empty). The PA#5 self-assessment is the version of this file at tag `final`.
 
-Total we claim: 90 / 100. Enter the same total in the submission ZIP name.
+**DRAFT — the shares in section 1 are a proposal; each member agrees on #211 before 26/12 22:00. Copy this content into the PA#6 template from Classroom and export it to PDF.**
 
-| Criterion | Max | We claim | Evidence |
+Total we claim: **98 / 100** (build 60 + workflow 38).
+
+## 1. Who did what, and the shares
+
+| Member | Features and server rules | PA#6 work | Share |
+|---|---|---|---:|
+| Phạm Nhựt Anh (24127014) | F1, F3, F4 (C1, C3, C4); routes 02, 03; R1, the setup locks of R7 | UI refinement #204/#205 (`4cb0463`, `dabd685`); reviews of #207 and #208; the demo video with the team's voices and its step 7.2 fix; the rubric correction on #208 | 29 % |
+| Nguyễn Trường Sơn (24127233) | F5, F6, F7, F10 (C5–C7, C10); routes 04, 06; R2–R4, R8 assessments, S4, S5 | Review of #208 with an isolated run (server 110/110, demo scenario 64/64 checks on `demo`); notes on #200; narration | 31 % |
+| Nguyễn Tiến Minh (24127079) | F2, F8, F9, F11 (C2, C8, C9, C11); the shared client; routes 01, 05, 07; R5–R8 results, S1–S3; rules file, hook, CI, `HARNESS.md` | C5 availability picker #206 (`0eddb3e`); demo script and timeline #208, #216; the screen recording; oral question sets; merging logs; this report | 40 % |
+
+Evidence for the shares, on `main` (non-merge commits, both e-mail identities of each member counted):
+
+| Member | Commits | Lines added in `client/`, `server/`, `mock/`, `docs/api/`, `tools/`, `scripts/`, `.githooks/`, `.github/` |
+|---|---:|---:|
+| Anh | 113 (24 %) | 6,911 (24 %) |
+| Sơn | 135 (28 %) | 9,051 (32 %) |
+| Minh | 233 (48 %) | 12,457 (44 %) |
+
+Minh's count includes coordination work (shared client, harness, merges of logs and reports). Anh's share is set above the commit count for the demo video and the UI work of #204/#205, whose screenshots and evidence are not code lines.
+
+## 2. The final build — 60 points
+
+We demo live, on the real back end, one signed-in window per role, from seed data. Step numbers refer to `docs/pa6/PA6-demo-timeline.md`; the 5-minute live plan is the section *Bản demo live 5 phút*, and every other row is ready when you ask for it. The recording shows all 46 rows.
+
+| # | Feature | Max | We claim | Where we show it |
+|---|---|---:|---:|---|
+| F1 | Published campaign page | 3 | 3 | 4.1–4.3: signed out, `/campaign` shows the description, dates, instructions, departments, positions with quotas and requirements; *Apply* goes to sign-in and back to the form |
+| F2 | Sign-in and roles | 6 | 6 | 1.1–1.4: three demo accounts, each on its own home; another role's URL returns to the user's home (`RequireRole`); sign out; signed out, `/applicant/applications` goes to sign-in and back; reload keeps the session. S4: `requireRole` on every route |
+| F3 | Create and publish a campaign | 6 | 6 | 2.1–2.4, 8.1: rows added and removed; closing date before opening and an empty name refused with a message under each field (R1, `validateCampaign`); *Save as Draft*, *Preview*, *Publish*; *Close Applications* (product owner decision Q-03) |
+| F4 | Interview setup | 4 | 4 | 3.1–3.3, 9.6: interviewers per position, availability, rooms from the list, one slot length (15/20/30) |
+| F5 | Apply | 7 | 7 | 5.1–5.4, 8.2: non-PDF and > 5 MB refused before sending and by the API (`%PDF-` check, 5 MB limit, R2/R3, S5); A14 and A15 created; the same position again opens A14 (409); closed campaign shows the error and keeps what was entered |
+| F6 | My applications | 4 | 4 | 6.1, 11.1, 14.2: one row per application with status, interview time and room after confirmation, final result after publishing; only the applicant's own rows (S4) |
+| F7 | Application review | 7 | 7 | 7.1–7.6: statistics, search, filter, sort, pagination, CSV export; drawer with CV and statement beside the list; internal note; Shortlist/Reject change only that application (R4); closing the drawer and reloading keep the filters |
+| F8 | Draft schedule | 8 | 8 | 9.1–9.8: Generate; Proposed, A08 Unassigned with its reason, Conflict naming the same applicant (R5, R6); Edit, Resolve, + Assign Slot, Save Changes; export |
+| F9 | Confirm the schedule | 6 | 6 | 9.4, 10.1–10.2: refused with 409 naming every Conflict and Unassigned application; after confirmation the schedule and campaign are read-only and the API refuses writes (`assertNotConfirmed`, R7) |
+| F10 | Interviews and assessments | 5 | 5 | 12.1–12.3: the interviewer sees only assigned interviews and downloads only those CVs (S4); one assessment per interview, after confirmation (R8) |
+| F11 | Results | 4 | 4 | 13.1–14.2: publishing refused while a decision is missing; Pass/Fail for each application; published results read-only; the applicant sees the result on each application and an in-app notification (R8) |
+| | **Build** | **60** | **60** | |
+
+## 3. Our LLM workflow — 40 points
+
+W1 follows one change: Anh's interview setup API (#97, route 03), done with Codex.
+
+| # | Max | We claim | Evidence in the repository |
 |---|---:|---:|---|
-| 1. The rules file and its history | 15 | 14 | `CLAUDE.md` (the file `AGENTS.md` points to) holds the stack, the commands (the same as `HARNESS.md` → *How to run them*), the conventions and a ClubFlow *never* list, including the server's. `HARNESS.md` → *Rules file timeline* has 22 rows from 2026-10-30 to 2026-12-04. Two rows come from incidents: `4b17053` (incident 2) and `4582fdf` (incident 8). Most other rows name an AI log entry. The opening line named PA#3 as the current milestone until `3ae25ec` (07/12), now a row in the timeline. We hold back one point because the file takes longer than two minutes to read. |
-| 2. Gates that run and can fail | 25 | 21 | Formatter (`npm run format:check`), linter (`npm run lint`), test (`npm test` in `server/`) and build each have one command. `.github/workflows/ci.yml` runs the same commands on every push and pull request, with a `postgres:17` service. `HARNESS.md` → *The gates* names the commit that added each gate and a red run or commit. The test gate failed in 18 CI runs, classified in `HARNESS.md`; the formatter failed locally on 4 files; the server linter failed at `2477047` (exit 1, no file to lint yet) and passed from `3046ddd`. `checks/ci-runs.png`: the Actions page for 2 December 03:10–15:57 UTC, with R1's red runs #27 and #28 (`71e071b`, test before the code) and the green run #41 of PR #140 that implements R1. `checks/gates-final.txt`: every gate on a fresh clone from GitHub, in CI's order, run on `dc0bdf4` (07/12 15:52): all eight steps exit 0, `npm test` 110 pass, 0 fail, 0 skipped. `final` is the merge commit that records the lecturer's answer on #106; the only changes after `dc0bdf4` are this file, `HARNESS.md` (incident 8 and one human-gates row) and the AI log and brief entries for that answer. No code, test or gate file changed. No test was skipped or deleted and no lint rule was turned off; S5's assertion changed with the rule (`HARNESS.md` → *Weakened gates*). We claim the top of the 15–21 band: CI runs the same commands as the local gates and went red then green (runs #27 and #28 on `71e071b`, green run #41 of PR #140). We do not claim 22–25: the client linter and the build never went red in any commit of the branches still on GitHub (we ran `oxlint` and `vite build` on every client snapshot since 2026-11-18); the server linter's only red was before there was any file to lint, and it never caught an assistant error; the formatter's red was only local; and CI started on 2026-12-01, so every CI run belongs to one milestone. |
-| 3. Self-review | 25 | 24 | `HARNESS.md` → *Self-review*: 12 incidents from three milestones (PA#2: 2, 5; PA#3: 1, 4; PA#4: 3, 6–12). Each one gives what the assistant got wrong, the check that caught it, the fixing commit, and the rule added or why none was needed. An automatic gate caught incident 3: `npm test` reported 31/32 on `af6af47`, and the fixture was corrected in `b99ac36`. We hold back one point because most catches were AI-assisted reviews or walks, not gates in CI. |
-| 4. `AI-LOG.md` for the whole project | 20 | 17 | One `AI-LOG.md` at the root, with PA#2 (phases 1–6) and PA#3 in order and the entries submitted in those zips unchanged. `## PA4` gathers the three members' entries from `ai-log/pa4/` (merged in #193, `a30473f`, tag `pa4`: Anh 37 entries, Minh 33, Sơn 41). *Changed* and *Rejected* name commits, for example P4-24127079-31/32 (errors caught in review) and P4-24127233-28 (the rebuilt chain). Every member has entries in every milestone. We hold back three points because some entries say "Rejected: Nothing" without the checks behind it, and the PA#4 part is merged only at hand-in. |
-| 5. Human gates | 10 | 10 | `HARNESS.md` → *Human gates* lists eight steps that one command cannot undo, who does each and where it is recorded: merging into `main`, reseeding and the schema, CV uploads, pushes (`ALLOW_AGENT_PUSH=1`), tag and zips, early close, the rebuilt test chain (#106) and the S5 rule change (#109). Work we did not give the assistant: Anh's S1 assertion (AI log P4-24127014-14); the PA#2 W3C check by hand (`Tool: none`, AI log P5-24127079-02 in `ai-log/pa2/`). No secret was ever committed: `git log --all -p` finds only the made-up test string of AI log P4-24127079-05 (#124). That string is made-up test data (user `u`, password `secret`, host `h`) that works nowhere, so by the rubric's definition it is not a secret. |
-| 6. Harness commit history | 5 | 4 | Each change to `CLAUDE.md`, the hook, the CI file and the AI logs is its own commit with a message that says what changed and why, for example `4582fdf` (hook refuses placeholders, incident 8) and `cc5470c` (server job in CI). We hold back one point because `HARNESS.md` itself was filled mostly on 5–7 December. |
-| **Total** | **100** | **90** | |
+| W1.1 Brief | 4 | 2 | `brief/pa4/brief-24127014.md` Prompt 5 and the constraints at its top (own files only, failing tests before code, do not change tests, contracts or seed to make a test pass); done = `npm test` green. The prompt itself was short ("tiếp tục") and the constraints were recorded as the session's standing rules, so we claim the partial level |
+| W1.2 Commit before handoff | 2 | 2 | Tests `5dc7cc9` committed before the implementation `af6af47`: `git diff 5dc7cc9 af6af47` is what the assistant wrote |
+| W1.3 Check after the change | 4 | 4 | `brief/pa4/evidence/24127014-setup-api/setup-final-test.txt`: `npm test` 31/32, actual 400, expected 409; `setup-corrected-test.txt`: 32/32 |
+| W1.4 What we changed or rejected | 4 | 4 | `b99ac36` corrects the assistant's inconsistent fixture (availability left on the old date) without touching any assertion; `HARNESS.md` incident 3 |
+| W1.5 AI-LOG entry | 2 | 2 | `ai-log/pa4/AI-LOG-24127014.md` P4-24127014-12: Changed and Rejected name `5dc7cc9`, `af6af47`, `b99ac36` |
+| W2.1 Test run of the demo commit | 4 | 4 | CI run 49759194006 on `f01848f`, green: https://github.com/NguyenTienMinh2510/clubflow/actions/runs/49759194006 |
+| W2.2 A check went red because of the assistant | 4 | 4 | Incident 6: `3a36a79` red (array decision answered 500), fixed by `19b88a5`; incident 10: `4719470` red, fixed by `d3f050a` |
+| W2.3 Stopping test edits | 4 | 4 | `.githooks/pre-commit` refuses placeholder assertions, `.skip`, `.only`, `todo` (`4582fdf`), with its own test `scripts/pre-commit.test.mjs`; incident 8 is the time we caught it; `HARNESS.md` → *Weakened gates* |
+| W3.1 Instructions file | 2 | 2 | `CLAUDE.md`: stack, port 3001, gate commands, A01/A02 independence, files not to touch, the server's *never* list |
+| W3.2 Change after an incident | 2 | 2 | `4582fdf` after incident 8; `4b17053` after incident 2 (`HARNESS.md` → *Rules file timeline*) |
+| W3.3 A line that prevented a later mistake | 2 | 2 | The key-like string check named in `CLAUDE.md` (Git section) refused a real later commit: a database URL example in `HARNESS.md`, replaced by a pointer to `server/.env.example` (`ai-log/pa4/AI-LOG-24127079.md` line 419) |
+| W4.1 Changed / Rejected lines | 2 | 2 | Every entry in `ai-log/pa4/` and `ai-log/pa6/` has Changed and Rejected lines with commit hashes, for example P4-24127079-19 (`3a36a79`, `19b88a5`) |
+| W4.2 Human gate | 2 | 2 | `HARNESS.md` → *Human gates*: merging the rebuilt test chain #170–#174 waited for the lecturer and Minh's approval (#106); changing a committed S5 assertion was Minh's decision (#109) |
+| W4.3 Tool: none | 2 | 2 | P4-24127014-14: Anh wrote the S1 assertion `assert.equal(injected.status, 404)` and its explanation without the assistant, so that one security assertion is the student's own reasoning; `HARNESS.md` → *Human gates*, last paragraph |
+| | **40** | **38** | |
 
-## What we did not manage
+## 4. What does not work yet
 
-- **Linters and build never failed** on a real error in any commit, so those gates have no red run of their own. We did not make one on purpose.
-- **CI from one milestone only.** The workflow was added on 2026-12-01, after the PA#3 hand-in, so the CI history starts in PA#4.
-- **Few catches by gates.** Most assistant errors were found by AI-assisted reviews, browser walks and cross-checks (incidents 1, 6, 7, 10–12), not by a gate in CI. Only incident 3 was caught by `npm test`.
-- **The rebuilt test chain.** The R3/R4 test history was rebuilt after the code (incident 8, #106). On 07/12 the lecturer accepted it: for *written first* and *not weakened* the marking takes the first commit of each test file on PRs #170–#174, and `622ccbe` is not counted.
-
-## What we would do differently
-
-Build the end-to-end browser walk of the built client on the real server as a CI gate in the first week, as `HARNESS.md` → *What we would change* says. Turn on the pre-commit hook for placeholder assertions before the first test is written.
+- **CV on the interviewer screen** is downloaded (`Download CV (PDF)`), not shown inside the page; the executive's drawer shows it inline.
+- **Client tests are not in CI.** `client/test/` and the hook test run only locally (`HARNESS.md`, incident 7).
+- **Three React lint warnings** and Vite's chunk-size warning remain; they do not fail the gates.
+- **No e-mail.** Notifications are in-app only, as the brief asks.
+- **Seed availability.** With the seed, A08 stays Unassigned until the Executive extends Phạm Minh Đức's availability; the demo does this on purpose (rows 9.6–9.7).
