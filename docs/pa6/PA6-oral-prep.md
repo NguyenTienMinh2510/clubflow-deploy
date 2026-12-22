@@ -1,23 +1,23 @@
 # PA#6 — Chuẩn bị demo và vấn đáp
 
-Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric-final-demo-and-oral.pdf` (Classroom).
-Điểm mỗi người = **build 40** (chung cả nhóm) + **giải thích 60** (riêng từng người).
+Buổi: thứ Ba 29/12/2026, 13:30–17:10, **online trên Google Meet**; giờ dự kiến và link Meet của giám khảo theo danh sách trên Classroom. Vào Meet trước giờ dự kiến ít nhất 15 phút. Rubric: `PA6-rubric-final-demo-and-oral.pdf` (Classroom, bản có lịch 29/12).
+Điểm nhóm = **build 60** (F1–F11) + **LLM workflow 40** (W1–W4). Điểm mỗi người = điểm nhóm × hệ số; hệ số lấy từ % chia việc trong `SELF_ASSESSMENT_REPORT.pdf`, bị chặn trên theo mức vấn đáp A–E (E = 0). Vấn đáp không có điểm riêng.
 
 ## 0. Ba điều quyết định điểm
 
-1. **Laptop demo ở đúng tag `demo` (`f01848f`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207); server không đổi. Giám khảo chạy `git log -1 --format=%H` và `git status`. Trước khi lên: `git checkout demo`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
+1. **Laptop demo ở đúng tag `demo` (`f01848f`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207); server không đổi. Nhóm chạy `git log -1` và `git status` trên màn hình share: commit đã push, không có thay đổi chưa commit. Trước khi lên: `git checkout demo`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
 2. **Hai đơn của ví dụ phải tạo ngay trong buổi demo.** Seed đã có A01/A02 của `studentA`, nên demo dùng `studentB` nộp hai đơn mới (A14 Content, A15 Communications), giống video.
 3. **Lúc vấn đáp, assistant phải tắt.** Được dùng editor, terminal, `git show`, `git blame`, DevTools, chạy test. Nói "em chưa biết, em tra" rồi tra bằng công cụ thì được điểm; đoán bừa thì không.
 
-## 1. Lịch slot (khoảng 20 phút)
+## 1. Lịch slot (khoảng 15 phút)
 
 | Phần | Thời gian | Ai |
 |---|---|---|
-| Kiểm tra commit | 30 s | Giám khảo |
-| Slides | ≤ 1 phút | Minh |
-| Main flow + tính năng còn lại | 7 phút | Cả nhóm, mỗi người nói phần mình (mục 3) |
-| Build checks | 2 phút | Cả nhóm: reload, 2 rule server, 1 kiểm tra vai/chủ sở hữu |
-| Vấn đáp | ~3 phút mỗi người | Từng người một, bạn không được nhắc |
+| Kiểm tra commit | 30 s | Minh chạy `git log -1`, `git status` trên laptop demo, share cả màn hình |
+| Slides | 30 s | Minh |
+| Main flow + tính năng còn lại | 5 phút | Cả nhóm, mỗi người nói phần mình (mục 3); giám khảo hỏi thêm tính năng flow chưa cho thấy |
+| LLM workflow | 4 phút | Cả nhóm, mở bằng chứng trong repo (commit, file và dòng, CI run, entry `AI-LOG.md`) |
+| Vấn đáp | ~1½ phút mỗi người | Từng người một, bạn không được nhắc; assistant tắt trên mọi máy |
 
 ## 2. Trước giờ lên (checklist chung)
 
@@ -29,27 +29,28 @@ Buổi: thứ Ba 29/12/2026, từ 13:45 (phòng chưa báo). Rubric: `PA6-rubric
 | 4 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn; cửa sổ studentA điền sẵn form Event Operations, chưa Submit (dùng cho F5) | Minh | exec, studentB, int-content, studentA |
 | DevTools mở tab Network ở cửa sổ Executive | Minh | |
 | File `cv.pdf` hợp lệ, một file không phải PDF, một PDF > 5 MB để thử lỗi | Sơn | để trên Desktop |
-| Sạc, adapter HDMI, thẻ sinh viên | cả 3 | |
-| Tập demo một lần từ máy tắt hẳn, bấm giờ ≤ 7 phút | cả 3 | tối 28/12 hoặc sáng 29/12 |
+| Mỗi người một máy riêng, vào Meet bằng camera và mic, repo ở tag `demo`; share **cả màn hình** (không share một tab) | cả 3 | |
+| Sạc, mạng ổn định, thẻ sinh viên giơ lên camera đầu slot | cả 3 | |
+| Tập demo một lần từ máy tắt hẳn trong một cuộc Meet, bấm giờ ≤ 5 phút | cả 3 | tối 28/12 hoặc sáng 29/12 |
 | Video dự phòng mở sẵn: `nop-PA6/…_main-flow.mp4` | Minh | |
 
 Tài khoản (đều ở `BACKEND.md` §3): `exec@clubflow.test / exec-demo`, `studentb@clubflow.test / studentb-demo`, `int-content@clubflow.test / int-content-demo`.
 
-## 3. Kịch bản main flow (7 phút) và ai nói
+## 3. Kịch bản main flow (5 phút) và ai nói
 
 Người cầm chuột: Minh. Ai sở hữu bước nào thì nói bước đó.
 
 | # | Bước | Vai / cửa sổ | Người nói | F |
 |---|---|---|---|---|
 | 1 | Sign in, mỗi vai về home riêng; mở URL của vai khác bị đưa về home của vai mình (`RequireRole`) | cả 3 | Minh | F2 |
-| 2 | Campaign editor: Publish khi thiếu tên → lỗi từng ô; Preview; Publish | Executive | Anh | F3 |
+| 2 | Campaign editor: Publish khi thiếu tên → lỗi từng ô; **Save as Draft**; Preview; Publish (rubric F3 kể đủ ba nút) | Executive | Anh | F3 |
 | 3 | Interview setup: interviewer theo vị trí, khung giờ, phòng, slot 20 phút, Save | Executive | Anh | F4 |
 | 4 | studentB **Sign out** trước (cửa sổ đã đăng nhập sẵn); trang chiến dịch công khai; Apply → chuyển sang sign-in rồi quay lại form | Visitor → studentB | Anh | F1 |
 | 5 | Nộp Content (PDF, statement, khung giờ: **Select all hàng 09:00 và hàng 10:00**, 6 khung) → A14; nộp Communications (Select all hàng 09:00) → A15; nộp lại Content → "You already applied…" rồi bấm **Open existing application A14** (rubric F5: "the same position again opens the existing application") | studentB | Sơn | F5 |
 | 6 | My applications: 3 dòng (A13 Event Operations có sẵn trong seed); kiểm hai dòng mới A14, A15 đều Submitted | studentB | Sơn | F6 |
 | 7 | Review: thống kê, search, filter, sort, CSV; drawer CV + statement cạnh list; note; Shortlist A14, A15; **Reject A12 và A13** (còn đơn Submitted thì Confirm trả 409, `confirmProblems` `server/src/schedule.js:135`); reload giữ nguyên | Executive | Sơn | F7, B2 |
 | 8 | Close Applications (quyết định Q-03 của product owner) | Executive | Anh | F3 |
-| 9 | Generate Draft → A14 10:00, A15 09:20, **A08 Unassigned** (Hoàng Thảo Vy chỉ chọn 11:00–12:00, Phạm Minh Đức rảnh tới 11:00); Edit A14 sang 09:20 → Conflict "same applicant Lý Gia Hân"; Confirm → 409 liệt kê các dòng Conflict và A08; Resolve A14 về 10:00; Setup: availability Phạm Minh Đức đến 12:00, Save; Schedule: A08 **+ Assign Slot** 11:00, Phạm Minh Đức, Room A, Save → mọi dòng Proposed | Executive | Minh | F8 |
+| 9 | Generate Draft → A14 10:00, A15 09:20, **A08 Unassigned** (Hoàng Thảo Vy chỉ chọn 11:00–12:00, Phạm Minh Đức rảnh tới 11:00); Edit A14 sang 09:20 → A01, A06, A14, A15 thành Conflict, A14 ghi "same applicant Lý Gia Hân" (A06 trùng Room A); Confirm → 409 liệt kê A01, A06, A14, A15 Conflict và A08 Unassigned; Resolve A14 về 10:00; Setup: availability Phạm Minh Đức đến 12:00, Save; Schedule: A08 **+ Assign Slot** 11:00, Phạm Minh Đức, Room A, Save → mọi dòng Proposed | Executive | Minh | F8 |
 | 10 | Approve & Confirm; lịch và chiến dịch read-only | Executive | Minh | F9 |
 | 11 | studentB thấy giờ, phòng phỏng vấn | studentB | Sơn | F6 |
 | 12 | Interviewer: chỉ thấy phỏng vấn của mình, Load CV, gửi một assessment | int-content | Sơn | F10 |
