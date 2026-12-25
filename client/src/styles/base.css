@@ -1153,3 +1153,37 @@ summary:focus-visible {
     }
   }
 }
+
+/* A light sweeps across an idle call to action; it stops while the button is in use */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary:not(:disabled),
+  .btn-signout {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:not(:disabled)::after,
+  .btn-signout::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-100%);
+    pointer-events: none;
+    animation: shine 3s ease-in-out infinite;
+  }
+
+  .btn-primary:is(:hover, :focus-visible, :active)::after,
+  .btn-signout:is(:hover, :focus-visible, :active)::after {
+    animation: none;
+  }
+
+  @keyframes shine {
+    30%,
+    100% {
+      transform: translateX(250%);
+    }
+  }
+}
