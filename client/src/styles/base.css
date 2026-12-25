@@ -1006,3 +1006,114 @@ summary:focus-visible {
     display: none;
   }
 }
+
+/* ---------- Effects: one-shot or pointer-driven, opacity and transform only ---------- */
+
+/* Pointing at a choice or a card makes it stand out, with or without motion */
+@media (hover: hover) {
+  .application-window:has(:enabled):hover,
+  .setup-checkbox:has(:enabled):hover,
+  .select-control:has(:enabled):hover select {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn:hover:not(:disabled) {
+    box-shadow: var(--shadow-md);
+  }
+
+  .table-wrap tbody tr:hover {
+    background: var(--color-primary-soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .application-window,
+  .setup-checkbox,
+  .select-control,
+  .hub-card,
+  .campaign-position {
+    transition: transform 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .btn:hover:not(:disabled),
+    .application-window:has(:enabled):hover,
+    .setup-checkbox:has(:enabled):hover,
+    .select-control:has(:enabled):hover {
+      transform: scale(1.03);
+    }
+
+    .hub-card:hover,
+    .campaign-position:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* Load: rows, cards, the hero, empty states and messages rise in once */
+  .table-wrap tbody tr,
+  .hub-grid > *,
+  .setup-options > *,
+  .application-window-grid > *,
+  .interview-list .card,
+  .campaign-position,
+  .campaign-hero-copy > *,
+  .state-empty,
+  .field-error,
+  .alert,
+  p[role='status']:not(.state) {
+    animation: rise 180ms ease-out backwards;
+  }
+
+  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(n + 4) {
+    animation-delay: 90ms;
+  }
+
+  /* A status that changed on screen rings once (StatusBadge sets data-changed) */
+  .badge[data-changed] {
+    position: relative;
+  }
+
+  .badge[data-changed]::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid currentcolor;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: ring 300ms ease-out;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes ring {
+    from {
+      opacity: 0.8;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+}
