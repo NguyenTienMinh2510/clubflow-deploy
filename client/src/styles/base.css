@@ -330,7 +330,7 @@ main.container {
 }
 
 /* A refusing action reads as one before the click */
-.btn.screening-reject:not(:hover) {
+.btn.screening-reject {
   border-color: var(--color-danger);
   background: var(--status-danger-bg);
   color: var(--status-danger-text);
@@ -748,27 +748,27 @@ textarea:focus-visible {
 }
 
 .badge-success {
-  color: #ffffff;
-  background: #15803d;
-  border-color: #15803d;
+  color: var(--color-on-primary);
+  background: var(--status-success-solid);
+  border-color: var(--status-success-solid);
 }
 
 .badge-warning {
-  color: #0f172a;
-  background: #fbbf24;
-  border-color: #fbbf24;
+  color: var(--color-text);
+  background: var(--status-warning-solid);
+  border-color: var(--status-warning-solid);
 }
 
 .badge-danger {
-  color: #ffffff;
-  background: #b91c1c;
-  border-color: #b91c1c;
+  color: var(--color-on-primary);
+  background: var(--color-danger);
+  border-color: var(--color-danger);
 }
 
 .badge-info {
-  color: #ffffff;
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .badge-neutral {
@@ -1028,17 +1028,17 @@ summary:focus-visible {
 
 /* Cards 3-5 of ApplicationScreening: Pending Review, Shortlisted, Rejected */
 .screening-counts .card:nth-child(n + 3) {
-  border-top: 6px solid #d97706;
+  border-top: 6px solid var(--status-warning-bar);
   background: var(--status-warning-bg);
 }
 
 .screening-counts .card:nth-child(4) {
-  border-top-color: #15803d;
+  border-top-color: var(--status-success-solid);
   background: var(--status-success-bg);
 }
 
 .screening-counts .card:nth-child(5) {
-  border-top-color: #b91c1c;
+  border-top-color: var(--color-danger);
   background: var(--status-danger-bg);
 }
 
