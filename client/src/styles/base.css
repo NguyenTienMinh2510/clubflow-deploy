@@ -748,27 +748,27 @@ textarea:focus-visible {
 }
 
 .badge-success {
-  color: var(--status-success-text);
-  background: var(--status-success-bg);
-  border-color: var(--status-success-border);
+  color: #ffffff;
+  background: #15803d;
+  border-color: #15803d;
 }
 
 .badge-warning {
-  color: var(--status-warning-text);
-  background: var(--status-warning-bg);
-  border-color: var(--status-warning-border);
+  color: #0f172a;
+  background: #fbbf24;
+  border-color: #fbbf24;
 }
 
 .badge-danger {
-  color: var(--status-danger-text);
-  background: var(--status-danger-bg);
-  border-color: var(--status-danger-border);
+  color: #ffffff;
+  background: #b91c1c;
+  border-color: #b91c1c;
 }
 
 .badge-info {
-  color: var(--status-info-text);
-  background: var(--status-info-bg);
-  border-color: var(--status-info-border);
+  color: #ffffff;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
 }
 
 .badge-neutral {
@@ -1021,6 +1021,27 @@ summary:focus-visible {
   }
 }
 
+/* ---------- Where attention is needed: pending rows and screening counts ---------- */
+.table-wrap tbody tr:has(.badge-warning) :is(td, th) {
+  background: var(--status-warning-bg);
+}
+
+/* Cards 3-5 of ApplicationScreening: Pending Review, Shortlisted, Rejected */
+.screening-counts .card:nth-child(n + 3) {
+  border-top: 6px solid #d97706;
+  background: var(--status-warning-bg);
+}
+
+.screening-counts .card:nth-child(4) {
+  border-top-color: #15803d;
+  background: var(--status-success-bg);
+}
+
+.screening-counts .card:nth-child(5) {
+  border-top-color: #b91c1c;
+  background: var(--status-danger-bg);
+}
+
 /* ---------- Effects: one-shot or pointer-driven, opacity and transform only ---------- */
 
 /* Pointing at a choice or a card makes it stand out, with or without motion */
@@ -1105,7 +1126,8 @@ summary:focus-visible {
     content: '';
     position: absolute;
     inset: -4px;
-    border: 2px solid currentcolor;
+    border: 2px solid;
+    border-color: inherit;
     border-radius: inherit;
     opacity: 0;
     pointer-events: none;
