@@ -1,11 +1,11 @@
 # PA6 — Timeline quay video main flow
 
-Kịch bản theo `PA6-oral-prep.md` §3, mỗi thao tác một dòng. Bước 5–10 đã chạy thật qua API từ seed ở tag `demo` (17/12/2026): làm đúng thứ tự dưới đây thì Confirm thành công. Tên nút, nhãn ô và dữ liệu lấy từ code và seed ở tag `demo` (`f01848f`). Thời gian là ước lượng, chỉnh lại sau lần tập đầu.
+Kịch bản theo `PA6-oral-prep.md` §3, mỗi thao tác một dòng. Bước 5–10 đã chạy thật qua API từ seed ở tag `demo` (17/12/2026): làm đúng thứ tự dưới đây thì Confirm thành công. Tên nút, nhãn ô và dữ liệu lấy từ code và seed ở tag `demo` (`f01848f`); bản demo live là tag `demo-2` (`4c00da7`), chỉ đổi màu và hiệu ứng ở client, tên nút và dữ liệu giữ nguyên. Thời gian là ước lượng, chỉnh lại sau lần tập đầu.
 Dòng ✱ là thử lỗi: bỏ hết thì còn khoảng 09:32.
 
 ## Trước khi quay (không tính giờ)
 
-- [ ] `git checkout demo`
+- [ ] `git checkout demo-2`
 - [ ] `cd server && npm run seed && npm start`
 - [ ] `cd client && npm run build && npx vite preview`
 - [ ] 4 cửa sổ trình duyệt riêng (profile riêng hoặc ẩn danh), mỗi cửa sổ đăng nhập sẵn:

@@ -5,7 +5,7 @@ Buổi: thứ Ba 29/12/2026, 13:30–17:10, **online trên Google Meet**; giờ 
 
 ## 0. Ba điều quyết định điểm
 
-1. **Laptop demo ở đúng tag `demo` (`f01848f`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207); server không đổi. Nhóm chạy `git log -1` và `git status` trên màn hình share: commit đã push, không có thay đổi chưa commit. Trước khi lên: `git checkout demo`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
+1. **Laptop demo ở đúng tag `demo-2` (`4c00da7`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207) và màu, hiệu ứng của #218; server không đổi. Tag `demo` (`f01848f`) là bản trước #218, giữ làm bản dự phòng; video nộp quay trên giao diện đó. Nhóm chạy `git log -1` và `git status` trên màn hình share: commit đã push, không có thay đổi chưa commit. Trước khi lên: `git checkout demo-2`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
 2. **Hai đơn của ví dụ phải tạo ngay trong buổi demo.** Seed đã có A01/A02 của `studentA`, nên demo dùng `studentB` nộp hai đơn mới (A14 Content, A15 Communications), giống video.
 3. **Lúc vấn đáp, assistant phải tắt.** Được dùng editor, terminal, `git show`, `git blame`, DevTools, chạy test. Nói "em chưa biết, em tra" rồi tra bằng công cụ thì được điểm; đoán bừa thì không.
 
@@ -23,13 +23,13 @@ Buổi: thứ Ba 29/12/2026, 13:30–17:10, **online trên Google Meet**; giờ 
 
 | Việc | Ai | Lệnh hoặc cách kiểm |
 |---|---|---|
-| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo` | Minh, Sơn | `git fetch origin tag demo && git checkout demo`, rồi `git rev-parse --short HEAD` ra `f01848f` và `git status` sạch (không dùng `git fetch --tags`: máy còn tag `final` cũ sẽ báo "would clobber existing tag" và dừng) |
+| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo-2` | Minh, Sơn | `git fetch origin tag demo-2 && git checkout demo-2`, rồi `git rev-parse --short HEAD` ra `4c00da7` và `git status` sạch (không dùng `git fetch --tags`: máy còn tag `final` cũ sẽ báo "would clobber existing tag" và dừng) |
 | PostgreSQL 17 chạy trên máy, không phụ thuộc mạng phòng | Minh, Sơn | `cd server && npm run seed && npm start` |
 | Front end đã build | Minh, Sơn | `cd client && npm run build && npx vite preview` |
 | 4 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn; cửa sổ studentA điền sẵn form Event Operations, chưa Submit (dùng cho F5) | Minh | exec, studentB, int-content, studentA |
 | DevTools mở tab Network ở cửa sổ Executive | Minh | |
 | File `cv.pdf` hợp lệ, một file không phải PDF, một PDF > 5 MB để thử lỗi | Sơn | để trên Desktop |
-| Mỗi người một máy riêng, vào Meet bằng camera và mic, repo ở tag `demo`; share **cả màn hình** (không share một tab) | cả 3 | |
+| Mỗi người một máy riêng, vào Meet bằng camera và mic, repo ở tag `demo-2`; share **cả màn hình** (không share một tab) | cả 3 | |
 | Sạc, mạng ổn định, thẻ sinh viên giơ lên camera đầu slot | cả 3 | |
 | Tập demo một lần từ máy tắt hẳn trong một cuộc Meet, bấm giờ ≤ 5 phút | cả 3 | tối 28/12 hoặc sáng 29/12 |
 | Video dự phòng mở sẵn: `nop-PA6/…_main-flow.mp4` | Minh | |

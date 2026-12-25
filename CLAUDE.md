@@ -137,10 +137,10 @@ gh pr list --author @me --json number,title,reviewDecision,mergeable,statusCheck
   - `dataviz` trước khi làm biểu đồ, ô thống kê hay số đếm (thống kê ở C7, số đếm lịch ở C8).
   - `webapp-testing` hoặc Playwright MCP để kiểm tra trên trình duyệt ở 360, 768 và 1280 px.
 - Skill nào không có thì nói rõ và làm theo quy tắc này. Lời khuyên của skill không bao giờ đè lên rubric, brief hay quy tắc này.
-- Phong cách: tối giản hiện đại. Card trắng viền nhạt có bóng nhẹ trên nền xám nhạt; màu xanh chỉ dùng cho một nút chính, link và bước hiện tại; màu trạng thái chỉ dùng ở chỗ có ý nghĩa. Màu chỉ lấy từ token trong `client/src/styles/`; mọi cặp chữ/nền đạt 4.5:1.
+- Phong cách: tối giản hiện đại. Card trắng viền nhạt có bóng nhẹ trên nền xám nhạt; nút chính và Sign out màu cam (`--color-cta`), màu xanh cho viền nút phụ, link, mục menu và bước hiện tại; màu trạng thái chỉ dùng ở chỗ có ý nghĩa. Màu chỉ lấy từ token trong `client/src/styles/`; mọi cặp chữ/nền đạt 4.5:1.
 - Thư viện animation: Motion (gói `motion`, `import { motion } from "motion/react"`), cài bằng npm và đóng gói vào `client/dist/`. Không CDN. Ghi trong `FRONTEND.md` → *Libraries* kèm lý do. Không dùng thư viện animation thứ hai.
 - Chỉ dùng animation ở chỗ giúp hiểu thay đổi: drawer CV mở cạnh danh sách (C7), chuyển màn, skeleton khi loading, dòng đổi trạng thái (Shortlisted, Rejected, Proposed, Conflict, Unassigned), thông báo kết quả (C11), và hiệu ứng mở đầu tuỳ chọn ở trang chiến dịch công khai (C1).
-- Ngắn: 150–300 ms, ease-out, chỉ opacity và transform. Không animation lặp hay trang trí trên các màn của luồng chính.
+- Ngắn: 150–300 ms, ease-out, chỉ opacity và transform. Không animation lặp hay trang trí trên các màn của luồng chính, trừ vệt sáng 2 giây trên nút chính và Sign out (#218, Minh quyết định cho bản demo).
 - Tôn trọng `prefers-reduced-motion`: bọc app trong `<MotionConfig reducedMotion="user">` để tắt animation với người dùng đã chọn giảm chuyển động.
 - Animation không bao giờ được: giấu dữ liệu trong lúc chờ (nội dung có trong DOM và đọc được ngay khi API trả lời), gây tràn ngang ở 360 px, để drawer che danh sách, làm vùng bấm nhỏ hơn 44 px, hay làm chậm nút đến mức mất click.
 
