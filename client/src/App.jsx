@@ -281,7 +281,7 @@ function Header() {
                     <span className="nav-role">{ROLE_NAME[user.role]}</span>
                   </span>
                 </span>
-                <button className="btn" type="button" onClick={out}>
+                <button className="btn btn-signout" type="button" onClick={out}>
                   Sign out
                 </button>
               </div>

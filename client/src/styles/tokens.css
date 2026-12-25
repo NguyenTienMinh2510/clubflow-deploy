@@ -74,10 +74,16 @@
   --color-primary-soft: #eff6ff;
   --color-primary-border: #bfdbfe;
   --color-on-primary: #ffffff;
+  --color-cta: #c2410c; /* 5.18:1 with white text */
+  --color-cta-hover: #9a3412; /* 7.31:1 with white text */
   --color-danger: #b91c1c; /* 6.47:1 with white text */
   --color-danger-hover: #991b1b;
 
   /* Status colours — always paired with words, >= 4.5:1 */
+  /* Solid fills for badges and count cards; illustrations keep the -bg/-text pairs */
+  --status-success-solid: #15803d; /* 5.02:1 with white text */
+  --status-warning-solid: #fbbf24; /* 10.69:1 with --color-text */
+  --status-warning-bar: #d97706;
   --status-success-text: #166534;
   --status-success-bg: #dcfce7;
   --status-success-border: #bbf7d0;

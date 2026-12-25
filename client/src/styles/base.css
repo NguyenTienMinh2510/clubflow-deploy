@@ -188,9 +188,9 @@ main.container {
 }
 
 .nav-links a.active {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-weight: 650;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
 }
 
 .nav-user {
@@ -286,32 +286,34 @@ main.container {
   gap: var(--space-2);
   min-height: var(--tap);
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border-strong);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   box-shadow: var(--shadow-xs);
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--color-subtle);
-  color: var(--color-text);
-}
-
-.btn-primary {
-  border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: 0 1px 2px rgb(29 78 216 / 0.22);
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+.btn-primary,
+.btn-signout {
+  border-color: var(--color-cta);
+  background: var(--color-cta);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 8px rgb(194 65 12 / 0.35);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-signout:hover:not(:disabled) {
+  background: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
   color: var(--color-on-primary);
 }
 
@@ -325,6 +327,18 @@ main.container {
   background: var(--color-danger-hover);
   border-color: var(--color-danger-hover);
   color: var(--color-on-primary);
+}
+
+/* A refusing action reads as one before the click */
+.btn.screening-reject {
+  border-color: var(--color-danger);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.btn.screening-reject:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
 }
 
 .btn:disabled {
@@ -734,27 +748,27 @@ textarea:focus-visible {
 }
 
 .badge-success {
-  color: var(--status-success-text);
-  background: var(--status-success-bg);
-  border-color: var(--status-success-border);
+  color: var(--color-on-primary);
+  background: var(--status-success-solid);
+  border-color: var(--status-success-solid);
 }
 
 .badge-warning {
-  color: var(--status-warning-text);
-  background: var(--status-warning-bg);
-  border-color: var(--status-warning-border);
+  color: var(--color-text);
+  background: var(--status-warning-solid);
+  border-color: var(--status-warning-solid);
 }
 
 .badge-danger {
-  color: var(--status-danger-text);
-  background: var(--status-danger-bg);
-  border-color: var(--status-danger-border);
+  color: var(--color-on-primary);
+  background: var(--color-danger);
+  border-color: var(--color-danger);
 }
 
 .badge-info {
-  color: var(--status-info-text);
-  background: var(--status-info-bg);
-  border-color: var(--status-info-border);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .badge-neutral {
@@ -1004,5 +1018,178 @@ summary:focus-visible {
   }
   .hub-banner-visual {
     display: none;
+  }
+}
+
+/* ---------- Where attention is needed: pending rows and screening counts ---------- */
+.table-wrap tbody tr:has(.badge-warning) :is(td, th) {
+  background: var(--status-warning-bg);
+}
+
+/* Cards 3-5 of ApplicationScreening: Pending Review, Shortlisted, Rejected */
+.screening-counts .card:nth-child(n + 3) {
+  border-top: 6px solid var(--status-warning-bar);
+  background: var(--status-warning-bg);
+}
+
+.screening-counts .card:nth-child(4) {
+  border-top-color: var(--status-success-solid);
+  background: var(--status-success-bg);
+}
+
+.screening-counts .card:nth-child(5) {
+  border-top-color: var(--color-danger);
+  background: var(--status-danger-bg);
+}
+
+/* ---------- Effects: one-shot or pointer-driven, opacity and transform only ---------- */
+
+/* Pointing at a choice or a card makes it stand out, with or without motion */
+@media (hover: hover) {
+  .application-window:has(:enabled):hover,
+  .setup-checkbox:has(:enabled):hover,
+  .select-control:has(:enabled):hover select {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn:hover:not(:disabled) {
+    box-shadow: var(--shadow-md);
+  }
+
+  .table-wrap tbody tr:hover {
+    background: var(--color-primary-soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .application-window,
+  .setup-checkbox,
+  .select-control,
+  .hub-card,
+  .campaign-position {
+    transition: transform 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .btn:hover:not(:disabled),
+    .application-window:has(:enabled):hover,
+    .setup-checkbox:has(:enabled):hover,
+    .select-control:has(:enabled):hover {
+      transform: scale(1.03);
+    }
+
+    .hub-card:hover,
+    .campaign-position:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* Load: rows, cards, the hero, empty states and messages rise in once */
+  .table-wrap tbody tr,
+  .hub-grid > *,
+  .setup-options > *,
+  .application-window-grid > *,
+  .interview-list .card,
+  .campaign-position,
+  .campaign-hero-copy > *,
+  .state-empty,
+  .field-error,
+  .alert,
+  p[role='status']:not(.state) {
+    animation: rise 180ms ease-out backwards;
+  }
+
+  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(n + 4) {
+    animation-delay: 90ms;
+  }
+
+  /* A status that changed on screen rings once (StatusBadge sets data-changed) */
+  .badge[data-changed] {
+    position: relative;
+  }
+
+  .badge[data-changed]::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid;
+    border-color: inherit;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: ring 300ms ease-out;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes ring {
+    from {
+      opacity: 0.8;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+}
+
+/* A light sweeps across an idle call to action; it stops while the button is in use */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary:not(:disabled),
+  .btn-signout {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:not(:disabled)::after,
+  .btn-signout::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-100%);
+    pointer-events: none;
+    animation: shine 2s ease-in-out infinite;
+  }
+
+  .btn-primary:is(:hover, :focus-visible, :active)::after,
+  .btn-signout:is(:hover, :focus-visible, :active)::after {
+    animation: none;
+  }
+
+  /* One light per screen: not on repeated buttons, and Sign out yields to the page's own action */
+  :is(.table-wrap, .campaign-position) .btn-primary::after,
+  body:has(main .btn-primary:not(:disabled)) .site-header :is(.btn-signout, .btn-primary)::after {
+    display: none;
+  }
+
+  @keyframes shine {
+    30%,
+    100% {
+      transform: translateX(250%);
+    }
   }
 }
