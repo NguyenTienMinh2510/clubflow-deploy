@@ -1180,6 +1180,12 @@ summary:focus-visible {
     animation: none;
   }
 
+  /* One light per screen: not on repeated buttons, and Sign out yields to the page's own action */
+  :is(.table-wrap, .campaign-position) .btn-primary::after,
+  body:has(main .btn-primary:not(:disabled)) .site-header :is(.btn-signout, .btn-primary)::after {
+    display: none;
+  }
+
   @keyframes shine {
     30%,
     100% {

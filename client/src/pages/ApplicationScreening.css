@@ -1,6 +1,7 @@
 .screening,
 .screening-list,
-.screening-detail {
+.screening-detail,
+.screening-drawer {
   min-width: 0;
 }
 .screening-heading {
@@ -131,7 +132,8 @@
   border-color: var(--status-danger-text);
 }
 @media (min-width: 1024px) {
-  .screening-with-detail {
+  /* :has, not the class: the columns stay until the closing drawer is gone */
+  .screening-workspace:has(> .screening-drawer) {
     grid-template-columns: minmax(41rem, 3fr) minmax(0, 2fr);
   }
 }

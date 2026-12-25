@@ -1,6 +1,6 @@
 import SelectControl from '../components/SelectControl.jsx'
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { RequireRole, useAuth } from '../lib/auth.jsx'
 import { api } from '../lib/api.js'
@@ -80,7 +80,12 @@ function Statistics({ counts }) {
       ].map(([value, label]) => (
         <div className="card" key={label}>
           <dt>{label}</dt>
-          <dd>{value}</dd>
+          <dd>
+            {/* key: a changed count replays the fade */}
+            <motion.span key={value} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+              {value}
+            </motion.span>
+          </dd>
         </div>
       ))}
     </dl>
@@ -425,18 +430,28 @@ function ScreeningWorkspace({ campaign }) {
             )
           )}
         </section>
-        {query.applicationId && (
-          <ApplicationDrawer
-            key={`${campaign.id}/${query.applicationId}`}
-            id={query.applicationId}
-            campaign={campaign}
-            onClose={closeDetail}
-            onReviewed={reviewed}
-            onBusy={setBusy}
-            busy={busy}
-            locked={locked || schedule.loading || Boolean(schedule.error)}
-          />
-        )}
+        {/* The wrapper stays for the closing fade; the keyed drawer inside resets per application */}
+        <AnimatePresence>
+          {query.applicationId && (
+            <motion.div
+              key="drawer"
+              className="screening-drawer"
+              exit={{ opacity: 0, x: 12 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              <ApplicationDrawer
+                key={`${campaign.id}/${query.applicationId}`}
+                id={query.applicationId}
+                campaign={campaign}
+                onClose={closeDetail}
+                onReviewed={reviewed}
+                onBusy={setBusy}
+                busy={busy}
+                locked={locked || schedule.loading || Boolean(schedule.error)}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </>
   )
