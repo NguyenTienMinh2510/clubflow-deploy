@@ -188,9 +188,9 @@ main.container {
 }
 
 .nav-links a.active {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-weight: 650;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
 }
 
 .nav-user {
@@ -286,32 +286,34 @@ main.container {
   gap: var(--space-2);
   min-height: var(--tap);
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border-strong);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   box-shadow: var(--shadow-xs);
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--color-subtle);
-  color: var(--color-text);
-}
-
-.btn-primary {
-  border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: 0 1px 2px rgb(29 78 216 / 0.22);
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+.btn-primary,
+.btn-signout {
+  border-color: var(--color-cta);
+  background: var(--color-cta);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 8px rgb(194 65 12 / 0.35);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-signout:hover:not(:disabled) {
+  background: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
   color: var(--color-on-primary);
 }
 
@@ -325,6 +327,18 @@ main.container {
   background: var(--color-danger-hover);
   border-color: var(--color-danger-hover);
   color: var(--color-on-primary);
+}
+
+/* A refusing action reads as one before the click */
+.btn.screening-reject:not(:hover) {
+  border-color: var(--color-danger);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.btn.screening-reject:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
 }
 
 .btn:disabled {

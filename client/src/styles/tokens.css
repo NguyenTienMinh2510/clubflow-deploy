@@ -74,6 +74,8 @@
   --color-primary-soft: #eff6ff;
   --color-primary-border: #bfdbfe;
   --color-on-primary: #ffffff;
+  --color-cta: #c2410c; /* 5.18:1 with white text */
+  --color-cta-hover: #9a3412; /* 7.31:1 with white text */
   --color-danger: #b91c1c; /* 6.47:1 with white text */
   --color-danger-hover: #991b1b;
 
