@@ -1172,7 +1172,7 @@ summary:focus-visible {
     background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.45), transparent);
     transform: translateX(-100%);
     pointer-events: none;
-    animation: shine 3s ease-in-out infinite;
+    animation: shine 2s ease-in-out infinite;
   }
 
   .btn-primary:is(:hover, :focus-visible, :active)::after,
