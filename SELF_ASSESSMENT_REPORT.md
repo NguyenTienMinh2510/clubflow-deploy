@@ -59,14 +59,14 @@ W1 follows one change: Anh's interview setup API (#97, route 03), done with Code
 | W1.2 Commit before handoff | 2 | 2 | Tests `5dc7cc9` committed before the implementation `af6af47`: `git diff 5dc7cc9 af6af47` is what the assistant wrote |
 | W1.3 Check after the change | 4 | 4 | `brief/pa4/evidence/24127014-setup-api/setup-final-test.txt`: `npm test` 31/32, actual 400, expected 409; `setup-corrected-test.txt`: 32/32 |
 | W1.4 What we changed or rejected | 4 | 4 | `b99ac36` corrects the assistant's inconsistent fixture (availability left on the old date) without touching any assertion; `HARNESS.md` incident 3 |
-| W1.5 AI-LOG entry | 2 | 2 | `ai-log/pa4/AI-LOG-24127014.md` P4-24127014-12: Changed and Rejected name `5dc7cc9`, `af6af47`, `b99ac36` |
+| W1.5 AI-LOG entry | 2 | 2 | `ai-log/pa4/AI-LOG-24127014.md` P4-24127014-12: Changed names `5dc7cc9` and `af6af47`, *Unexpected gate result* names `b99ac36`, Rejected says what was refused, Commit lists all three |
 | W2.1 Test run of the demo commit | 4 | 4 | CI run 51818080925 on `4c00da7`, green: https://github.com/NguyenTienMinh2510/clubflow/actions/runs/51818080925 |
 | W2.2 A check went red because of the assistant | 4 | 4 | Incident 6: `3a36a79` red (array decision answered 500), fixed by `19b88a5`; incident 10: `4719470` red, fixed by `d3f050a` |
 | W2.3 Stopping test edits | 4 | 4 | `.githooks/pre-commit` refuses placeholder assertions, `.skip`, `.only`, `todo` (added to the hook in `a14ea9f`, to `CLAUDE.md` in `4582fdf`), with its own test `scripts/pre-commit.test.mjs`; incident 8 is the time we caught it; `HARNESS.md` → *Weakened gates* |
 | W3.1 Instructions file | 2 | 2 | `CLAUDE.md`: stack, port 3001, gate commands, A01/A02 independence, files not to touch, the server's *never* list |
 | W3.2 Change after an incident | 2 | 2 | `4582fdf` after incident 8; `4b17053` after incident 2 (`HARNESS.md` → *Rules file timeline*) |
 | W3.3 A line that prevented a later mistake | 2 | 2 | The key-like string check named in `CLAUDE.md` (Git section) refused a real later commit: a database URL example in `HARNESS.md`, replaced by a pointer to `server/.env.example` (`ai-log/pa4/AI-LOG-24127079.md` line 419) |
-| W4.1 Changed / Rejected lines | 2 | 2 | P4-24127014-12: Changed names `5dc7cc9`, `af6af47` and the fixture correction `b99ac36`, Rejected refuses weakening the expected status, and `git show b99ac36 -- server/test` shows no assertion changed. P4-24127079-19: Changed names the red test `3a36a79` and its fix `19b88a5` |
+| W4.1 Changed / Rejected lines | 2 | 2 | P4-24127014-12: Changed names `5dc7cc9` and `af6af47`, the next line the fixture correction `b99ac36`; Rejected refuses weakening the expected status, and `git show b99ac36 -- server/test` shows no assertion changed. P4-24127079-19: Changed names the red test `3a36a79` and its fix `19b88a5` |
 | W4.2 Human gate | 2 | 2 | `HARNESS.md` → *Human gates*: merging the rebuilt test chain #170–#174 waited for the lecturer and Minh's approval (#106); changing a committed S5 assertion was Minh's decision (#109) |
 | W4.3 Tool: none | 2 | 2 | P4-24127014-14: Anh wrote the S1 assertion `assert.equal(injected.status, 404)` and its explanation without the assistant, so that one security assertion is the student's own reasoning; `HARNESS.md` → *Human gates*, last paragraph |
 | | **40** | **38** | |
