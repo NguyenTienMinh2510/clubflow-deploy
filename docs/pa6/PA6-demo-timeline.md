@@ -1,7 +1,8 @@
 # PA6 — Timeline quay video main flow
 
 Kịch bản theo `PA6-oral-prep.md` §3, mỗi thao tác một dòng. Bước 5–10 đã chạy thật qua API từ seed ở tag `demo` (17/12/2026): làm đúng thứ tự dưới đây thì Confirm thành công. Tên nút, nhãn ô và dữ liệu lấy từ code và seed ở tag `demo` (`f01848f`); bản demo live là tag `demo-2` (`4c00da7`), chỉ đổi màu và hiệu ứng ở client, tên nút và dữ liệu giữ nguyên. Thời gian là ước lượng, chỉnh lại sau lần tập đầu.
-Dòng ✱ là thử lỗi: bỏ hết thì còn khoảng 09:32.
+Đây là kịch bản nguồn đủ 46 dòng (11:15), không phải thời lượng nộp hay demo. Rubric: video nộp tối đa 4 phút, demo trực tiếp 5 phút (mục *Bản demo live 5 phút*).
+Dòng ✱ là thử lỗi, cắt được khi cần ngắn hơn, **trừ 9.3**: dòng này tạo Conflict mà 9.5 Resolve, và main flow của rubric bắt buộc có.
 
 ## Trước khi quay (không tính giờ)
 
@@ -70,7 +71,7 @@ Quay hỏng giữa chừng: `npm run seed` lại, làm lại bước chuẩn b�
 | 14.1 | 10:45 | 10:57 | 12 | studentB | Menu **Notifications** → 2 thông báo kết quả của A14 và A15 | Minh |
 | 14.2 | 10:57 | 11:15 | 18 | studentB | Menu **My applications** → cột *Final result*: A14 Pass, A15 Fail; A13 bị Rejected ở *CV screening* | Minh |
 
-Tổng 675 giây (11:15), dùng để quay video. Bỏ 7 dòng ✱ (103 giây) còn 572 giây (09:32). Các dòng 7.2–7.4, 9.1–9.2 và 12.3 cộng lại 105 giây.
+Tổng 675 giây (11:15) cho cả kịch bản nguồn. Bỏ 6 dòng ✱ khác 9.3 (83 giây) còn 592 giây (09:52). Các dòng 7.2–7.4, 9.1–9.2 và 12.3 cộng lại 105 giây.
 
 ## Bản demo live 5 phút (29/12)
 
