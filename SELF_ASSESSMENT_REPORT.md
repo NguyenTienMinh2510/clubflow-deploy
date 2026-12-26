@@ -8,7 +8,7 @@ Team 24127014-24127079-24127233 · CSC13008 · 24KTPM1
 
 Draft of 22 December 2026, written on `main` `7fcc0d4`. The build we demo is tag `demo-2` (`4c00da7`, `main` after #218); it adds client colours and effects to tag `demo` (`f01848f`), the build of the recorded video, and changes no server code (`git diff demo demo-2 -- server mock docs/api` is empty). The PA#5 self-assessment is the version of this file at tag `final`.
 
-**DRAFT — the shares in section 1 are an equal split; each member agrees on #211 before 26/12 22:00. Copy this content into the PA#6 template from Classroom and export it to PDF.**
+**DRAFT — Anh and Sơn agreed to the shares in section 1 on #211 on 26 December 2026. Copy this content into the PA#6 template from Classroom and export it to PDF.**
 
 Total we claim: **98 / 100** (build 60 + workflow 38).
 
@@ -20,19 +20,19 @@ Total we claim: **98 / 100** (build 60 + workflow 38).
 | Nguyễn Trường Sơn (24127233) | F5, F6, F7, F10 (C5–C7, C10); routes 04, 06; R2–R4, R8 assessments, S4, S5 | Review of #208 with an isolated run (server 110/110, demo scenario 64/64 checks on `demo`); notes on #200; narration | 33 % |
 | Nguyễn Tiến Minh (24127079) | F2, F8, F9, F11 (C2, C8, C9, C11); the shared client; routes 01, 05, 07; R5–R8 results, S1–S3; rules file, hook, CI, `HARNESS.md` | C5 availability picker #206 (`0eddb3e`); demo script and timeline #208, #216; the screen recording; oral question sets; merging logs; this report | 34 % |
 
-Evidence for the shares, on `main` (non-merge commits, both e-mail identities of each member counted):
+Evidence for the shares, at tag `demo-2` (`4c00da7`). Commits: `git shortlog -sne --no-merges demo-2`, all e-mail identities of a member added together. Lines: the added column of `git log demo-2 --no-merges --numstat` over the listed paths, without `package-lock.json`.
 
 | Member | Commits | Lines added in `client/`, `server/`, `mock/`, `docs/api/`, `tools/`, `scripts/`, `.githooks/`, `.github/` |
 |---|---:|---:|
-| Anh | 113 (24 %) | 6,911 (24 %) |
-| Sơn | 135 (28 %) | 9,051 (32 %) |
-| Minh | 233 (48 %) | 12,457 (44 %) |
+| Anh | 106 (22 %) | 6,911 (24 %) |
+| Sơn | 135 (28 %) | 9,051 (31 %) |
+| Minh | 249 (51 %) | 12,880 (45 %) |
 
 We declare an equal split. Each member owns four features or three plus the setup locks, the server routes and tests behind them, and a part of the PA#6 hand-in. Minh's higher commit count comes mostly from coordination (the shared client, the harness, merges of logs and reports); Anh's demo video and the screenshots and evidence of #204/#205 are not code lines.
 
 ## 2. The final build — 60 points
 
-We demo live, on the real back end, one signed-in window per role, from seed data. Step numbers refer to `docs/pa6/PA6-demo-timeline.md`; the 5-minute live plan is the section *Bản demo live 5 phút*, and every other row is ready when you ask for it. The recording shows all 46 rows.
+We demo live, on the real back end, one signed-in window per role, from seed data. Step numbers refer to `docs/pa6/PA6-demo-timeline.md`; the 5-minute live plan is the section *Bản demo live 5 phút*, and every other row is ready when you ask for it.
 
 | # | Feature | Max | We claim | Where we show it |
 |---|---|---:|---:|---|
@@ -62,11 +62,11 @@ W1 follows one change: Anh's interview setup API (#97, route 03), done with Code
 | W1.5 AI-LOG entry | 2 | 2 | `ai-log/pa4/AI-LOG-24127014.md` P4-24127014-12: Changed and Rejected name `5dc7cc9`, `af6af47`, `b99ac36` |
 | W2.1 Test run of the demo commit | 4 | 4 | CI run 51818080925 on `4c00da7`, green: https://github.com/NguyenTienMinh2510/clubflow/actions/runs/51818080925 |
 | W2.2 A check went red because of the assistant | 4 | 4 | Incident 6: `3a36a79` red (array decision answered 500), fixed by `19b88a5`; incident 10: `4719470` red, fixed by `d3f050a` |
-| W2.3 Stopping test edits | 4 | 4 | `.githooks/pre-commit` refuses placeholder assertions, `.skip`, `.only`, `todo` (`4582fdf`), with its own test `scripts/pre-commit.test.mjs`; incident 8 is the time we caught it; `HARNESS.md` → *Weakened gates* |
+| W2.3 Stopping test edits | 4 | 4 | `.githooks/pre-commit` refuses placeholder assertions, `.skip`, `.only`, `todo` (added to the hook in `a14ea9f`, to `CLAUDE.md` in `4582fdf`), with its own test `scripts/pre-commit.test.mjs`; incident 8 is the time we caught it; `HARNESS.md` → *Weakened gates* |
 | W3.1 Instructions file | 2 | 2 | `CLAUDE.md`: stack, port 3001, gate commands, A01/A02 independence, files not to touch, the server's *never* list |
 | W3.2 Change after an incident | 2 | 2 | `4582fdf` after incident 8; `4b17053` after incident 2 (`HARNESS.md` → *Rules file timeline*) |
 | W3.3 A line that prevented a later mistake | 2 | 2 | The key-like string check named in `CLAUDE.md` (Git section) refused a real later commit: a database URL example in `HARNESS.md`, replaced by a pointer to `server/.env.example` (`ai-log/pa4/AI-LOG-24127079.md` line 419) |
-| W4.1 Changed / Rejected lines | 2 | 2 | Every entry in `ai-log/pa4/` and `ai-log/pa6/` has Changed and Rejected lines with commit hashes, for example P4-24127079-19 (`3a36a79`, `19b88a5`) |
+| W4.1 Changed / Rejected lines | 2 | 2 | P4-24127014-12: Changed names `5dc7cc9`, `af6af47` and the fixture correction `b99ac36`, Rejected refuses weakening the expected status, and `git show b99ac36 -- server/test` shows no assertion changed. P4-24127079-19: Changed names the red test `3a36a79` and its fix `19b88a5` |
 | W4.2 Human gate | 2 | 2 | `HARNESS.md` → *Human gates*: merging the rebuilt test chain #170–#174 waited for the lecturer and Minh's approval (#106); changing a committed S5 assertion was Minh's decision (#109) |
 | W4.3 Tool: none | 2 | 2 | P4-24127014-14: Anh wrote the S1 assertion `assert.equal(injected.status, 404)` and its explanation without the assistant, so that one security assertion is the student's own reasoning; `HARNESS.md` → *Human gates*, last paragraph |
 | | **40** | **38** | |
