@@ -6368,3 +6368,103 @@ Sau khi hoàn thành, gửi tôi link PR, commit hash, trạng thái CI và nh�
 
 Kết thúc công việc tại đây để tôi tập trung ôn tập vấn đáp PA6.
 ~~~~
+
+<!-- 26/12 — final audit, then closing the remaining obligations -->
+
+#### Prompt 41 — 26/12 22:32, final audit of personal obligations (Claude Code)
+
+~~~~text
+Tôi là Nguyễn Trường Sơn (MSSV 24127233, GitHub: TruongSn), thành viên nhóm đồ án PTUDW — ClubFlow.
+
+Hãy thực hiện FINAL AUDIT để xác định toàn bộ công việc cá nhân tôi còn phải hoàn thành trước khi kết thúc đồ án.
+
+**Quy trình:**
+1. Đồng bộ và kiểm tra trạng thái mới nhất của `origin/main`, GitHub Issues, Pull Requests.
+2. Đọc `AGENTS.md`, `CLAUDE.md`, tài liệu phân công, yêu cầu đồ án, các yêu cầu PA và deadline liên quan.
+3. Đối chiếu nhiệm vụ được giao cho tôi với code, commit, PR, tài liệu, kết quả kiểm thử và yêu cầu nghiệm thu thực tế.
+4. Kiểm tra các công việc tồn đọng, bị block, chưa merge, chưa nghiệm thu hoặc chưa đủ minh chứng.
+5. Kiểm tra AI-LOG, brief, báo cáo, demo, video và các yêu cầu nộp bài cá nhân.
+6. Xác định những việc đã hoàn thành nhưng chưa được cập nhật trạng thái trên GitHub.
+
+**Yêu cầu báo cáo:**
+
+- Tổng quan tiến độ cá nhân.
+- Danh sách công việc còn lại, sắp xếp theo mức độ ưu tiên.
+- Với mỗi công việc, ghi rõ:
+  - Issue/PR và tài liệu liên quan.
+  - Trạng thái thực tế và bằng chứng.
+  - Phần còn thiếu.
+  - Có bắt buộc hay không.
+  - Có phụ thuộc thành viên khác hay không.
+  - Hành động cụ thể để hoàn thành.
+  - Thời gian dự kiến.
+
+Phân loại thành:
+- DONE
+- ACTION REQUIRED
+- BLOCKED
+- WAITING FOR REVIEW
+- OPTIONAL
+
+**Nguyên tắc:**
+- Chỉ tập trung vào trách nhiệm của Nguyễn Trường Sơn.
+- Không nhận thêm tính năng hoặc công việc ngoài phạm vi.
+- Không đánh dấu hoàn thành nếu chưa có bằng chứng.
+- Không suy diễn trạng thái từ dữ liệu cũ.
+- Phân biệt rõ implementation, testing, acceptance và submission.
+- Chỉ audit, không sửa code, commit, đăng comment, approve hoặc merge PR.
+
+Cuối cùng, đưa ra checklist tối thiểu những việc tôi phải làm để có thể chính thức kết thúc đồ án mà không bỏ sót trách nhiệm cá nhân.
+~~~~
+
+#### Prompt 42 — 26/12 22:37, close the remaining obligations (Claude Code)
+
+~~~~text
+Dựa trên Final Audit ngày 26/12/2026 lúc 22:35, hãy hỗ trợ tôi hoàn tất các trách nhiệm cá nhân còn lại của đồ án ClubFlow.
+
+Thực hiện theo thứ tự:
+
+**1. Issue #211 và PR #217**
+- Kiểm tra lại trạng thái mới nhất.
+- Kiểm chứng số liệu đóng góp, số commit và các nhiệm vụ được ghi nhận của tôi.
+- Review PR #217, tập trung vào độ chính xác của báo cáo.
+- Hỏi tôi xác nhận tỷ lệ đóng góp 33% và việc đã thực hiện narration hay chưa trước khi đăng comment hoặc approve.
+- Không approve báo cáo nếu còn sai sót ảnh hưởng đến điểm hoặc ghi nhận đóng góp.
+
+**2. PR #214 và AI-LOG**
+- Kiểm tra trạng thái review, CI và quy định merge của nhóm.
+- Cập nhật brief và AI-LOG với những phiên làm việc thực tế còn thiếu, bao gồm final audit và phiên xử lý hiện tại.
+- Ưu tiên hoàn thiện trong PR hiện tại nếu phù hợp quy định, tránh tạo PR thừa.
+- Kiểm tra đầy đủ tính chính xác và chạy các validation cần thiết.
+- Merge nếu đủ điều kiện và được phép theo quy định repo. Nếu cần review lại sau khi cập nhật, yêu cầu Minh review.
+- Thông báo Minh trên GitHub để gộp nội dung PA6 vào AI-LOG chung.
+- Không tự điền thông tin human verification hoặc bằng chứng không có thật.
+
+**3. Máy dự phòng**
+- Bảo toàn toàn bộ thay đổi cá nhân chưa commit, đặc biệt là ghi chú học tập.
+- Xác minh tag demo được nhóm chốt trước khi checkout.
+- Thiết lập môi trường chạy ClubFlow, PostgreSQL, biến môi trường, dependencies và seed.
+- Kiểm tra server, client, build và các chức năng cần thiết cho demo.
+- Chuẩn bị các file kiểm thử upload CV theo kịch bản.
+- Không thay đổi source code hoặc commit file cấu hình chứa secrets.
+
+**4. Chuẩn bị vấn đáp**
+- Đọc PA6-oral-prep.md và đối chiếu với code thực tế ở phiên bản demo.
+- Tổng hợp những nội dung cá nhân tôi bắt buộc phải hiểu, các commit quan trọng, luồng xử lý, incident và câu hỏi giám khảo có thể hỏi.
+- Chuẩn bị tài liệu ôn tập tập trung đúng phần tôi phụ trách, dễ hiểu và có câu trả lời mẫu.
+- Không đánh dấu checklist ôn tập hoàn thành thay tôi.
+
+**Nguyên tắc chung**
+- Chỉ xử lý nhiệm vụ thuộc trách nhiệm của Nguyễn Trường Sơn.
+- Không phát triển thêm tính năng.
+- Tuân thủ AGENTS.md và CLAUDE.md.
+- Ưu tiên hoàn tất các công việc ảnh hưởng trực tiếp đến việc nộp bài trước 27/12 lúc 18:00.
+- Chủ động thực hiện những việc đã đủ điều kiện, chỉ hỏi tôi khi cần xác nhận cá nhân hoặc quyền hạn chưa rõ.
+- Báo cáo kết quả cuối cùng bằng checklist DONE, ACTION REQUIRED và BLOCKED, kèm bằng chứng cụ thể.
+~~~~
+
+Answers given during Prompt 42 through the assistant's question dialog (the options were written by the assistant, the choice is mine):
+
+- Share of 33%: "Đồng ý 33%".
+- Narration: "Có, có trong video".
+- PR #214: "Merge ngay, PR nhỏ sau".
