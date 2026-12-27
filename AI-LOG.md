@@ -3648,3 +3648,340 @@ Entry IDs are `P4-24127079-<n>`; prompts are in `brief/pa4/brief-24127079.md`.
 **Checks:** AI-run. No `npm test`, no web run and no browser run in these sessions. A Docker script to time `npm test` was written and never run. For this commit: `npm run format:check` in `server/` and `client/` (it does not cover these Markdown files), and the diff of the two files has added lines only.
 **Not done / limits:** The review and merge of this entry's PR; Minh has to bring it into the root `AI-LOG.md` and `brief.md` before the `final` tag. Anything after Prompt 51, including Sơn's answer on this draft, is not recorded here.
 **Commit:** This documentation commit on `docs/son-ai-log-41`.
+
+## PA6
+
+Entries from `ai-log/pa6/` grouped by member, unchanged except for one detail: P6-24127233-07 says its commit is pending in the source file; here it names `6eb1b7d` (PR #214).
+
+### Phạm Nhựt Anh (24127014)
+
+Entries 05–11 were reconstructed on 2026-12-22 from the available conversation, local deliverables and GitHub records. See the matching IDs in [Anh’s brief](../../brief/pa6/brief-24127014.md). Checks are assistant observations unless attributed otherwise. Local deliverables stay outside Git.
+
+#### P6-24127014-01 · 2026-12-12 · #204 · Before screenshots
+
+- Tool — Codex, PowerShell, Playwright with Chrome, Git and GitHub CLI.
+- Asked for — Plan responsive improvements and implement them subject to review by Minh and Sơn.
+- Kept — Separate checkout at fdc14b4, isolated Express and PostgreSQL seed, 45 full-page captures for 15 views, geometry measurements and a proposed change table.
+- Changed — Repeated early captures showing loading placeholders after waiting for the data and fonts. Used the schedule test scenarios and a SQL fixture on the isolated database for later states. See [capture notes](../../checks/ui/204-before.md).
+- Rejected — Reusing a dirty local UI as the baseline, changing the submitted final build, adding dependencies or editing application code before approval. See `git show --stat e8a12d8`.
+- Checks — Verified PNG sizes against measured page heights and viewport widths, checked for horizontal page overflow and loading or retry text. No product changes or end-to-end acceptance claim. Evidence snapshot at e8a12d8.
+- Commit — e8a12d8 · docs(ui): record pre-change screenshots and proposed scope for #204 (this entry and evidence).
+
+#### P6-24127014-02 · 2026-12-12 · Local UI preview · #204
+
+- Tool — Codex, Playwright/Chrome, PowerShell, Vite, PostgreSQL, Express and Node test runner.
+- Asked for — Implement the UI locally for Anh to review before any PR.
+- Kept — Page-specific CSS, native disclosure groups, one C5 form with mounted fields, ordinary React state, the existing API and validation helpers.
+- Changed — Replaced the up-front peer approval step with private review at Anh's request. Used separate databases for screenshots, automated tests, the end-to-end scenario and the untouched preview. Rechecked C1 request counts on the production build after development StrictMode triggered two intercepted requests.
+- Rejected — New routes, dependencies, server edits, changes to the submitted tag and publishing the work remotely. See `git show --stat 816d379`.
+- Checks — [Evidence and limitations](../../checks/ui/204-preview.md). The unchanged mock did not pass 16 contract examples. The browser/API scenario is not a manual 14-step demo. Evidence snapshot at 816d379.
+- Commit — 816d379 · feat(ui): simplify campaign setup and guide applicants through three steps (local preview and evidence).
+
+#### P6-24127014-03 · 2026-12-12 · Cross-screen UI review · #204
+
+- Tool — Codex, PowerShell, Chrome via Playwright, Git, GitHub CLI, Express and PostgreSQL.
+- Asked for — Improve the five reported spacing problems and similar controls, verify the code, commit and request review from Minh and Sơn.
+- Kept — Native selects, fieldsets and labels, a mounted application form, existing routes and API requests, system contrast fallback and 16 px minimum text.
+- Changed — Aligned the shared header, form titles, read-only time ranges, workflow links, mobile application rows and status controls. Included a development-only demo account picker and updated FRONTEND.md. Anh requested joint review after local implementation, so the shared changes still needed peer review at that point.
+- Rejected — No tag move, backend or contract edits, production login shortcut, new dependency or automatic merge. See `git show --stat 4cb0463`.
+- Checks — Clean client and server installs, format and lint passed. Client build passed with a chunk warning and lint reported three existing React warnings. Server 110/110, hook 5/5. Chrome and real API checks used a separate database, including the A08 fixture for confirmation. The mock checker matched main at 153/169 with the same 16 failures. See [comparison images and reproduction steps](../../checks/ui/204-preview.md). Evidence snapshot at 4cb0463.
+- Commit — 4cb0463 · feat(client): refine role navigation and responsive recruitment forms (#204).
+
+#### P6-24127014-04 · 2026-12-14 · PR #205 review follow-up
+
+- Tool — Codex, Chrome via Playwright, PowerShell, PostgreSQL 17, Node and GitHub CLI.
+- Asked for — Fix all five items from Minh, verify them, update the existing PR and request review again.
+- Kept — Manual sign-in, native form controls, existing API fields, duplicate handling and the responsive drawer.
+- Changed — Scoped the red text to the initial close action. Removed the demo picker and its styles. Gave the application list enough space for the Details column. Used closedEarlyAt on both public and application pages, and handled a closing conflict during submission while retaining inputs.
+- Rejected — No new mock account, backend edits, hardcoded credentials or automatic merge. See `git show --stat dabd685`.
+- Checks — Client and server clean installs, formatting and lint passed. Client build passed with the existing chunk warning and three existing React lint warnings. Server 110/110 and hooks 5/5. Verified manual login with mock and Express, C3/C4 error focus, C5 validation and file retention, a real early closure and 409, and [responsive screenshots](../../checks/ui/204-preview.md). At 360 px the application table still scrolls within its own region. Evidence snapshot at dabd685.
+- Commit — dabd685 · fix(client): address sign-in, screening and early closure review feedback (#205).
+
+#### P6-24127014-05 · Study guide and application launch
+
+- Tool — Codex, local HTML and browser checks.
+- Asked for — Explain C1, C3 and C4 through the UI and code, with questions and ways to verify the answers.
+- Kept — A local question bank, illustrated HTML guide and file references.
+- Changed — Expanded short answers into screen-by-screen walkthroughs with screenshots and code locations.
+- Rejected — Treating local study notes as evidence of a successful live demo of fdc14b4.
+- Checks — `Get-ChildItem ../output/*clubflow*` locates the guide and viewport checks on Anh’s machine. Compare the earlier campaign screen with `git show fdc14b4:client/src/pages/PublicCampaign.jsx`.
+- Commit — Local materials only. fdc14b4 identifies the earlier build.
+
+#### P6-24127014-06 · Integration and C5 review · 15 December
+
+- Tool — Codex, GitHub CLI, Playwright with Chrome, Express and isolated PostgreSQL.
+- Asked for — Check peer feedback, follow up on the UI PR and continue pending repository tasks.
+- Kept — Minh’s approval on #205 and the [C5 review](https://github.com/NguyenTienMinh2510/clubflow/pull/207#pullrequestreview-6344697176).
+- Changed — Checked selection by keyboard and by hour, then retried a simulated validation failure against the real API.
+- Rejected — Counting the injected 400 as a real server response or attributing Minh’s 0eddb3e implementation to Anh.
+- Checks — `gh pr view 207 --json reviews` records four distinct IDs on A14, one real POST after double submit and checks at 360/768/1280. `gh pr view 205 --json reviews` records Minh’s approval.
+- Commit — b51f10c merged #205. Reviewed 0eddb3e in #207, merged as f01848f.
+
+#### P6-24127014-07 · Script review and re-review · 16–17 December
+
+- Tool — Codex, Git and GitHub CLI.
+- Asked for — Check Minh’s changes to #208 and whether Sơn had approved before merging.
+- Kept — [Nine review findings](https://github.com/NguyenTienMinh2510/clubflow/pull/208#pullrequestreview-6370349067) and the [follow-up](https://github.com/NguyenTienMinh2510/clubflow/pull/208#pullrequestreview-6384264325).
+- Changed — Rechecked A12/A13 screening, A08 assignment and studentA’s late submission against the seed and confirmation guards. Resolved the nine threads.
+- Rejected — Treating the approval of f82af36 as a timed rehearsal or as evidence that Sơn had already approved.
+- Checks — `git diff 66d1394 f82af36 -- docs/pa6` and `git show f01848f:server/src/schedule.js`. The later rubric correction is in entry 09.
+- Commit — Reviewed 66d1394 and f82af36. The eventual merge was 7fcc0d4.
+
+#### P6-24127014-08 · Local cleanup · 17 December
+
+- Tool — Codex, PowerShell, Git and disk-cleaner.
+- Asked for — Remove obsolete review artifacts safely.
+- Kept — Main checkout, branches, UI stash and uploads.
+- Changed — Removed the pr205-review checkout after checking ignored paths, then cleared disposable Vite caches.
+- Rejected — Forcing worktree removal or dropping the stash merely because dabd685 had merged.
+- Checks — `git rev-list --count dabd685 --not origin/main` returned 0. `git worktree list` and `git stash list` confirmed the remaining checkout and stash.
+- Commit — Local cleanup only. b51f10c contains dabd685.
+
+#### P6-24127014-09 · Classroom and rubric correction · 17 December
+
+- Tool — Codex, in-app browser, PDF text extraction and GitHub CLI.
+- Asked for — Check video status, collect course materials and compare #208 with the revised assignment.
+- Kept — A local Classroom archive and a [correction for Minh](https://github.com/NguyenTienMinh2510/clubflow/pull/208#issuecomment-7809881439).
+- Changed — Corrected the earlier seven-minute advice to a recording of at most four minutes and a five-minute live demo. Kept the same-applicant conflict and resolution. Separated the four-minute workflow presentation.
+- Rejected — Using the obsolete 40/60 build/explanation split in f82af36 or inferring that an absent repository video meant no recording existed.
+- Checks — Compared `git show 7fcc0d4:docs/pa6/PA6-oral-prep.md` at audit time with the Classroom rubric, pages 1–2 and 4–5. Build 60 and workflow 40. `gh issue view 213` later reported a Drive video. Its duration was not verified.
+- Commit — Comment only. 7fcc0d4 still contains the earlier timing.
+
+#### P6-24127014-10 · Title cards and UI prompt recap
+
+- Tool — Codex, Node, SVG and headless Chrome.
+- Asked for — Prepare two graphics and summarize the UI design constraints.
+- Kept — Inter, BrandMark and the application palette.
+- Changed — Adjusted end-card spacing and expanded the recap with select padding, control alignment and spacing between related fields.
+- Rejected — Using the unrelated favicon as the product mark or presenting the recap as the original #204 prompt at e8a12d8.
+- Checks — `git show f01848f:client/src/components/Illustrations.jsx` and `git show f01848f:client/src/styles/tokens.css` identify the sources. Local PNG header checks returned 3840 × 2160 for both cards.
+- Commit — Local PNGs and chat text only. f01848f supplied the design reference.
+
+#### P6-24127014-11 · Evidence handoff for #209 and #211 · 22 December
+
+- Tool — Codex, GitHub CLI, Node, PowerShell and isolated PostgreSQL 17.
+- Asked for — Complete Anh’s records, run the gates, request Minh’s review and identify workflow evidence.
+- Kept — The individual file split in #209 and the shared issue convention in #214.
+- Changed — Linked the original entries to commits and separated historical checks from this audit. Added Git for Windows sh to the process PATH after the first hook run failed.
+- Rejected — Closing #209 for all members, editing the shared report or using a documentation-only diff against 7fcc0d4 as proof of a live demo.
+- Checks — `git diff --stat f01848f 7fcc0d4` listed two documentation files. `node --test scripts/pre-commit.test.mjs scripts/next-steps.test.mjs` passed 14/14 on retry without edits. Client and server format and lint passed, client build passed with existing warnings, and server `npm test` passed 110/110 against a disposable database.
+- Commit — This documentation commit on log/209-pa6-24127014. Locate with `git log --oneline -- ai-log/pa6/AI-LOG-24127014.md`.
+
+### Nguyễn Tiến Minh (24127079)
+
+#### 2026-12-14 · #206 · C5 availability picker grouped by hour
+
+- Tool — Claude Code (plan, review, screenshots, issue and PR), Codex `gpt-6.3-astra` (implementation), Playwright with Chrome, Express and PostgreSQL 17 in Docker.
+- Asked for — A more compact way to pick many back-to-back 20-minute interview windows on the C5 availability step, with a subtle note on the window length, implemented by Codex and shown to Anh and Sơn as in #204.
+- Kept — Windows grouped by date and hour with a visible hour label; start time only in each box with the full range kept as the checkbox's accessible name; one "Select all"/"Clear" button per hour; a merged-range summary (`09:00 – 10:00, 11:00 – 11:20`) reused in the application summary; window length computed from `campaign.interviewWindows`, with full ranges as a fallback when lengths differ.
+- Changed — The first note only gave the length; Minh asked for it to say the shown times are start times, so it now reads "Times shown are start times. Each window lasts 20 minutes." Retook full-page screenshots after scrolling to the top because the sticky header appeared mid-page.
+- Rejected — Drag-to-select ranges (hard with a keyboard and on phones) and a single from/to range (cannot express 9:00 and 11:00 without 10:00). No API, server, mock or shared-file change, no new dependency.
+- Checks — Client `format:check`, `lint` (3 existing warnings), `build` (existing chunk warning) passed; diff against `style/204-local-preview` in `server`, `docs/api`, `mock`, `BACKEND.md` is empty. On the real back end at 360/768/1280: no horizontal overflow, boxes 44 px high, hour buttons 44 px, note 16 px muted. F5 cases rerun: fewer than three windows refused on the fieldset, an injected contract-shaped `400` on `windowIds` shown on the fieldset with choices kept, double-click sends one POST (A14 `201`), A15 `201`, duplicate `409` with "Open existing application A14", campaign closed while filling `409` with data kept. Images in `checks/ui/c5-picker-*`.
+- Commit — style(apply): group interview windows by hour with start times and merged ranges (#206).
+
+#### 2026-12-22 · #200 · PA6 demo documents against the 29/12 rubric
+
+- Tool — Claude Code (Claude Opus 5.5), Git, GitHub CLI, Python for the text replacements.
+- Asked for — Fix `docs/pa6/` as Sơn asked on #200 and add *Save as Draft*, which the rubric's F3 names but the demo script left out.
+- Kept — `PA6-oral-prep.md`: Google Meet 13:30–17:10, team mark = build 60 + workflow 40 with the share × oral-level factor, the 15-minute slot from the rubric (commit 30 s, slides 30 s, main flow 5 min, workflow 4 min, about 1½ min of questions each), a 5-minute rehearsal, Save as Draft in step 2, A06 in the step 9 Conflict and in the 409 message. `PA6-demo-timeline.md`: Save as Draft in 2.4, A06 in 9.3 and 9.4, the 105-second sum Sơn found, and a 5-minute live plan (285 s at the recording's pace, taken from the 17/12 recording marks) with the remaining rows listed by F for when the examiners ask.
+- Changed — The step 9.4 message and the A06 Conflict were checked against the frames of the edited demo video, not against a new run.
+- Rejected — The 4-minute video limit in the rubric: Minh decided the 6:53 video stays. Not done here: the slides and video limits of the old rubric in other files, and a timed live rehearsal.
+- Checks — `git diff --stat` shows only the two `docs/pa6/` files and this log; the 5-minute table sums to 285 s. No app run; the 5-minute plan still needs one timed rehearsal on 28/12.
+- Commit — docs(pa6): apply the 29/12 rubric and Sơn's #200 notes to the demo script (#200).
+
+#### 2026-12-25 · hover, load and status effects
+
+- Tool — Claude Code, Playwright, Vite dev server and the mock API.
+- Asked for — A slight zoom and highlight when the pointer is on a button or a choice, plus the load and component effects suggested in the same session.
+- Kept — In `base.css`: hover zoom and highlight for buttons, checkbox choices, selects and clickable cards, a press state, a one-time rise for rows, cards, the hero, empty states and messages. In `StatusBadge`: one ring when a status changes on screen. Opacity and transform only, no loop, all motion behind `prefers-reduced-motion: no-preference`.
+- Changed — Table rows are highlighted on hover but not zoomed.
+- Rejected — Shimmer skeleton (a looping animation, against `CLAUDE.md`). The drawer exit, count fade and row reorder were not done: they need page files owned by other members.
+- Checks — `format:check`, `lint` (3 existing warnings) and `build` (existing chunk warning) passed. On the mock at 1280 px the hover transforms applied and reduced motion gave `none`; at 360 px no horizontal overflow on the campaign, setup and schedule screens. The status ring was not checked in the browser.
+- Commit — style(client): add hover, load and status effects.
+
+#### 2026-12-25 · high-contrast buttons
+
+- Tool — Claude Code, Playwright, Vite dev server and the mock API.
+- Asked for — Stronger colours: high-contrast calls to action, an emphasised Sign out and more visible buttons.
+- Kept — Orange `--color-cta` tokens (white text 5.18:1 and 7.31:1) for primary buttons and Sign out; blue 2 px outline that fills on hover for other buttons; solid blue current nav item; red Reject Candidate.
+- Changed — Departs from the `CLAUDE.md` style rule that keeps blue for one primary button, links and the current step; Minh asked for it.
+- Rejected — None.
+- Checks — `format:check`, `lint` (3 existing warnings), `build` passed. Screenshots on the mock at 1280 px for campaign and applications; no horizontal overflow at 360 px on the screening detail.
+- Commit — style(client): raise button contrast with a CTA colour.
+
+#### 2026-12-25 · vivid status colours
+
+- Tool — Claude Code, Playwright, Vite dev server and the mock API.
+- Asked for — Stronger highlight colours for pending items and other statuses.
+- Kept — Solid status badges (amber with dark text for warning, green, red and blue with white text), amber background for table rows holding a warning badge, coloured top bar and tint on the Pending Review, Shortlisted and Rejected count cards.
+- Changed — The status ring now takes the badge colour, because a white ring is invisible on a white row.
+- Rejected — Changing the status tokens: the illustrations use them as fills.
+- Checks — `format:check` and `build` passed. Screenshots on the mock at 1280 px of the applications screen. Schedule and results screens not checked by eye.
+- Commit — style(client): make status highlights vivid.
+
+#### 2026-12-25 · idle shine on calls to action
+
+- Tool — Claude Code.
+- Asked for — A light sweeping across the high-contrast buttons while they are not being clicked.
+- Kept — A CSS `::after` sweep on primary buttons and Sign out, 3 s cycle, transform only, stopped on hover, focus and press, off with reduced motion.
+- Changed — Departs from the `CLAUDE.md` rule against looping animation on main-flow screens; Minh asked for it.
+- Rejected — Sweeping every button: the outline buttons would compete with the call to action.
+- Checks — `format:check` and `build` passed; computed animation name checked in the browser.
+- Commit — style(client): sweep a light across idle calls to action.
+
+#### 2026-12-25 · shine cycle 2 s, demo branch sent for review
+
+- Tool — Claude Code.
+- Asked for — Keep the looping shine with a 2 s cycle, treat the branch as demo-only, and send it to Anh for review.
+- Kept — Shine cycle changed from 3 s to 2 s; pull request with Anh as reviewer, marked as demo-only and not to be merged without Minh's decision.
+- Changed — None.
+- Rejected — Stopping the shine after two passes (suggested by the assistant).
+- Checks — Client `format:check`, `lint` and `build` rerun before the push.
+- Commit — style(client): shorten the shine cycle to 2 s.
+
+#### 2026-12-25 · drawer close, count fade, one shine per screen
+
+- Tool — Claude Code, Playwright, Vite dev server and the mock API.
+- Asked for — Do the improvements the assistant had listed for after the oral, now, and send them to Anh for review.
+- Kept — Fade and slide when the screening drawer closes, a fade when a screening count changes, shine off on repeated buttons and on the header button when the page has its own primary action.
+- Changed — Edits `ApplicationScreening.jsx` and `.css` (screens of other members); the two columns now follow the drawer element (`:has`) so the list does not jump while the drawer fades out.
+- Rejected — Sliding rows on filter change (not in the last list).
+- Checks — `format:check`, `lint`, `build` passed. On the mock: one drawer after switching applications, focus back on the opening button after closing, drawer beside the list while fading, no horizontal overflow at 768 px on applications, schedule, confirm and results. Results with rows was not seen.
+- Commit — style(review): fade the drawer closed and limit the shine.
+
+#### 2026-12-25 · Anh's review of #218
+
+- Tool — Claude Code.
+- Asked for — Fix the points from Anh's review, push, and merge #216.
+- Kept — Status colours moved to tokens (`--status-success-solid`, `--status-warning-solid`, `--status-warning-bar`); the disabled Reject button stays red under the pointer. Merged `main` after #216 and kept both sets of log entries.
+- Changed — None.
+- Rejected — None. Sơn's look at the screening screen is still open.
+- Checks — Client `format:check`, `lint`, `build` passed.
+- Commit — style(client): address Anh's review of the effects.
+
+#### 2026-12-26 · demo build moves to tag `demo-2`
+
+- Tool — Claude Code, Playwright, a throwaway PostgreSQL 17 container.
+- Asked for — Merge #218, demo with the new build, create and push the tag `demo-2`, and open a pull request for Anh.
+- Kept — Tag `demo-2` on `4c00da7`; the demo documents point to it. The two style rules in `CLAUDE.md` now describe the orange call to action and the shine as an exception.
+- Changed — None.
+- Rejected — Moving the pushed tag `demo`: it needs a force push and would differ on the other laptops. It stays on `f01848f` as the fallback build.
+- Checks — CI run 51818080925 on `4c00da7` is green. `git diff demo demo-2 -- server mock docs/api tools` is empty. On 25 December the seeded real back end, with the client of `b7eba25` (the branch head merged by #218), went through screening, closing, schedule, confirm, assessment, 8 decisions and publish with no page error and no response of 400 or above; the setup change, the A08 assignment and 7 of the 8 assessments were sent through the API. New applications, publishing a campaign, Save as Draft and the conflict flow were not run.
+- Commit — docs(brief): point the PA6 demo documents at tag demo-2.
+
+#### 2026-12-26 · Reviews of #219 and #217, PA6 log merge (#209)
+
+- Tool — Claude Code.
+- Asked for — Read and resolve the feedback addressed to Minh.
+- Kept — All three points of Anh's review of #219; Anh's and Sơn's points on #217: statistics recomputed at `demo-2` with the command and the filter written down, W2.3 citing both `a14ea9f` (hook) and `4582fdf` (rules file), W4.1 citing two entries.
+- Changed — Also removed the other old B2–B5 rubric codes, the old tag in the `git log` command and "3 windows" (the checklist has 4) from the oral preparation.
+- Rejected — The draft's own claims "Every entry … with commit hashes" and "The recording shows all 46 rows": the first is false and the second was never checked against the handed-in video.
+- Checks — `git log demo-2 --no-merges` counted per member: 106 / 135 / 249. Lines added without `package-lock.json`: 6,911 / 9,051 / 12,880. The timeline's 46 rows sum to 675 s, and the six ✱ rows other than 9.3 to 83 s. `git show b99ac36 -- server/test` adds nine lines and changes no assertion.
+- Commit — docs(brief): resolve Anh's review of the demo documents.
+
+### Nguyễn Trường Sơn (24127233)
+
+Covers the assistant sessions after the last prompt recorded for PA#4/PA#5 (07/12 15:26). Entries 01–06 were written on 22/12 from the session transcripts, not at the time of each session. "Checks" lists what the assistant ran; unless an entry says so, Sơn did not repeat those checks by hand.
+
+#### P6-24127233-01 — Push and merge of entry 41, final read-only check
+
+**Date:** 2026-12-07 15:31 to about 15:45 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI, Python.
+**Asked for:** Prompts 1–2 in `brief/pa6/brief-24127233.md`: correct two statements in entry 41, push, open the PR and merge it if the rules allow; then check, read-only, whether Sơn's PA4/PA5 work was finished.
+**Kept:** PR #197 with commits `ead7529` and `31df19a`, approved by Minh and Anh, merged under Sơn's approval (main `b01ccbb`). The read-only report: code, tests, `BACKEND.md` and `HARNESS.md` rows of Sơn complete; log after Prompt 51 and the self-assessment score still to confirm.
+**Changed:** Entry 41 and the brief state that Prompts 40–51 were drafted by another Claude assistant and approved by Sơn.
+**Rejected:** `--admin` merge or bypassing branch rules; any other change; in the second request, any push, merge, approval, comment or closing.
+**Checks:** CI green on main after the merge (run 47782568169), as reported by the assistant. No tests or app run.
+**Commit:** `31df19a` (PR #197). These two prompts were not recorded in the PA4 files.
+
+#### P6-24127233-02 — Code study notes and questions about the code
+
+**Date:** 2026-12-07 20:22 to 23:29 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5 and, for two messages, claude-opus-5-5), Git/GitHub CLI, shell.
+**Asked for:** Prompts 3–29: finish a set of personal study documents outside the repository (started earlier with Codex), write guides to Sơn's PA2 and PA3 code, and explain files and functions on request.
+**Kept:** Study documents in the local folder `ClubFlow-Learning`, outside the repository: 13 documents updated to tag `final`, plus guides `13-PA2-DOC-HIEU-CODE.md` and `14-PA3-DOC-HIEU-CODE.md`; explanations of `main.jsx`, `App.jsx` and `auth.jsx` among others.
+**Changed:** Sơn narrowed the work several times (Prompts 4–29), for example to reading order and data flow only, then to PA2 and PA3 files.
+**Rejected:** Any write to the repository, including branch, commit, GitHub comment and the Brief and AI-LOG (forbidden by the first request of the session, so the session was not logged that day).
+**Checks:** The assistant reported that links and anchors of the documents were checked and that the repository was unchanged (branch `docs/114-son-ai-log-40`, HEAD `6f61b67`). No app, test or build run. Using these documents is not evidence that Sơn has learned the code.
+**Commit:** None.
+
+#### P6-24127233-03 — Repository overview report
+
+**Date:** 2026-12-17, from 20:52 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git/GitHub CLI.
+**Asked for:** Prompt 30: bring the latest remote changes and write a report that lets ChatGPT understand the repository; do not record it in the AI log.
+**Kept:** Local `main` fast-forwarded to `f01848f`; a report kept outside the repository. The local study comments in `client/src/main.jsx` stayed uncommitted.
+**Changed:** On 17/12 Sơn decided to leave this session out of the log. On 22/12 Sơn accepted the assistant's advice that `CLAUDE.md` and issue #209 require every session, and asked for this entry.
+**Rejected:** Committing the report: no `git commit` in this session.
+**Checks:** `git fetch origin --prune`, `git switch main`, `git pull --ff-only origin main` (ended at `f01848f`), read-only `gh pr list` and `gh issue list`. No test, lint or build. The report did not know the result of the 08/12 session and said so.
+**Commit:** None.
+
+#### P6-24127233-04 — Read-only repository audit (#208)
+
+**Date:** 2026-12-17 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git, GitHub CLI (read-only calls), Node.js (`node --test`, Prettier, oxlint, Vite build).
+**AI assistance:** ChatGPT assisted with prompt drafting and decision support. Claude Code performed the requested repository inspection, testing and GitHub operations.
+**Asked for:** Prompt 31: working-tree safety, an independent review of PR #208 without posting it, a report on #200–#203, the quality gates and technical debt with evidence. No code, contract, tag or GitHub change.
+**Kept:** Report with verdict APPROVE for #208 and Medium findings F1 (cut-time sum) and F2 (7 minutes versus 11:15); line citations checked against tag `demo` (`f01848f`).
+**Changed:** The oral date was corrected from 08/12 to 29/12/2026 13:45, as written in PR #208 and #201.
+**Rejected:** Posting the review, merging, editing Minh's documents, fixing lint warnings, seeding or resetting a database, `npm test` without an isolated database.
+**Checks:** Client `lint` and `build` passed; server `format:check` and `lint` passed; hook test 5/5; client `format:check` failed only on the local `main.jsx`; server `npm test` not run. CI on main and #208 green.
+**Commit:** None.
+
+#### P6-24127233-05 — Review of #208, isolated verification, study roadmap (#208, #202)
+
+**Date:** 2026-12-17 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git, GitHub CLI (`gh pr review`), Docker with `postgres:17`, Node.js scripts, Playwright.
+**AI assistance:** ChatGPT assisted with prompt drafting and decision support. Claude Code performed the requested repository inspection, testing and GitHub operations.
+**Asked for:** Prompt 32: post the #208 review, build an isolated PostgreSQL 17 environment, run the back-end suite, replay the demo scenario on tag `demo`, write a study roadmap for #202 without ticking it.
+**Kept:** APPROVE review of #208 as `TruongSn` (head `f82af36`, F1 and F2 non-blocking, a Low note that A06 also becomes Conflict). Server tests 110/110 in a throwaway container. Scenario replay on a clean extract of `demo`: 64/64 checks. Browser smoke at 1280 and 360 px. Study roadmap outside the repository.
+**Changed:** The first scenario run had three failures caused by the script (missing `interviewDate` and `interviewWindows`, `search` instead of `q`); it was fixed and rerun from a new seed. Some line numbers of the first roadmap draft were corrected.
+**Rejected:** Merging #208, editing `docs/pa6/` or other shared files, touching the host PostgreSQL or other containers, committing `.env`, formatting or stashing `main.jsx`, refactoring, ticking #202.
+**Checks:** `demo^{commit}` = `f01848f`; `git diff --quiet final demo -- server` exit 0; gates on the `demo` extract passed (server 110/110, 12 client tests, hook 5/5, 3 known lint warnings). Limits: API-level replay, the 7-minute run was not timed.
+**Commit:** None. GitHub change: one review on #208.
+
+#### P6-24127233-06 — Closeout, cleanup and first log drafts (#202)
+
+**Date:** 2026-12-17, to about 21:30 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-5), Git, GitHub CLI, Docker CLI.
+**AI assistance:** ChatGPT assisted with prompt drafting and decision support. Claude Code performed the requested repository inspection, testing and GitHub operations.
+**Asked for:** Prompts 33–36: remove the test container, stop Docker Desktop if safe, check the repository, and draft the brief and log without creating anything in the repository.
+**Kept:** Container `clubflow-verify-pg17` removed and Docker Desktop stopped; first drafts of the brief and log outside the repository.
+**Changed:** The drafts went from two entries to three, placeholders were replaced, attribution and commit status were corrected.
+**Rejected:** Staging `main.jsx`, editing shared documents, merging #208, ticking checklists, any branch, commit or PR.
+**Checks:** `main` at `f01848f`; tags `demo` and `final` unchanged; `git status` listed only `M client/src/main.jsx`.
+**Commit:** None. Those drafts are replaced by this file.
+
+#### P6-24127233-07 — Final Completion Check and PA6 log hand-in (#209, #200)
+
+**Date:** 2026-12-22 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-6 and, for two messages, claude-opus-5-6), Git, GitHub CLI, Gmail search (no matching mail), Node.js scripts.
+**AI assistance:** ChatGPT assisted with drafting the Final Completion Check prompt; Sơn reviewed and sent it. Claude Code performed the inspection and the GitHub comment.
+**Asked for:** Prompts 37–40: check all of Sơn's remaining obligations; then write the missing log entries, open a log PR after Sơn approves the files, and ask Minh on #200 to fix the PA6 documents. In Prompt 40 Sơn approved the two files and the Git steps (branch, commit of these two files only, push, PR with Minh as reviewer, no merge).
+**Kept:** The completion report and plan, which Sơn accepted. Sơn decided: log every session including the one left out on 17/12; use `Refs #209`; do the voice recording, slide, #211 and oral preparation personally; feature freeze; record who drafted a prompt only where already known. Comment on #200 to Minh: https://github.com/NguyenTienMinh2510/clubflow/issues/200#issuecomment-7948120354. This brief and log.
+**Changed:** The report listed the missing log content as the 07/12 study session, the 17/12 report session and this session; while collecting transcripts the assistant also found two unlogged prompts of 07/12 (entry 01) and two of 17/12 missing from the old draft, and added them. The report also found that PR #205 had requested Sơn's review and was merged without it.
+**Rejected:** Editing Minh's documents, new features, refactoring, contract changes, ticking any checklist, and marking the voice recording, the slide or #211 as done.
+**Checks:** `git fetch`; `origin/main` `7fcc0d4` with green CI; `git diff demo origin/main -- client server` empty; no open PR. Tests were not rerun. The Classroom changes quoted in the #200 comment come from Anh's comment and were not verified.
+**Commit:** `6eb1b7d` (PR #214).
+
+#### P6-24127233-08 — Final audit of personal obligations (#209, #211, #213, #202)
+
+**Date:** 2026-12-26 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-6), Git, GitHub CLI, Gmail search (no matching mail).
+**Asked for:** Prompt 41: audit everything Sơn still has to do before the project ends; read only.
+**Kept:** A DONE / ACTION REQUIRED / WAITING / OPTIONAL report: the #211 share confirmation was past its 26/12 22:00 deadline, PR #214 was approved but not merged, PR #217 waited for Sơn's review, plus the backup laptop, oral preparation and this log.
+**Changed:** Nothing in the repository or on GitHub.
+**Rejected:** Code changes, commits, comments, approvals and merges during the audit; counting an unticked checklist as proof that no preparation happened.
+**Checks:** `git fetch --all --prune --tags`; `gh issue view` and `gh pr view` for the open items; `git show demo-2:…` for the server lines Sơn has to explain. No tests were run in this session.
+**Commit:** None.
+
+#### P6-24127233-09 — Closing the remaining obligations (#209, #211, #217, #200, #202)
+
+**Date:** 2026-12-26, from 22:37 (UTC+7).
+**Tool:** Claude Code (claude-sonnet-5-6), Git, GitHub CLI, Docker with `postgres:17`, Node.js, Playwright MCP.
+**Asked for:** Prompt 42: check #211 and #217 and review without approving a report that has score-affecting errors; finish the log and merge #214; set up the backup laptop on the demo tag; write study notes without ticking any checklist.
+**Kept:** Sơn confirmed the 33% share and that his narration is in the submitted video (Sơn's statement; the assistant did not listen to the video). Consent posted on #211; `REQUEST CHANGES` on #217 (commit counts of the two other members, one line count, W4.1 and W2.3 wording); #214 merged as `2e766c4`; comment on #209 asking Minh to merge the PA#6 logs into `AI-LOG.md`. Backup setup on `demo-2` (`4c00da7`): own PostgreSQL 17 container, `server/.env` (not committed), test CV files, study notes outside the repository.
+**Changed:** Sơn chose to merge #214 first and put these two entries in a small follow-up PR. The assistant's browser script first chose the 11:00 row instead of 10:00, which gave 8 Proposed and 2 Unassigned; the database showed the windows, the script was corrected, the data reseeded and Generate then matched the demo script (9/0/1). The test files were first written to the wrong Desktop folder and were moved.
+**Rejected:** Approving #217; touching the host PostgreSQL; editing source code, shared files or `docs/pa6/`; ticking the oral checklist. The uncommitted study comments in `client/src/main.jsx` were stashed and copied, not discarded.
+**Checks:** On `demo-2`: server format, lint and 110/110 tests; client format, lint (3 known warnings), build and 12/12 tests; hook 5/5. Browser run of demo steps 5–14 on the built client and real server, driven by the assistant's script in several resumed parts, ending with published results, notifications, the interviewer's CV download and the role redirect. Steps 1–4 and the 5-minute timing were not run. Sơn has not repeated these checks by hand.
+**Commit:** This log entry (branch `log/209-pa6-24127233-audit`).
