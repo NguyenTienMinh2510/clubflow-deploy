@@ -77,7 +77,7 @@ Giám khảo chọn 2 rule server và 1 kiểm tra vai. Mỗi ca: thao tác, câ
 | CV không phải PDF, > 5 MB, statement > 300 từ, khung giờ lạ, chiến dịch đã đóng (R2, S5) | Sơn | `server/src/routes/applications.js:25` (multer `fileSize`); `server/src/data/applications.js:296` (`%PDF-`) | `r2-application-validation.test.js`, `s5-applications-upload.test.js` |
 | Nộp lại cùng vị trí (R3) | Sơn | `server/src/data/applications.js:303` → 409 | `r3-r4-application-independence.test.js` |
 | Shortlist A14 không đổi A15 (R4) | Sơn | `changeApplication` `server/src/data/applications.js:209` | `r3-r4-…test.js` |
-| Conflict, nhất là cùng ứng viên (R5, R6) | Minh | `server/src/schedule.js:92` `markConflicts` (dòng so `applicant(other) === applicant(row)`) | `schedule.test.js` "R5 a student never has two overlapping interviews", "R6 moving A01 and A02 … Conflict" |
+| Conflict, nhất là cùng ứng viên (R5, R6) | Minh | Khi sửa tay (R6): `server/src/schedule.js:92` `markConflicts`, dòng 100 so `applicant(other) === applicant(row)`. Khi Generate (R5): `generateRows`, dòng 56 bỏ qua giờ ứng viên đã bận | `schedule.test.js`: R6 "R6 moving A01 and A02 … Conflict"; R5 "R5 a student never has two overlapping interviews" |
 | Confirm khi còn Unassigned/Conflict (R7) | Minh | `server/src/schedule.js:130` `confirmProblems` | `confirm.test.js` |
 | Sửa lịch, chiến dịch, setup, đơn sau Confirm (R7) | Minh (helper), Anh (campaign/setup), Sơn (đơn) | `server/src/data/schedule.js:132` `assertNotConfirmed` → 409 "The schedule is confirmed and read-only." | `r7-campaign-setup-lock.test.js`, `confirm.test.js` |
 | Assessment: chỉ interviewer được giao, một lần, sau Confirm (R8) | Sơn | `server/src/data/assessments.js` `authorize` (~l.84), `createAssessment` (~l.184) | `r8-assessments.test.js` |
@@ -174,7 +174,7 @@ Mỗi người tự làm 5 việc này, ghi câu trả lời ngắn vào giấy 
 - Commit của Minh nằm trong màn của bạn khác (giám khảo `git blame` ra tên Minh là câu của Minh): `a82d87d` (auth thật), `a156b36` (lịch thật), `73d04ef` (kết quả thật, chạm `MyApplications.jsx`, `InterviewAssessment.jsx`…), `3046ddd` (`app.js`, config, auth middleware). Chạy `git show --stat <hash>` từng cái.
 
 **Câu dễ bị hỏi:**
-- "Conflict check nhìn ứng viên ở đâu? Test nào đỏ nếu bỏ?" → `markConflicts` dòng `applicant(other) === applicant(row)`; "R5 a student never has two overlapping interviews", "R6 moving A01 and A02 …".
+- "Conflict check nhìn ứng viên ở đâu? Test nào đỏ nếu bỏ?" → `markConflicts` dòng `applicant(other) === applicant(row)`; bỏ thì đỏ "R6 moving A01 and A02 …". Lúc Generate là dòng 56 của `generateRows`; bỏ thì đỏ "R5 a student never has two overlapping interviews".
 - "Read-only sau Confirm được chặn ở front end, API hay cả hai?" → cả hai; API là `assertNotConfirmed` (409) ở mọi route ghi; client chỉ ẩn/khoá nút.
 - "`FOR SHARE` để làm gì?" (một ghi đang chờ không lọt qua sau khi Confirm commit; test "R7 setup write queued behind a real Confirm…").
 - "Vì sao `jwt.verify` có `algorithms`?" (chặn `alg: none`, test auth).
@@ -251,7 +251,7 @@ Cách dùng: mỗi ô chỉ đánh dấu khi **nói thành lời** được câu
 - [ ] Trace sign-in: bcrypt so mật khẩu (có hash giả khi không có user, vì sao), JWT HS256 8 giờ, `algorithms: ['HS256']` chặn `alg: none`.
 - [ ] Guard `RequireRole` (`client/src/lib/auth.jsx`, dùng trong `App.jsx`): chưa đăng nhập → sign-in kèm `from`; sai vai bị đưa về home của vai mình; reload gọi `/api/auth/me`; 401 → xoá phiên (incident 7).
 - [ ] `generateRows`: first fit Q-01, chỉ Shortlisted, thứ tự nộp, interviewer rồi phòng theo id.
-- [ ] `markConflicts`: chỉ đúng dòng so `applicant`; bỏ dòng đó thì test R5/R6 nào đỏ; lý do Conflict nêu buổi nào và trùng gì.
+- [ ] `markConflicts`: chỉ đúng dòng so `applicant`; bỏ dòng đó thì test R6 nào đỏ, và test R5 canh dòng nào của `generateRows`; lý do Conflict nêu buổi nào và trùng gì.
 - [ ] `unassignedReason`: các lý do; + Assign Slot đi qua `PATCH …/schedule` và `slotProblems`.
 - [ ] `confirmProblems` (`server/src/schedule.js:130–142`): 5 loại từ chối (còn nhận đơn; đơn Submitted còn Pending Review; đơn Shortlisted chưa có dòng lịch; Conflict; Unassigned); sau Confirm read-only ở cả client và API.
 - [ ] `FOR SHARE` trong `assertNotConfirmed`: kịch bản ghi lọt nếu bỏ; test "R7 setup write queued behind a real Confirm…".
