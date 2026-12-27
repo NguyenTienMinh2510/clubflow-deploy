@@ -5,7 +5,7 @@ Buổi: thứ Ba 29/12/2026, 13:30–17:10, **online trên Google Meet**; giờ 
 
 ## 0. Ba điều quyết định điểm
 
-1. **Laptop demo ở đúng tag `demo` (`f01848f`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207); server không đổi. Nhóm chạy `git log -1` và `git status` trên màn hình share: commit đã push, không có thay đổi chưa commit. Trước khi lên: `git checkout demo`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch.
+1. **Laptop demo ở đúng tag `demo-2` (`4c00da7`).** Tag này là `final` (`fdc14b4`, bản đã nộp) cộng UI mới thầy cho phép (#205, #207) và màu, hiệu ứng của #218; server không đổi. Tag `demo` (`f01848f`) là bản trước #218, giữ làm bản dự phòng; video nộp quay trên giao diện đó. Nhóm chạy `git log -1` và `git status` trên màn hình share: commit đã push, không có thay đổi chưa commit. Trước khi lên: `git checkout demo-2`, `git status` sạch. Đừng merge thêm gì vào máy demo (kể cả file này) rồi để HEAD lệch. Tag `demo-2` chưa có bản cập nhật của tài liệu này: đọc `docs/pa6/` trên GitHub (nhánh `main`) hoặc lưu một bản ngoài repo trước khi checkout.
 2. **Hai đơn của ví dụ phải tạo ngay trong buổi demo.** Seed đã có A01/A02 của `studentA`, nên demo dùng `studentB` nộp hai đơn mới (A14 Content, A15 Communications), giống video.
 3. **Lúc vấn đáp, assistant phải tắt.** Được dùng editor, terminal, `git show`, `git blame`, DevTools, chạy test. Nói "em chưa biết, em tra" rồi tra bằng công cụ thì được điểm; đoán bừa thì không.
 
@@ -23,13 +23,13 @@ Buổi: thứ Ba 29/12/2026, 13:30–17:10, **online trên Google Meet**; giờ 
 
 | Việc | Ai | Lệnh hoặc cách kiểm |
 |---|---|---|
-| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo` | Minh, Sơn | `git fetch origin tag demo && git checkout demo`, rồi `git rev-parse --short HEAD` ra `f01848f` và `git status` sạch (không dùng `git fetch --tags`: máy còn tag `final` cũ sẽ báo "would clobber existing tag" và dừng) |
+| Laptop demo: Minh. Laptop dự phòng: Sơn, cùng tag `demo-2` | Minh, Sơn | `git fetch origin tag demo-2 && git checkout demo-2`, rồi `git rev-parse --short HEAD` ra `4c00da7` và `git status` sạch (không dùng `git fetch --tags`: máy còn tag `final` cũ sẽ báo "would clobber existing tag" và dừng) |
 | PostgreSQL 17 chạy trên máy, không phụ thuộc mạng phòng | Minh, Sơn | `cd server && npm run seed && npm start` |
 | Front end đã build | Minh, Sơn | `cd client && npm run build && npx vite preview` |
 | 4 cửa sổ trình duyệt, mỗi vai một cửa sổ (profile riêng hoặc ẩn danh), đã đăng nhập sẵn; cửa sổ studentA điền sẵn form Event Operations, chưa Submit (dùng cho F5) | Minh | exec, studentB, int-content, studentA |
 | DevTools mở tab Network ở cửa sổ Executive | Minh | |
 | File `cv.pdf` hợp lệ, một file không phải PDF, một PDF > 5 MB để thử lỗi | Sơn | để trên Desktop |
-| Mỗi người một máy riêng, vào Meet bằng camera và mic, repo ở tag `demo`; share **cả màn hình** (không share một tab) | cả 3 | |
+| Mỗi người một máy riêng, vào Meet bằng camera và mic, repo ở tag `demo-2`; share **cả màn hình** (không share một tab) | cả 3 | |
 | Sạc, mạng ổn định, thẻ sinh viên giơ lên camera đầu slot | cả 3 | |
 | Tập demo một lần từ máy tắt hẳn trong một cuộc Meet, bấm giờ ≤ 5 phút | cả 3 | tối 28/12 hoặc sáng 29/12 |
 | Video dự phòng mở sẵn: `nop-PA6/…_main-flow.mp4` | Minh | |
@@ -48,7 +48,7 @@ Người cầm chuột: Minh. Ai sở hữu bước nào thì nói bước đó.
 | 4 | studentB **Sign out** trước (cửa sổ đã đăng nhập sẵn); trang chiến dịch công khai; Apply → chuyển sang sign-in rồi quay lại form | Visitor → studentB | Anh | F1 |
 | 5 | Nộp Content (PDF, statement, khung giờ: **Select all hàng 09:00 và hàng 10:00**, 6 khung) → A14; nộp Communications (Select all hàng 09:00) → A15; nộp lại Content → "You already applied…" rồi bấm **Open existing application A14** (rubric F5: "the same position again opens the existing application") | studentB | Sơn | F5 |
 | 6 | My applications: 3 dòng (A13 Event Operations có sẵn trong seed); kiểm hai dòng mới A14, A15 đều Submitted | studentB | Sơn | F6 |
-| 7 | Review: thống kê, search, filter, sort, CSV; drawer CV + statement cạnh list; note; Shortlist A14, A15; **Reject A12 và A13** (còn đơn Submitted thì Confirm trả 409, `confirmProblems` `server/src/schedule.js:135`); reload giữ nguyên | Executive | Sơn | F7, B2 |
+| 7 | Review: thống kê, search, filter, sort, CSV; drawer CV + statement cạnh list; note; Shortlist A14, A15; **Reject A12 và A13** (còn đơn Submitted thì Confirm trả 409, `confirmProblems` `server/src/schedule.js:135`); reload giữ nguyên | Executive | Sơn | F7 |
 | 8 | Close Applications (quyết định Q-03 của product owner) | Executive | Anh | F3 |
 | 9 | Generate Draft → A14 10:00, A15 09:20, **A08 Unassigned** (Hoàng Thảo Vy chỉ chọn 11:00–12:00, Phạm Minh Đức rảnh tới 11:00); Edit A14 sang 09:20 → A01, A06, A14, A15 thành Conflict, A14 ghi "same applicant Lý Gia Hân" (A06 trùng Room A); Confirm → 409 liệt kê A01, A06, A14, A15 Conflict và A08 Unassigned; Resolve A14 về 10:00; Setup: availability Phạm Minh Đức đến 12:00, Save; Schedule: A08 **+ Assign Slot** 11:00, Phạm Minh Đức, Room A, Save → mọi dòng Proposed | Executive | Minh | F8 |
 | 10 | Approve & Confirm; lịch và chiến dịch read-only | Executive | Minh | F9 |
@@ -67,7 +67,7 @@ Tính năng flow không cho thấy mà giám khảo có thể hỏi thêm (rubri
 | F7 | Pagination; Reject một đơn seed; đóng drawer vẫn giữ filter | Ở bước 7 | Sơn |
 | F8 | Unassigned kèm lý do; + Assign Slot; export | Ở bước 9 | Minh |
 
-## 4. Build checks: chuẩn bị sẵn từng ca lỗi (B3, B4)
+## 4. Build checks: chuẩn bị sẵn từng ca lỗi
 
 Giám khảo chọn 2 rule server và 1 kiểm tra vai. Mỗi ca: thao tác, câu báo lỗi trên màn, **reload thấy dữ liệu không đổi**, và người đó chỉ được dòng code từ chối.
 
@@ -77,23 +77,23 @@ Giám khảo chọn 2 rule server và 1 kiểm tra vai. Mỗi ca: thao tác, câ
 | CV không phải PDF, > 5 MB, statement > 300 từ, khung giờ lạ, chiến dịch đã đóng (R2, S5) | Sơn | `server/src/routes/applications.js:25` (multer `fileSize`); `server/src/data/applications.js:296` (`%PDF-`) | `r2-application-validation.test.js`, `s5-applications-upload.test.js` |
 | Nộp lại cùng vị trí (R3) | Sơn | `server/src/data/applications.js:303` → 409 | `r3-r4-application-independence.test.js` |
 | Shortlist A14 không đổi A15 (R4) | Sơn | `changeApplication` `server/src/data/applications.js:209` | `r3-r4-…test.js` |
-| Conflict, nhất là cùng ứng viên (R5, R6) | Minh | `server/src/schedule.js:92` `markConflicts` (dòng so `applicant(other) === applicant(row)`) | `schedule.test.js` "R5 a student never has two overlapping interviews", "R6 moving A01 and A02 … Conflict" |
+| Conflict, nhất là cùng ứng viên (R5, R6) | Minh | Khi sửa tay (R6): `server/src/schedule.js:92` `markConflicts`, dòng 100 so `applicant(other) === applicant(row)`. Khi Generate (R5): `generateRows`, dòng 56 bỏ qua giờ ứng viên đã bận | `schedule.test.js`: R6 "R6 moving A01 and A02 … Conflict"; R5 "R5 a student never has two overlapping interviews" |
 | Confirm khi còn Unassigned/Conflict (R7) | Minh | `server/src/schedule.js:130` `confirmProblems` | `confirm.test.js` |
 | Sửa lịch, chiến dịch, setup, đơn sau Confirm (R7) | Minh (helper), Anh (campaign/setup), Sơn (đơn) | `server/src/data/schedule.js:132` `assertNotConfirmed` → 409 "The schedule is confirmed and read-only." | `r7-campaign-setup-lock.test.js`, `confirm.test.js` |
 | Assessment: chỉ interviewer được giao, một lần, sau Confirm (R8) | Sơn | `server/src/data/assessments.js` `authorize` (~l.84), `createAssessment` (~l.184) | `r8-assessments.test.js` |
 | Pass/Fail và Publish (R8 kết quả) | Minh | `server/src/routes/results.js` | `results.test.js` |
 | Interviewer mở CV không được giao (S4) | Sơn | `server/src/data/applications.js:422` `applicationCv` | `s4-applications-assessments.test.js` |
 | Applicant tìm note sàng lọc (S4) | Sơn | `detail(a, executive)` `server/src/data/applications.js:87`: note chỉ khi `executive` | `s4-…test.js` "no private note…" |
-| Vai khác gọi endpoint (B4) | Minh | `server/src/middleware/auth.js:25` `requireRole`; mỗi router khai vai, ví dụ `routes/schedule.js:22` | `s4-…test.js` "studentA cannot screen…" |
+| Vai khác gọi endpoint (S4) | Minh | `server/src/middleware/auth.js:25` `requireRole`; mỗi router khai vai, ví dụ `routes/schedule.js:22` | `s4-…test.js` "studentA cannot screen…" |
 
-Thử bằng `curl` cho B4 (để sẵn trong terminal, token lấy từ DevTools → Application/Network):
+Thử bằng `curl` cho ca sai vai (để sẵn trong terminal, token lấy từ DevTools → Application/Network):
 
 ```sh
 curl -i http://localhost:3001/api/applications/statistics -H "Authorization: Bearer <token của studentB>"   # 403
 curl -i http://localhost:3001/api/applications/A01/cv -H "Authorization: Bearer <token của int-events>"       # 403
 ```
 
-**B5 (beyond the brief), 4 điểm:** slide 1 ghi `GET /api/auth/me` (`docs/api/01-auth.md` l.85): sau reload client hỏi lại server người đang đăng nhập; token thiếu hoặc lạ → 401 và về sign-in. Rủi ro: giám khảo có thể coi đây là một phần F2. Minh chuẩn bị câu trả lời vì sao nó vượt brief (brief chỉ yêu cầu đăng nhập; kiểm tra phiên khi reload là nhóm thêm), và chỉ được chỗ gọi: `client/src/App.jsx:402` (`RoleHome` gọi `useApi('/api/auth/me')`) và `client/src/pages/ApplicationSubmit.jsx:42` (điền sẵn thông tin sinh viên).
+**Reload giữ phiên đăng nhập (F2):** sau reload client gọi `GET /api/auth/me` (`docs/api/01-auth.md` l.85) để hỏi lại server người đang đăng nhập; token thiếu hoặc lạ → 401 và về sign-in. Phần này không có điểm riêng: rubric hiện tại chỉ chấm F1–F11 và W1–W4. Minh chỉ được chỗ gọi: `client/src/App.jsx:402` (`RoleHome` gọi `useApi('/api/auth/me')`) và `client/src/pages/ApplicationSubmit.jsx:42` (điền sẵn thông tin sinh viên).
 
 ## 5. Phần vấn đáp: mỗi người
 
@@ -101,7 +101,7 @@ Rubric nói rõ: hỏi từ `git log --author`, một dòng bất kỳ trên mai
 
 Mỗi người tự làm 5 việc này, ghi câu trả lời ngắn vào giấy hoặc note riêng (không mang assistant vào):
 
-1. `git log demo --author="<lọc>" --no-merges --oneline | head -40`, với `<lọc>`: Anh `24127014`, Minh `Tiến Minh`, Sơn `Truong Son\|Trường Sơn` (Sơn commit dưới tên không dấu, 24 commit bằng email noreply GitHub; lọc theo tên có dấu chỉ ra 1 commit). Chọn 8–10 commit quan trọng nhất, với mỗi cái trả lời được *đổi gì, vì sao, kiểm tra bằng gì, revert thì vỡ gì*.
+1. `git log demo-2 --author="<lọc>" --no-merges --oneline | head -40`, với `<lọc>`: Anh `24127014`, Minh `Tiến Minh`, Sơn `Truong Son\|Trường Sơn` (Sơn commit dưới tên không dấu, 24 commit bằng email noreply GitHub; lọc theo tên có dấu chỉ ra 1 commit). Chọn 8–10 commit quan trọng nhất, với mỗi cái trả lời được *đổi gì, vì sao, kiểm tra bằng gì, revert thì vỡ gì*.
 2. Đi hết phần code mình sở hữu (bảng dưới), tự giải thích từng hàm bằng lời của mình.
 3. Đọc entry AI-LOG của mình và các incident trong `HARNESS.md` liên quan: AI sai ở đâu, check nào bắt được, sửa ở commit nào.
 4. Đọc qua phần của hai bạn kia đủ để trả lời câu hỏi kiểu "dòng này làm gì" trên main flow.
@@ -174,7 +174,7 @@ Mỗi người tự làm 5 việc này, ghi câu trả lời ngắn vào giấy 
 - Commit của Minh nằm trong màn của bạn khác (giám khảo `git blame` ra tên Minh là câu của Minh): `a82d87d` (auth thật), `a156b36` (lịch thật), `73d04ef` (kết quả thật, chạm `MyApplications.jsx`, `InterviewAssessment.jsx`…), `3046ddd` (`app.js`, config, auth middleware). Chạy `git show --stat <hash>` từng cái.
 
 **Câu dễ bị hỏi:**
-- "Conflict check nhìn ứng viên ở đâu? Test nào đỏ nếu bỏ?" → `markConflicts` dòng `applicant(other) === applicant(row)`; "R5 a student never has two overlapping interviews", "R6 moving A01 and A02 …".
+- "Conflict check nhìn ứng viên ở đâu? Test nào đỏ nếu bỏ?" → `markConflicts` dòng `applicant(other) === applicant(row)`; bỏ thì đỏ "R6 moving A01 and A02 …". Lúc Generate là dòng 56 của `generateRows`; bỏ thì đỏ "R5 a student never has two overlapping interviews".
 - "Read-only sau Confirm được chặn ở front end, API hay cả hai?" → cả hai; API là `assertNotConfirmed` (409) ở mọi route ghi; client chỉ ẩn/khoá nút.
 - "`FOR SHARE` để làm gì?" (một ghi đang chờ không lọt qua sau khi Confirm commit; test "R7 setup write queued behind a real Confirm…").
 - "Vì sao `jwt.verify` có `algorithms`?" (chặn `alg: none`, test auth).
@@ -197,10 +197,10 @@ Mỗi người tự làm 5 việc này, ghi câu trả lời ngắn vào giấy 
 | Khi | Việc | Ai |
 |---|---|---|
 | Tối 28/12 | Đọc mục 5 phần mình; làm 5 việc ở đầu mục 5 | cả 3 |
-| Tối 28/12 | Cài và chạy thử laptop dự phòng ở `demo` | Sơn |
+| Tối 28/12 | Cài và chạy thử laptop dự phòng ở `demo-2` (chỉ về `demo` khi cả nhóm quyết định quay lại bản cũ) | Sơn |
 | Sáng 29/12 | Tập demo nguyên kịch bản mục 3 từ máy tắt hẳn, bấm giờ | cả 3 |
 | Sáng 29/12 | Hỏi chéo 15 phút: Anh hỏi Sơn, Sơn hỏi Minh, Minh hỏi Anh, dùng câu ở mục 5–6, assistant tắt | cả 3 |
-| 12:45 29/12 | Có mặt, seed, bật server, đăng nhập 3 cửa sổ | Minh |
+| 12:45 29/12 | Có mặt, seed, bật server, đăng nhập 4 cửa sổ (mục 2) | Minh |
 
 ## 8. Checklist tự kiểm kiến thức (assistant tắt)
 
@@ -251,10 +251,10 @@ Cách dùng: mỗi ô chỉ đánh dấu khi **nói thành lời** được câu
 - [ ] Trace sign-in: bcrypt so mật khẩu (có hash giả khi không có user, vì sao), JWT HS256 8 giờ, `algorithms: ['HS256']` chặn `alg: none`.
 - [ ] Guard `RequireRole` (`client/src/lib/auth.jsx`, dùng trong `App.jsx`): chưa đăng nhập → sign-in kèm `from`; sai vai bị đưa về home của vai mình; reload gọi `/api/auth/me`; 401 → xoá phiên (incident 7).
 - [ ] `generateRows`: first fit Q-01, chỉ Shortlisted, thứ tự nộp, interviewer rồi phòng theo id.
-- [ ] `markConflicts`: chỉ đúng dòng so `applicant`; bỏ dòng đó thì test R5/R6 nào đỏ; lý do Conflict nêu buổi nào và trùng gì.
+- [ ] `markConflicts`: chỉ đúng dòng so `applicant`; bỏ dòng đó thì test R6 nào đỏ, và test R5 canh dòng nào của `generateRows`; lý do Conflict nêu buổi nào và trùng gì.
 - [ ] `unassignedReason`: các lý do; + Assign Slot đi qua `PATCH …/schedule` và `slotProblems`.
 - [ ] `confirmProblems` (`server/src/schedule.js:130–142`): 5 loại từ chối (còn nhận đơn; đơn Submitted còn Pending Review; đơn Shortlisted chưa có dòng lịch; Conflict; Unassigned); sau Confirm read-only ở cả client và API.
 - [ ] `FOR SHARE` trong `assertNotConfirmed`: kịch bản ghi lọt nếu bỏ; test "R7 setup write queued behind a real Confirm…".
 - [ ] Results: Pass/Fail từng đơn, Publish trong transaction, tạo notification; applicant chỉ thấy kết quả khi đã publish (`data/applications.js` ~l.82).
-- [ ] B5 `GET /api/auth/me`: vì sao vượt brief, chỉ được `docs/api/01-auth.md` và 2 chỗ gọi.
+- [ ] Reload giữ phiên (F2) qua `GET /api/auth/me`: chỉ được `docs/api/01-auth.md` và 2 chỗ gọi.
 - [ ] Harness: hook `pre-commit` chặn gì, `scripts/pre-commit.test.mjs`, CI; incident 6, 11, 12; entry P4-24127079-33 (Rejected).
