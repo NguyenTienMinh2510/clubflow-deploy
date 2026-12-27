@@ -6,9 +6,7 @@ Team 24127014-24127079-24127233 · CSC13008 · 24KTPM1
 - 24127079 — Nguyễn Tiến Minh
 - 24127233 — Nguyễn Trường Sơn
 
-Draft of 22 December 2026, written on `main` `7fcc0d4`. The build we demo is tag `demo-2` (`4c00da7`, `main` after #218); it adds client colours and effects to tag `demo` (`f01848f`), the build of the recorded video, and changes no server code (`git diff demo demo-2 -- server mock docs/api` is empty). The PA#5 self-assessment is the version of this file at tag `final`.
-
-**DRAFT — Anh and Sơn agreed to the shares in section 1 on #211 on 26 December 2026. Copy this content into the PA#6 template from Classroom and export it to PDF.**
+The build we demo is tag `demo-2` (`4c00da7`, `main` after #218); it adds client colours and effects to tag `demo` (`f01848f`), the build of the recorded video, and changes no server code (`git diff demo demo-2 -- server mock docs/api` is empty). The PA#5 self-assessment is the version of this file at tag `final`.
 
 Total we claim: **98 / 100** (build 60 + workflow 38).
 
@@ -37,7 +35,7 @@ We demo live, on the real back end, one signed-in window per role, from seed dat
 | # | Feature | Max | We claim | Where we show it |
 |---|---|---:|---:|---|
 | F1 | Published campaign page | 3 | 3 | 4.1–4.3: signed out, `/campaign` shows the description, dates, instructions, departments, positions with quotas and requirements; *Apply* goes to sign-in and back to the form |
-| F2 | Sign-in and roles | 6 | 6 | 1.1–1.4: three demo accounts, each on its own home; another role's URL returns to the user's home (`RequireRole`); sign out; signed out, `/applicant/applications` goes to sign-in and back; reload keeps the session. S4: `requireRole` on every route |
+| F2 | Sign-in and roles | 6 | 6 | 1.1–1.4: three demo accounts, each on its own home; another role's URL returns to the user's home (`RequireRole`); sign out; signed out, `/applicant/applications` goes to sign-in and back; reload keeps the session. S4: `requireRole` on role-restricted routes |
 | F3 | Create and publish a campaign | 6 | 6 | 2.1–2.4, 8.1: rows added and removed; closing date before opening and an empty name refused with a message under each field (R1, `validateCampaign`); *Save as Draft*, *Preview*, *Publish*; *Close Applications* (product owner decision Q-03) |
 | F4 | Interview setup | 4 | 4 | 3.1–3.3, 9.6: interviewers per position, availability, rooms from the list, one slot length (15/20/30) |
 | F5 | Apply | 7 | 7 | 5.1–5.4, 8.2: non-PDF and > 5 MB refused before sending and by the API (`%PDF-` check, 5 MB limit, R2/R3, S5); A14 and A15 created; the same position again opens A14 (409); closed campaign shows the error and keeps what was entered |
