@@ -359,7 +359,7 @@ function Editor({ campaign, path, setCampaign }) {
             ['publish', 'Publish Campaign'],
           ].map(([value, label]) => (
             <button
-              className={`btn${value === 'publish' ? ' btn-primary' : ''}`}
+              className={`btn${value === 'publish' ? ' btn-primary btn-success' : ''}`}
               type="submit"
               value={value}
               key={value}

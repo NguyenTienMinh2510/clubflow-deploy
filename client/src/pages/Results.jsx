@@ -150,7 +150,12 @@ function CampaignResults({ campaign }) {
       {action && <p role="status">{action}</p>}
       {!published && rows.length > 0 && (
         <div className="btn-row">
-          <button className="btn btn-primary" type="button" onClick={() => update()} disabled={Boolean(action)}>
+          <button
+            className="btn btn-primary btn-success"
+            type="button"
+            onClick={() => update()}
+            disabled={Boolean(action)}
+          >
             Publish Results
           </button>
         </div>

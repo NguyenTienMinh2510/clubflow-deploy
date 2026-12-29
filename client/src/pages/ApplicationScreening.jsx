@@ -790,14 +790,14 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
             )}
             <div className="btn-row">
               <button
-                className="btn btn-primary"
+                className="btn btn-primary btn-success"
                 type="button"
                 disabled={readOnly || Boolean(action)}
                 onClick={() => mutate('screening', 'shortlisted')}
               >
                 Shortlist Candidate
               </button>
-              <button className="btn screening-reject" type="submit" disabled={readOnly || Boolean(action)}>
+              <button className="btn btn-danger" type="submit" disabled={readOnly || Boolean(action)}>
                 Reject Candidate
               </button>
             </div>

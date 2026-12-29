@@ -149,7 +149,7 @@ function ScheduleReview({ campaign }) {
       {confirmError && <ErrorState error={confirmError} title="The schedule could not be confirmed" />}
       {status === 'draft' && rows.length > 0 && (
         <div className="btn-row">
-          <button className="btn btn-primary" type="button" onClick={confirm} disabled={saving}>
+          <button className="btn btn-primary btn-success" type="button" onClick={confirm} disabled={saving}>
             {saving ? 'Confirming…' : 'Approve & Confirm Schedule'}
           </button>
         </div>

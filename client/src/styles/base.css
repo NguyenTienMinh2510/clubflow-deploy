@@ -329,16 +329,16 @@ main.container {
   color: var(--color-on-primary);
 }
 
-/* A refusing action reads as one before the click */
-.btn.screening-reject {
-  border-color: var(--color-danger);
-  background: var(--status-danger-bg);
-  color: var(--status-danger-text);
+/* Approving actions (shortlist, pass, confirm, publish, submit) are green; refusing ones use .btn-danger */
+.btn-success {
+  border-color: var(--status-success-solid);
+  background: var(--status-success-solid);
+  box-shadow: 0 2px 8px rgb(21 128 61 / 0.35);
 }
 
-.btn.screening-reject:hover:not(:disabled) {
-  border-color: var(--color-danger);
-  background: var(--color-danger);
+.btn-success:hover:not(:disabled) {
+  border-color: var(--status-success-text);
+  background: var(--status-success-text);
 }
 
 .btn:disabled {

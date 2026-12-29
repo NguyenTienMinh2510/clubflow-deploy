@@ -393,7 +393,7 @@ function AssessmentForm({ interview, path, initial }) {
         </SelectControl>
         {fieldError('recommendation')}
       </div>
-      <button className="btn btn-primary" type="submit" disabled={busy || needsReconcile}>
+      <button className="btn btn-primary btn-success" type="submit" disabled={busy || needsReconcile}>
         {busy ? 'Checking assessment…' : 'Submit Assessment'}
       </button>
     </form>

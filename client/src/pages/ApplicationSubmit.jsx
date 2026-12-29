@@ -554,7 +554,12 @@ function SubmissionForm({ campaign, position, profile }) {
                 Next
               </button>
             ) : (
-              <button key="submit" className="btn btn-primary" type="submit" disabled={disabled || Boolean(duplicate)}>
+              <button
+                key="submit"
+                className="btn btn-primary btn-success"
+                type="submit"
+                disabled={disabled || Boolean(duplicate)}
+              >
                 {busy
                   ? 'Submitting…'
                   : error && error.status !== 400 && error.status !== 409
