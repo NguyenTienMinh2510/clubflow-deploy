@@ -427,7 +427,10 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
               Export CSV
             </button>
             {!action && pending.length === 0 && (
-              <Link className="btn btn-end" to="/executive/schedule/confirm">
+              <Link
+                className="btn btn-end"
+                to={`/executive/schedule/confirm?campaignId=${encodeURIComponent(campaign.id)}`}
+              >
                 {confirmed ? 'View confirmed schedule' : 'Continue to schedule confirmation'}
               </Link>
             )}

@@ -224,7 +224,7 @@ function ScreeningWorkspace({ campaign }) {
             Closes {dateTime(campaign.closesAt)} · Interview date {campaign.interviewDate} · Vietnam time (UTC+7)
           </p>
         </div>
-        <Link className="btn" to="/executive/schedule">
+        <Link className="btn" to={`/executive/schedule?campaignId=${encodeURIComponent(campaign.id)}`}>
           Continue to Interview Scheduling
         </Link>
       </div>

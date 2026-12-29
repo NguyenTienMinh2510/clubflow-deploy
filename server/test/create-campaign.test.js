@@ -102,3 +102,24 @@ test('a new campaign is a private draft, then runs beside the first one', async 
   const interviewer = await login(srv, 'int-content');
   assert.equal((await send(srv, 'GET', '/api/interviews', { token: interviewer })).status, 200);
 });
+
+test('a date or window ID taken by another campaign is a field error, also in a race', async () => {
+  const race = await Promise.all([1, 2, 3].map(() => create({ interviewDate: '2026-12-05' })));
+  assert.deepEqual(race.map((r) => r.status).sort(), [201, 400, 400]);
+  for (const r of race.filter((r) => r.status === 400))
+    assert.deepEqual(Object.keys(r.body.error.fields), ['interviewDate']);
+
+  const { id } = race.find((r) => r.status === 201).body.campaign;
+  const res = await send(srv, 'PUT', `${path}/${id}/interview-setup`, {
+    token: exec,
+    body: {
+      interviewDate: '2026-12-05',
+      interviewWindows: [{ id: 'w-0900', start: '2026-12-05T09:00:00+07:00', end: '2026-12-05T09:20:00+07:00' }],
+      slotMinutes: 20,
+      roomIds: [],
+      assignments: [],
+    },
+  });
+  assert.equal(res.status, 400);
+  assert.deepEqual(Object.keys(res.body.error.fields), ['interviewWindows']);
+});

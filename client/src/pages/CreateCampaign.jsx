@@ -6,7 +6,6 @@ import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { openCalendar } from '../lib/openCalendar.js'
 import { useApi } from '../lib/useApi.js'
-import { rememberCampaign } from '../lib/useCampaign.js'
 import { revealFormErrors } from './revealFormErrors.js'
 import './CampaignEditor.css'
 import './CampaignSetupForms.css'
@@ -81,8 +80,7 @@ function NewCampaignForm({ now, takenDates }) {
         token,
         body: { ...values, opensAt: `${values.opensAt}+07:00`, closesAt: `${values.closesAt}+07:00` },
       })
-      rememberCampaign(campaign.id)
-      navigate('/executive/campaign')
+      navigate(`/executive/campaign?campaignId=${encodeURIComponent(campaign.id)}`)
     } catch (error) {
       setServerFields(error.fields || {})
       if (error.fields) revealFormErrors(element)

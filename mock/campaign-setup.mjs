@@ -204,12 +204,12 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
       return {status:200,body:{campaign:publicView(c)}};
     }],
   ];
-  return {routes, freeDate, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
+  return {routes, editable, freeDate, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
     invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail, unchangedWindows, vietnamTimestamp};
 }
 
 export function createSetupRoutes(api, { db }) {
-  const { freeDate, setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
+  const { editable, freeDate, setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
     invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, unchangedWindows, vietnamTimestamp } = api;
   const set = (list) => [...list].sort();
   const routes = [
@@ -233,7 +233,8 @@ export function createSetupRoutes(api, { db }) {
       const {body,fields} = await bodyOf(req,['interviewDate','interviewWindows','slotMinutes','roomIds','assignments']);
       if (confirmed(c)) conflict('The interview setup is locked after schedule confirmation.');
       if (Object.hasOwn(body,'interviewDate') && !date(body.interviewDate)) fields.interviewDate = 'Enter a valid interview date.';
-      if (date(body.interviewDate) && Number.isFinite(instant(c.closesAt)) && body.interviewDate <= localDate(c.closesAt)) fields.interviewDate = 'Interview date must be after the acceptance period.';
+      const {closesAt} = c.status === 'published' ? c : editable(c);
+      if (date(body.interviewDate) && Number.isFinite(instant(closesAt)) && body.interviewDate <= localDate(closesAt)) fields.interviewDate = 'Interview date must be after the acceptance period.';
       if (Object.hasOwn(body,'interviewWindows')) {
         windows(body.interviewWindows,body.interviewDate,fields);
         if (Array.isArray(body.interviewWindows) && !body.interviewWindows.length) fields.interviewWindows = 'Add at least one offered window.';

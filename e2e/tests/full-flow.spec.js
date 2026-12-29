@@ -24,7 +24,7 @@ async function apply(page) {
 
 async function openInScreening(page, id) {
   await page.goto('/executive/applications')
-  await expect(page.getByLabel('Campaign', { exact: true })).toContainText(CAMPAIGN)
+  await expect(page.getByLabel('Campaign', { exact: true }).locator('option:checked')).toHaveText(CAMPAIGN)
   await page.getByRole('button', { name: `View ${id}` }).click()
   await expect(page.locator('#screening-detail')).toContainText(id)
 }
@@ -51,7 +51,7 @@ test('a campaign goes from draft to published results', async ({ browser }, test
     await shot(exec, '01 create campaign')
     await exec.getByRole('button', { name: 'Create campaign' }).click()
     await expect(exec.getByText('Saved working draft')).toBeVisible()
-    await expect(exec.getByLabel('Campaign', { exact: true })).toContainText(`${CAMPAIGN} (draft)`)
+    await expect(exec.getByLabel('Campaign', { exact: true }).locator('option:checked')).toHaveText(`${CAMPAIGN} (draft)`)
   })
 
   await test.step('adds a position and saves the draft', async () => {
@@ -167,6 +167,13 @@ test('a campaign goes from draft to published results', async ({ browser }, test
     await shot(exec, '09 results with the assessment')
     await exec.getByRole('button', { name: 'Publish Results' }).click()
     await expect(exec.getByText('Results are published and read-only.')).toBeVisible()
+  })
+
+  await test.step('a link to another campaign carries through the menu', async () => {
+    await exec.goto('/executive/results?campaignId=sab-2026')
+    await expect(exec.getByText('No results to display')).toBeVisible()
+    await exec.getByRole('link', { name: 'Schedule', exact: true }).click()
+    await expect(exec.getByLabel('Campaign', { exact: true }).locator('option:checked')).toHaveText('SAB Recruitment 2026')
   })
 
   await test.step('each student sees their own outcome', async () => {

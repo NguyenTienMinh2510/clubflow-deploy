@@ -79,6 +79,14 @@ test('initial unpublished draft cannot orphan an existing setup assignment',asyn
   assert.deepEqual(await f.snapshot(),before);
 });
 
+test('unpublished setup is checked against the closing time of the saved draft',async () => {
+  const f=fixture({noApplications:true,unpublished:true});f.campaign.closesAt='2026-10-10T00:00:00+07:00';
+  assert.equal((await f.call('PUT','/draft',{...f.payload(),closesAt:'2026-10-25T00:00:00+07:00'})).status,200);
+  const body=JSON.parse(JSON.stringify(f.setupBody()).replaceAll('2026-11-07','2026-10-20'));
+  const refused=await f.call('PUT','/interview-setup',body);
+  assert.equal(refused.status,400);assert.deepEqual(Object.keys(refused.body.error.fields),['interviewDate']);
+});
+
 test('published C4 rejects a saved draft-only position, then accepts it after Publish',async () => {
   const f=fixture();const body=f.payload();const {id,...newPosition}=body.positions[0];
   body.positions.push({...newPosition,title:'New role'});

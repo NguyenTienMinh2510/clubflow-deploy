@@ -54,7 +54,7 @@ test('a protected screen asks for sign-in, then opens; another role is refused',
 
   const student = await signIn(browser, 'studenta')
   await student.goto('/executive/results')
-  await expect(student.getByRole('heading', { name: 'Recruitment results' })).toHaveCount(0)
+  await expect(student).toHaveURL(/\/applicant$/)
 })
 
 test('sign-in keeps the e-mail after a wrong password, and Google says it is not connected', async ({ page }) => {
