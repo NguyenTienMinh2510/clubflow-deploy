@@ -147,7 +147,7 @@
 }
 .screening-order > .btn,
 .screening-detail .form > .btn {
-  justify-self: start;
+  justify-self: end;
   max-width: 100%;
 }
 .screening-filters .field,

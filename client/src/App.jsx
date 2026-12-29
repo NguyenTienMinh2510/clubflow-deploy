@@ -9,6 +9,7 @@ import InterviewScheduling from './pages/InterviewScheduling.jsx'
 import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
 import InterviewAssessment from './pages/InterviewAssessment.jsx'
 import CampaignEditor from './pages/CampaignEditor.jsx'
+import CreateCampaign from './pages/CreateCampaign.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
 import { BrandMark, HeroRecruitmentIllustration, WorkspaceArt, WorkflowIcon } from './components/Illustrations.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
@@ -65,6 +66,14 @@ export default function App() {
               element={
                 <RequireRole roles={['executive']}>
                   <CampaignEditor />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="/executive/campaigns/new"
+              element={
+                <RequireRole roles={['executive']}>
+                  <CreateCampaign />
                 </RequireRole>
               }
             />
@@ -251,7 +260,7 @@ function Header() {
                   <>
                     <NavLink
                       to="/executive/campaign"
-                      className={({ isActive }) => (isActive || pathname.endsWith('/edit') ? 'active' : '')}
+                      className={({ isActive }) => (isActive || /\/(edit|new)$/.test(pathname) ? 'active' : '')}
                     >
                       Campaign
                     </NavLink>

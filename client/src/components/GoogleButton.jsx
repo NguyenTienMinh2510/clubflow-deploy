@@ -44,11 +44,32 @@ function loadGoogleGsi() {
   return gsiPromise
 }
 
+function GoogleMark() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10.1 10.1 0 0 1-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.9-12.3-9H4.3v5.7A22 22 0 0 0 24 46z"
+      />
+      <path fill="#FBBC05" d="M11.7 28.2a13.2 13.2 0 0 1 0-8.4v-5.7H4.3a22 22 0 0 0 0 19.8z" />
+      <path
+        fill="#EA4335"
+        d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A21.9 21.9 0 0 0 4.3 14.1l7.4 5.7c1.8-5.2 6.6-9 12.3-9z"
+      />
+    </svg>
+  )
+}
+
 export default function GoogleButton({ mode = 'sign-in', onCredential, disabled = false }) {
   const [status, setStatus] = useState('loading') // loading | disabled | ready | error
   const [clientId, setClientId] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [attempt, setAttempt] = useState(0)
+  const [asked, setAsked] = useState(false) // pressed while the server has no Google client ID
   const containerRef = useRef(null)
   const onCredentialRef = useRef(onCredential)
 
@@ -123,21 +144,26 @@ export default function GoogleButton({ mode = 'sign-in', onCredential, disabled 
     }
   }, [status, clientId, mode])
 
-  if (status === 'disabled') {
-    if (mode === 'sign-in') return null
-    return (
-      <div className="google-note" role="status">
-        <p>Google sign-up is not switched on yet. Sign in with an existing account instead.</p>
-      </div>
-    )
-  }
-
   return (
     <div className="google-block">
       {mode === 'sign-in' && (
         <div className="google-divider" aria-hidden="true">
           <span>or</span>
         </div>
+      )}
+
+      {status === 'disabled' && (
+        <>
+          <button className="btn google-placeholder" type="button" onClick={() => setAsked(true)}>
+            <GoogleMark />
+            {mode === 'sign-up' ? 'Sign up with Google' : 'Sign in with Google'}
+          </button>
+          <div role="status">
+            {asked && (
+              <p className="google-note">Google is not connected yet. Sign in with an e-mail and password instead.</p>
+            )}
+          </div>
+        </>
       )}
 
       {status === 'loading' && (

@@ -5,6 +5,9 @@ import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import DateTimeField from '../components/DateTimeField.jsx'
+import { useCampaign } from '../lib/useCampaign.js'
 import './CampaignEditor.css'
 import './CampaignSetupForms.css'
 
@@ -67,31 +70,47 @@ function errorsFor(form, publish) {
 export default function CampaignEditor({ campaignId: suppliedId }) {
   const params = useParams()
   const campaignId = suppliedId || params.campaignId
-  const list = useApi(campaignId ? null : '/api/campaigns')
-  const id = campaignId || list.data?.campaigns[0]?.id
+  const list = useApi(campaignId ? null : '/api/executive/campaigns')
+  const [current, choose] = useCampaign(list.data?.campaigns)
+  const id = campaignId || current?.id
   if (!id)
     return (
       <section className="page">
-        <h1>Create recruitment campaign</h1>
+        <h1>Recruitment campaign</h1>
         {list.loading ? (
           <Loading label="Loading campaigns" />
         ) : list.error ? (
           <ErrorState error={list.error} onRetry={list.reload} />
         ) : (
-          <EmptyState title="No campaign selected">
-            <p>Open the saved campaign from its Executive link to edit an unpublished draft.</p>
+          <EmptyState title="No campaign yet">
+            <p>Create a campaign to start recruiting.</p>
+            <Link className="btn btn-primary" to="/executive/campaigns/new">
+              New campaign
+            </Link>
           </EmptyState>
         )}
       </section>
     )
-  return <LoadCampaign key={id} id={id} />
+  return (
+    <LoadCampaign
+      key={id}
+      id={id}
+      picker={<CampaignPicker campaigns={list.data?.campaigns} campaign={current} onChoose={choose} />}
+    />
+  )
 }
-function LoadCampaign({ id }) {
+function LoadCampaign({ id, picker }) {
   const path = `/api/executive/campaigns/${encodeURIComponent(id)}`
   const query = useApi(path)
   return (
     <section className="page campaign-editor">
-      <h1>Create recruitment campaign</h1>
+      <div className="campaign-bar">
+        <h1>Recruitment campaign</h1>
+        {picker}
+        <Link className="btn" to="/executive/campaigns/new">
+          New campaign
+        </Link>
+      </div>
       {query.loading ? (
         <Loading label="Loading the campaign editor" />
       ) : query.error ? (
@@ -265,8 +284,20 @@ function Editor({ campaign, path, setCampaign }) {
               {field('club', 'Club name')}
               {field('name', 'Campaign name')}
 
-              {field('opensAt', 'Applications open (Vietnam time)', { type: 'datetime-local', step: '1' })}
-              {field('closesAt', 'Applications close (Vietnam time)', { type: 'datetime-local', step: '1' })}
+              {[
+                ['opensAt', 'Applications open (Vietnam time)', '00:00:00'],
+                ['closesAt', 'Applications close (Vietnam time)', '23:59:00'],
+              ].map(([name, label, defaultTime]) => (
+                <DateTimeField
+                  key={name}
+                  id={fieldId(name)}
+                  label={label}
+                  value={form[name]}
+                  error={fields[name]}
+                  defaultTime={defaultTime}
+                  onChange={(value) => change(name, value)}
+                />
+              ))}
               {field('description', 'Campaign description', { multiline: true })}
               {field('instructions', 'Application instructions', { multiline: true })}
             </div>
@@ -336,7 +367,7 @@ function Editor({ campaign, path, setCampaign }) {
                   ))}
                 </div>
                 {fields[`positions[${i}].id`] && <p className="field-error">{fields[`positions[${i}].id`]}</p>}
-                <button className="btn" type="button" onClick={() => removePosition(i)}>
+                <button className="btn btn-end btn-remove" type="button" onClick={() => removePosition(i)}>
                   Remove position {i + 1}
                 </button>
               </fieldset>

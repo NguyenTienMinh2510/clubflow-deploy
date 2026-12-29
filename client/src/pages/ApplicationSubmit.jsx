@@ -263,11 +263,11 @@ function SubmissionForm({ campaign, position, profile }) {
         </div>
         <p>Your application and CV were saved together. Other applications remain separate.</p>
         <div className="btn-row">
-          <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(created.id)}`}>
-            View application {created.id}
-          </Link>
           <Link className="btn" to="/campaign">
             Explore other positions
+          </Link>
+          <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(created.id)}`}>
+            View application {created.id}
           </Link>
         </div>
       </div>
@@ -567,10 +567,10 @@ function SubmissionForm({ campaign, position, profile }) {
                     : 'Submit application'}
               </button>
             )}
-            <Link className="application-return" to="/applicant/applications">
-              Back to My applications
-            </Link>
           </div>
+          <Link className="application-return" to="/applicant/applications">
+            Back to My applications
+          </Link>
         </form>
       </div>
     </div>

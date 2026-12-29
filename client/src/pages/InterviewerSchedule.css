@@ -100,7 +100,7 @@
   max-width: 26rem;
 }
 .interview-form > .btn {
-  justify-self: start;
+  justify-self: end;
 }
 
 .assessment-layout {

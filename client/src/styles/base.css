@@ -453,6 +453,32 @@ textarea:focus-visible {
   align-items: center;
   gap: var(--space-3);
 }
+/* Secondary actions on the left, the action that moves the work forward on the right */
+.btn-end,
+.btn-row > .btn-primary:last-child {
+  margin-left: auto;
+}
+.btn-end ~ .btn-primary:last-child {
+  margin-left: 0;
+}
+.btn-remove {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+.btn-remove:hover:not(:disabled) {
+  background: var(--color-danger);
+}
+.campaign-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+.campaign-picker {
+  width: min(100%, 24rem);
+}
 
 /* ---------- Role Home Workflow Hub ---------- */
 .hub-banner {

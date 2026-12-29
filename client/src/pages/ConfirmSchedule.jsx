@@ -1,4 +1,6 @@
 import './ReviewPages.css'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import { useCampaign } from '../lib/useCampaign.js'
 import { useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
@@ -14,7 +16,7 @@ const timeInVietnam = new Intl.DateTimeFormat('en-GB', {
 
 export default function ConfirmSchedule() {
   const { data, loading, error, reload } = useApi('/api/campaigns')
-  const campaign = data?.campaigns[0]
+  const [campaign, choose] = useCampaign(data?.campaigns)
 
   return (
     <section className="page confirm-page form">
@@ -24,7 +26,10 @@ export default function ConfirmSchedule() {
       ) : error ? (
         <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
       ) : campaign ? (
-        <ScheduleReview campaign={campaign} />
+        <>
+          <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
+          <ScheduleReview key={campaign.id} campaign={campaign} />
+        </>
       ) : (
         <EmptyState title="No published campaign">
           <p>Publish a campaign before reviewing its schedule.</p>

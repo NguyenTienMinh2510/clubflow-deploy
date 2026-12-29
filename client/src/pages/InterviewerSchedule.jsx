@@ -1,3 +1,4 @@
+import CampaignName from '../components/CampaignName.jsx'
 import { Link } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { useInterviewResource } from './useInterviewResource.js'
@@ -35,7 +36,7 @@ export default function InterviewerSchedule() {
                   <time dateTime={interview.end}>{interviewTime(interview.end)}</time>
                 </p>
                 <p>
-                  {interview.room.name} · Campaign {interview.campaignId}
+                  {interview.room.name} · Campaign <CampaignName id={interview.campaignId} />
                 </p>
                 <div className="btn-row">
                   <span className="badge badge-success">Confirmed</span>

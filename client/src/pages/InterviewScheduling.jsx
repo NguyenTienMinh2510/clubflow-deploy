@@ -1,5 +1,7 @@
 import SelectControl from '../components/SelectControl.jsx'
 import './ReviewPages.css'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import { useCampaign } from '../lib/useCampaign.js'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge.jsx'
@@ -47,7 +49,7 @@ function ScheduleCounts({ rows, confirmed = false }) {
 
 export default function InterviewScheduling() {
   const { data, loading, error, reload } = useApi('/api/campaigns')
-  const campaign = data?.campaigns[0]
+  const [campaign, choose] = useCampaign(data?.campaigns)
 
   return (
     <section className="page schedule-page form">
@@ -57,7 +59,10 @@ export default function InterviewScheduling() {
       ) : error ? (
         <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
       ) : campaign ? (
-        <CampaignSchedule campaign={campaign} />
+        <>
+          <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
+          <CampaignSchedule key={campaign.id} campaign={campaign} />
+        </>
       ) : (
         <>
           <ScheduleCounts rows={[]} />
@@ -137,6 +142,12 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
     .filter((window) => Date.parse(window.end) - Date.parse(window.start) >= setup.slotMinutes * 60_000)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
     .map((window) => ({ value: window.start, label: clock(window.start) }))
+  // Interviews only fit inside offered windows, so their edges are the only useful limits
+  const rangeOptions = (side) =>
+    [...new Set([...setup.interviewWindows.map((window) => clock(window[side])), range[side]])]
+      .filter(Boolean)
+      .sort()
+      .map((value) => ({ value, label: value }))
   const roomOptions = rooms
     .filter((room) => setup.roomIds.includes(room.id))
     .map(({ id, name }) => ({ value: id, label: name }))
@@ -246,7 +257,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
             <Field
               id="schedule-start"
               label="Earliest start"
-              type="time"
+              options={rangeOptions('start')}
               disabled={Boolean(action)}
               value={range.start}
               onChange={(e) => changeRange('start', e.target.value)}
@@ -255,7 +266,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
             <Field
               id="schedule-end"
               label="Latest end"
-              type="time"
+              options={rangeOptions('end')}
               disabled={Boolean(action)}
               value={range.end}
               onChange={(e) => changeRange('end', e.target.value)}
@@ -412,18 +423,18 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
             saveFeedback && <ErrorState error={saveFeedback.error} title="Changes could not be saved" />
           )}
           <div className="btn-row">
-            {!confirmed && (
-              <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
-                {action === 'save' ? 'Saving…' : 'Save Changes'}
-              </button>
-            )}
             <button className="btn" type="button" onClick={() => exportSchedule(schedule)} disabled={Boolean(action)}>
               Export CSV
             </button>
             {!action && pending.length === 0 && (
-              <Link className="btn" to="/executive/schedule/confirm">
+              <Link className="btn btn-end" to="/executive/schedule/confirm">
                 {confirmed ? 'View confirmed schedule' : 'Continue to schedule confirmation'}
               </Link>
+            )}
+            {!confirmed && (
+              <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
+                {action === 'save' ? 'Saving…' : 'Save Changes'}
+              </button>
             )}
           </div>
         </form>

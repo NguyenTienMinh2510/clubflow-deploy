@@ -25,16 +25,20 @@
   align-items: center;
 }
 
+.google-placeholder {
+  width: 100%;
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
 .google-note {
+  margin: 0;
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-subtle);
   color: var(--color-text-soft);
-}
-
-.google-note p {
-  margin: 0;
 }
 
 .google-error {

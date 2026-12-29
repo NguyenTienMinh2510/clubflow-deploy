@@ -1,3 +1,5 @@
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import { useCampaign } from '../lib/useCampaign.js'
 import SelectControl from '../components/SelectControl.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -39,9 +41,8 @@ function ScreeningCampaign() {
   const campaigns = useScreeningResource('/api/campaigns')
   const [params] = useSearchParams()
   const requested = params.get('campaignId')
-  const campaign = requested
-    ? campaigns.data?.campaigns.find((item) => item.id === requested)
-    : campaigns.data?.campaigns[0]
+  const [current, choose] = useCampaign(campaigns.data?.campaigns)
+  const campaign = requested && current?.id !== requested ? null : current
   return (
     <section className="screening page form">
       <h1>Application screening</h1>
@@ -50,7 +51,10 @@ function ScreeningCampaign() {
       ) : campaigns.error ? (
         <ErrorState error={campaigns.error} onRetry={campaigns.reload} title="Campaigns could not be loaded" />
       ) : campaign ? (
-        <ScreeningWorkspace key={campaign.id} campaign={campaign} />
+        <>
+          <CampaignPicker campaigns={campaigns.data.campaigns} campaign={campaign} onChoose={choose} />
+          <ScreeningWorkspace key={campaign.id} campaign={campaign} />
+        </>
       ) : (
         <>
           <Statistics counts={emptyCounts} />
@@ -789,6 +793,9 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
               </p>
             )}
             <div className="btn-row">
+              <button className="btn btn-danger" type="submit" disabled={readOnly || Boolean(action)}>
+                Reject Candidate
+              </button>
               <button
                 className="btn btn-primary btn-success"
                 type="button"
@@ -796,9 +803,6 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
                 onClick={() => mutate('screening', 'shortlisted')}
               >
                 Shortlist Candidate
-              </button>
-              <button className="btn btn-danger" type="submit" disabled={readOnly || Boolean(action)}>
-                Reject Candidate
               </button>
             </div>
           </>

@@ -6,6 +6,11 @@ import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
+import { openCalendar } from '../lib/openCalendar.js'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import TimeGrid from '../components/TimeGrid.jsx'
+import { mergeRanges, moveToDate, resizeWindows, setAvailability, setWindows } from '../lib/timeRanges.js'
+import { useCampaign } from '../lib/useCampaign.js'
 import './InterviewSetup.css'
 import './CampaignSetupForms.css'
 
@@ -68,8 +73,9 @@ function validate(form, campaign) {
 export default function InterviewSetup({ campaignId: suppliedId }) {
   const params = useParams(),
     id = suppliedId || params.campaignId
-  const list = useApi(id ? null : '/api/campaigns')
-  const selected = id || list.data?.campaigns[0]?.id
+  const list = useApi(id ? null : '/api/executive/campaigns')
+  const [current, choose] = useCampaign(list.data?.campaigns)
+  const selected = id || current?.id
   if (!selected)
     return (
       <section className="page">
@@ -85,9 +91,15 @@ export default function InterviewSetup({ campaignId: suppliedId }) {
         )}
       </section>
     )
-  return <LoadSetup key={selected} id={selected} />
+  return (
+    <LoadSetup
+      key={selected}
+      id={selected}
+      picker={<CampaignPicker campaigns={list.data?.campaigns} campaign={current} onChoose={choose} />}
+    />
+  )
 }
-function LoadSetup({ id }) {
+function LoadSetup({ id, picker }) {
   const path = `/api/executive/campaigns/${encodeURIComponent(id)}`
   const executive = useApi(path),
     published = useApi(`/api/campaigns/${encodeURIComponent(id)}`)
@@ -100,6 +112,7 @@ function LoadSetup({ id }) {
   return (
     <section className="page interview-setup">
       <h1>Interview setup</h1>
+      {picker}
       {loading ? (
         <Loading label="Loading interview setup and resources" />
       ) : failed.length ? (
@@ -144,15 +157,37 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
     )
   }
   const change = (key, value) => update((current) => ({ ...current, [key]: value }), key)
-  function changeWindow(i, key, value) {
+  // Windows and availability follow the interview date
+  function changeDate(date) {
+    update(
+      (current) =>
+        date
+          ? {
+              ...current,
+              interviewDate: date,
+              interviewWindows: moveToDate(current.interviewWindows, date),
+              assignments: current.assignments.map((a) => ({ ...a, availability: moveToDate(a.availability, date) })),
+            }
+          : { ...current, interviewDate: '' },
+      'interviewDate',
+    )
+  }
+  function changeLength(slotMinutes) {
     update(
       (current) => ({
         ...current,
-        interviewWindows: current.interviewWindows.map((w, index) => (index === i ? { ...w, [key]: value } : w)),
+        slotMinutes,
+        interviewWindows: setup.locks.interviewWindows
+          ? current.interviewWindows
+          : resizeWindows(current.interviewWindows, slotMinutes),
       }),
-      `interviewWindows[${i}].${key}`,
+      'slotMinutes',
     )
   }
+  const errorsUnder = (prefix) =>
+    Object.entries(fields)
+      .filter(([key]) => key === prefix || key.startsWith(prefix + '['))
+      .map(([, message]) => message)
   function changeAssignment(i, fn, prefix = '') {
     update(
       (current) => ({ ...current, assignments: current.assignments.map((a, index) => (index === i ? fn(a) : a)) }),
@@ -229,7 +264,8 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                 value={form.interviewDate}
                 error={fields.interviewDate}
                 readOnly={setup.locks.interviewDate}
-                onChange={(e) => change('interviewDate', e.target.value)}
+                onClick={openCalendar}
+                onChange={(e) => changeDate(e.target.value)}
               />
               <div className="field">
                 <label htmlFor="setup-slotMinutes">Slot length (minutes)</label>
@@ -238,7 +274,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                   value={form.slotMinutes}
                   aria-invalid={fields.slotMinutes ? true : undefined}
                   aria-describedby={fields.slotMinutes ? 'setup-slot-error' : undefined}
-                  onChange={(e) => change('slotMinutes', Number(e.target.value))}
+                  onChange={(e) => changeLength(Number(e.target.value))}
                 >
                   {[15, 20, 30].map((value) => (
                     <option key={value} value={value}>
@@ -259,12 +295,6 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
               <h2>
                 <span className="section-number">02</span> Offered windows
               </h2>
-              {!form.interviewWindows.length && (
-                <EmptyState title="No offered windows">
-                  <p>Add a window before saving this setup.</p>
-                </EmptyState>
-              )}
-              {fields.interviewWindows && <p className="field-error">{fields.interviewWindows}</p>}
               {setup.locks.interviewWindows &&
               !Object.keys(fields).some((key) => key.startsWith('interviewWindows[')) ? (
                 <ol className="locked-windows" aria-label="Saved windows">
@@ -277,57 +307,23 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                 </ol>
               ) : (
                 <>
-                  {form.interviewWindows.map((w, i) => (
-                    <fieldset className="form setup-range" key={w.id}>
-                      <legend>Window {i + 1}</legend>
-                      <div className="setup-field-grid">
-                        {['start', 'end'].map((side) => (
-                          <SetupField
-                            key={side}
-                            name={`interviewWindows[${i}].${side}`}
-                            label={
-                              <>
-                                <span className="visually-hidden">Window {i + 1} </span>
-                                {side === 'start' ? 'Start' : 'End'}
-                              </>
-                            }
-                            type="datetime-local"
-                            step="1"
-                            value={w[side]}
-                            error={fields[`interviewWindows[${i}].${side}`]}
-                            readOnly={setup.locks.interviewWindows}
-                            onChange={(e) => changeWindow(i, side, e.target.value)}
-                          />
-                        ))}
-                      </div>
-                      <button
-                        className="btn"
-                        type="button"
-                        disabled={setup.locks.interviewWindows}
-                        onClick={() =>
-                          change(
-                            'interviewWindows',
-                            form.interviewWindows.filter((_, index) => index !== i),
-                          )
-                        }
-                      >
-                        Remove window {i + 1}
-                      </button>
-                    </fieldset>
-                  ))}
-                  <button
-                    className="btn"
-                    type="button"
-                    disabled={setup.locks.interviewWindows}
-                    onClick={() =>
-                      change('interviewWindows', [
-                        ...form.interviewWindows,
-                        { id: `w-${crypto.randomUUID()}`, start: '', end: '' },
-                      ])
+                  <TimeGrid
+                    id="setup-interviewWindows"
+                    label="Offered windows"
+                    date={form.interviewDate}
+                    step={form.slotMinutes}
+                    ranges={form.interviewWindows}
+                    errors={errorsUnder('interviewWindows')}
+                    onSet={(cells, on) =>
+                      update(
+                        (current) => ({
+                          ...current,
+                          interviewWindows: setWindows(current.interviewWindows, cells, on),
+                        }),
+                        'interviewWindows',
+                      )
                     }
-                  >
-                    Add window
-                  </button>
+                  />
                 </>
               )}
               <p>
@@ -456,74 +452,39 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                     {!assignment.availability.length && (
                       <p>No availability entered. This interviewer cannot receive an appointment yet.</p>
                     )}
-                    {assignment.availability.map((range, j) => (
-                      <fieldset className="form setup-range" key={j}>
-                        <legend>Availability {j + 1}</legend>
-                        <div className="setup-field-grid">
-                          {['start', 'end'].map((side) => (
-                            <SetupField
-                              key={side}
-                              name={`assignments[${i}].availability[${j}].${side}`}
-                              label={
-                                <>
-                                  <span className="visually-hidden">
-                                    {person?.name || assignment.interviewerId} availability {j + 1}{' '}
-                                  </span>
-                                  {side === 'start' ? 'Start' : 'End'}
-                                </>
-                              }
-                              type="datetime-local"
-                              step="1"
-                              value={range[side]}
-                              error={fields[`assignments[${i}].availability[${j}].${side}`]}
-                              onChange={(e) =>
-                                changeAssignment(
-                                  i,
-                                  (a) => ({
-                                    ...a,
-                                    availability: a.availability.map((r, index) =>
-                                      index === j ? { ...r, [side]: e.target.value } : r,
-                                    ),
-                                  }),
-                                  `.availability[${j}].${side}`,
-                                )
-                              }
-                            />
-                          ))}
-                        </div>
-                        <button
-                          className="btn"
-                          type="button"
-                          onClick={() =>
-                            changeAssignment(
-                              i,
-                              (a) => ({ ...a, availability: a.availability.filter((_, index) => index !== j) }),
-                              '.availability',
-                            )
-                          }
-                        >
-                          Remove availability {j + 1}
-                          <span className="visually-hidden"> for {person?.name || assignment.interviewerId}</span>
-                        </button>
-                      </fieldset>
-                    ))}
+                    <TimeGrid
+                      id={`setup-availability-${i}`}
+                      label={`Availability for ${person?.name || assignment.interviewerId}`}
+                      date={form.interviewDate}
+                      step={form.slotMinutes}
+                      ranges={assignment.availability}
+                      errors={errorsUnder(`assignments[${i}].availability`)}
+                      onSet={(cells, on) =>
+                        changeAssignment(
+                          i,
+                          (a) => ({ ...a, availability: setAvailability(a.availability, cells, on) }),
+                          '.availability',
+                        )
+                      }
+                    />
                     <div className="btn-row">
                       <button
                         className="btn"
                         type="button"
+                        disabled={!form.interviewWindows.length}
                         onClick={() =>
                           changeAssignment(
                             i,
-                            (a) => ({ ...a, availability: [...a.availability, { start: '', end: '' }] }),
+                            (a) => ({ ...a, availability: mergeRanges(form.interviewWindows) }),
                             '.availability',
                           )
                         }
                       >
-                        Add availability
-                        <span className="visually-hidden"> for {person?.name || assignment.interviewerId}</span>
+                        Available for all offered windows
+                        <span className="visually-hidden"> ({person?.name || assignment.interviewerId})</span>
                       </button>
                       <button
-                        className="btn"
+                        className="btn btn-end btn-remove"
                         type="button"
                         onClick={() =>
                           change(
@@ -582,12 +543,11 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
         )}
         {notice && <p role="status">{notice}</p>}
         <div className="btn-row">
-          <button className="btn btn-primary" type="submit" disabled={saving || readOnly}>
-            {saving ? 'Working…' : 'Save Interview Setup'}
-          </button>
-
           <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
             Reload saved setup
+          </button>
+          <button className="btn btn-primary" type="submit" disabled={saving || readOnly}>
+            {saving ? 'Working…' : 'Save Interview Setup'}
           </button>
         </div>
         <p>Reloading the saved setup replaces unsaved settings.</p>
