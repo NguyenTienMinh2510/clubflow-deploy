@@ -89,8 +89,7 @@ test('a campaign goes from draft to published results', async ({ browser }, test
 
     await exec.getByLabel('Add interviewer').selectOption({ label: 'Ngô Thanh Tâm' })
     await exec.getByRole('button', { name: 'Add selected interviewer' }).click()
-    await exec.getByRole('checkbox', { name: POSITION }).check()
-    await exec.getByRole('button', { name: /^Available for all offered windows/ }).click()
+    await expect(exec.getByText('Ngô Thanh Tâm · 1 position · all offered windows')).toBeVisible()
     await exec.getByRole('button', { name: 'Save Interview Setup' }).click()
     await expect(exec.getByText('Interview setup saved.')).toBeVisible()
     await shot(exec, '03 interview setup')
