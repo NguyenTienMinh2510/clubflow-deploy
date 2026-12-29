@@ -1,6 +1,6 @@
 # Auth
 
-Sign-in for the three roles with the demo accounts in `FRONTEND.md`. There is no registration or password recovery (brief, *Not Building*).
+Sign-in for the three roles with the demo accounts in `FRONTEND.md`, and sign-up and sign-in with Google for students of the school. There is no password sign-up and no password recovery.
 
 ## The user object
 
@@ -119,7 +119,136 @@ Content-Type: application/json
 {"error": {"code": "UNAUTHENTICATED", "message": "…"}}
 ```
 
+## GET /api/auth/google
+
+Who may call: anyone. Tells the front end whether Google sign-in is switched on.
+
+Success: `200` with `clientId`: the OAuth client ID (string, public), or `null` when the server has no `GOOGLE_CLIENT_ID`. With `null` the front end hides every Google button. The mock always answers `null`.
+
+Example — not configured:
+
+```http
+GET /api/auth/google
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"clientId": null}
+```
+
+## POST /api/auth/google
+
+Who may call: anyone. Signs in with the ID token that Google Identity Services gives the browser.
+
+Body:
+
+| Field | Type | Required | Limits |
+|---|---|---|---|
+| `credential` | string | yes | not empty; the Google ID token |
+
+The server accepts the token only when all of these hold: signed by Google (RS256, a current Google key), `aud` is our client ID, `iss` is `https://accounts.google.com` or `accounts.google.com`, not expired, `email_verified` is `true`, `hd` is present (the account belongs to an organisation), and `email` in lower case has the form `<8 digits>@student.hcmus.edu.vn`. The 8 digits are the student ID.
+
+Success, one of:
+
+- `200` with `token` and `user`, as in `POST /api/auth/login`: an account with this e-mail exists.
+- `200` with `registration` (`name`, `email`, `studentId`): no account yet. Nothing is stored. The front end asks for the missing details and calls `POST /api/auth/register` with the same credential.
+
+Errors:
+
+- `400 VALIDATION_ERROR`: `credential` missing or empty.
+- `401 UNAUTHENTICATED`: the token is not a valid Google token for this site, or Google sign-in is switched off.
+- `403 FORBIDDEN`: a valid Google token, but not a school student account.
+- `500 SERVER_ERROR`: Google's keys could not be read.
+
+Example — missing credential:
+
+```http
+POST /api/auth/google
+Content-Type: application/json
+
+{}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"credential": "…"}}}
+```
+
+Example — not a Google token:
+
+```http
+POST /api/auth/google
+Content-Type: application/json
+
+{"credential": "not-a-token"}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": {"code": "UNAUTHENTICATED", "message": "…"}}
+```
+
+## POST /api/auth/register
+
+Who may call: anyone with a valid Google credential of a school student account. The new account is always an `applicant`; a `role`, `email` or `studentId` in the body is ignored. It has no password.
+
+Body:
+
+| Field | Type | Required | Limits |
+|---|---|---|---|
+| `credential` | string | yes | same checks as `POST /api/auth/google` |
+| `name` | string | yes | 1–100 characters after trimming |
+| `faculty` | string | yes | one of: `Information Technology`, `Mathematics and Computer Science`, `Physics and Engineering Physics`, `Chemistry`, `Biology and Biotechnology`, `Environment`, `Geology`, `Materials Science and Technology`, `Electronics and Telecommunications`, `Interdisciplinary Science` |
+| `phone` | string | yes | after trimming: 9–15 characters of digits, spaces and a leading `+`, with at least 9 digits |
+
+Success: `201` with `token` and `user`, as in `POST /api/auth/login`.
+
+Errors:
+
+- `400 VALIDATION_ERROR`: `fields` names each invalid field. Checked before the credential.
+- `401 UNAUTHENTICATED`, `403 FORBIDDEN`, `500 SERVER_ERROR`: as in `POST /api/auth/google`.
+- `409 CONFLICT`: an account with this e-mail exists. Two requests at the same time create one account; the other gets `409`.
+
+Example — empty form:
+
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "VALIDATION_ERROR", "message": "…", "fields": {"credential": "…", "name": "…", "faculty": "…", "phone": "…"}}}
+```
+
+Example — not a Google token:
+
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{"credential": "not-a-token", "name": "Nguyễn Văn A", "faculty": "Information Technology", "phone": "0901 234 567"}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{"error": {"code": "UNAUTHENTICATED", "message": "…"}}
+```
+
 ## Changes
 
+- 2026-12-29: `GET` and `POST /api/auth/google` and `POST /api/auth/register`, so students can create an account with their school e-mail. The existing endpoints are unchanged.
 - 2026-11-18: first version.
 - 2026-11-21: the user object of an applicant also has `studentId`, `faculty` and `phone`, so the application form (C5) can fill in the account's details (review of PR #26, D1).

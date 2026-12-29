@@ -55,6 +55,9 @@ Every error answer, for every endpoint, has this body:
 |---|---|---|---|
 | `POST` | `/api/auth/login` | anyone | `01-auth.md` |
 | `GET` | `/api/auth/me` | executive, applicant, interviewer | `01-auth.md` |
+| `GET` | `/api/auth/google` | anyone | `01-auth.md` |
+| `POST` | `/api/auth/google` | anyone | `01-auth.md` |
+| `POST` | `/api/auth/register` | anyone with a Google credential of the school | `01-auth.md` |
 | `GET` | `/api/campaigns` | anyone | `02-campaigns.md` |
 | `GET` | `/api/campaigns/:campaignId` | anyone | `02-campaigns.md` |
 | `GET` | `/api/executive/campaigns/:campaignId` | executive | `02-campaigns.md` |
@@ -119,3 +122,4 @@ Each file ends with a `## Changes` section. Once front-end code calls an endpoin
 - 2026-11-24: register the campaign endpoints in `02-campaigns.md` (#64) and the application endpoints in `04-applications.md` (#66).
 - 2026-11-25: register the interview and assessment endpoints in `06-assessments.md` (#68).
 - 2026-11-25: restore one continuous endpoint table for the submission guide.
+- 2026-12-29: register the Google sign-in and sign-up endpoints in `01-auth.md`.
