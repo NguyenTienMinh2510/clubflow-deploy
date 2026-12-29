@@ -50,6 +50,15 @@ function userFromToken(req) {
   return m ? db.users.find((u) => u.id === m[1]) : undefined;
 }
 
+function refuseGoogle(body, required) {
+  const missing = required.filter((key) => typeof body[key] !== 'string' || !body[key].trim());
+  if (missing.length) {
+    const fields = Object.fromEntries(missing.map((key) => [key, 'This field is required.']));
+    throw new ApiError(400, 'VALIDATION_ERROR', 'Some fields are not valid.', fields);
+  }
+  throw new ApiError(401, 'UNAUTHENTICATED', 'The Google sign-in is not valid. Try again.');
+}
+
 // Throws 401/403 unless the caller is signed in with one of the roles.
 function requireRole(req, ...roles) {
   const user = userFromToken(req);
@@ -235,6 +244,11 @@ const routes = [
     const user = requireRole(req);
     return { status: 200, body: { user: publicUser(user) } };
   }],
+  // The mock has no Google client, so the front end hides the button and every credential is refused.
+  ['GET', '/api/auth/google', () => ({ status: 200, body: { clientId: null } })],
+  ['POST', '/api/auth/google', async ({ req }) => refuseGoogle(await readJson(req), ['credential'])],
+  ['POST', '/api/auth/register', async ({ req }) =>
+    refuseGoogle(await readJson(req), ['credential', 'name', 'faculty', 'phone'])],
 
   // 05-schedule.md
   ...createApplicationRoutes({ db, ApiError, requireRole, now, getSchedule: scheduleOf, getResults: resultsOf, mode: MODE }),
