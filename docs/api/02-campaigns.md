@@ -40,7 +40,9 @@ Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
 {"club":"Student Activities Board (SAB)","name":" ","opensAt":"2026-11-10T00:00:00+07:00","closesAt":"2026-11-20T23:59:00+07:00","interviewDate":"2026-11-07"}
+```
 
+```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
@@ -136,6 +138,20 @@ Content-Type: application/json
 
 {"campaigns": [{"id":"sab-2026","status":"published","acceptingApplications":true, …}]}
 ```
+### Every campaign, for the executive
+
+```http
+GET /api/executive/campaigns
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"now":"2026-10-20T10:00:00+07:00","campaigns":[{"id":"sab-2026","name":"SAB Recruitment 2026","status":"published","interviewDate":"2026-11-07"}]}
+```
+
 ### 02 Public detail
 
 ```http
