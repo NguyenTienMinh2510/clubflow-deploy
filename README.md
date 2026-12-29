@@ -7,7 +7,7 @@ ClubFlow giúp một câu lạc bộ chạy một đợt tuyển thành viên tr
 | | |
 |---|---|
 | **Thành viên** | Phạm Nhựt Anh — 24127014 · Nguyễn Tiến Minh — 24127079 (điều phối) · Nguyễn Trường Sơn — 24127233 |
-| **Repo** | https://github.com/NguyenTienMinh2510/clubflow (private) |
+| **Repo gốc của môn học** | https://github.com/NguyenTienMinh2510/clubflow (issue, PR và mã commit trong tài liệu trỏ về đây) |
 | **Giao việc** | GitHub issues + project board của repo |
 | **Rules cho người và assistant** | `CLAUDE.md` (Codex đọc `AGENTS.md`, file này trỏ về `CLAUDE.md`) |
 
@@ -22,6 +22,7 @@ ClubFlow giúp một câu lạc bộ chạy một đợt tuyển thành viên tr
 7. [Brief và AI-LOG](#7-brief-và-ai-log)
 8. [Ai sửa file nào](#8-ai-sửa-file-nào)
 9. [Quyết định của nhóm](#9-quyết-định-của-nhóm)
+10. [Deploy](#10-deploy)
 
 ## 1. Các mốc (milestone)
 
@@ -181,3 +182,23 @@ Quyết định của product owner (bài *ClubFlow — questions for the produc
 | 21/11/2026 | Minh | Bỏ commit thẳng lên `main`: mỗi issue một nhánh và một PR, cần 1 người khác approve, merge bằng merge commit; vẫn giữ cross-check X1–X3 do người thứ ba làm |
 | 18/11/2026 | Minh | Dữ liệu mẫu PA#3: giữ SAB Recruitment 2026 (mở 15/09, đóng 30/10, phỏng vấn 07/11/2026); vị trí thứ ba đổi từ *Design & Media* thành **Communications Officer** để khớp ví dụ của rubric. Student A = Nguyễn Hoài An: A01 Content, A02 Communications. Interviewer: Ngô Thanh Tâm (Content, `int-content`), Lương Bảo Châu (Communications, `int-comms`), Phạm Minh Đức (Event Operations, `int-events`) |
 | 18/11/2026 | Product owner | Một chiến dịch. Executive được **đóng nhận đơn sớm** (hoặc gia hạn) khi chiến dịch đang nhận đơn (trả lời Q-03), nên luồng đi được từ C5 (đang mở) đến C9 (đã đóng). Các quyết định khác của product owner (form nộp đơn, chọn ít nhất 3 khung giờ, đánh giá, công bố kết quả…) ghi trong `FRONTEND.md` → *Product owner decisions*; đặc tả nghiệp vụ v1.1 ở `docs/clubflow/ClubFlow_Business_Description-v1.1.docx` |
+
+## 10. Deploy
+
+Một web service chạy cả hai phần: Express trả `/api` và bản build của client. Dữ liệu và CV nằm trong PostgreSQL. Cấu hình ở `render.yaml`.
+
+1. Tạo database PostgreSQL trên [Neon](https://neon.com) (gói free) và copy connection string.
+2. Trên [Render](https://dashboard.render.com/blueprints): **New Blueprint**, chọn repo này, dán connection string vào `DATABASE_URL`. `JWT_SECRET` do Render tự sinh.
+3. Lần chạy đầu server thấy database trống nên tự tạo bảng và dữ liệu demo. Các lần sau không đụng tới dữ liệu.
+
+Trả demo về ban đầu (**xoá mọi dữ liệu hiện có**): `DATABASE_URL=<connection string> JWT_SECRET=x npm run seed` trong `server/`.
+
+Gói free của Render ngủ sau 15 phút không có truy cập; lần mở kế tiếp chờ khoảng một phút.
+
+| Vai | E-mail | Mật khẩu |
+|---|---|---|
+| Executive | `exec@clubflow.test` | `exec-demo` |
+| Applicant | `studenta@clubflow.test` | `studenta-demo` |
+| Interviewer | `int-content@clubflow.test` | `int-content-demo` |
+
+Đây là tài khoản demo công khai: ai cũng đăng nhập và sửa được dữ liệu, nên không nhập thông tin thật.
