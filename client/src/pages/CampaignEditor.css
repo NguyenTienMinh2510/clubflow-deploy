@@ -46,22 +46,10 @@
 .campaign-editor-grid > .field:not(:has(textarea)) + .field:has(textarea) {
   grid-column-start: 1;
 }
-/* The steps above already number the way */
-:is(.campaign-editor, .interview-setup):has(.campaign-steps) .section-number {
-  display: none;
+.editor-more {
+  align-self: start;
 }
-.campaign-dates {
-  --column: 12rem;
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column)), 1fr));
-  gap: var(--space-4);
-  align-items: start;
-}
-.campaign-dates.with-times {
-  --column: 18rem;
-}
-.campaign-dates .setup-checkbox {
-  grid-column: 1 / -1;
-  justify-self: start;
+.editor-more > summary {
+  color: var(--color-primary);
+  font-weight: 600;
 }

@@ -1,0 +1,158 @@
+// The three dates of a campaign on one line. Choosing a point shows its field and a month to pick from.
+// The field takes typing and the keyboard; the month is the same choice for the mouse, so it is not in the tab order.
+import { useState } from 'react'
+import { openCalendar } from '../lib/openCalendar.js'
+import DateTimeField from './DateTimeField.jsx'
+import './CampaignTimeline.css'
+
+const DAY = 24 * 60 * 60 * 1000
+const utc = (options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options })
+const short = utc({ weekday: 'short', day: 'numeric', month: 'short' })
+const monthName = utc({ month: 'long', year: 'numeric' })
+const addDays = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10)
+const daysBetween = (from, to) => (Date.parse(to) - Date.parse(from)) / DAY
+const days = (count) => `${count} ${count === 1 ? 'day' : 'days'}`
+function shiftMonth(month, by) {
+  const [year, index] = month.split('-').map(Number)
+  return new Date(Date.UTC(year, index - 1 + by, 1)).toISOString().slice(0, 7)
+}
+
+const POINTS = [
+  { name: 'opensAt', point: 'Opens', label: 'Applications open', time: '00:00:00' },
+  { name: 'closesAt', point: 'Closes', label: 'Applications close', time: '23:59:00' },
+  { name: 'interviewDate', point: 'Interviews', label: 'Interview date' },
+]
+
+// interviewLock: shown in place of the interview field when that date is changed on another page
+export default function CampaignTimeline({ values, errors, disabled, interviewLock, onChange }) {
+  const [picked, setPicked] = useState('closesAt')
+  const dates = POINTS.map(({ name }) => (values[name] ?? '').slice(0, 10))
+  const [open, close, interview] = dates
+  const index = POINTS.findIndex(({ name }) => name === picked)
+  const point = POINTS[index]
+  const [month, setMonth] = useState((dates[index] || open || interview).slice(0, 7))
+  const locked = picked === 'interviewDate' && interviewLock
+  const min = index && dates[index - 1] ? addDays(dates[index - 1], picked === 'interviewDate' ? 1 : 0) : undefined
+
+  function pick(i) {
+    setPicked(POINTS[i].name)
+    if (dates[i]) setMonth(dates[i].slice(0, 7))
+  }
+  function change(value) {
+    if (value) setMonth(value.slice(0, 7))
+    onChange(picked, value)
+  }
+  const choose = (date) => change(point.time ? `${date}T${values[picked]?.slice(11) || point.time}` : date)
+
+  return (
+    <div className="campaign-timeline">
+      <ol>
+        {POINTS.map(({ name, point: title, time }, i) => (
+          <li key={name}>
+            <button
+              type="button"
+              className="timeline-point"
+              aria-pressed={picked === name}
+              aria-invalid={errors[name] ? true : undefined}
+              aria-describedby={errors[name] ? `timeline-${name}-error` : undefined}
+              onClick={() => pick(i)}
+            >
+              <span className="timeline-dot" />
+              <span>{title}</span>
+              <strong>{dates[i] ? short.format(new Date(dates[i])) : 'Choose a date'}</strong>
+              {time && dates[i] && <span className="timeline-time">{values[name].slice(11, 16)}</span>}
+            </button>
+            {errors[name] && (
+              <p className="field-error" id={`timeline-${name}-error`}>
+                {errors[name]}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+      {open && close > open && interview > close && (
+        <p className="timeline-summary">
+          Open for {days(daysBetween(open, close) + 1)}, then {days(daysBetween(close, interview))} until interviews.
+        </p>
+      )}
+      {locked ? (
+        <p className="timeline-summary">{interviewLock}</p>
+      ) : (
+        <fieldset className="timeline-editor" disabled={disabled}>
+          <legend className="visually-hidden">{point.label}</legend>
+          {point.time ? (
+            <DateTimeField
+              key={picked}
+              id={`timeline-${picked}`}
+              label={point.label}
+              value={values[picked]}
+              defaultTime={point.time}
+              onChange={change}
+            />
+          ) : (
+            <div className="field">
+              <label htmlFor="timeline-interviewDate">Interview date</label>
+              <input
+                id="timeline-interviewDate"
+                type="date"
+                min={min}
+                value={interview}
+                onClick={openCalendar}
+                onChange={(event) => change(event.target.value)}
+              />
+            </div>
+          )}
+          <Month
+            month={month}
+            dates={dates}
+            min={min}
+            onMove={(by) => setMonth(shiftMonth(month, by))}
+            onPick={choose}
+          />
+        </fieldset>
+      )}
+    </div>
+  )
+}
+
+function Month({ month, dates: [open, close, interview], min, onMove, onPick }) {
+  const first = `${month}-01`
+  const blanks = (new Date(first).getUTCDay() + 6) % 7 // weeks start on Monday
+  const kind = (date) =>
+    date === open ? 'is-open' : date === close ? 'is-close' : date === interview ? 'is-interview' : ''
+  return (
+    <div className="timeline-month">
+      <div className="timeline-month-bar">
+        <button type="button" tabIndex={-1} aria-label="Previous month" onClick={() => onMove(-1)}>
+          ‹
+        </button>
+        <strong>{monthName.format(new Date(first))}</strong>
+        <button type="button" tabIndex={-1} aria-label="Next month" onClick={() => onMove(1)}>
+          ›
+        </button>
+      </div>
+      <div className="timeline-days">
+        {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+        {Array.from({ length: daysBetween(first, `${shiftMonth(month, 1)}-01`) }, (_, i) => {
+          const date = addDays(first, i)
+          return (
+            <button
+              key={date}
+              type="button"
+              tabIndex={-1}
+              className={`${kind(date)}${date >= open && date <= close ? ' in-range' : ''}`}
+              style={i ? undefined : { gridColumnStart: blanks + 1 }}
+              disabled={date < min}
+              aria-label={short.format(new Date(date))}
+              onClick={() => onPick(date)}
+            >
+              <span>{i + 1}</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

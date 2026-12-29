@@ -1,0 +1,71 @@
+.form-section {
+  --tone: var(--color-primary);
+  --tint: var(--color-primary-soft);
+  padding: 0;
+  overflow: clip;
+}
+.form-section.tone-orange {
+  --tone: var(--color-cta);
+  --tint: var(--status-warning-bg);
+}
+.form-section.tone-green {
+  --tone: var(--status-success-solid);
+  --tint: var(--status-success-bg);
+}
+.form-section.tone-ink {
+  --tone: var(--color-ink);
+  --tint: var(--status-info-bg);
+}
+.form-section > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--tint);
+}
+.form-section > header svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--tone);
+  color: var(--color-on-primary);
+}
+.form-section > header > div {
+  flex: 1 1 8rem;
+}
+.form-section > header :is(h2, p) {
+  margin: 0;
+}
+.form-section > header p {
+  color: var(--color-text-soft);
+}
+.form-section > .form {
+  padding: var(--space-5);
+}
+.section-state {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--status-warning-bar);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--status-warning-text);
+  font-weight: 650;
+}
+.section-state.is-done {
+  border-color: var(--status-success-solid);
+  background: var(--status-success-solid);
+  color: var(--color-on-primary);
+}
+.form-section fieldset.bare {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 480px) {
+  .form-section > header,
+  .form-section > .form {
+    padding-inline: var(--space-4);
+  }
+}

@@ -7,15 +7,13 @@ import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 import CampaignPicker from '../components/CampaignPicker.jsx'
 import CampaignSteps from '../components/CampaignSteps.jsx'
-import DateTimeField from '../components/DateTimeField.jsx'
-import { openCalendar } from '../lib/openCalendar.js'
+import CampaignTimeline from '../components/CampaignTimeline.jsx'
+import FormSection from '../components/FormSection.jsx'
 import { useCampaign } from '../lib/useCampaign.js'
-import { addDays, createPayload, errorsFor, formFrom, inOrder, newPosition, payload } from './campaign-form.js'
+import { createPayload, errorsFor, formFrom, inOrder, newPosition, payload } from './campaign-form.js'
 import './CampaignEditor.css'
 import './CampaignSetupForms.css'
 
-const OPENS = '00:00:00'
-const CLOSES = '23:59:00'
 const fieldId = (name) => `campaign-${name.replace(/[^\w-]/g, '-')}`
 
 export default function CampaignEditor({ campaignId: suppliedId }) {
@@ -87,9 +85,6 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
     const values = formFrom(campaign)
     return isNew ? { ...inOrder(values, takenDates), positions: [newPosition('first')] } : values
   })
-  const [wholeDays, setWholeDays] = useState(
-    () => (form.opensAt.slice(11) || OPENS) === OPENS && (form.closesAt.slice(11) || CLOSES) === CLOSES,
-  )
   const [tried, setTried] = useState(null)
   const [serverFields, setServerFields] = useState({})
   const [message, setMessage] = useState('')
@@ -227,6 +222,14 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
       setSending(null)
     }
   }
+  // A draft shows per section how much is still missing before step 2
+  const missing = isDraft ? Object.keys(errorsFor(form, 'next')) : []
+  const progress = (keys) => {
+    if (!isDraft) return {}
+    const left = missing.filter((name) => keys.some((key) => name.startsWith(key))).length
+    return left ? { state: `${left} to fill in` } : { state: 'Complete', done: true }
+  }
+  const setupLink = `/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`
   const field = (name, label, options = {}) => (
     <CampaignField
       key={name}
@@ -255,67 +258,30 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
       )}
       <form className="form" onSubmit={submit} noValidate>
         <div className={isDraft ? undefined : 'editor-top'}>
-          <fieldset disabled={Boolean(sending) || readOnly} className="card form">
-            <legend>
-              <span className="section-number">01</span> Campaign details
-            </legend>
-            <div className="campaign-editor-grid">
-              {field('club', 'Club name')}
+          <FormSection
+            id="editor-details"
+            icon="text"
+            title="Campaign details"
+            {...progress(['club', 'name', 'description', 'instructions'])}
+          >
+            <fieldset className="bare campaign-editor-grid" disabled={Boolean(sending) || readOnly}>
+              <legend className="visually-hidden">Campaign details</legend>
               {field('name', 'Campaign name')}
-              <div className={`campaign-dates${wholeDays ? '' : ' with-times'}`}>
-                {[
-                  ['opensAt', 'Applications open', OPENS],
-                  ['closesAt', 'Applications close', CLOSES, form.opensAt.slice(0, 10)],
-                ].map(([name, label, defaultTime, min]) => (
-                  <DateTimeField
-                    key={name}
-                    id={fieldId(name)}
-                    label={label}
-                    value={form[name]}
-                    error={fields[name]}
-                    defaultTime={defaultTime}
-                    wholeDay={wholeDays}
-                    min={min || undefined}
-                    onChange={(value) => change(name, value)}
-                  />
-                ))}
-                {isDraft && (
-                  <div>
-                    {field('interviewDate', 'Interview date', {
-                      type: 'date',
-                      onClick: openCalendar,
-                      readOnly: !isNew,
-                      min: form.closesAt ? addDays(form.closesAt.slice(0, 10), 1) : undefined,
-                    })}
-                    {!isNew && <p>Change it in step 2.</p>}
-                  </div>
-                )}
-                <label className="setup-checkbox">
-                  <input
-                    type="checkbox"
-                    checked={wholeDays}
-                    onChange={(event) => {
-                      setWholeDays(event.target.checked)
-                      if (!event.target.checked) return
-                      if (form.opensAt) change('opensAt', `${form.opensAt.slice(0, 10)}T${OPENS}`)
-                      if (form.closesAt) change('closesAt', `${form.closesAt.slice(0, 10)}T${CLOSES}`)
-                    }}
-                  />
-                  Whole days: open from 00:00, close at 23:59 (Vietnam time)
-                </label>
-              </div>
+              {field('club', 'Club name')}
               {field('description', 'Campaign description', { multiline: true })}
-              {field('instructions', 'Application instructions', { multiline: true })}
-            </div>
-          </fieldset>
+              <details className="editor-more">
+                <summary>Application instructions</summary>
+                {field('instructions', <span className="visually-hidden">Application instructions</span>, {
+                  multiline: true,
+                })}
+              </details>
+            </fieldset>
+          </FormSection>
           {!isDraft && (
             <fieldset className="card form editor-saved">
               <legend>Saved interview setup</legend>
               <p>
-                <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>
-                  Open Interview Setup
-                </Link>{' '}
-                to change the date and offered windows.
+                <Link to={setupLink}>Open Interview Setup</Link> to change the date and offered windows.
               </p>
               <SavedWindows form={form} fields={fields} minutes={campaign.slotMinutes} />
               <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
@@ -324,10 +290,36 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
             </fieldset>
           )}
         </div>
-        <section className="form" aria-labelledby="editor-positions">
-          <h2 id="editor-positions">
-            <span className="section-number">02</span> Positions
-          </h2>
+        <FormSection
+          id="editor-dates"
+          icon="calendar"
+          tone="orange"
+          title="Dates"
+          hint="When applications open and close, and the interview day."
+          {...progress(['opensAt', 'closesAt', 'interviewDate'])}
+        >
+          <CampaignTimeline
+            values={form}
+            errors={fields}
+            disabled={Boolean(sending) || readOnly}
+            onChange={change}
+            interviewLock={
+              !isNew && (
+                <>
+                  The interview date is set with the interview times. <Link to={setupLink}>Change it in Setup</Link>
+                </>
+              )
+            }
+          />
+        </FormSection>
+        <FormSection
+          id="editor-positions"
+          icon="people"
+          tone="green"
+          title="Positions"
+          hint="What people can apply for."
+          {...progress(['positions'])}
+        >
           {fields.positions && <p className="field-error">{fields.positions}</p>}
           {!form.positions.length && (
             <EmptyState title="No positions">
@@ -391,7 +383,7 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
           <button className="btn" type="button" onClick={addPosition} disabled={Boolean(sending) || readOnly}>
             Add position
           </button>
-        </section>
+        </FormSection>
         {message && (
           <p className="alert" role="alert">
             {message}

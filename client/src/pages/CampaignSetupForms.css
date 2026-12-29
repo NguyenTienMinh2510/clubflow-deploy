@@ -19,12 +19,6 @@
 :is(.campaign-editor, .interview-setup) p {
   margin-block: 0;
 }
-:is(.campaign-editor, .interview-setup) .section-number {
-  color: var(--color-primary);
-  margin-right: var(--space-2);
-  font-size: var(--text-base);
-  font-weight: 700;
-}
 :is(.campaign-editor, .interview-setup) .editor-group {
   padding-block: var(--space-2);
   min-width: 0;

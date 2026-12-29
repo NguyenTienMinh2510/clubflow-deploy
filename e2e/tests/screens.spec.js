@@ -180,3 +180,13 @@ test('a student creates an account with an e-mail and password', async ({ page }
   await expect(page).toHaveURL(/\/applicant$/)
   await expect(page.getByText('Lê Minh Khang').first()).toBeVisible()
 })
+
+test('changes to a published campaign go through the same three steps', async ({ browser }) => {
+  const page = await signIn(browser, 'exec')
+  await page.goto('/executive/campaigns/sab-2026/edit')
+  await page.getByRole('button', { name: 'Save as Draft' }).click()
+  await page.getByRole('button', { name: 'Next: interview times' }).click()
+  await page.getByRole('button', { name: 'Next: review and publish' }).click()
+  await page.getByRole('button', { name: 'Publish Campaign' }).click()
+  await expect(page.getByText('Campaign published.')).toBeVisible()
+})
