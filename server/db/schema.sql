@@ -10,13 +10,15 @@ DROP TABLE IF EXISTS notifications, result_decisions, results, assessments, inte
 CREATE TABLE users (
   id            text PRIMARY KEY,
   name          text NOT NULL,
-  email         text NOT NULL UNIQUE,
-  password_hash text,                -- bcrypt; NULL: the account cannot sign in
+  email         text NOT NULL,
+  email_verified boolean NOT NULL DEFAULT true,
+  password_hash text,                -- bcrypt; NULL disables password sign-in
   role          text NOT NULL CHECK (role IN ('executive', 'applicant', 'interviewer')),
   student_id    text,
   faculty       text,
   phone         text
 );
+CREATE UNIQUE INDEX users_email_lower ON users (lower(email));
 
 -- 02: the public (published) version lives in these columns and in positions/interview_windows;
 -- the executive's saved working draft is a separate document that survives restarts.
