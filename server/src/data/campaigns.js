@@ -1,11 +1,11 @@
 // Contract 02 persistence. All user-controlled values are query parameters.
 // Schedule row first, campaign row second: shared serialization boundary for 02/03/05.
 import { randomUUID } from 'node:crypto';
-import { withTransaction } from '../db.js';
+import { query, withTransaction } from '../db.js';
 import { assertNotConfirmed } from './schedule.js';
 import { config } from '../config.js';
 import { badRequest, conflict, notFound } from '../errors.js';
-import { contentKeys, instant, sameWindows, validateCampaign } from '../campaign-validation.js';
+import { contentKeys, instant, sameWindows, validateCampaign, validateNewCampaign } from '../campaign-validation.js';
 
 export const timestamp = (value) =>
   value == null
@@ -108,10 +108,43 @@ export async function readCampaign(id, executive = false) {
 }
 export async function listCampaigns() {
   return withTransaction(async (db) => {
-    const { rows } = await db.query("SELECT id FROM campaigns WHERE status = 'published' ORDER BY id");
+    const { rows } = await db.query("SELECT id FROM campaigns WHERE status = 'published' ORDER BY opens_at, id");
     const result = [];
     for (const { id } of rows) result.push(publicView(await loadCampaign(db, id)));
     return result;
+  });
+}
+export async function listAllCampaigns() {
+  const { rows } = await query(
+    `SELECT id, COALESCE(working_draft->>'name', name) AS name,
+        CASE WHEN working_draft IS NULL THEN status ELSE 'draft' END AS status,
+        to_char(interview_date, 'YYYY-MM-DD') AS "interviewDate"
+       FROM campaigns ORDER BY opens_at, id`,
+  );
+  return { now: config.appToday, campaigns: rows };
+}
+export async function assertFreeInterviewDate(db, date, id = null) {
+  const taken = await db.query('SELECT 1 FROM campaigns WHERE interview_date = $1 AND id IS DISTINCT FROM $2', [
+    date,
+    id,
+  ]);
+  if (taken.rowCount) throw badRequest({ interviewDate: 'Another campaign already interviews on this date.' });
+}
+export async function createCampaign(body, json) {
+  if (!json) throw badRequest({}, 'Send a JSON object.');
+  validateNewCampaign(body);
+  return withTransaction(async (db) => {
+    await assertFreeInterviewDate(db, body.interviewDate);
+    const id = `c-${randomUUID()}`;
+    await db.query(
+      `INSERT INTO campaigns (id,club,name,description,instructions,opens_at,closes_at,status,interview_date,slot_minutes)
+       VALUES ($1,$2,$3,'','',$4,$5,'draft',$6,20)`,
+      [id, body.club.trim(), body.name.trim(), body.opensAt, body.closesAt, body.interviewDate],
+    );
+    await db.query('INSERT INTO campaign_rooms (campaign_id, room_id) SELECT $1, id FROM rooms', [id]);
+    await db.query("INSERT INTO schedules (campaign_id, status) VALUES ($1, 'none')", [id]);
+    await db.query("INSERT INTO results (campaign_id, status) VALUES ($1, 'unpublished')", [id]);
+    return editableView(await loadCampaign(db, id));
   });
 }
 function writable(c) {

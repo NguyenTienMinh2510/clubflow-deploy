@@ -2,7 +2,7 @@
 import { withTransaction } from '../db.js';
 import { assertNotConfirmed } from './schedule.js';
 import { badRequest, conflict } from '../errors.js';
-import { loadCampaign, editableView, timestamp } from './campaigns.js';
+import { assertFreeInterviewDate, loadCampaign, editableView, timestamp } from './campaigns.js';
 import { date, object, windows, instant, localDate, sameWindows } from '../campaign-validation.js';
 const keys = ['interviewDate', 'interviewWindows', 'slotMinutes', 'roomIds', 'assignments'];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -193,6 +193,7 @@ export async function writeSetup(id, body, json = true) {
     await assertNotConfirmed(db, id);
     if (!json) throw badRequest({}, 'Send a JSON object.');
     validate(c, body);
+    await assertFreeInterviewDate(db, body.interviewDate, id);
     guards(c, body);
     if (!sameWindows(body.interviewWindows, c.interviewWindows)) {
       await db.query('DELETE FROM interview_windows WHERE campaign_id=$1', [id]);

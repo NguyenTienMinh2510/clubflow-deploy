@@ -90,7 +90,7 @@ test('register creates a passwordless applicant, rejects duplicates and allows s
 });
 
 test('an address without the student ID asks for it and stores what the student typed', async () => {
-  const credential = sign({ email: 'nvan24@clc.fitus.edu.vn' });
+  const credential = sign({ email: 'nvan2410@clc.fitus.edu.vn' });
   const offer = await google(credential);
   assert.equal(offer.status, 200);
   assert.equal(offer.body.registration.studentId, null);

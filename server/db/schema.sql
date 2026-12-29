@@ -32,7 +32,7 @@ CREATE TABLE campaigns (
   closed_early_at timestamptz,
   working_draft   jsonb,             -- NULL: no saved draft
   -- 03: the one canonical interview setup of the campaign
-  interview_date  date NOT NULL,
+  interview_date  date NOT NULL UNIQUE, -- so two campaigns never book one room or person twice
   slot_minutes    integer NOT NULL CHECK (slot_minutes IN (15, 20, 30)),
   CHECK (opens_at < closes_at)
 );
