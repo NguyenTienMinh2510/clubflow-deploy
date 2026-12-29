@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test'
 const databaseUrl = process.env.E2E_DATABASE_URL
 if (!databaseUrl) throw new Error('Set E2E_DATABASE_URL to an empty throwaway database: its tables are dropped.')
 
-const port = 3197
+const port = Number(process.env.E2E_PORT ?? 3197)
 
 export default defineConfig({
   testDir: 'tests',

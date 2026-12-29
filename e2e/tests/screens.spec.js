@@ -153,8 +153,8 @@ test('the schedule table filters by name, position and status', async ({ browser
   await expect(slots).toHaveText('No interview matches these filters.')
   await filters.getByRole('button', { name: 'Clear filters' }).click()
   await expect(slots).toHaveCount(total)
-  await filters.getByLabel('Status').selectOption('Conflict')
-  await expect(filters.getByRole('status')).toContainText(`of ${total} interviews`)
+  await page.getByRole('button', { name: /Conflict$/ }).click()
+  await expect(filters.getByRole('status')).toContainText(`of ${total} interviews, Conflict only`)
 })
 
 test('a student creates an account with an e-mail and password', async ({ page }) => {

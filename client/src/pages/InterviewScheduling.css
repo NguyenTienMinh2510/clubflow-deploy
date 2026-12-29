@@ -1,7 +1,57 @@
-.schedule-fields {
+.schedule-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--space-4);
+}
+.schedule-summary :is(p, h2) {
+  margin: 0;
+}
+.schedule-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.schedule-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.schedule-fields .field {
+  flex: 1 1 10rem;
+  margin: 0;
+}
+.schedule-fields .btn {
+  min-height: var(--space-7);
+  margin-inline-start: auto;
+}
+@media (min-width: 768px) {
+  .schedule-fields .field {
+    max-width: 16rem;
+  }
+  /* Level with the two selects, below the height of a label */
+  .schedule-fields .btn {
+    margin-block-start: calc(var(--text-base) * 1.5 + var(--space-2));
+  }
+}
+
+.count-filter {
+  min-height: var(--tap);
+  padding: var(--space-1);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.count-filter:disabled {
+  cursor: default;
+}
+.count-filter:hover:enabled {
+  border-color: var(--color-border);
+}
+.count-filter[aria-pressed='true'] {
+  border-color: var(--color-text);
 }
 
 .schedule-slots .field select {

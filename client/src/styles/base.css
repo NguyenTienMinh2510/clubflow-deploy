@@ -134,9 +134,12 @@ main.container {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--color-surface);
+  background: var(--color-ink);
+  color: var(--color-on-primary);
+}
 
-  border-bottom: 1px solid var(--color-border-soft);
+.site-header :focus-visible {
+  outline-color: var(--color-sky);
 }
 
 .nav {
@@ -153,15 +156,11 @@ main.container {
   align-items: center;
   gap: var(--space-2);
   min-height: var(--tap);
-  color: var(--color-text);
+  color: var(--color-on-primary);
   font-weight: 700;
   font-size: var(--text-lg);
   letter-spacing: -0.02em;
   text-decoration: none;
-}
-
-.brand:hover {
-  color: var(--color-text);
 }
 
 .nav-links {
@@ -177,19 +176,17 @@ main.container {
   min-height: var(--tap);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  color: var(--color-muted);
+  color: var(--color-on-primary);
   font-weight: 550;
   text-decoration: none;
 }
 
-.nav-links a:hover {
-  background: var(--color-subtle);
-  color: var(--color-text);
+.nav-links a:is(:hover, .active) {
+  background: var(--color-on-primary);
+  color: var(--color-ink);
 }
 
 .nav-links a.active {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
   font-weight: 700;
 }
 
@@ -227,12 +224,11 @@ main.container {
   gap: var(--space-1);
   overflow-wrap: anywhere;
   line-height: 1.25;
-  color: var(--color-text);
   font-weight: 600;
 }
 
 .nav-role {
-  color: var(--color-muted);
+  color: var(--color-primary-border);
   font-size: var(--text-base);
   font-weight: 400;
 }
@@ -486,10 +482,22 @@ textarea:focus-visible {
   gap: var(--space-5);
   align-items: center;
   padding: var(--space-5);
-  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-soft) 100%);
-  border: 1px solid var(--color-primary-border);
+  /* The photo of the public pages, once: the work screens behind it stay plain */
+  background:
+    linear-gradient(to right, rgb(23 37 84 / 0.85), rgb(23 37 84 / 0.35)),
+    url('../assets/hero/room.webp') center / cover,
+    var(--color-ink);
+  color: var(--color-on-primary);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
+}
+
+.hub-banner :is(h1, .eyebrow) {
+  color: inherit;
+}
+
+.hub-banner .lead {
+  color: var(--color-primary-border);
 }
 
 .hub-banner-copy > :last-child {
@@ -917,6 +925,7 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1267,15 +1276,6 @@ main:has(.on-photo) {
   border: 0;
   background: none;
   color: var(--color-primary-border);
-}
-
-#root:has(.on-photo) :is(.brand, .back-campaign, .nav-links a, .nav-name, .nav-role) {
-  color: var(--color-on-primary);
-}
-
-#root:has(.on-photo) .nav-links a:is(:hover, .active) {
-  background: var(--color-on-primary);
-  color: var(--color-ink);
 }
 
 @media (min-width: 1024px) {
