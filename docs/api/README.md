@@ -60,6 +60,8 @@ Every error answer, for every endpoint, has this body:
 | `POST` | `/api/auth/register` | anyone with a Google credential of the school | `01-auth.md` |
 | `GET` | `/api/campaigns` | anyone | `02-campaigns.md` |
 | `GET` | `/api/campaigns/:campaignId` | anyone | `02-campaigns.md` |
+| `GET` | `/api/executive/campaigns` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns` | executive | `02-campaigns.md` |
 | `GET` | `/api/executive/campaigns/:campaignId` | executive | `02-campaigns.md` |
 | `PUT` | `/api/executive/campaigns/:campaignId/draft` | executive | `02-campaigns.md` |
 | `POST` | `/api/executive/campaigns/:campaignId/preview` | executive | `02-campaigns.md` |

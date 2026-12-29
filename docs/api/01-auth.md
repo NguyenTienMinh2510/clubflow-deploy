@@ -151,7 +151,7 @@ Body:
 The server accepts the token only when all of these hold: signed by Google (RS256, a current Google key), `aud` is our client ID, `iss` is `https://accounts.google.com` or `accounts.google.com`, not expired, `email_verified` is `true`, `hd` is present (the account belongs to an organisation), and `email` in lower case is a school student address, one of:
 
 - `<8 digits>@student.hcmus.edu.vn`: the 8 digits are the student ID.
-- `<letters><digits>@clc.fitus.edu.vn`, for example `nvan24@clc.fitus.edu.vn`: the address does not show the student ID, so the student types it. Google confirms the e-mail, not that student ID.
+- `<letters><4 digits>@clc.fitus.edu.vn`, for example `nvan2410@clc.fitus.edu.vn`: the address does not show the student ID, so the student types it. Google confirms the e-mail, not that student ID.
 
 Success, one of:
 

@@ -8,13 +8,44 @@ Owner: Pham Nhut Anh. Original contract: issue #28; PA4 contract checkpoint: iss
 |---|---|---|---|
 | GET | /api/campaigns | anyone | 200 {campaigns: CampaignPublic[]} |
 | GET | /api/campaigns/:campaignId | anyone | 200 {campaign: CampaignPublic} |
+| GET | /api/executive/campaigns | executive | 200 {now, campaigns: CampaignSummary[]} |
+| POST | /api/executive/campaigns | executive | 201 {campaign: CampaignEditable} |
 | GET | /api/executive/campaigns/:campaignId | executive | 200 {campaign: CampaignEditable} |
 | PUT | /api/executive/campaigns/:campaignId/draft | executive | 200 {campaign: CampaignEditable} |
 | POST | /api/executive/campaigns/:campaignId/preview | executive | 200 {campaign: Preview} |
 | POST | /api/executive/campaigns/:campaignId/publish | executive | 200 {campaign: CampaignEditable} |
 | POST | /api/executive/campaigns/:campaignId/close-applications | executive | 200 {campaign: CampaignPublic} |
 
-There is one campaign. These endpoints do not introduce multi-club management or concurrent campaigns. The existing endpoints are registered in the coordinator-owned docs/api/README.md and consumed by the PA3 client. Any future endpoint change still needs contract review and consumer coordination before implementation.
+A club can run several campaigns. Each has its own positions, setup, applications, schedule and results. There is no multi-club management. The existing endpoints are registered in the coordinator-owned docs/api/README.md and consumed by the PA3 client. Any future endpoint change still needs contract review and consumer coordination before implementation.
+
+## List and create campaigns
+
+`GET /api/executive/campaigns` returns every campaign, drafts included. CampaignSummary = {id,name,status,interviewDate}; name and status are those of the saved working draft when there is one. `now` is the server's authoritative clock, so a new form can start from it. Order: opensAt, then id; `GET /api/campaigns` uses the same order.
+
+`POST /api/executive/campaigns` creates an empty draft with a 20-minute slot length, every room selected, no positions, no offered windows and no interviewers. The campaign is not public until Publish. Body, all required, nothing else accepted:
+
+| Field | Rule |
+|---|---|
+| club, name | nonblank strings, trimmed |
+| opensAt, closesAt | offset timestamps, opensAt < closesAt |
+| interviewDate | YYYY-MM-DD, after the acceptance period, not the interview date of another campaign |
+
+Two campaigns never share an interview date (also checked when the setup in 03 is saved: 400 `fields.interviewDate`). So a room, an interviewer or an applicant cannot be booked twice by two campaigns.
+
+Errors: 401, 403, 400 `VALIDATION_ERROR` with `fields`, 500.
+
+```http
+POST /api/executive/campaigns
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"club":"Student Activities Board (SAB)","name":" ","opensAt":"2026-11-10T00:00:00+07:00","closesAt":"2026-11-20T23:59:00+07:00","interviewDate":"2026-11-07"}
+
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"name":"Enter the campaign name.","interviewDate":"Interview date must be after the acceptance period."}}}
+```
 
 ## Schemas
 

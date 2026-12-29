@@ -25,7 +25,7 @@ Unknown/repeated query parameters are 400 with fields {} and message "Query para
 
 ## GET /api/interviews
 
-Purpose: Interviewer Schedule for C10. Role: interviewer only. No path/body. Optional date query: a real ISO calendar date YYYY-MM-DD, filtered in Vietnam local time by interview start; impossible dates or empty/repeated date -> 400 fields.date. No interviewer/department/user selector or pagination is introduced. Invalid/unknown date is not silently converted to another day. Date omitted means all own Confirmed interviews in the active campaign; sorted by start instant ascending, then interview ID ascending. A syntactically valid date with no matches is an empty result, not 404.
+Purpose: Interviewer Schedule for C10. Role: interviewer only. No path/body. Optional date query: a real ISO calendar date YYYY-MM-DD, filtered in Vietnam local time by interview start; impossible dates or empty/repeated date -> 400 fields.date. No interviewer/department/user selector or pagination is introduced. Invalid/unknown date is not silently converted to another day. Date omitted means all own Confirmed interviews in every published campaign; sorted by start instant ascending, then interview ID ascending. A syntactically valid date with no matches is an empty result, not 404.
 
 Success 200: {interviews: [InterviewRead]}. Return [] for no assigned Confirmed interviews, before confirmation or in MOCK_MODE=empty. Never return draft times/rooms as placeholders. Count/empty behavior must derive from the authorized relation, not all position-qualified applicants. Errors 400/401/403/500 with the shared shape. For a missing canonical assignment store, positive access is blocked; no fabricated assignments are returned.
 
