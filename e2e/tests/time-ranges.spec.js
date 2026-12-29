@@ -1,6 +1,13 @@
 // The arithmetic under the time grid (client/src/lib/timeRanges.js).
 import { expect, test } from '@playwright/test'
-import { hourRows, moveToDate, resizeWindows, setAvailability, setWindows } from '../../client/src/lib/timeRanges.js'
+import {
+  coversRanges,
+  hourRows,
+  moveToDate,
+  resizeWindows,
+  setAvailability,
+  setWindows,
+} from '../../client/src/lib/timeRanges.js'
 
 const DAY = '2026-11-07'
 const range = (start, end) => ({ start: `${DAY}T${start}:00`, end: `${DAY}T${end}:00` })
@@ -47,4 +54,25 @@ test('the grid widens for early or late ranges and stops before midnight', () =>
 
 test('moving the interview date keeps the times', () => {
   expect(moveToDate([range('09:00', '09:20')], '2026-11-08')[0].start).toBe('2026-11-08T09:00:00')
+})
+
+test('coversRanges checks whether availability covers all offered windows', () => {
+  const windows = [range('09:00', '09:20'), range('09:20', '09:40'), range('14:00', '14:20')]
+  expect(coversRanges([], [])).toBe(false)
+  expect(coversRanges([range('09:00', '09:40'), range('14:00', '14:20')], windows)).toBe(true)
+  expect(coversRanges([range('08:00', '15:00')], windows)).toBe(true)
+  expect(coversRanges([range('09:00', '09:40')], windows)).toBe(false)
+})
+
+test('hourRows supports compact bounds and limiting to offered window hours', () => {
+  const compact = hourRows(DAY, 30, [], { from: 8, to: 18 }).map((r) => r.hour)
+  expect([compact[0], compact.at(-1)]).toEqual(['08:00', '17:00'])
+
+  const widened = hourRows(DAY, 30, [range('07:00', '07:30'), range('18:00', '18:30')], { from: 8, to: 18 }).map(
+    (r) => r.hour,
+  )
+  expect([widened[0], widened.at(-1)]).toEqual(['07:00', '18:00'])
+
+  const only = hourRows(DAY, 20, [], { only: [range('09:00', '10:00'), range('14:00', '15:00')] }).map((r) => r.hour)
+  expect(only).toEqual(['09:00', '14:00'])
 })

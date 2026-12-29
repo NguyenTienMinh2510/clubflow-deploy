@@ -25,18 +25,42 @@ export function subtractRange(ranges, cut) {
   )
 }
 
-// One row per hour, 07:00–21:00, wider when a saved range lies outside; a cell never reaches 24:00.
-export function hourRows(date, step, ranges) {
-  const valid = ranges.filter((r) => r.start && r.end)
-  const from = Math.min(7, ...valid.map((r) => Number(r.start.slice(11, 13))))
-  const to = Math.max(21, ...valid.map((r) => Number(r.end.slice(11, 13)) + (r.end.slice(14, 16) === '00' ? 0 : 1)))
-  const rows = []
-  for (let hour = from; hour < to; hour++) {
-    const cells = []
-    for (let m = hour * 60; m < (hour + 1) * 60 && m + step < 24 * 60; m += step)
-      cells.push({ start: at(date, m), end: at(date, m + step) })
-    rows.push({ hour: `${two(hour)}:00`, cells })
+export function coversRanges(availability, windows) {
+  const mergedAvail = mergeRanges(availability)
+  const mergedWindows = mergeRanges(windows)
+  if (!mergedWindows.length) return false
+  return mergedWindows.every((w) => mergedAvail.some((a) => a.start <= w.start && w.end <= a.end))
+}
+
+function hoursIn(ranges) {
+  const hours = new Set()
+  for (const r of ranges) {
+    if (!r.start || !r.end) continue
+    const startHour = Number(r.start.slice(11, 13))
+    const endHour = Number(r.end.slice(11, 13)) + (r.end.slice(14, 16) === '00' ? 0 : 1)
+    for (let h = startHour; h < Math.min(24, endHour); h++) hours.add(h)
   }
+  return [...hours].sort((a, b) => a - b)
+}
+
+function makeRow(date, step, hour) {
+  const cells = []
+  for (let m = hour * 60; m < (hour + 1) * 60 && m + step < 24 * 60; m += step)
+    cells.push({ start: at(date, m), end: at(date, m + step) })
+  return { hour: `${two(hour)}:00`, cells }
+}
+
+// One row per hour, default 07:00–21:00, wider when a saved range lies outside; a cell never reaches 24:00.
+export function hourRows(date, step, ranges, { from: minHour = 7, to: maxHour = 21, only } = {}) {
+  if (only) return hoursIn(only).map((hour) => makeRow(date, step, hour))
+  const valid = ranges.filter((r) => r.start && r.end)
+  const from = Math.min(minHour, ...valid.map((r) => Number(r.start.slice(11, 13))))
+  const to = Math.max(
+    maxHour,
+    ...valid.map((r) => Number(r.end.slice(11, 13)) + (r.end.slice(14, 16) === '00' ? 0 : 1)),
+  )
+  const rows = []
+  for (let hour = from; hour < to; hour++) rows.push(makeRow(date, step, hour))
   return rows
 }
 
