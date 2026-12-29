@@ -1,6 +1,6 @@
 // Every screen opens directly, has one heading, logs no error and fits phones, tablets and laptops.
 import { expect, test } from '@playwright/test'
-import { screenshot, signIn } from './helpers.js'
+import { CV, screenshot, signIn } from './helpers.js'
 
 const SCREENS = {
   visitor: ['/', '/campaign', '/sign-in', '/sign-up', '/no-such-page'],
@@ -66,4 +66,68 @@ test('sign-in keeps the e-mail after a wrong password, and Google says it is not
   await expect(page.getByLabel('E-mail')).toHaveValue('exec@clubflow.test')
   await page.getByRole('button', { name: 'Sign in with Google' }).click()
   await expect(page.getByText('Google is not connected yet.')).toBeVisible()
+})
+
+test('applicant availability grid supports click, drag, keyboard, select/clear all and fits 360/768/1280 px', async ({
+  browser,
+}, testInfo) => {
+  const page = await signIn(browser, 'studenta')
+  await page.goto('/applicant/apply?campaignId=sab-2026&positionId=p-events')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByLabel('CV (PDF)').setInputFiles(CV)
+  await page.getByLabel('Motivation statement').fill('I enjoy coordinating campus events.')
+  await page.getByRole('button', { name: 'Next' }).click()
+
+  const summary = page.locator('.selection-total')
+  await expect(summary).toHaveText('0 windows selected')
+  await expect(page.getByRole('button', { name: 'Clear all' })).toBeDisabled()
+
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect.soft(scrollWidth, `step3 empty at ${width}px`).toBeLessThanOrEqual(width)
+    if (width !== 768) await screenshot(page, testInfo, `apply-step3-empty-${width}px`)
+  }
+
+  // Trigger validation error with fewer than 3 windows selected
+  await page.getByRole('button', { name: 'Submit application' }).click()
+  await expect(page.getByText('Choose at least three distinct offered windows.')).toBeVisible()
+  await expect(page.locator('.time-grid-rows').first()).toHaveAttribute('aria-invalid', 'true')
+
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect.soft(scrollWidth, `step3 error at ${width}px`).toBeLessThanOrEqual(width)
+    if (width !== 768) await screenshot(page, testInfo, `apply-step3-error-${width}px`)
+  }
+
+  // Hour click, mouse drag, and keyboard toggle
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.getByRole('button', { name: /09:00 windows/ }).click()
+  await expect(summary).toHaveText('3 windows selected: 09:00 – 10:00')
+
+  const cell1000 = page.getByRole('button', { name: '10:00 – 10:20' })
+  const cell1020 = page.getByRole('button', { name: '10:20 – 10:40' })
+  await cell1000.hover()
+  await page.mouse.down()
+  await cell1020.hover()
+  await page.mouse.up()
+  await expect(summary).toHaveText('5 windows selected: 09:00 – 10:40')
+
+  await cell1020.press('Space')
+  await expect(summary).toHaveText('4 windows selected: 09:00 – 10:20')
+
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect.soft(scrollWidth, `step3 chosen at ${width}px`).toBeLessThanOrEqual(width)
+    if (width !== 768) await screenshot(page, testInfo, `apply-step3-chosen-${width}px`)
+  }
+
+  // Select all and Clear all
+  await page.getByRole('button', { name: 'Select all' }).click()
+  await expect(summary).toHaveText('9 windows selected: 09:00 – 12:00')
+  await expect(page.getByRole('button', { name: 'Select all' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Clear all' }).click()
+  await expect(summary).toHaveText('0 windows selected')
 })

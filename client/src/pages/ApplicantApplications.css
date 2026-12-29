@@ -47,28 +47,9 @@
   font: inherit;
 }
 .application-form-grid,
-.application-window-grid,
 .application-detail-grid {
   display: grid;
   gap: var(--space-4);
-}
-.application-window {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  min-height: var(--tap);
-  cursor: pointer;
-  padding: var(--space-1);
-  border: 1px solid var(--color-border-soft);
-  border-radius: var(--radius-sm);
-}
-.application-window input {
-  margin: 0;
-  flex-shrink: 0;
-  width: var(--space-5);
-  height: var(--space-5);
-  accent-color: var(--color-primary);
 }
 .application-interview {
   display: grid;
@@ -173,10 +154,6 @@
   border-radius: var(--radius);
   overflow-wrap: anywhere;
 }
-.application-window:has(:checked) {
-  background: var(--color-subtle);
-  border-color: var(--color-primary);
-}
 .application-return {
   display: inline-flex;
   align-items: center;
@@ -266,38 +243,39 @@
   font-weight: 600;
   cursor: pointer;
 }
-.submission-main .application-window:has(:checked) {
-  background: var(--color-primary-soft);
-}
 .selection-total {
   color: var(--color-primary);
   font-weight: 650;
 }
 
+.availability-day {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
 .availability-day > strong {
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 .availability-duration {
   color: var(--color-muted);
 }
-.availability-hour {
-  margin-top: var(--space-3);
+.submission-main .time-grid-rows {
+  display: grid;
+  columns: auto;
+  gap: var(--space-2);
 }
-.availability-heading {
+.submission-main .time-grid-row {
+  padding-bottom: 0;
+}
+.submission-main .time-grid-rows.full-ranges .time-grid-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-2);
   flex-wrap: wrap;
-  margin-bottom: var(--space-2);
 }
-.submission-main .application-window-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
-  gap: var(--space-2);
+.submission-main .time-grid-rows.full-ranges .time-grid-hour {
+  flex: 0 0 4rem;
 }
-
-.submission-main .application-window-grid.full-ranges {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+.submission-main .time-grid-rows.full-ranges .time-grid-cell {
+  flex: 1 1 8.5rem;
 }
 .application-steps li[aria-current] {
   background: var(--color-primary-soft);
@@ -374,9 +352,6 @@
   }
 }
 
-.application-window input {
-  font: inherit;
-}
 .application-directions[open] + ul {
   display: none;
 }

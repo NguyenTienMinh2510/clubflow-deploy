@@ -14,7 +14,13 @@ export default function TimeGrid({ id, label, date, step, ranges, onSet, errors 
       painting.current = null
     }
     window.addEventListener('pointerup', stop)
-    return () => window.removeEventListener('pointerup', stop)
+    window.addEventListener('pointercancel', stop)
+    window.addEventListener('blur', stop)
+    return () => {
+      window.removeEventListener('pointerup', stop)
+      window.removeEventListener('pointercancel', stop)
+      window.removeEventListener('blur', stop)
+    }
   }, [])
 
   if (!date) return <p>Choose the interview date first.</p>
@@ -65,26 +71,39 @@ export default function TimeGrid({ id, label, date, step, ranges, onSet, errors 
               {cells.map((cell) => {
                 const on = isOn(cell)
                 const partly = !on && merged.some((r) => overlaps(r, cell))
+                const next = !(on || partly)
+                const whole = ranges.filter(
+                  (r) => r.id && overlaps(r, cell) && (r.start < cell.start || r.end > cell.end),
+                )
+                const baseLabel = `${time(cell.start)} to ${time(cell.end)}`
+                const cellLabel = whole.length
+                  ? `${baseLabel} (clicking removes ${whole.map((r) => `${time(r.start)}–${time(r.end)}`).join(', ')})`
+                  : baseLabel
                 return (
                   <button
                     key={cell.start}
                     className="time-grid-cell"
                     type="button"
                     aria-pressed={partly ? 'mixed' : on}
-                    aria-label={`${time(cell.start)} to ${time(cell.end)}`}
+                    aria-label={cellLabel}
                     onPointerDown={(event) => {
                       handled.current = event.pointerType === 'mouse' && event.button === 0
                       if (!handled.current) return
-                      painting.current = !on
-                      onSet([cell], !on)
+                      painting.current = next
+                      onSet([cell], next)
                     }}
-                    onPointerEnter={() => {
-                      if (painting.current !== null) onSet([cell], painting.current)
+                    onPointerEnter={(event) => {
+                      if (painting.current === null) return
+                      if (event.pointerType !== 'mouse' || !(event.buttons & 1)) {
+                        painting.current = null
+                        return
+                      }
+                      onSet([cell], painting.current)
                     }}
                     onClick={(event) => {
                       // detail 0: keyboard or assistive technology
                       if (event.detail && handled.current) return
-                      onSet([cell], !on)
+                      onSet([cell], next)
                     }}
                   >
                     {time(cell.start)}

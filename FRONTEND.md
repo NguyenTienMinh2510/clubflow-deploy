@@ -50,7 +50,8 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/sign-in` | anyone | C2 | `POST /api/auth/login`, `GET/POST /api/auth/google` |
 | `/sign-up` | anyone | – | `GET/POST /api/auth/google`, `POST /api/auth/register` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
-| `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |
+| `/executive/campaign` | executive | C3 | `GET /api/executive/campaigns` to select the campaign, then the same endpoints as the edit route |
+| `/executive/campaigns/new` | executive | C3 | `GET /api/executive/campaigns`, `POST /api/executive/campaigns` |
 | `/executive/campaigns/sab-2026/edit` (pattern `/executive/campaigns/:campaignId/edit`) | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
 | `/executive/applications` (optional `campaignId` and `applicationId` queries) | executive | C7, after campaign publication | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `GET /api/applications`, `GET /api/applications/statistics`, on-demand `GET /api/applications/:id`, `GET /api/applications/:id/cv`, `GET /api/applications/export.csv`, `PATCH /api/applications/:id/note`, `PATCH /api/applications/:id/screening` |
 | `/executive/schedule/confirm` | executive | C9, after C8 | `GET /api/campaigns`, `GET /api/campaigns/:campaignId/schedule`, `POST /api/campaigns/:campaignId/schedule/confirm` |
@@ -62,9 +63,9 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | `/interviewer` | interviewer | C2 | `GET /api/auth/me` |
 | `/interviewer/interviews` | interviewer | C10, after C9 | `GET /api/interviews` |
 | `/interviewer/interviews/I-A01` (pattern `/interviewer/interviews/:interviewId`; signed in as `int-content`) | assigned interviewer | C10, after C9 | `GET /api/interviews/:id`, `GET/POST /api/interviews/:id/assessment`, `GET /api/applications/:id/cv` on request |
-| `/executive/interview-setup` | executive | C4 | `GET /api/campaigns` to select the campaign, then the same endpoints as the campaign setup route |
+| `/executive/interview-setup` | executive | C4 | `GET /api/executive/campaigns` to select the campaign, then the same endpoints as the campaign setup route |
 | `/executive/campaigns/sab-2026/interview-setup` (pattern `/executive/campaigns/:campaignId/interview-setup`) | executive | C4 | `GET /api/campaigns/:campaignId`, `GET /api/executive/campaigns/:campaignId` and `/{interview-setup,interviewers,rooms}` under it, `PUT /api/executive/campaigns/:campaignId/interview-setup` |
-| `/executive/results` | executive | C11, after C9 | `GET /api/campaigns`, `GET/PATCH /api/campaigns/:campaignId/results`, `POST /api/campaigns/:campaignId/results/publish` |
+| `/executive/results` | executive | C11, after C9 | `GET /api/campaigns`, `GET/PATCH /api/campaigns/:campaignId/results`, `GET /api/interviews/:id/assessment` on demand, `POST /api/campaigns/:campaignId/results/publish` |
 | `/applicant/notifications` | applicant | C11 | `GET /api/notifications` |
 
 Signed out, a protected route goes to `/sign-in` and comes back after signing in. Opening a route for another role sends the signed-in user to their own home.
@@ -72,6 +73,14 @@ Signed out, a protected route goes to `/sign-in` and comes back after signing in
 In C8, save the draft before choosing **Continue to schedule confirmation**. After confirmation, **View confirmed schedule** opens the read-only C9 screen.
 
 Any other path shows the not-found screen.
+
+### Components
+
+- `CampaignPicker` (`client/src/components/CampaignPicker.jsx`, paired with `useCampaign`): switches the active campaign on executive screens when more than one campaign exists. Campaign editor and interview setup read the campaign list from `GET /api/executive/campaigns` (including drafts); screening, scheduling, schedule confirmation and results read published campaigns from `GET /api/campaigns`. The choice is kept in `?campaignId=` and `sessionStorage`.
+- `TimeGrid` (`client/src/components/TimeGrid.jsx` + `.css`): hour-by-hour time grid used on interview setup (`C4`) for offered windows and interviewer availability, supporting click, mouse drag across cells, clicking an hour to toggle the whole row, and quick-fill/clear buttons. Applicant availability (`C5`, `/applicant/apply` step 3) reuses the same grid styles and interactions for offered windows only, with **Select all** and **Clear all**.
+- `DateTimeField` (`client/src/components/DateTimeField.jsx` + `.css`): native date picker paired with a half-hour time selector (plus `23:59`), used for opening and closing timestamps on `/executive/campaigns/new` and `/executive/campaign`.
+- `GoogleButton` (`client/src/components/GoogleButton.jsx` + `.css`): always shown on `/sign-in` and `/sign-up`. When `GET /api/auth/google` returns a `clientId`, it loads Google Identity Services on demand and renders Google's button; otherwise it shows a placeholder button that explains Google is not connected yet when clicked.
+- Assessment panel on `/executive/results`: each row with a submitted assessment has a **Read assessment** button that loads `GET /api/interviews/:id/assessment` on demand and shows the interviewer's recommendation, 1–5 scores, submission time and written comment.
 
 ### UI review (#204)
 
@@ -107,7 +116,7 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 | React Router (`react-router-dom`) | Routes for every screen, protected routes, Back button; `BrowserRouter` |
 | Motion (`motion`) | Short transitions (drawer, status changes, notifications), off when the user prefers reduced motion |
 | Plain CSS | Tokens, spacing scale and self-hosted Inter carried over from PA#2; no CSS framework |
-| Google Identity Services (`https://accounts.google.com/gsi/client`) | Loaded once on demand when `GET /api/auth/google` returns a `clientId`, to render Google's sign-in and sign-up button for school student accounts |
+| Google Identity Services (`https://accounts.google.com/gsi/client`) | Loaded once on demand by `GoogleButton` (always shown on `/sign-in` and `/sign-up`) when `GET /api/auth/google` returns a `clientId`, to render Google's sign-in and sign-up button for school student accounts |
 
 ## 7. Not done
 
