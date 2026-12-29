@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import GoogleButton from '../components/GoogleButton.jsx'
+import { BrandMark } from '../components/Illustrations.jsx'
 import SlideLink from '../components/SlideLink.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
@@ -112,7 +113,10 @@ export default function SignIn() {
       <div className="auth-split">
         <div className="auth-visual">
           <div>
-            <p className="eyebrow">ClubFlow</p>
+            <p className="auth-brand">
+              <BrandMark />
+              ClubFlow
+            </p>
             <p className="auth-title">Your next chapter starts here.</p>
             <p>Find your team, meet candidates and manage interviews in one place.</p>
           </div>

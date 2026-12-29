@@ -962,9 +962,6 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
   color: var(--color-text);
   margin-block: var(--space-3);
 }
-.auth-visual .eyebrow {
-  color: var(--color-primary);
-}
 .auth-form-pane > div > p {
   margin-bottom: 0;
 }
@@ -1281,24 +1278,58 @@ main:has(.on-photo) {
   color: var(--color-ink);
 }
 
+@media (min-width: 1024px) {
+  .on-photo .auth-split {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+  }
+}
+
 /* Sign in: only the form is white, the welcome text stands on the photo */
 .on-photo .auth-split {
+  gap: var(--space-6);
   border: 0;
   background: none;
   box-shadow: none;
 }
 
 .on-photo .auth-visual {
+  padding-inline: 0;
   border: 0;
   background: none;
 }
 
-.on-photo .auth-visual :is(.eyebrow, .auth-title) {
+.on-photo .auth-visual p {
+  max-width: 34rem;
+  color: var(--color-primary-border);
+  font-size: var(--text-xl);
+}
+
+.on-photo .auth-visual :is(.auth-brand, .auth-title) {
   color: var(--color-on-primary);
 }
 
-.on-photo .auth-visual p {
-  color: var(--color-primary-border);
+.on-photo .auth-visual .auth-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.auth-brand svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.on-photo .auth-visual .auth-title {
+  margin-block: var(--space-5) var(--space-4);
+  font-size: clamp(2.75rem, 4.8vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .on-photo .auth-form-pane {

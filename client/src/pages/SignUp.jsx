@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import GoogleButton from '../components/GoogleButton.jsx'
+import { BrandMark } from '../components/Illustrations.jsx'
 import SelectControl from '../components/SelectControl.jsx'
 import SlideLink from '../components/SlideLink.jsx'
 import { api, ApiError } from '../lib/api.js'
@@ -224,7 +225,10 @@ export default function SignUp() {
       <div className="auth-split">
         <div className="auth-visual">
           <div>
-            <p className="eyebrow">ClubFlow</p>
+            <p className="auth-brand">
+              <BrandMark />
+              ClubFlow
+            </p>
             <p className="auth-title">Join the next recruitment round.</p>
             <p>Create your student account with your e-mail or Google to apply and track your interviews.</p>
           </div>
