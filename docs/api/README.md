@@ -54,6 +54,7 @@ Every error answer, for every endpoint, has this body:
 | Method | Path | Roles | File |
 |---|---|---|---|
 | `POST` | `/api/auth/login` | anyone | `01-auth.md` |
+| `POST` | `/api/auth/sign-up` | anyone | `01-auth.md` |
 | `GET` | `/api/auth/me` | executive, applicant, interviewer | `01-auth.md` |
 | `GET` | `/api/auth/google` | anyone | `01-auth.md` |
 | `POST` | `/api/auth/google` | anyone | `01-auth.md` |
