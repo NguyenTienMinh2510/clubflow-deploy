@@ -1,7 +1,6 @@
 // A date from the browser's calendar and a time from a half-hour list.
 // The value is a local ISO string ('2026-11-20T23:59:00'), or '' until a date is chosen.
 import { useState } from 'react'
-import { openCalendar } from '../lib/openCalendar.js'
 import SelectControl from './SelectControl.jsx'
 import './DateTimeField.css'
 
@@ -30,7 +29,6 @@ export default function DateTimeField({ id, label, value, error, defaultTime = '
             value={date}
             aria-invalid={error ? true : undefined}
             aria-describedby={errorId}
-            onClick={openCalendar}
             onChange={(event) => onChange(event.target.value ? `${event.target.value}T${shown}` : '')}
           />
         </div>

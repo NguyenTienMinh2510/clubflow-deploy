@@ -14,6 +14,7 @@ test('offered windows compact hours, all-windows checkbox, and wider saved avail
   await exec.goto('/executive/campaigns/new')
   await exec.getByLabel('Club name').fill('Student Activities Board (SAB)')
   await exec.getByLabel('Campaign name').fill(CAMPAIGN)
+  await exec.getByRole('button', { name: /^Closes/ }).click()
   await exec.getByLabel('Applications close: Date').fill('2026-11-25')
   await exec.getByRole('button', { name: /^Interviews/ }).click()
   await exec.getByLabel('Interview date').fill('2026-12-05')
@@ -33,6 +34,7 @@ test('offered windows compact hours, all-windows checkbox, and wider saved avail
   // Goal 6: Offered windows shows 08:00-17:59 first, with "Show earlier and later hours",
   // and always shows hours that already hold a window.
   const windows = exec.getByRole('group', { name: 'Offered windows' })
+  await windows.getByText('Pick single times').click()
   await expect(windows.getByRole('button', { name: /hour 08:00/ })).toBeVisible()
   await expect(windows.getByRole('button', { name: /hour 17:00/ })).toBeVisible()
   await expect(windows.getByRole('button', { name: /hour 07:00/ })).toHaveCount(0)

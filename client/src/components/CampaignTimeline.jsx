@@ -1,10 +1,10 @@
-// The three dates of a campaign on one line. Choosing a point shows its field and a month to pick from.
+// The three dates of a campaign on one line. A point opens a small panel with its field and a month.
 // The field takes typing and the keyboard; the month is the same choice for the mouse, so it is not in the tab order.
-import { useState } from 'react'
-import { openCalendar } from '../lib/openCalendar.js'
+import { useRef, useState } from 'react'
 import DateTimeField from './DateTimeField.jsx'
 import './CampaignTimeline.css'
 
+const GAP = 8
 const DAY = 24 * 60 * 60 * 1000
 const utc = (options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options })
 const short = utc({ weekday: 'short', day: 'numeric', month: 'short' })
@@ -34,15 +34,36 @@ export default function CampaignTimeline({ values, errors, disabled, interviewLo
   const locked = picked === 'interviewDate' && interviewLock
   const min = index && dates[index - 1] ? addDays(dates[index - 1], picked === 'interviewDate' ? 1 : 0) : undefined
 
-  function pick(i) {
+  const panel = useRef(null)
+  const opener = useRef(null)
+  const [isOpen, setIsOpen] = useState(false)
+
+  function pick(i, button) {
     setPicked(POINTS[i].name)
     if (dates[i]) setMonth(dates[i].slice(0, 7))
+    opener.current = button
+    panel.current.showPopover()
+  }
+  // The panel is in the top layer, so no card cuts it off: place it under the point, inside the window
+  function place(event) {
+    setIsOpen(event.newState === 'open')
+    if (event.newState !== 'open') return
+    const point = opener.current.getBoundingClientRect()
+    const { width } = panel.current.getBoundingClientRect()
+    const page = document.documentElement
+    const left = Math.min(point.left + point.width / 2 - width / 2, page.clientWidth - width - GAP)
+    panel.current.style.left = `${Math.max(GAP, left) + window.scrollX}px`
+    panel.current.style.top = `${point.bottom + GAP + window.scrollY}px`
   }
   function change(value) {
     if (value) setMonth(value.slice(0, 7))
     onChange(picked, value)
   }
-  const choose = (date) => change(point.time ? `${date}T${values[picked]?.slice(11) || point.time}` : date)
+  function choose(date) {
+    change(point.time ? `${date}T${values[picked]?.slice(11) || point.time}` : date)
+    panel.current.hidePopover()
+    opener.current.focus()
+  }
 
   return (
     <div className="campaign-timeline">
@@ -52,10 +73,10 @@ export default function CampaignTimeline({ values, errors, disabled, interviewLo
             <button
               type="button"
               className="timeline-point"
-              aria-pressed={picked === name}
+              aria-expanded={isOpen && picked === name}
               aria-invalid={errors[name] ? true : undefined}
               aria-describedby={errors[name] ? `timeline-${name}-error` : undefined}
-              onClick={() => pick(i)}
+              onClick={(event) => pick(i, event.currentTarget)}
             >
               <span className="timeline-dot" />
               <span>{title}</span>
@@ -75,42 +96,43 @@ export default function CampaignTimeline({ values, errors, disabled, interviewLo
           Open for {days(daysBetween(open, close) + 1)}, then {days(daysBetween(close, interview))} until interviews.
         </p>
       )}
-      {locked ? (
-        <p className="timeline-summary">{interviewLock}</p>
-      ) : (
-        <fieldset className="timeline-editor" disabled={disabled}>
-          <legend className="visually-hidden">{point.label}</legend>
-          {point.time ? (
-            <DateTimeField
-              key={picked}
-              id={`timeline-${picked}`}
-              label={point.label}
-              value={values[picked]}
-              defaultTime={point.time}
-              onChange={change}
-            />
-          ) : (
-            <div className="field">
-              <label htmlFor="timeline-interviewDate">Interview date</label>
-              <input
-                id="timeline-interviewDate"
-                type="date"
-                min={min}
-                value={interview}
-                onClick={openCalendar}
-                onChange={(event) => change(event.target.value)}
+      <div className="timeline-panel" popover="auto" ref={panel} onToggle={place}>
+        {locked ? (
+          <p className="timeline-summary">{interviewLock}</p>
+        ) : (
+          <fieldset className="timeline-editor" disabled={disabled}>
+            <legend className="visually-hidden">{point.label}</legend>
+            {point.time ? (
+              <DateTimeField
+                key={picked}
+                id={`timeline-${picked}`}
+                label={point.label}
+                value={values[picked]}
+                defaultTime={point.time}
+                onChange={change}
               />
-            </div>
-          )}
-          <Month
-            month={month}
-            dates={dates}
-            min={min}
-            onMove={(by) => setMonth(shiftMonth(month, by))}
-            onPick={choose}
-          />
-        </fieldset>
-      )}
+            ) : (
+              <div className="field">
+                <label htmlFor="timeline-interviewDate">Interview date</label>
+                <input
+                  id="timeline-interviewDate"
+                  type="date"
+                  min={min}
+                  value={interview}
+                  onChange={(event) => change(event.target.value)}
+                />
+              </div>
+            )}
+            <Month
+              month={month}
+              dates={dates}
+              min={min}
+              onMove={(by) => setMonth(shiftMonth(month, by))}
+              onPick={choose}
+            />
+          </fieldset>
+        )}
+      </div>
     </div>
   )
 }

@@ -43,7 +43,7 @@
   font-size: var(--text-lg);
 }
 .timeline-point:hover strong,
-.timeline-point[aria-pressed='true'] strong {
+.timeline-point[aria-expanded='true'] strong {
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: var(--space-1);
@@ -61,14 +61,14 @@
   background: var(--color-surface);
   transition: background-color 150ms ease-out;
 }
-.timeline-point[aria-pressed='true'] .timeline-dot {
+.timeline-point[aria-expanded='true'] .timeline-dot {
   background: var(--color-primary);
   box-shadow: var(--ring);
 }
 .campaign-timeline li:last-child .timeline-dot {
   border-color: var(--color-cta);
 }
-.campaign-timeline li:last-child [aria-pressed='true'] .timeline-dot {
+.campaign-timeline li:last-child [aria-expanded='true'] .timeline-dot {
   background: var(--color-cta);
 }
 .timeline-point[aria-invalid='true'] strong {
@@ -82,21 +82,29 @@
   text-align: center;
   color: var(--color-muted);
 }
-.page fieldset.timeline-editor {
-  display: grid;
-  gap: var(--space-5);
-  align-items: start;
-  min-width: 0;
+.timeline-panel {
+  position: absolute;
+  inset: auto;
+  width: min(22rem, calc(100vw - 2 * var(--space-2)));
   margin: 0;
   padding: var(--space-4);
-  border: 1px solid var(--color-border-soft);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
 }
-@media (min-width: 768px) {
-  .page fieldset.timeline-editor {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-  }
+.page fieldset.timeline-editor {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* The month below is the calendar; the browser's own would be a second one */
+.timeline-editor input[type='date']::-webkit-calendar-picker-indicator {
+  display: none;
 }
 .timeline-month-bar {
   display: flex;
@@ -169,8 +177,5 @@
 @media (max-width: 480px) {
   .timeline-point strong {
     font-size: var(--text-base);
-  }
-  .timeline-editor .date-time-inputs {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

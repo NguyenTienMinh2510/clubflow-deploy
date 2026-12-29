@@ -50,8 +50,10 @@ test('a campaign goes from draft to published results', async ({ browser }, test
     await expect(point('Closes')).toContainText('Tue 3 Nov')
     await expect(point('Interviews')).toContainText('Tue 10 Nov')
     // From the month beside the field; the interview date moves along so it stays after the closing date
+    await point('Closes').click()
+    await shot(exec, '00 dates panel')
     await exec.getByRole('button', { name: 'Fri 20 Nov' }).click()
-    await expect(exec.getByLabel('Applications close: Date')).toHaveValue('2026-11-20')
+    await expect(point('Closes')).toContainText('Fri 20 Nov')
     await expect(point('Closes')).toContainText('23:59')
     await point('Interviews').click()
     await expect(exec.getByLabel('Interview date')).toHaveValue('2026-11-27')
@@ -82,6 +84,14 @@ test('a campaign goes from draft to published results', async ({ browser }, test
   await test.step('sets interview times, rooms and an interviewer on the time grid', async () => {
     const windows = exec.getByRole('group', { name: 'Offered windows' })
     const cell = (label) => windows.getByRole('button', { name: label })
+    // A range from the two lists, taken back with its chip
+    await windows.getByLabel('From', { exact: true }).selectOption('13:00')
+    await windows.getByLabel('To', { exact: true }).selectOption('14:20')
+    await windows.getByRole('button', { name: 'Add time' }).click()
+    await expect(windows.getByRole('status')).toHaveText('Selected: 13:00–14:20')
+    await windows.getByRole('button', { name: 'Remove 13:00–14:20' }).click()
+    await expect(windows.getByRole('status')).toHaveText('No time selected.')
+    await windows.getByText('Pick single times').click()
     await windows.getByRole('button', { name: 'Select the hour 09:00' }).click()
     // Drag from 10:00 to 10:40
     await cell('10:00 to 10:20').hover()
