@@ -89,6 +89,21 @@ test('register creates a passwordless applicant, rejects duplicates and allows s
   assert.ok(login.body.token);
 });
 
+test('an address without the student ID asks for it and stores what the student typed', async () => {
+  const credential = sign({ email: 'nvan24@clc.fitus.edu.vn' });
+  const offer = await google(credential);
+  assert.equal(offer.status, 200);
+  assert.equal(offer.body.registration.studentId, null);
+  for (const studentId of [undefined, '', '2412700', '241270001', 'abcdefgh', 24127000]) {
+    const res = await register({ ...profile, credential, studentId });
+    assert.equal(res.status, 400);
+    assert.deepEqual(Object.keys(res.body.error.fields), ['studentId']);
+  }
+  const created = await register({ ...profile, credential, studentId: ' 24127003 ' });
+  assert.equal(created.status, 201);
+  assert.equal(created.body.user.studentId, '24127003');
+});
+
 test('simultaneous registrations create exactly one account', async () => {
   const body = { ...profile, credential: sign({ email: '24127002@student.hcmus.edu.vn' }) };
   const results = await Promise.all([register(body), register(body)]);

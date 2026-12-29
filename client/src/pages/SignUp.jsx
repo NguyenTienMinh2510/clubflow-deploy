@@ -26,11 +26,13 @@ function destinationFor(role, from) {
   return path === home || path?.startsWith(home + '/') ? from : home
 }
 
-function validate({ name, faculty, phone }) {
+function validate({ name, studentId, faculty, phone }, askStudentId) {
   const errors = {}
   const trimmedName = name.trim()
   if (!trimmedName) errors.name = 'Enter your full name.'
   else if (trimmedName.length > 100) errors.name = 'Full name must be 100 characters or fewer.'
+
+  if (askStudentId && !/^\d{8}$/.test(studentId.trim())) errors.studentId = 'Enter your 8-digit student ID.'
 
   if (!FACULTIES.includes(faculty)) errors.faculty = 'Select your faculty.'
 
@@ -59,6 +61,7 @@ export default function SignUp() {
   const [registration, setRegistration] = useState(() => locationState.registration ?? null)
   const [values, setValues] = useState(() => ({
     name: locationState.registration?.name ?? '',
+    studentId: '',
     faculty: '',
     phone: '',
   }))
@@ -88,7 +91,7 @@ export default function SignUp() {
       if (data.registration) {
         setCredential(nextCredential)
         setRegistration(data.registration)
-        setValues({ name: data.registration.name ?? '', faculty: '', phone: '' })
+        setValues({ name: data.registration.name ?? '', studentId: '', faculty: '', phone: '' })
         setTried(false)
         setSending(false)
         return
@@ -101,10 +104,13 @@ export default function SignUp() {
     }
   }
 
+  // A clc.fitus.edu.vn address does not show the student ID, so the student types it
+  const askStudentId = Boolean(registration) && !registration.studentId
+
   const change = (e) => {
     const next = { ...values, [e.target.name]: e.target.value }
     setValues(next)
-    if (tried) setErrors(validate(next))
+    if (tried) setErrors(validate(next, askStudentId))
   }
 
   async function submit(e) {
@@ -112,7 +118,7 @@ export default function SignUp() {
     setTried(true)
     setMessage('')
     setConflict(false)
-    const found = validate(values)
+    const found = validate(values, askStudentId)
     setErrors(found)
     if (Object.keys(found).length) return
 
@@ -123,6 +129,7 @@ export default function SignUp() {
         body: {
           credential,
           name: values.name.trim(),
+          ...(askStudentId && { studentId: values.studentId.trim() }),
           faculty: values.faculty,
           phone: values.phone.trim(),
         },
@@ -169,7 +176,7 @@ export default function SignUp() {
               <p className="muted">Confirm your student details to finish setting up your account.</p>
             ) : (
               <p className="muted">
-                A school Google account (&lt;student ID&gt;@student.hcmus.edu.vn) is required to sign up.
+                Use your school Google account: an address ending in @student.hcmus.edu.vn or @clc.fitus.edu.vn.
               </p>
             )}
           </div>
@@ -196,10 +203,12 @@ export default function SignUp() {
                   <dt>E-mail</dt>
                   <dd>{registration.email}</dd>
                 </div>
-                <div>
-                  <dt>Student ID</dt>
-                  <dd>{registration.studentId}</dd>
-                </div>
+                {!askStudentId && (
+                  <div>
+                    <dt>Student ID</dt>
+                    <dd>{registration.studentId}</dd>
+                  </div>
+                )}
               </dl>
 
               <div className="field">
@@ -220,6 +229,28 @@ export default function SignUp() {
                   </p>
                 )}
               </div>
+
+              {askStudentId && (
+                <div className="field">
+                  <label htmlFor="signup-student-id">Student ID</label>
+                  <input
+                    id="signup-student-id"
+                    name="studentId"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={values.studentId}
+                    onChange={change}
+                    aria-invalid={errors.studentId ? true : undefined}
+                    aria-describedby={errors.studentId ? 'signup-student-id-error' : undefined}
+                  />
+                  {errors.studentId && (
+                    <p className="field-error" id="signup-student-id-error">
+                      {errors.studentId}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <div className="field">
                 <label htmlFor="signup-faculty">Faculty</label>

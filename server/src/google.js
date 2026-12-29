@@ -2,7 +2,7 @@ import { createPublicKey } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { config } from './config.js';
 import { forbidden, unauthenticated } from './errors.js';
-import { studentIdFromEmail } from './school-email.js';
+import { parseSchoolEmail } from './school-email.js';
 
 let keys = new Map();
 let expiresAt = 0;
@@ -64,8 +64,8 @@ export async function verifyGoogle(credential) {
   }
   if (!Number.isFinite(claims.exp)) throw invalid;
   const email = typeof claims.email === 'string' ? claims.email.toLowerCase() : '';
-  const studentId = studentIdFromEmail(email);
-  if (claims.email_verified !== true || typeof claims.hd !== 'string' || !claims.hd.trim() || studentId === null)
+  const school = parseSchoolEmail(email);
+  if (claims.email_verified !== true || typeof claims.hd !== 'string' || !claims.hd.trim() || !school)
     throw forbidden('Use your school student account.');
-  return { name: typeof claims.name === 'string' ? claims.name : '', email, studentId };
+  return { name: typeof claims.name === 'string' ? claims.name : '', email, studentId: school.studentId };
 }

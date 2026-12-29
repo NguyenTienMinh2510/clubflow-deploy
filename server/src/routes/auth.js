@@ -50,8 +50,10 @@ authRouter.post('/register', async (req, res) => {
   if (!faculties.includes(body.faculty)) fields.faculty = 'Choose your faculty.';
   if (phone.length > 15 || !/^\+?[0-9 ]+$/.test(phone) || phone.replace(/\D/g, '').length < 9)
     fields.phone = 'Enter at least 9 digits and at most 15 characters.';
-  const { email, studentId } = await googleAccount(body.credential, fields);
-  const row = await createApplicant({ name, email, studentId, faculty: body.faculty, phone });
+  const account = await googleAccount(body.credential, fields);
+  const studentId = account.studentId ?? (typeof body.studentId === 'string' ? body.studentId.trim() : '');
+  if (!/^\d{8}$/.test(studentId)) throw badRequest({ studentId: 'Enter your 8-digit student ID.' });
+  const row = await createApplicant({ name, email: account.email, studentId, faculty: body.faculty, phone });
   if (!row) throw conflict('An account with this e-mail already exists.');
   res.status(201).json({ token: signToken(row), user: toUser(row) });
 });
