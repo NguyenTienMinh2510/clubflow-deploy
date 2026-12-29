@@ -56,14 +56,19 @@ export function setAvailability(ranges, cells, on) {
   return on ? mergeRanges([...ranges, ...cells]) : cells.reduce(subtractRange, ranges)
 }
 
-// The same times cut into windows of another length; a remainder shorter than a window is dropped.
+const toMinutes = (iso) => Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16))
+
+// The same times cut into windows of another length from each merged range's start; a shorter remainder is dropped.
 export function resizeWindows(windows, step) {
-  const ranges = mergeRanges(windows)
-  if (!ranges.length) return []
-  return hourRows(ranges[0].start.slice(0, 10), step, ranges)
-    .flatMap((row) => row.cells)
-    .filter((c) => ranges.some((r) => r.start <= c.start && c.end <= r.end))
-    .map(newWindow)
+  const result = []
+  for (const r of mergeRanges(windows)) {
+    const date = r.start.slice(0, 10)
+    const end = toMinutes(r.end)
+    for (let m = toMinutes(r.start); m + step <= end && m + step < 24 * 60; m += step) {
+      result.push(newWindow({ start: at(date, m), end: at(date, m + step) }))
+    }
+  }
+  return result
 }
 
 export const moveToDate = (ranges, date) =>

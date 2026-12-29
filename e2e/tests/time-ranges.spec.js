@@ -24,6 +24,18 @@ test('a new slot length recuts the same hours', () => {
   const twenties = setWindows([], [range('09:00', '09:20'), range('09:20', '09:40'), range('09:40', '10:00')], true)
   expect(times(resizeWindows(twenties, 30))).toEqual(['09:00-09:30', '09:30-10:00'])
   expect(times(resizeWindows(twenties.slice(0, 2), 30))).toEqual(['09:00-09:30'])
+  const fifteens = setWindows([], [range('09:15', '09:30'), range('09:30', '09:45')], true)
+  expect(times(resizeWindows(fifteens, 30))).toEqual(['09:15-09:45'])
+})
+
+test('clearing a partly covered cell removes an indivisible window or trims availability', () => {
+  const saved = [{ id: 'w-offgrid', ...range('09:10', '09:30') }]
+  expect(times(setWindows(saved, [range('09:00', '09:20')], false))).toEqual([])
+  expect(times(setWindows(saved, [range('09:20', '09:40')], false))).toEqual([])
+
+  const avail = [range('09:10', '09:30')]
+  expect(times(setAvailability(avail, [range('09:00', '09:20')], false))).toEqual(['09:20-09:30'])
+  expect(times(setAvailability(avail, [range('09:20', '09:40')], false))).toEqual(['09:10-09:20'])
 })
 
 test('the grid widens for early or late ranges and stops before midnight', () => {
