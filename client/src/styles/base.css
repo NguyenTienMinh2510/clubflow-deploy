@@ -238,10 +238,10 @@ main.container {
 }
 
 .site-footer {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border-soft);
-  color: var(--color-muted);
-  padding-block: var(--space-4);
+  background: var(--color-ink);
+  border-top: 1px solid var(--color-primary-hover);
+  color: var(--color-primary-border);
+  padding-block: var(--space-6);
 }
 
 .site-footer p {
@@ -946,6 +946,16 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
   align-content: center;
   min-width: 0;
 }
+.auth-switch {
+  margin: 0;
+  color: var(--color-muted);
+}
+.auth-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+}
 .nav-toggle:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--color-primary);
@@ -1201,6 +1211,7 @@ summary:focus-visible {
 #root:has(.on-photo) {
   --wash-end: rgb(23 37 84 / 0.72);
   isolation: isolate;
+  background: var(--color-ink);
   color: var(--color-primary-border);
 }
 

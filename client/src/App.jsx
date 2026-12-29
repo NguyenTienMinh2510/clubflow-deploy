@@ -13,6 +13,8 @@ import { ErrorState, Loading } from './components/States.jsx'
 import { BrandMark, HeroRecruitmentIllustration, WorkspaceArt, WorkflowIcon } from './components/Illustrations.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
+import SignUp from './pages/SignUp.jsx'
+import Footer from './components/Footer.jsx'
 import SlideLink from './components/SlideLink.jsx'
 import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
 import ApplicationSubmit from './pages/ApplicationSubmit.jsx'
@@ -41,6 +43,7 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/campaign" element={<PublicCampaign />} />
             <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/sign-up" element={<SignUp />} />
             <Route
               path="/executive/schedule/confirm"
               element={
@@ -181,9 +184,7 @@ export default function App() {
           </Routes>
         </motion.div>
       </main>
-      <footer className="site-footer">
-        <p className="container">ClubFlow · club recruitment.</p>
-      </footer>
+      <Footer />
     </>
   )
 }
@@ -290,7 +291,7 @@ function Header() {
               </div>
             </div>
           </>
-        ) : pathname === '/sign-in' ? (
+        ) : pathname === '/sign-in' || pathname === '/sign-up' ? (
           <SlideLink className="back-campaign" to="/campaign">
             View campaign
           </SlideLink>

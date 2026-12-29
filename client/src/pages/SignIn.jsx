@@ -1,6 +1,8 @@
 // C2: sign in with a demo account (docs/api/01-auth.md), then back to the page asked for or the role's home.
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import GoogleButton from '../components/GoogleButton.jsx'
+import SlideLink from '../components/SlideLink.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
 
@@ -30,6 +32,14 @@ export default function SignIn() {
     if (tried) setErrors(check(next))
   }
 
+  function completeSignIn(token, signedInUser) {
+    signIn(token, signedInUser)
+    // Go back only to a page of this role: after Sign out, `from` can still hold the previous account's page.
+    const home = HOME[signedInUser.role]
+    const path = from?.split(/[?#]/)[0]
+    navigate(path === home || path?.startsWith(home + '/') ? from : home, { replace: true })
+  }
+
   async function submit(e) {
     e.preventDefault()
     setTried(true)
@@ -39,17 +49,38 @@ export default function SignIn() {
     if (Object.keys(found).length) return
     setSending(true)
     try {
-      const { token, user } = await api('/api/auth/login', {
+      const { token, user: signedInUser } = await api('/api/auth/login', {
         method: 'POST',
         body: { email: values.email.trim(), password: values.password },
       })
-      signIn(token, user)
-      // Go back only to a page of this role: after Sign out, `from` can still hold the previous account's page.
-      const home = HOME[user.role]
-      const path = from?.split(/[?#]/)[0]
-      navigate(path === home || path?.startsWith(home + '/') ? from : home, { replace: true })
+      completeSignIn(token, signedInUser)
     } catch (err) {
       if (err instanceof ApiError && err.status === 400) setErrors(err.fields)
+      setMessage(err.message)
+      setSending(false)
+    }
+  }
+
+  async function handleGoogleCredential(credential) {
+    setMessage('')
+    setErrors({})
+    setSending(true)
+    try {
+      const data = await api('/api/auth/google', {
+        method: 'POST',
+        body: { credential },
+      })
+      if (data.token && data.user) {
+        completeSignIn(data.token, data.user)
+        return
+      }
+      if (data.registration) {
+        navigate('/sign-up', { state: { credential, registration: data.registration, from } })
+        return
+      }
+      setMessage('Unexpected response from the server.')
+      setSending(false)
+    } catch (err) {
       setMessage(err.message)
       setSending(false)
     }
@@ -105,6 +136,15 @@ export default function SignIn() {
               {sending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
+
+          <GoogleButton mode="sign-in" onCredential={handleGoogleCredential} disabled={sending} />
+
+          <p className="auth-switch">
+            New student?{' '}
+            <SlideLink to="/sign-up" state={from ? { from } : undefined}>
+              Create an account
+            </SlideLink>
+          </p>
         </div>
       </div>
     </section>

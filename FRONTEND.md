@@ -47,7 +47,8 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 |---|---|---|---|
 | `/` | anyone | – | none: the landing page, with links to sign in and the campaign |
 | `/campaign` | anyone | C1 | `GET /api/campaigns` |
-| `/sign-in` | anyone | C2 | `POST /api/auth/login` |
+| `/sign-in` | anyone | C2 | `POST /api/auth/login`, `GET/POST /api/auth/google` |
+| `/sign-up` | anyone | – | `GET/POST /api/auth/google`, `POST /api/auth/register` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |
 | `/executive/campaigns/sab-2026/edit` (pattern `/executive/campaigns/:campaignId/edit`) | executive | C3 | `GET /api/executive/campaigns/:campaignId`, `PUT /api/executive/campaigns/:campaignId/draft`, `POST /api/executive/campaigns/:campaignId/{preview,publish,close-applications}` |
@@ -106,6 +107,7 @@ Answers under the post "ClubFlow — questions for the product owners" (https://
 | React Router (`react-router-dom`) | Routes for every screen, protected routes, Back button; `BrowserRouter` |
 | Motion (`motion`) | Short transitions (drawer, status changes, notifications), off when the user prefers reduced motion |
 | Plain CSS | Tokens, spacing scale and self-hosted Inter carried over from PA#2; no CSS framework |
+| Google Identity Services (`https://accounts.google.com/gsi/client`) | Loaded once on demand when `GET /api/auth/google` returns a `clientId`, to render Google's sign-in and sign-up button for school student accounts |
 
 ## 7. Not done
 
