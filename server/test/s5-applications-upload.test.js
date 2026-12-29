@@ -2,9 +2,9 @@
 // The ../../index.js case was rewritten on 2026-12-05 when the rule changed (see below).
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, lstat } from 'node:fs/promises';
-import { resolve, join, dirname } from 'node:path';
-import { config } from '../src/config.js';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { serverRoot } from '../src/config.js';
 import { pool } from '../src/db.js';
 import { seed } from '../src/seed.js';
 import { startTestServer, login, authHeader } from './helpers.js';
@@ -21,6 +21,8 @@ beforeEach(async () => {
 after(async () => {
   if (srv) await srv.close();
 });
+
+const storedCv = async (name) => (await pool.query('SELECT data FROM cv_files WHERE name = $1', [name])).rows[0]?.data;
 
 async function positiveControl() {
   const result = await submitApplication(srv, student, { bytes: pdf, positionId: 'p-content' });
@@ -58,9 +60,9 @@ test('S5 an HTML file named cv.pdf is refused despite its PDF MIME type', async 
   assert.equal((await submitApplication(srv, student, { bytes: pdf })).status, 201);
 });
 
-test('S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DIR and authorized PDF retrieval', async () => {
+test('S5 a traversal filename containing a real PDF uses a UUID name and authorized PDF retrieval', async () => {
   const filename = '../../s5-index.js.pdf';
-  const outside = resolve(config.uploadDir, filename);
+  const outside = resolve(serverRoot, filename);
   const outsideBefore = await readFile(outside).catch((error) => {
     if (error.code === 'ENOENT') return null;
     throw error;
@@ -72,10 +74,7 @@ test('S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DI
   const added = (await fileSnapshot()).filter((f) => !before.files.some((old) => old.name === f.name));
   assert.equal(added.length, 1);
   assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.pdf$/i);
-  const stored = join(config.uploadDir, added[0].name);
-  assert.equal(dirname(resolve(stored)), resolve(config.uploadDir));
-  assert.ok((await lstat(stored)).isFile());
-  assert.deepEqual(await readFile(stored), pdf);
+  assert.deepEqual(await storedCv(added[0].name), pdf);
   assert.deepEqual(
     await readFile(outside).catch((error) => {
       if (error.code === 'ENOENT') return null;
@@ -115,9 +114,7 @@ test('S5 a real PDF named ../../index.js is stored under a server name', async (
   const added = (await fileSnapshot()).filter((f) => !before.some((old) => old.name === f.name));
   assert.equal(added.length, 1);
   assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.pdf$/i);
-  const stored = join(config.uploadDir, added[0].name);
-  assert.equal(dirname(resolve(stored)), resolve(config.uploadDir));
-  assert.deepEqual(await readFile(stored), pdf);
+  assert.deepEqual(await storedCv(added[0].name), pdf);
   const cv = await fetch(srv.url + '/api/applications/' + response.body.application.id + '/cv', {
     headers: authHeader(student),
   });
@@ -140,9 +137,7 @@ test('S5 a real PDF declared as application/octet-stream is stored under a UUID 
   const added = (await fileSnapshot()).filter((f) => !before.some((old) => old.name === f.name));
   assert.equal(added.length, 1);
   assert.match(added[0].name, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.pdf$/i);
-  const stored = join(config.uploadDir, added[0].name);
-  assert.equal(dirname(resolve(stored)), resolve(config.uploadDir));
-  assert.deepEqual(await readFile(stored), pdf);
+  assert.deepEqual(await storedCv(added[0].name), pdf);
   const cv = await fetch(srv.url + '/api/applications/' + response.body.application.id + '/cv', {
     headers: authHeader(student),
   });
@@ -151,7 +146,7 @@ test('S5 a real PDF declared as application/octet-stream is stored under a UUID 
   assert.deepEqual(Buffer.from(await cv.arrayBuffer()), pdf);
 });
 
-test('S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR', async () => {
+test('S5 CV retrieval refuses a stored traversal path without reading a file', async () => {
   await positiveControl();
   await pool.query('UPDATE applications SET cv_path=$1 WHERE id=$2', ['../outside.pdf', 'A01']);
   const before = await stateSnapshot();

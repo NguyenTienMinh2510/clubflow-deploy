@@ -5,18 +5,17 @@
 // plus the PA#4 additions agreed in the meeting: studentB with one application (A13) and a
 // private note on A01. No real student data.
 import bcrypt from 'bcryptjs';
-import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { config, serverRoot } from './config.js';
+import { serverRoot } from './config.js';
 import { pool, withTransaction } from './db.js';
 
 const mockData = resolve(serverRoot, '..', 'mock', 'data');
 const read = (name) => JSON.parse(readFileSync(join(mockData, name), 'utf8'));
 
 export const SEED_CV = 'seed-cv.pdf'; // one sample PDF shared by every seeded application
-// Its real size, so GET …/cv sends as many bytes as the application says (#104).
-const SEED_CV_BYTES = statSync(join(mockData, 'cv.pdf')).size;
+const SEED_CV_DATA = readFileSync(join(mockData, 'cv.pdf'));
 
 const PA4_USERS = [
   {
@@ -134,6 +133,7 @@ export async function seed() {
         });
       }
     }
+    await insert('cv_files', { name: SEED_CV, data: SEED_CV_DATA });
     for (const a of applications) {
       await insert('applications', {
         id: a.id,
@@ -147,7 +147,7 @@ export async function seed() {
         phone: a.phone,
         statement: a.statement,
         cv_file_name: a.cv.fileName,
-        cv_size_bytes: SEED_CV_BYTES,
+        cv_size_bytes: SEED_CV_DATA.length,
         cv_path: SEED_CV,
         note: a.note ?? '',
       });
@@ -156,9 +156,6 @@ export async function seed() {
       }
     }
   });
-
-  mkdirSync(config.uploadDir, { recursive: true });
-  copyFileSync(join(mockData, 'cv.pdf'), join(config.uploadDir, SEED_CV));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

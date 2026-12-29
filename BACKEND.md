@@ -30,7 +30,6 @@ npm test                    # in another terminal; tests reseed the database the
 | `PORT` | Port the API listens on (`3001`) |
 | `DATABASE_URL` | PostgreSQL connection string; the only way the server finds the database |
 | `JWT_SECRET` | Signs and checks tokens. No default: without it the server exits with a message (S2) |
-| `UPLOAD_DIR` | Folder for uploaded CVs, relative to `server/` (`uploads`); outside `server/src/`, never committed |
 | `APP_TODAY` | The demo's "now" (`2026-10-20T10:00:00+07:00`). Every rule that compares a date with today reads it, never the machine clock. One value for every contract file and the whole C1–C11 walk: applications are open at this moment |
 
 The front end: `cd client && npm ci && npm run build && npx vite preview`; `/api` is forwarded to `http://localhost:3001`.
@@ -87,7 +86,7 @@ Each check runs on a freshly seeded server (`npm run seed`, `npm start`). Where 
 | S2 | `src/config.js` is the only module that reads the environment; no default for `JWT_SECRET` or `DATABASE_URL` | `auth.test.js`: `S2 the server refuses to start without JWT_SECRET` |
 | S3 | No `cors()`: the browser reaches the API through the Vite proxy, same origin | `auth.test.js`: `S3 an unknown origin gets no CORS header` |
 | S4 | Role and ownership checks in `src/routes/applications.js`, `src/data/applications.js`, `src/data/assessments.js` (`authorize`) | `s4-applications-assessments.test.js`: the five `S4` tests (other applicant, unassigned interviewer, applicant writes, CV without token, private note in every relevant GET) |
-| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the six `S5` tests: `S5 a PDF of 5 MB plus one byte is refused without row, join or file changes`, `S5 an HTML file named cv.pdf is refused despite its PDF MIME type`, `S5 a traversal filename containing a real PDF uses a UUID within UPLOAD_DIR and authorized PDF retrieval`, `S5 a real PDF named ../../index.js is stored under a server name`, `S5 a real PDF declared as application/octet-stream is stored under a UUID name`, `S5 CV retrieval refuses a stored traversal path without reading outside UPLOAD_DIR` |
+| S5 | `src/routes/applications.js`, `src/data/applications.js` (`createApplication`, `applicationCv`) | `s5-applications-upload.test.js`: the six `S5` tests: `S5 a PDF of 5 MB plus one byte is refused without row, join or file changes`, `S5 an HTML file named cv.pdf is refused despite its PDF MIME type`, `S5 a traversal filename containing a real PDF uses a UUID name and authorized PDF retrieval`, `S5 a real PDF named ../../index.js is stored under a server name`, `S5 a real PDF declared as application/octet-stream is stored under a UUID name`, `S5 CV retrieval refuses a stored traversal path without reading a file` |
 
 ### R1 — a campaign publishes only when it is complete
 
@@ -671,7 +670,7 @@ Content-Type: application/json
 
 ### S5 — upload limits
 
-A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF: neither is stored. Then a real PDF named `../../index.js`, declared as `application/pdf` and again as `application/octet-stream`: each is stored under a UUID name the server makes up, inside `UPLOAD_DIR`. The server decides by the first bytes (`%PDF-`), not by the name or the declared type.
+A PDF of 5 MB plus one byte, then an HTML file named `cv.pdf` and declared as a PDF: neither is stored. Then a real PDF named `../../index.js`, declared as `application/pdf` and again as `application/octet-stream`: each is stored under a UUID name the server makes up, in the `cv_files` table. The server decides by the first bytes (`%PDF-`), not by the name or the declared type.
 
 ```sh
 curl -i -X POST http://localhost:3001/api/applications \
@@ -771,9 +770,9 @@ curl -i -H "Authorization: Bearer <studentA token>" http://localhost:3001/api/ap
 
 ## 6. Uploads
 
-One upload: the CV of an application. Accepted: a non-empty file starting with `%PDF-`, at most 5 MB (5,242,880 bytes). The file name and the declared type are not checked (decision of 2026-12-06, [#109](https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7441795101); contract 04 → *Changes*). `%PDF-` is a check of the first five bytes, as rubric S5 asks, not a check of the PDF structure: a damaged file that starts with `%PDF-` is stored. It is read into memory, then written under `UPLOAD_DIR` (outside `server/src/`, not committed) with a UUID name the server makes up; the uploaded name is kept only for display. The file is removed if the database transaction fails. No object store.
+One upload: the CV of an application. Accepted: a non-empty file starting with `%PDF-`, at most 5 MB (5,242,880 bytes). The file name and the declared type are not checked (decision of 2026-12-06, [#109](https://github.com/NguyenTienMinh2510/clubflow/issues/109#issuecomment-7441795101); contract 04 → *Changes*). `%PDF-` is a check of the first five bytes, as rubric S5 asks, not a check of the PDF structure: a damaged file that starts with `%PDF-` is stored. It is read into memory, then written to the `cv_files` table with a UUID name the server makes up; the uploaded name is kept only for display. It is part of the same transaction as the application, so a failure leaves neither. No file on disk (hosts such as Render clear it) and no object store.
 
-Only `GET /api/applications/:id/cv` serves it, as `application/pdf` with `Cache-Control: private, no-store`, to the owning applicant, the Executive, or the qualified interviewer assigned to that application in a Confirmed schedule. A stored path that leaves `UPLOAD_DIR` is refused.
+Only `GET /api/applications/:id/cv` serves it, as `application/pdf` with `Cache-Control: private, no-store`, to the owning applicant, the Executive, or the qualified interviewer assigned to that application in a Confirmed schedule. A stored name with no row in `cv_files` is a 404.
 
 ## 7. Sign-in
 

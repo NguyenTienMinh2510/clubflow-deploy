@@ -120,7 +120,7 @@ Assessment recommendation is internal and never writes a final decision. In 07 t
 
 ## Executable examples
 
-Use a dedicated isolated DATABASE_URL and UPLOAD_DIR; stop any earlier server for this file first. From server/ in PowerShell (with JWT_SECRET already configured):
+Use a dedicated isolated DATABASE_URL; stop any earlier server for this file first. From server/ in PowerShell (with JWT_SECRET already configured):
 
 ```powershell
 npm.cmd run seed

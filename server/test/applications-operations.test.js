@@ -1,8 +1,6 @@
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import { config } from '../src/config.js';
 import { pool } from '../src/db.js';
 import { seed } from '../src/seed.js';
@@ -20,14 +18,8 @@ after(async () => {
   if (srv) await srv.close();
 });
 async function snapshot() {
-  const files = [];
-  for (const name of (await readdir(config.uploadDir)).sort())
-    files.push({
-      name,
-      sha: createHash('sha256')
-        .update(await readFile(join(config.uploadDir, name)))
-        .digest('hex'),
-    });
+  const files = (await pool.query("SELECT name, encode(sha256(data), 'hex') AS sha256 FROM cv_files ORDER BY name"))
+    .rows;
   return {
     applications: (await pool.query('SELECT * FROM applications ORDER BY id')).rows,
     windows: (await pool.query('SELECT * FROM application_windows ORDER BY application_id,window_id')).rows,
@@ -179,7 +171,7 @@ test('Applications roll back a failure after CV storage and remove the new file'
       query: async (sql, values) => {
         if (typeof sql === 'string' && sql.startsWith('INSERT INTO application_windows')) {
           injected++;
-          assert.equal((await readdir(config.uploadDir)).length, before.files.length + 1);
+          assert.equal((await client.query('SELECT name FROM cv_files')).rowCount, before.files.length + 1);
           throw new Error('Synthetic isolated database write failure.');
         }
         return client.query(sql, values);

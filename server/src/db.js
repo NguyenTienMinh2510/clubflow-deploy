@@ -4,6 +4,9 @@ import { config } from './config.js';
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl });
 
+// A host such as Neon closes idle connections; without a listener that would crash the process.
+pool.on('error', (err) => console.error('Idle database connection lost:', err.message));
+
 export const query = (text, params) => pool.query(text, params);
 
 // Runs fn(client) inside BEGIN … COMMIT; any error rolls the whole change back.

@@ -1,9 +1,6 @@
 // The shared foundation (#115): seed, error shape, auth middleware, test helper.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { statSync } from 'node:fs';
-import { join } from 'node:path';
-import { config } from '../src/config.js';
 import { pool } from '../src/db.js';
 import { SEED_CV, seed } from '../src/seed.js';
 import { startTestServer, login, send } from './helpers.js';
@@ -50,7 +47,7 @@ test('seed run twice gives the same state', async () => {
 });
 
 test('seed records the real size of the shared CV file on every application (#104)', async () => {
-  const size = statSync(join(config.uploadDir, SEED_CV)).size;
+  const size = (await pool.query('SELECT data FROM cv_files WHERE name = $1', [SEED_CV])).rows[0].data.length;
   const { rows } = await pool.query('SELECT DISTINCT cv_size_bytes FROM applications');
   assert.deepEqual(
     rows.map((r) => r.cv_size_bytes),

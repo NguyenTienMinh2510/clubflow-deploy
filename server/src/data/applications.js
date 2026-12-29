@@ -7,8 +7,6 @@ import { assertNotConfirmed } from './schedule.js';
 import { config } from '../config.js';
 import { accepting } from './campaigns.js';
 import { randomUUID } from 'node:crypto';
-import { mkdir, open, unlink, readFile, realpath, lstat } from 'node:fs/promises';
-import { join, resolve, basename, dirname } from 'node:path';
 
 const missing = () => notFound('The resource was not found.');
 const denied = () => forbidden('You may not access this resource.');
@@ -251,122 +249,101 @@ export async function changeApplication(id, body, operation, json) {
 }
 
 export async function createApplication(user, body, file) {
-  let createdPath;
-  try {
-    return await withTransaction(async (db) => {
-      const identifiers = {};
-      for (const key of ['campaignId', 'positionId'])
-        if (typeof body?.[key] !== 'string' || !body[key].trim())
-          identifiers[key] = 'Choose a ' + (key === 'campaignId' ? 'campaign.' : 'position.');
-      if (Object.keys(identifiers).length) throw badRequest(identifiers);
-      let campaign;
-      try {
-        campaign = await loadCampaign(db, body.campaignId.trim(), true);
-      } catch (error) {
-        if (error.status === 404) throw missing();
-        throw error;
-      }
-      const positionId = body.positionId.trim();
-      if (!campaign.positions.some((p) => p.id === positionId)) throw missing();
-      if (!(await db.query('SELECT id FROM users WHERE id=$1 AND role=$2', [user.id, 'applicant'])).rowCount)
-        throw denied();
-      const fields = {};
-      for (const key of ['email', 'phone', 'statement'])
-        if (typeof body[key] !== 'string' || !body[key].trim()) fields[key] = 'Include this field.';
-      if (typeof body.email === 'string' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()))
-        fields.email = 'Enter a valid email address.';
-      if (typeof body.statement === 'string' && body.statement.trim().split(/\s+/u).length > 300)
-        fields.statement = 'The statement must be at most 300 words.';
-      let windowIds;
-      try {
-        if (typeof body.windowIds !== 'string') throw Error();
-        windowIds = JSON.parse(body.windowIds);
-      } catch {
-        windowIds = null;
-      }
-      if (
-        !Array.isArray(windowIds) ||
-        windowIds.length < 3 ||
-        windowIds.some((id) => typeof id !== 'string' || !id.trim()) ||
-        new Set(windowIds).size !== windowIds.length
-      )
-        fields.windowIds = 'Choose at least three distinct interview windows.';
-      else if (windowIds.some((id) => !campaign.interviewWindows.some((w) => w.id === id)))
-        fields.windowIds = 'Choose only interview windows offered by this campaign.';
-      if (!file || file.size === 0 || file.buffer.subarray(0, 5).toString('ascii') !== '%PDF-')
-        fields.cv = 'Upload a PDF file.';
-      if (file?.size > 5 * 1024 * 1024) fields.cv = 'The CV must be at most 5 MB.';
-      if (Object.keys(fields).length) throw badRequest(fields);
-      const existing = (
-        await db.query('SELECT id FROM applications WHERE applicant_id=$1 AND position_id=$2', [user.id, positionId])
-      ).rows[0];
-      if (existing) throw conflict(`You already applied for this position (${existing.id}).`);
-      if (!accepting(campaign)) throw conflict('This campaign is not accepting applications.');
-      await assertNotConfirmed(db, campaign.id);
-      // Global allocator after schedule/campaign locks; no user-controlled SQL text.
-      await db.query('SELECT pg_advisory_xact_lock(107,1)');
-      const next = (
-        await db.query("SELECT COALESCE(MAX(substring(id FROM '^A([0-9]+)$')::bigint),0)+1 AS value FROM applications")
-      ).rows[0].value;
-      const id = 'A' + String(next).padStart(2, '0');
-      const stored = randomUUID() + '.pdf';
-      await mkdir(config.uploadDir, { recursive: true });
-      const target = join(config.uploadDir, stored);
-      const handle = await open(target, 'wx', 0o600);
-      createdPath = target;
-      try {
-        await handle.writeFile(file.buffer);
-        await handle.sync();
-      } finally {
-        await handle.close();
-      }
-      const email = body.email.trim(),
-        phone = body.phone.trim(),
-        statement = body.statement.trim();
-      await db.query(
-        `INSERT INTO applications
+  return withTransaction(async (db) => {
+    const identifiers = {};
+    for (const key of ['campaignId', 'positionId'])
+      if (typeof body?.[key] !== 'string' || !body[key].trim())
+        identifiers[key] = 'Choose a ' + (key === 'campaignId' ? 'campaign.' : 'position.');
+    if (Object.keys(identifiers).length) throw badRequest(identifiers);
+    let campaign;
+    try {
+      campaign = await loadCampaign(db, body.campaignId.trim(), true);
+    } catch (error) {
+      if (error.status === 404) throw missing();
+      throw error;
+    }
+    const positionId = body.positionId.trim();
+    if (!campaign.positions.some((p) => p.id === positionId)) throw missing();
+    if (!(await db.query('SELECT id FROM users WHERE id=$1 AND role=$2', [user.id, 'applicant'])).rowCount)
+      throw denied();
+    const fields = {};
+    for (const key of ['email', 'phone', 'statement'])
+      if (typeof body[key] !== 'string' || !body[key].trim()) fields[key] = 'Include this field.';
+    if (typeof body.email === 'string' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()))
+      fields.email = 'Enter a valid email address.';
+    if (typeof body.statement === 'string' && body.statement.trim().split(/\s+/u).length > 300)
+      fields.statement = 'The statement must be at most 300 words.';
+    let windowIds;
+    try {
+      if (typeof body.windowIds !== 'string') throw Error();
+      windowIds = JSON.parse(body.windowIds);
+    } catch {
+      windowIds = null;
+    }
+    if (
+      !Array.isArray(windowIds) ||
+      windowIds.length < 3 ||
+      windowIds.some((id) => typeof id !== 'string' || !id.trim()) ||
+      new Set(windowIds).size !== windowIds.length
+    )
+      fields.windowIds = 'Choose at least three distinct interview windows.';
+    else if (windowIds.some((id) => !campaign.interviewWindows.some((w) => w.id === id)))
+      fields.windowIds = 'Choose only interview windows offered by this campaign.';
+    if (!file || file.size === 0 || file.buffer.subarray(0, 5).toString('ascii') !== '%PDF-')
+      fields.cv = 'Upload a PDF file.';
+    if (file?.size > 5 * 1024 * 1024) fields.cv = 'The CV must be at most 5 MB.';
+    if (Object.keys(fields).length) throw badRequest(fields);
+    const existing = (
+      await db.query('SELECT id FROM applications WHERE applicant_id=$1 AND position_id=$2', [user.id, positionId])
+    ).rows[0];
+    if (existing) throw conflict(`You already applied for this position (${existing.id}).`);
+    if (!accepting(campaign)) throw conflict('This campaign is not accepting applications.');
+    await assertNotConfirmed(db, campaign.id);
+    // Global allocator after schedule/campaign locks; no user-controlled SQL text.
+    await db.query('SELECT pg_advisory_xact_lock(107,1)');
+    const next = (
+      await db.query("SELECT COALESCE(MAX(substring(id FROM '^A([0-9]+)$')::bigint),0)+1 AS value FROM applications")
+    ).rows[0].value;
+    const id = 'A' + String(next).padStart(2, '0');
+    const stored = randomUUID() + '.pdf';
+    await db.query('INSERT INTO cv_files (name, data) VALUES ($1, $2)', [stored, file.buffer]);
+    const email = body.email.trim(),
+      phone = body.phone.trim(),
+      statement = body.statement.trim();
+    await db.query(
+      `INSERT INTO applications
         (id,campaign_id,position_id,applicant_id,submitted_at,status,rejection_reason,email,phone,statement,cv_file_name,cv_size_bytes,cv_path,note)
         VALUES ($1,$2,$3,$4,$5,'submitted',NULL,$6,$7,$8,$9,$10,$11,'')`,
-        [
-          id,
-          campaign.id,
-          positionId,
-          user.id,
-          config.appToday,
-          email,
-          phone,
-          statement,
-          file.originalname,
-          file.size,
-          stored,
-        ],
-      );
-      for (const windowId of windowIds)
-        await db.query('INSERT INTO application_windows(application_id,window_id) VALUES ($1,$2)', [id, windowId]);
-      return {
+      [
         id,
-        campaignId: campaign.id,
+        campaign.id,
         positionId,
-        applicantId: user.id,
-        submittedAt: timestamp(config.appToday),
-        status: 'submitted',
+        user.id,
+        config.appToday,
         email,
         phone,
         statement,
-        windowIds,
-        cv: { fileName: file.originalname, sizeBytes: file.size },
-      };
-    });
-  } catch (error) {
-    if (createdPath) {
-      try {
-        await unlink(createdPath);
-      } catch (cleanup) {
-        if (cleanup.code !== 'ENOENT') throw new AggregateError([error, cleanup], 'Upload rollback cleanup failed.');
-      }
-    }
-    throw error;
-  }
+        file.originalname,
+        file.size,
+        stored,
+      ],
+    );
+    for (const windowId of windowIds)
+      await db.query('INSERT INTO application_windows(application_id,window_id) VALUES ($1,$2)', [id, windowId]);
+    return {
+      id,
+      campaignId: campaign.id,
+      positionId,
+      applicantId: user.id,
+      submittedAt: timestamp(config.appToday),
+      status: 'submitted',
+      email,
+      phone,
+      statement,
+      windowIds,
+      cv: { fileName: file.originalname, sizeBytes: file.size },
+    };
+  });
 }
 
 export async function applicationStatistics(params) {
@@ -439,20 +416,8 @@ export async function applicationCv(user, id) {
       );
       if (!qualified.rowCount) throw denied();
     }
-    if (!a.cv_path || !a.cv_file_name || !a.cv_size_bytes || basename(a.cv_path) !== a.cv_path) throw missing();
-    try {
-      const root = await realpath(config.uploadDir),
-        target = resolve(root, a.cv_path);
-      const info = await lstat(target);
-      if (!info.isFile() || info.isSymbolicLink() || info.size > 5 * 1024 * 1024) throw missing();
-      const actual = await realpath(target);
-      if (dirname(actual) !== root) throw missing();
-      const bytes = await readFile(actual);
-      if (!bytes.length || bytes.subarray(0, 5).toString('ascii') !== '%PDF-') throw missing();
-      return bytes;
-    } catch (error) {
-      if (['ENOENT', 'ENOTDIR'].includes(error.code)) throw missing();
-      throw error;
-    }
+    const bytes = (await db.query('SELECT data FROM cv_files WHERE name = $1', [a.cv_path])).rows[0]?.data;
+    if (!bytes) throw missing();
+    return bytes;
   });
 }

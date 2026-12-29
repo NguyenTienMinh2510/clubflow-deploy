@@ -1,29 +1,10 @@
 // Shared HTTP fixtures and invariant snapshots for the Applications/Assessments security suites.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readdir, readFile, lstat, readlink } from 'node:fs/promises';
-import { join, relative } from 'node:path';
 import { pool } from '../src/db.js';
-import { config } from '../src/config.js';
 import { authHeader, login, send } from './helpers.js';
 
-export async function fileSnapshot(dir = config.uploadDir) {
-  const entries = [];
-  for (const name of (await readdir(dir)).sort()) {
-    const path = join(dir, name);
-    const info = await lstat(path);
-    if (info.isSymbolicLink()) entries.push({ name: relative(config.uploadDir, path), link: await readlink(path) });
-    else if (info.isDirectory()) entries.push(...(await fileSnapshot(path)));
-    else
-      entries.push({
-        name: relative(config.uploadDir, path),
-        bytes: info.size,
-        sha256: createHash('sha256')
-          .update(await readFile(path))
-          .digest('hex'),
-      });
-  }
-  return entries;
+export async function fileSnapshot() {
+  return (await pool.query("SELECT name, encode(sha256(data), 'hex') AS sha256 FROM cv_files ORDER BY name")).rows;
 }
 
 export async function stateSnapshot() {

@@ -32,7 +32,6 @@ export const config = Object.freeze({
   port: Number(process.env.PORT ?? 3001),
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
-  uploadDir: resolve(serverRoot, process.env.UPLOAD_DIR ?? 'uploads'),
   // The demo's "now" (see BACKEND.md); business rules never read the machine clock.
   appToday,
 });

@@ -3,9 +3,7 @@
 // These HTTP tests are RED while the Applications router is absent; a 404 is not R2 validation evidence.
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
-import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { config } from '../src/config.js';
 import { pool } from '../src/db.js';
 import { seed } from '../src/seed.js';
@@ -36,21 +34,8 @@ function syntheticPdf(size = 200 * 1024) {
   return bytes;
 }
 
-async function files(dir = config.uploadDir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const out = [];
-  for (const entry of entries) {
-    const file = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...(await files(file)));
-    else
-      out.push({
-        name: relative(config.uploadDir, file),
-        sha256: createHash('sha256')
-          .update(await readFile(file))
-          .digest('hex'),
-      });
-  }
-  return out.sort((a, b) => a.name.localeCompare(b.name));
+async function files() {
+  return (await pool.query("SELECT name, encode(sha256(data), 'hex') AS sha256 FROM cv_files ORDER BY name")).rows;
 }
 
 async function snapshot() {
