@@ -149,7 +149,7 @@ test('a campaign goes from draft to published results', async ({ browser }, test
     await expect(interviewer.getByText(CAMPAIGN)).toBeVisible()
     await interviewer.getByRole('link', { name: `View interview ${accepted}` }).click()
     await interviewer.getByLabel('Written assessment (required)').fill(COMMENT)
-    await interviewer.getByLabel('Communication').selectOption('4')
+    await interviewer.getByLabel('Communication').fill('4')
     await interviewer.getByLabel('Recommendation (optional)').selectOption('pass')
     await shot(interviewer, '08 assessment')
     await interviewer.getByRole('button', { name: /Submit/ }).click()

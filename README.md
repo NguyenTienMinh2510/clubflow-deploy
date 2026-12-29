@@ -121,6 +121,19 @@ node tools/contract-check.mjs --base http://localhost:3001
 
 Tài khoản demo nằm trong `FRONTEND.md` → *Demo accounts* (`exec`, `studentA`, `int-content`, `int-comms`, `int-events`).
 
+### Test end-to-end
+
+Playwright mở bản build trên server thật và đi hết luồng: tạo campaign, setup, publish, nộp đơn, duyệt, xếp lịch, assessment, kết quả. Nó cũng mở từng màn ở 360, 768 và 1280 px. **Mỗi lần chạy xoá mọi bảng của database được chỉ định**, nên luôn dùng database tạm:
+
+```sh
+docker run -d --rm --name clubflow-e2e -e POSTGRES_USER=clubflow -e POSTGRES_PASSWORD=local -p 127.0.0.1:55439:5432 postgres:17
+(cd client && npm ci && npm run build) && (cd server && npm ci --ignore-scripts)
+cd e2e && npm ci && npx playwright install --only-shell chromium   # một lần
+E2E_DATABASE_URL=postgres://clubflow:local@127.0.0.1:55439/clubflow npm test   # EXAMPLE
+npm run report                                                     # ảnh từng bước
+docker stop clubflow-e2e
+```
+
 ## 5. Quy trình làm một task
 
 Mỗi task là một GitHub issue, có người làm, hạn và điều kiện "xong khi". Thứ tự **bắt buộc** (thầy kiểm tra bằng `git log`):
