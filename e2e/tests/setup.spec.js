@@ -14,12 +14,9 @@ test('offered windows compact hours, all-windows checkbox, and wider saved avail
   await exec.goto('/executive/campaigns/new')
   await exec.getByLabel('Club name').fill('Student Activities Board (SAB)')
   await exec.getByLabel('Campaign name').fill(CAMPAIGN)
-  await exec.getByLabel('Applications close: Date').fill('2026-11-25')
+  await exec.getByLabel('Applications close (Vietnam time): Date').fill('2026-11-25')
   await exec.getByLabel('Interview date').fill('2026-12-05')
-  await exec.getByRole('button', { name: 'Create campaign' }).click()
-  await expect(exec.getByText('Saved working draft')).toBeVisible()
-
-  await exec.getByRole('button', { name: 'Add position' }).click()
+  await exec.getByLabel('Campaign description').fill('Join the sound team.')
   for (const [label, value] of [
     ['Title', POSITION],
     ['Department', 'Events'],
@@ -29,10 +26,7 @@ test('offered windows compact hours, all-windows checkbox, and wider saved avail
   ]) {
     await exec.getByLabel(`${label} — position 1`).fill(value)
   }
-  await exec.getByRole('button', { name: 'Save as Draft' }).click()
-  await expect(exec.getByText('Draft saved.')).toBeVisible()
-
-  await exec.getByRole('link', { name: 'Setup', exact: true }).click()
+  await exec.getByRole('button', { name: 'Next: interview times' }).click()
   await expect(exec.getByRole('heading', { level: 1, name: 'Interview setup' })).toBeVisible()
 
   // Goal 6: Offered windows shows 08:00-17:59 first, with "Show earlier and later hours",

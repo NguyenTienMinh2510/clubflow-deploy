@@ -1,71 +1,20 @@
 import { revealFormErrors } from './revealFormErrors.js'
 import { useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 import CampaignPicker from '../components/CampaignPicker.jsx'
+import CampaignSteps from '../components/CampaignSteps.jsx'
 import DateTimeField from '../components/DateTimeField.jsx'
+import { openCalendar } from '../lib/openCalendar.js'
 import { useCampaign } from '../lib/useCampaign.js'
+import { createPayload, errorsFor, formFrom, newPosition, payload } from './campaign-form.js'
 import './CampaignEditor.css'
 import './CampaignSetupForms.css'
 
-const inVietnam = (value) => (value ? new Date(Date.parse(value) + 7 * 60 * 60 * 1000).toISOString().slice(0, 19) : '')
-const offsetTime = (value) => (value ? `${value.length === 16 ? value + ':00' : value}+07:00` : null)
 const fieldId = (name) => `campaign-${name.replace(/[^\w-]/g, '-')}`
-function formFrom(campaign) {
-  return {
-    club: campaign.club,
-    name: campaign.name,
-    description: campaign.description,
-    instructions: campaign.instructions,
-    opensAt: inVietnam(campaign.opensAt),
-    closesAt: inVietnam(campaign.closesAt),
-    interviewDate: campaign.interviewDate,
-    interviewWindows: campaign.interviewWindows,
-    positions: campaign.positions.map((p) => ({ ...p, rowKey: p.id, quota: p.quota ?? '' })),
-  }
-}
-function payload(form) {
-  return {
-    ...form,
-    opensAt: offsetTime(form.opensAt),
-    closesAt: offsetTime(form.closesAt),
-    positions: form.positions.map(({ rowKey: _rowKey, quota, ...position }) => ({
-      ...position,
-      quota: quota === '' ? null : Number(quota),
-    })),
-  }
-}
-function errorsFor(form, publish) {
-  const errors = {}
-  for (const [key, label] of [
-    ['club', 'club name'],
-    ['name', 'campaign name'],
-    ['description', 'campaign description'],
-    ['instructions', 'application instructions'],
-  ]) {
-    if (publish && !form[key].trim()) errors[key] = `Enter the ${label}.`
-  }
-  if (publish && !form.opensAt) errors.opensAt = 'Enter the opening date and time.'
-  if (publish && !form.closesAt) errors.closesAt = 'Enter the closing date and time.'
-  if (form.opensAt && form.closesAt && Date.parse(offsetTime(form.closesAt)) <= Date.parse(offsetTime(form.opensAt)))
-    errors.closesAt = 'Closing must be after opening.'
-  if (publish && !form.interviewDate) errors.interviewDate = 'Configure the interview date in Interview Setup.'
-  if (form.interviewDate && form.closesAt && form.interviewDate <= form.closesAt.slice(0, 10))
-    errors.interviewDate = 'Interview date must be after the acceptance period.'
-  if (publish && !form.interviewWindows.length)
-    errors.interviewWindows = 'Configure offered windows in Interview Setup.'
-  if (publish && !form.positions.length) errors.positions = 'Add at least one position.'
-  form.positions.forEach((p, i) => {
-    for (const key of ['title', 'department', 'description', 'requirements'])
-      if (publish && !p[key]?.trim()) errors[`positions[${i}].${key}`] = `Enter the position ${key}.`
-    if ((publish || p.quota !== '') && !(Number.isInteger(Number(p.quota)) && Number(p.quota) > 0))
-      errors[`positions[${i}].quota`] = 'Enter a positive whole-number quota.'
-  })
-  return errors
-}
 
 export default function CampaignEditor({ campaignId: suppliedId }) {
   const params = useParams()
@@ -116,14 +65,26 @@ function LoadCampaign({ id, picker }) {
       ) : query.error ? (
         <ErrorState error={query.error} onRetry={query.reload} />
       ) : (
-        <Editor campaign={query.data.campaign} path={path} setCampaign={(campaign) => query.setData({ campaign })} />
+        <>
+          {query.data.campaign.status === 'draft' && <CampaignSteps campaignId={id} step={1} />}
+          <Editor campaign={query.data.campaign} setCampaign={(campaign) => query.setData({ campaign })} />
+        </>
       )}
     </section>
   )
 }
-function Editor({ campaign, path, setCampaign }) {
+// Without an id the campaign is new: the first save creates it. takenDates: interview dates of other campaigns.
+export function Editor({ campaign, setCampaign, takenDates = [] }) {
   const { token } = useAuth()
-  const [form, setForm] = useState(() => formFrom(campaign))
+  const navigate = useNavigate()
+  const isNew = !campaign.id
+  const isDraft = campaign.status === 'draft'
+  const pathOf = (id) => `/api/executive/campaigns/${encodeURIComponent(id)}`
+  const path = pathOf(campaign.id)
+  const [form, setForm] = useState(() => {
+    const values = formFrom(campaign)
+    return isNew ? { ...values, positions: [newPosition('first')] } : values
+  })
   const [tried, setTried] = useState(null)
   const [serverFields, setServerFields] = useState({})
   const [message, setMessage] = useState('')
@@ -133,7 +94,13 @@ function Editor({ campaign, path, setCampaign }) {
   const [closing, setClosing] = useState(false)
   const nextRow = useRef(0)
   const readOnly = campaign.locks.configuration || Boolean(campaign.closedEarlyAt)
-  const fields = { ...(tried ? errorsFor(form, tried === 'publish') : {}), ...serverFields }
+  function check(operation) {
+    const errors = errorsFor(form, isNew && operation === 'draft' ? 'create' : operation)
+    if (isNew && takenDates.includes(form.interviewDate))
+      errors.interviewDate ??= 'Another campaign already interviews on this date.'
+    return errors
+  }
+  const fields = { ...(tried && check(tried)), ...serverFields }
   function change(name, value) {
     setForm((current) => ({ ...current, [name]: value }))
     setPreview(null)
@@ -147,7 +114,9 @@ function Editor({ campaign, path, setCampaign }) {
   function changePosition(index, key, value) {
     setForm((current) => ({
       ...current,
-      positions: current.positions.map((p, i) => (i === index ? { ...p, [key]: value } : p)),
+      positions: current.positions.map((p, i) =>
+        i === index ? { ...p, [key]: value, ...(key === 'title' && !p.customShort && { shortName: value }) } : p,
+      ),
     }))
     setPreview(null)
     setNotice('')
@@ -158,18 +127,7 @@ function Editor({ campaign, path, setCampaign }) {
     })
   }
   function addPosition() {
-    change('positions', [
-      ...form.positions,
-      {
-        rowKey: `new-${nextRow.current++}`,
-        title: '',
-        shortName: '',
-        department: '',
-        quota: '',
-        description: '',
-        requirements: '',
-      },
-    ])
+    change('positions', [...form.positions, newPosition(`new-${nextRow.current++}`)])
     setServerFields({})
   }
   function removePosition(index) {
@@ -188,14 +146,25 @@ function Editor({ campaign, path, setCampaign }) {
     setMessage('')
     setNotice('')
     setServerFields({})
-    if (Object.keys(errorsFor(form, operation === 'publish')).length) return revealFormErrors(element)
+    if (Object.keys(check(operation)).length) return revealFormErrors(element)
     setSending(operation)
     try {
-      const result = await api(`${path}/${operation}`, {
-        method: operation === 'draft' ? 'PUT' : 'POST',
+      let id = campaign.id
+      if (isNew) {
+        const created = await api('/api/executive/campaigns', { method: 'POST', token, body: createPayload(form) })
+        id = created.campaign.id
+        // If saving the rest fails, the next try updates this campaign and does not create a second one
+        setCampaign(created.campaign)
+      }
+      const saves = operation === 'draft' || operation === 'next'
+      const result = await api(`${pathOf(id)}/${saves ? 'draft' : operation}`, {
+        method: saves ? 'PUT' : 'POST',
         token,
         body: payload(form),
       })
+      const query = `?campaignId=${encodeURIComponent(id)}`
+      if (operation === 'next') return navigate(`/executive/interview-setup${query}`)
+      if (isNew) return navigate(`/executive/campaign${query}`, { replace: true })
       if (operation === 'preview') {
         setPreview(result.campaign)
         setNotice('Preview loaded from your unsaved form. Nothing has been published.')
@@ -264,9 +233,11 @@ function Editor({ campaign, path, setCampaign }) {
   )
   return (
     <>
-      <p>
-        {campaign.status === 'published' ? 'Published campaign' : 'Saved working draft'} · {campaign.club}
-      </p>
+      {!isNew && (
+        <p>
+          {isDraft ? 'Saved working draft' : 'Published campaign'} · {campaign.club}
+        </p>
+      )}
       {readOnly && (
         <p role="status">
           {campaign.locks.configuration
@@ -275,7 +246,7 @@ function Editor({ campaign, path, setCampaign }) {
         </p>
       )}
       <form className="form" onSubmit={submit} noValidate>
-        <div className="editor-top">
+        <div className={isDraft ? undefined : 'editor-top'}>
           <fieldset disabled={Boolean(sending) || readOnly} className="card form">
             <legend>
               <span className="section-number">01</span> Campaign details
@@ -298,23 +269,44 @@ function Editor({ campaign, path, setCampaign }) {
                   onChange={(value) => change(name, value)}
                 />
               ))}
+              {isNew && field('interviewDate', 'Interview date', { type: 'date', onClick: openCalendar })}
+              {isDraft && !isNew && (
+                <div className="field">
+                  <p
+                    id="campaign-interviewDate"
+                    tabIndex={-1}
+                    aria-invalid={fields.interviewDate ? true : undefined}
+                    aria-describedby={fields.interviewDate ? 'saved-date-error' : undefined}
+                  >
+                    Interviews on {dayFormat.format(new Date(form.interviewDate + 'T00:00:00+07:00'))}. Change the date
+                    in step 2.
+                  </p>
+                  {fields.interviewDate && (
+                    <p className="field-error" id="saved-date-error">
+                      {fields.interviewDate}
+                    </p>
+                  )}
+                </div>
+              )}
               {field('description', 'Campaign description', { multiline: true })}
               {field('instructions', 'Application instructions', { multiline: true })}
             </div>
           </fieldset>
-          <fieldset className="card form editor-saved">
-            <legend>Saved interview setup</legend>
-            <p>
-              <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>
-                Open Interview Setup
-              </Link>{' '}
-              to change the date and offered windows.
-            </p>
-            <SavedWindows form={form} fields={fields} minutes={campaign.slotMinutes} />
-            <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
-              Refresh saved setup
-            </button>
-          </fieldset>
+          {!isDraft && (
+            <fieldset className="card form editor-saved">
+              <legend>Saved interview setup</legend>
+              <p>
+                <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>
+                  Open Interview Setup
+                </Link>{' '}
+                to change the date and offered windows.
+              </p>
+              <SavedWindows form={form} fields={fields} minutes={campaign.slotMinutes} />
+              <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
+                Refresh saved setup
+              </button>
+            </fieldset>
+          )}
         </div>
         <section className="form" aria-labelledby="editor-positions">
           <h2 id="editor-positions">
@@ -338,7 +330,14 @@ function Editor({ campaign, path, setCampaign }) {
               <fieldset className="form" disabled={Boolean(sending) || readOnly}>
                 <legend className="visually-hidden">Position {i + 1}</legend>
                 <div className="campaign-editor-grid">
-                  {['title', 'shortName', 'department', 'quota', 'description', 'requirements'].map((key) => (
+                  {[
+                    'title',
+                    ...(position.customShort ? ['shortName'] : []),
+                    'department',
+                    'quota',
+                    'description',
+                    'requirements',
+                  ].map((key) => (
                     <CampaignField
                       key={key}
                       name={`positions[${i}].${key}`}
@@ -382,15 +381,24 @@ function Editor({ campaign, path, setCampaign }) {
             {message}
           </p>
         )}
+        {isDraft && !isNew && message && (
+          <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
+            Refresh saved setup
+          </button>
+        )}
         {notice && <p role="status">{notice}</p>}
         <div className="btn-row">
           {[
             ['draft', 'Save as Draft'],
-            ['preview', 'Preview Campaign'],
-            ['publish', 'Publish Campaign'],
+            ...(isDraft
+              ? [['next', 'Next: interview times']]
+              : [
+                  ['preview', 'Preview Campaign'],
+                  ['publish', 'Publish Campaign'],
+                ]),
           ].map(([value, label]) => (
             <button
-              className={`btn${value === 'publish' ? ' btn-primary btn-success' : ''}`}
+              className={`btn${{ next: ' btn-primary', publish: ' btn-primary btn-success' }[value] ?? ''}`}
               type="submit"
               value={value}
               key={value}

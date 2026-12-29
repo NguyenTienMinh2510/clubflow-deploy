@@ -1,0 +1,35 @@
+.campaign-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.campaign-steps li > * {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  color: var(--color-muted);
+}
+.campaign-steps li > a {
+  color: var(--color-primary);
+}
+.campaign-steps [aria-current] > * {
+  color: var(--color-text);
+  font-weight: 650;
+}
+.campaign-step-number {
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.campaign-steps [aria-current] .campaign-step-number {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}

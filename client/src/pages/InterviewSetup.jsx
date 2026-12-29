@@ -1,13 +1,14 @@
 import SelectControl from '../components/SelectControl.jsx'
 import { revealFormErrors } from './revealFormErrors.js'
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 import { openCalendar } from '../lib/openCalendar.js'
 import CampaignPicker from '../components/CampaignPicker.jsx'
+import CampaignSteps from '../components/CampaignSteps.jsx'
 import TimeGrid from '../components/TimeGrid.jsx'
 import { coversRanges, mergeRanges, moveToDate, resizeWindows, setAvailability, setWindows } from '../lib/timeRanges.js'
 import { useCampaign } from '../lib/useCampaign.js'
@@ -152,6 +153,8 @@ function LoadSetup({ id, picker }) {
 }
 function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
   const { token } = useAuth()
+  const navigate = useNavigate()
+  const isDraft = campaign.status === 'draft'
   const [form, setForm] = useState(() => editable(setup))
   const [openCards, setOpenCards] = useState(() => initialOpen(editable(setup).assignments))
   const [tried, setTried] = useState(false),
@@ -216,6 +219,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
   async function save(event) {
     event.preventDefault()
     const element = event.currentTarget
+    const next = event.nativeEvent.submitter?.value === 'next'
     if (saving || readOnly) return
     setTried(true)
     setMessage('')
@@ -225,10 +229,11 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
     setSaving(true)
     try {
       const result = await api(path, { method: 'PUT', token, body: payload(form) })
-      const next = editable(result.setup)
+      if (next) return navigate(`/executive/campaigns/${encodeURIComponent(campaign.id)}/publish`)
+      const saved = editable(result.setup)
       setSetup(result.setup)
-      setForm(next)
-      setOpenCards(initialOpen(next.assignments))
+      setForm(saved)
+      setOpenCards(initialOpen(saved.assignments))
       setTried(false)
       setNotice('Interview setup saved. Campaign and scheduling reads use these saved values.')
     } catch (error) {
@@ -261,6 +266,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
   const checked = (values, id) => (values.includes(id) ? values.filter((v) => v !== id) : [...values, id])
   return (
     <>
+      {isDraft && <CampaignSteps campaignId={campaign.id} step={2} />}
       <p>{campaign.name} · All times use Vietnam time.</p>
       {readOnly ? (
         <p role="status">Interview setup is read-only after schedule confirmation.</p>
@@ -611,14 +617,25 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
         )}
         {notice && <p role="status">{notice}</p>}
         <div className="btn-row">
-          <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
-            Reload saved setup
-          </button>
-          <button className="btn btn-primary" type="submit" disabled={saving || readOnly}>
+          {isDraft ? (
+            <Link className="btn" to={`/executive/campaign?campaignId=${encodeURIComponent(campaign.id)}`}>
+              Back
+            </Link>
+          ) : (
+            <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
+              Reload saved setup
+            </button>
+          )}
+          <button className={`btn${isDraft ? '' : ' btn-primary'}`} type="submit" disabled={saving || readOnly}>
             {saving ? 'Working…' : 'Save Interview Setup'}
           </button>
+          {isDraft && (
+            <button className="btn btn-primary" type="submit" value="next" disabled={saving || readOnly}>
+              Next: review and publish
+            </button>
+          )}
         </div>
-        <p>Reloading the saved setup replaces unsaved settings.</p>
+        {!isDraft && <p>Reloading the saved setup replaces unsaved settings.</p>}
       </form>
     </>
   )

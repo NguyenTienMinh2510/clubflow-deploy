@@ -40,24 +40,23 @@ test('a campaign goes from draft to published results', async ({ browser }, test
   await test.step('the executive creates a draft campaign', async () => {
     await exec.goto('/executive/campaign')
     await exec.getByRole('link', { name: 'New campaign' }).click()
-    await exec.getByRole('button', { name: 'Create campaign' }).click()
+    await exec.getByRole('button', { name: 'Next: interview times' }).click()
     await expect(exec.getByText('Enter the campaign name.')).toBeVisible()
-    await exec.getByLabel('Club name').fill('Student Activities Board (SAB)')
+    await expect(exec.getByText('Enter the position title.')).toBeVisible()
+    await expect(exec.getByLabel('Club name')).toHaveValue('Student Activities Board (SAB)')
     await exec.getByLabel('Campaign name').fill(CAMPAIGN)
-    await exec.getByLabel('Applications close: Date').fill('2026-11-20')
+    await exec.getByLabel('Applications close (Vietnam time): Date').fill('2026-11-20')
     await exec.getByLabel('Interview date').fill('2026-11-07')
     await expect(exec.getByText('Interview date must be after the acceptance period.')).toBeVisible()
     await exec.getByLabel('Interview date').fill('2026-11-28')
     await shot(exec, '01 create campaign')
-    await exec.getByRole('button', { name: 'Create campaign' }).click()
+    await exec.getByRole('button', { name: 'Save as Draft' }).click()
     await expect(exec.getByText('Saved working draft')).toBeVisible()
     await expect(exec.getByLabel('Campaign', { exact: true }).locator('option:checked')).toHaveText(`${CAMPAIGN} (draft)`)
   })
 
   await test.step('adds a position and saves the draft', async () => {
     await exec.getByLabel('Campaign description').fill('Help us run the winter shows.')
-    await exec.getByLabel('Application instructions').fill('Attach your CV and pick three interview times.')
-    await exec.getByRole('button', { name: 'Add position' }).click()
     for (const [label, value] of [
       ['Title', POSITION],
       ['Department', 'Events'],
@@ -66,13 +65,12 @@ test('a campaign goes from draft to published results', async ({ browser }, test
       ['Requirements', 'Free on show days.'],
     ])
       await exec.getByLabel(`${label} — position 1`).fill(value)
-    await exec.getByRole('button', { name: 'Save as Draft' }).click()
-    await expect(exec.getByText('Draft saved.')).toBeVisible()
     await shot(exec, '02 campaign draft')
+    await exec.getByRole('button', { name: 'Next: interview times' }).click()
+    await expect(exec.getByRole('heading', { level: 1, name: 'Interview setup' })).toBeVisible()
   })
 
   await test.step('sets interview times, rooms and an interviewer on the time grid', async () => {
-    await exec.getByRole('link', { name: 'Setup', exact: true }).click()
     const windows = exec.getByRole('group', { name: 'Offered windows' })
     const cell = (label) => windows.getByRole('button', { name: label })
     await windows.getByRole('button', { name: 'Select the hour 09:00' }).click()
@@ -90,13 +88,14 @@ test('a campaign goes from draft to published results', async ({ browser }, test
     await exec.getByLabel('Add interviewer').selectOption({ label: 'Ngô Thanh Tâm' })
     await exec.getByRole('button', { name: 'Add selected interviewer' }).click()
     await expect(exec.getByText('Ngô Thanh Tâm · 1 position · all offered windows')).toBeVisible()
-    await exec.getByRole('button', { name: 'Save Interview Setup' }).click()
-    await expect(exec.getByText('Interview setup saved.')).toBeVisible()
     await shot(exec, '03 interview setup')
+    await exec.getByRole('button', { name: 'Next: review and publish' }).click()
   })
 
   await test.step('publishes', async () => {
-    await exec.getByRole('link', { name: 'Campaign', exact: true }).click()
+    await expect(exec.getByRole('definition').filter({ hasText: '09:00–10:40' })).toBeVisible()
+    await expect(exec.getByText(`${POSITION}, target 2`)).toBeVisible()
+    await shot(exec, '03b review')
     await exec.getByRole('button', { name: 'Publish Campaign' }).click()
     await expect(exec.getByText('Campaign published.')).toBeVisible()
   })

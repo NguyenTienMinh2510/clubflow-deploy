@@ -182,6 +182,7 @@ export function CommunityArt() {
   )
 }
 const icons = {
+  new: 'M5 3h14v18H5z M12 8v8M8 12h8',
   campaign: 'M5 3h14v18H5z M9 8h6M9 12h6M9 16h4',
   'interview-setup': 'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',
   applications: 'M3 5h7l2 3h9v12H3z M8 14h8',

@@ -10,6 +10,7 @@ import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
 import InterviewAssessment from './pages/InterviewAssessment.jsx'
 import CampaignEditor from './pages/CampaignEditor.jsx'
 import CreateCampaign from './pages/CreateCampaign.jsx'
+import PublishCampaign from './pages/PublishCampaign.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
 import { BrandMark, HeroRecruitmentIllustration, WorkspaceArt, WorkflowIcon } from './components/Illustrations.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
@@ -82,6 +83,14 @@ export default function App() {
               element={
                 <RequireRole roles={['executive']}>
                   <CampaignEditor />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="/executive/campaigns/:campaignId/publish"
+              element={
+                <RequireRole roles={['executive']}>
+                  <PublishCampaign />
                 </RequireRole>
               }
             />
@@ -260,7 +269,7 @@ function Header() {
                   <>
                     <NavLink
                       to="/executive/campaign"
-                      className={({ isActive }) => (isActive || /\/(edit|new)$/.test(pathname) ? 'active' : '')}
+                      className={({ isActive }) => (isActive || /\/(edit|new|publish)$/.test(pathname) ? 'active' : '')}
                     >
                       Campaign
                     </NavLink>
@@ -321,6 +330,12 @@ const ROLE_GROUPS = {
     {
       heading: '01  Campaign setup',
       cards: [
+        {
+          title: 'New campaign',
+          desc: 'Three steps: details and positions, interview times, then publish.',
+          to: '/executive/campaigns/new',
+          cta: 'Create a campaign',
+        },
         {
           title: 'Campaign editor',
           desc: 'Configure campaign dates, instructions, positions, quotas, and publish status.',

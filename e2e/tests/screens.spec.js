@@ -9,6 +9,7 @@ const SCREENS = {
     '/executive/campaign',
     '/executive/campaigns/new',
     '/executive/campaigns/sab-2026/edit',
+    '/executive/campaigns/sab-2026/publish',
     '/executive/interview-setup',
     '/executive/applications?campaignId=sab-2026',
     '/executive/applications?campaignId=sab-2026&applicationId=A01',
