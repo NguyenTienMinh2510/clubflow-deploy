@@ -148,12 +148,15 @@ Body:
 |---|---|---|---|
 | `credential` | string | yes | not empty; the Google ID token |
 
-The server accepts the token only when all of these hold: signed by Google (RS256, a current Google key), `aud` is our client ID, `iss` is `https://accounts.google.com` or `accounts.google.com`, not expired, `email_verified` is `true`, `hd` is present (the account belongs to an organisation), and `email` in lower case has the form `<8 digits>@student.hcmus.edu.vn`. The 8 digits are the student ID.
+The server accepts the token only when all of these hold: signed by Google (RS256, a current Google key), `aud` is our client ID, `iss` is `https://accounts.google.com` or `accounts.google.com`, not expired, `email_verified` is `true`, `hd` is present (the account belongs to an organisation), and `email` in lower case is a school student address, one of:
+
+- `<8 digits>@student.hcmus.edu.vn`: the 8 digits are the student ID.
+- `<letters><digits>@clc.fitus.edu.vn`, for example `nvan24@clc.fitus.edu.vn`: the address does not show the student ID, so the student types it. Google confirms the e-mail, not that student ID.
 
 Success, one of:
 
 - `200` with `token` and `user`, as in `POST /api/auth/login`: an account with this e-mail exists.
-- `200` with `registration` (`name`, `email`, `studentId`): no account yet. Nothing is stored. The front end asks for the missing details and calls `POST /api/auth/register` with the same credential.
+- `200` with `registration` (`name`, `email`, `studentId`): no account yet. `studentId` is `null` when the address does not show it. Nothing is stored. The front end asks for the missing details and calls `POST /api/auth/register` with the same credential.
 
 Errors:
 
@@ -196,7 +199,7 @@ Content-Type: application/json
 
 ## POST /api/auth/register
 
-Who may call: anyone with a valid Google credential of a school student account. The new account is always an `applicant`; a `role`, `email` or `studentId` in the body is ignored. It has no password.
+Who may call: anyone with a valid Google credential of a school student account. The new account is always an `applicant`; a `role` or `email` in the body is ignored. It has no password.
 
 Body:
 
@@ -204,6 +207,7 @@ Body:
 |---|---|---|---|
 | `credential` | string | yes | same checks as `POST /api/auth/google` |
 | `name` | string | yes | 1–100 characters after trimming |
+| `studentId` | string | only when `registration.studentId` is `null` | exactly 8 digits after trimming; ignored when the e-mail shows the student ID |
 | `faculty` | string | yes | one of: `Information Technology`, `Mathematics and Computer Science`, `Physics and Engineering Physics`, `Chemistry`, `Biology and Biotechnology`, `Environment`, `Geology`, `Materials Science and Technology`, `Electronics and Telecommunications`, `Interdisciplinary Science` |
 | `phone` | string | yes | after trimming: 9–15 characters of digits, spaces and a leading `+`, with at least 9 digits |
 
@@ -211,7 +215,7 @@ Success: `201` with `token` and `user`, as in `POST /api/auth/login`.
 
 Errors:
 
-- `400 VALIDATION_ERROR`: `fields` names each invalid field. Checked before the credential.
+- `400 VALIDATION_ERROR`: `fields` names each invalid field. Checked before the credential, except `studentId`, which is checked after it.
 - `401 UNAUTHENTICATED`, `403 FORBIDDEN`, `500 SERVER_ERROR`: as in `POST /api/auth/google`.
 - `409 CONFLICT`: an account with this e-mail exists. Two requests at the same time create one account; the other gets `409`.
 
@@ -249,6 +253,6 @@ Content-Type: application/json
 
 ## Changes
 
-- 2026-12-29: `GET` and `POST /api/auth/google` and `POST /api/auth/register`, so students can create an account with their school e-mail. The existing endpoints are unchanged.
+- 2026-12-29: `GET` and `POST /api/auth/google` and `POST /api/auth/register`, so students can create an account with their school e-mail (`student.hcmus.edu.vn` or `clc.fitus.edu.vn`). The existing endpoints are unchanged.
 - 2026-11-18: first version.
 - 2026-11-21: the user object of an applicant also has `studentId`, `faculty` and `phone`, so the application form (C5) can fill in the account's details (review of PR #26, D1).
