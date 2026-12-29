@@ -132,6 +132,31 @@ test('applicant availability grid supports click, drag, keyboard, select/clear a
   await expect(summary).toHaveText('0 windows selected')
 })
 
+test('the schedule table filters by name, position and status', async ({ browser }) => {
+  const page = await signIn(browser, 'exec')
+  await page.goto('/executive/schedule?campaignId=sab-2026')
+  await page.getByRole('button', { name: 'Generate Draft' }).click()
+  const slots = page.getByRole('region', { name: 'Interview slots' }).locator('tbody tr')
+  const filters = page.getByRole('group', { name: 'Filter interview slots' })
+  await expect(slots).not.toHaveCount(0)
+  const total = await slots.count()
+
+  await filters.getByLabel('Search').fill('nguyen hoai an')
+  await expect(slots).toHaveCount(2)
+  await filters.getByLabel('Position').selectOption('Communications Officer')
+  await expect(slots).toHaveCount(1)
+  await expect(slots).toContainText('A02')
+  await slots.getByRole('button').click()
+  await filters.getByLabel('Search').fill('nobody')
+  await expect(slots).toContainText('A02') // still being edited
+  await slots.getByRole('button', { name: 'Cancel edit' }).click()
+  await expect(slots).toHaveText('No interview matches these filters.')
+  await filters.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(slots).toHaveCount(total)
+  await filters.getByLabel('Status').selectOption('Conflict')
+  await expect(filters.getByRole('status')).toContainText(`of ${total} interviews`)
+})
+
 test('a student creates an account with an e-mail and password', async ({ page }) => {
   await page.goto('/sign-up')
   const next = page.getByRole('button', { name: 'Next', exact: true })

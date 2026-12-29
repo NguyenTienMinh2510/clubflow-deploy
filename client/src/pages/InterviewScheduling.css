@@ -23,3 +23,27 @@
 .schedule-slots .field select[aria-invalid='true'] {
   border-color: var(--status-danger-text);
 }
+
+.schedule-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+}
+.schedule-filters .field {
+  min-width: 0;
+  margin: 0;
+}
+.schedule-filters .btn-row {
+  grid-column: 1 / -1;
+  align-items: center;
+}
+.schedule-filters p {
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .schedule-filters > .field:first-of-type {
+    grid-column: span 2;
+  }
+}

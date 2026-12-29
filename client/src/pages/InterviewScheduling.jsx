@@ -25,6 +25,9 @@ const requiredSlotMessages = {
   interviewerId: 'Choose an interviewer.',
   roomId: 'Choose a selected room.',
 }
+const noFilters = { search: '', position: '', interviewer: '', room: '', status: '' }
+// Without letter case and Vietnamese marks, so "do duc" finds "Đỗ Đức"
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().trim()
 const slotFields = Object.keys(requiredSlotMessages)
 
 function ScheduleCounts({ rows, confirmed = false }) {
@@ -124,6 +127,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
     return { start: params?.start ?? first, end: params?.end ?? last }
   })
   const [edits, setEdits] = useState({})
+  const [filters, setFilters] = useState(noFilters)
   const [action, setAction] = useState(null)
   const [generateError, setGenerateError] = useState(null)
   const [showRequiredErrors, setShowRequiredErrors] = useState(false)
@@ -135,6 +139,18 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       ? [{ applicationId: row.applicationId, ...draft }]
       : []
   })
+  const isFiltered = Object.values(filters).some(Boolean)
+  // A row being edited stays in view, so an unsaved change is never hidden
+  const visibleRows = rows.filter(
+    (row) =>
+      edits[row.applicationId] ||
+      (plain(`${row.applicantName} ${row.applicationId}`).includes(plain(filters.search)) &&
+        (!filters.position || row.positionTitle === filters.position) &&
+        (!filters.interviewer || row.interviewerName === filters.interviewer) &&
+        (!filters.room || row.roomName === filters.room) &&
+        (!filters.status || row.status === filters.status)),
+  )
+  const valuesOf = (key) => [...new Set(rows.map((row) => row[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b))
   const incompleteRows = new Set(
     pending.filter((row) => slotFields.some((field) => !row[field])).map((row) => row.applicationId),
   )
@@ -305,6 +321,51 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
         <ScheduleCounts rows={rows} confirmed={confirmed} />
       </div>
       {confirmed && <p role="status">The confirmed schedule is read-only.</p>}
+      {rows.length > 0 && (
+        <fieldset className="card schedule-filters">
+          <legend className="visually-hidden">Filter interview slots</legend>
+          <div className="field">
+            <label htmlFor="slots-search">Search</label>
+            <input
+              id="slots-search"
+              type="search"
+              placeholder="Name or application ID"
+              value={filters.search}
+              onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+            />
+          </div>
+          {[
+            ['position', 'Position', valuesOf('positionTitle')],
+            ['interviewer', 'Interviewer', valuesOf('interviewerName')],
+            ['room', 'Room', valuesOf('roomName')],
+            ...(confirmed ? [] : [['status', 'Status', Object.keys(editActions)]]),
+          ].map(([key, label, options]) => (
+            <div className="field" key={key}>
+              <label htmlFor={`slots-${key}`}>{label}</label>
+              <SelectControl
+                id={`slots-${key}`}
+                value={filters[key]}
+                onChange={(e) => setFilters({ ...filters, [key]: e.target.value })}
+              >
+                <option value="">All</option>
+                {options.map((value) => (
+                  <option key={value} value={value}>
+                    {statuses[value] ?? value}
+                  </option>
+                ))}
+              </SelectControl>
+            </div>
+          ))}
+          <div className="btn-row">
+            <p role="status">
+              Showing {visibleRows.length} of {rows.length} interviews
+            </p>
+            <button className="btn btn-end" type="button" disabled={!isFiltered} onClick={() => setFilters(noFilters)}>
+              Clear filters
+            </button>
+          </div>
+        </fieldset>
+      )}
       {rows.length ? (
         <form className="form" onSubmit={save} noValidate>
           <div className="table-wrap schedule-slots" tabIndex={0} role="region" aria-label="Interview slots">
@@ -321,7 +382,12 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => {
+                {visibleRows.length === 0 && (
+                  <tr>
+                    <td colSpan={confirmed ? 5 : 6}>No interview matches these filters.</td>
+                  </tr>
+                )}
+                {visibleRows.map((row) => {
                   const { applicationId } = row
                   const edit = !confirmed && edits[applicationId]
                   const index = saveFeedback?.ids.indexOf(applicationId)
