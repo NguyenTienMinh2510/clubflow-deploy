@@ -18,3 +18,7 @@ client/dist/
 
 # PA#4: uploaded CVs stay on the server machine
 server/uploads/
+
+# End-to-end test output
+e2e/test-results/
+e2e/playwright-report/
