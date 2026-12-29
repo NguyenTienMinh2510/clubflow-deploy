@@ -293,3 +293,44 @@
   background: var(--color-surface);
   color: var(--color-primary);
 }
+
+/* The page builds from the bottom up. `translate` leaves `transform` free for the hover effect. */
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-hero-copy > *,
+  .campaign-hero-visual,
+  .campaign-info-grid > *,
+  .campaign-section-heading,
+  .campaign-position {
+    animation: campaign-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .campaign-hero-copy > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .campaign-hero-copy > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .campaign-hero-copy > :nth-child(n + 4),
+  .campaign-hero-visual {
+    animation-delay: 180ms;
+  }
+  .campaign-info-grid > * {
+    animation-delay: 240ms;
+  }
+
+  /* Further down, each block rises as it scrolls into view */
+  @supports (animation-timeline: view()) {
+    .campaign-section-heading,
+    .campaign-position {
+      animation: campaign-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @keyframes campaign-rise {
+    from {
+      opacity: 0;
+      translate: 0 56px;
+    }
+  }
+}
