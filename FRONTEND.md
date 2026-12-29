@@ -83,6 +83,7 @@ Any other path shows the not-found screen.
 - `DateTimeField` (`client/src/components/DateTimeField.jsx` + `.css`): native date picker paired with a half-hour time selector (plus `23:59`), used for opening and closing timestamps in `CampaignTimeline`.
 - `CampaignTimeline` (`client/src/components/CampaignTimeline.jsx` + `.css`): opening, closing and interview dates as three points on a line in the campaign form. A point opens a small panel with its native field and a month to click.
 - `FormSection` (`client/src/components/FormSection.jsx` + `.css`): a form block with a tinted heading, an icon and a text badge saying how much is filled in; used in the campaign form and interview setup.
+- `ColumnFilter` opens a native popover for search or single-choice filters in the screening and scheduling tables. `FilterSummary` shows matching counts and removable filters.
 - `GoogleButton` (`client/src/components/GoogleButton.jsx` + `.css`): always shown on `/sign-in` and `/sign-up`. When `GET /api/auth/google` returns a `clientId`, it loads Google Identity Services on demand and renders Google's button; otherwise it shows a placeholder button that explains Google is not connected yet when clicked.
 - Assessment panel on `/executive/results`: each row with a submitted assessment has a **Read assessment** button that loads `GET /api/interviews/:id/assessment` on demand and shows the interviewer's recommendation, 1–5 scores, submission time and written comment.
 

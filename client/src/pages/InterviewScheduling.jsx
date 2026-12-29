@@ -1,3 +1,4 @@
+import ColumnFilter, { FilterSummary } from '../components/ColumnFilter.jsx'
 import SelectControl from '../components/SelectControl.jsx'
 import './ReviewPages.css'
 import CampaignPicker from '../components/CampaignPicker.jsx'
@@ -146,7 +147,8 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       ? [{ applicationId: row.applicationId, ...draft }]
       : []
   })
-  const isFiltered = Object.values(filters).some(Boolean)
+  const updateFilter = (key, value) => setFilters({ ...filters, [key]: value })
+  const choices = (key) => [['', 'All'], ...valuesOf(key).map((value) => [value, value])]
   // A row being edited stays in view, so an unsaved change is never hidden
   const visibleRows = rows.filter(
     (row) =>
@@ -319,49 +321,19 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       </div>
       {confirmed && <p role="status">The confirmed schedule is read-only.</p>}
       {rows.length > 0 && (
-        <fieldset className="card schedule-filters">
-          <legend className="visually-hidden">Filter interview slots</legend>
-          <div className="field">
-            <label htmlFor="slots-search">Search</label>
-            <input
-              id="slots-search"
-              type="search"
-              placeholder="Name or application ID"
-              value={filters.search}
-              onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-            />
-          </div>
-          {[
-            ['position', 'Position', valuesOf('positionTitle')],
-            ['interviewer', 'Interviewer', valuesOf('interviewerName')],
-            ['room', 'Room', valuesOf('roomName')],
-          ].map(([key, label, options]) => (
-            <div className="field" key={key}>
-              <label htmlFor={`slots-${key}`}>{label}</label>
-              <SelectControl
-                id={`slots-${key}`}
-                value={filters[key]}
-                onChange={(e) => setFilters({ ...filters, [key]: e.target.value })}
-              >
-                <option value="">All</option>
-                {options.map((value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </SelectControl>
-            </div>
-          ))}
-          <div className="btn-row">
-            <p role="status">
-              Showing {visibleRows.length} of {rows.length} interviews
-              {filters.status && `, ${statuses[filters.status]} only`}
-            </p>
-            <button className="btn btn-end" type="button" disabled={!isFiltered} onClick={() => setFilters(noFilters)}>
-              Clear filters
-            </button>
-          </div>
-        </fieldset>
+        <FilterSummary
+          filters={[
+            ['search', 'Search', filters.search],
+            ['position', 'Position', filters.position],
+            ['interviewer', 'Interviewer', filters.interviewer],
+            ['room', 'Room', filters.room],
+            ['status', 'Status', statuses[filters.status]],
+          ]}
+          onRemove={(key) => updateFilter(key, '')}
+          onClear={() => setFilters(noFilters)}
+        >
+          Showing {visibleRows.length} of {rows.length} interviews
+        </FilterSummary>
       )}
       {rows.length ? (
         <form className="form" onSubmit={save} noValidate>
@@ -370,11 +342,61 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
               <caption className="visually-hidden">Interview slots grouped by application</caption>
               <thead>
                 <tr>
-                  <th scope="col">Application</th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Application"
+                      active={filters.search || filters.position}
+                      options={choices('positionTitle')}
+                      value={filters.position}
+                      onChange={(value) => updateFilter('position', value)}
+                    >
+                      <div className="field">
+                        <label htmlFor="slots-search">Search</label>
+                        <input
+                          id="slots-search"
+                          type="search"
+                          placeholder="Name or application ID"
+                          value={filters.search}
+                          onChange={(e) => updateFilter('search', e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') e.preventDefault()
+                          }}
+                        />
+                      </div>
+                      <strong>Position</strong>
+                    </ColumnFilter>
+                  </th>
                   <th scope="col">Time</th>
-                  <th scope="col">Interviewer</th>
-                  <th scope="col">Room</th>
-                  <th scope="col">Status</th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Interviewer"
+                      active={filters.interviewer}
+                      options={choices('interviewerName')}
+                      value={filters.interviewer}
+                      onChange={(value) => updateFilter('interviewer', value)}
+                    />
+                  </th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Room"
+                      active={filters.room}
+                      options={choices('roomName')}
+                      value={filters.room}
+                      onChange={(value) => updateFilter('room', value)}
+                    />
+                  </th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Status"
+                      active={filters.status}
+                      options={[
+                        ['', 'All statuses'],
+                        ...Object.entries(statuses).filter(([key]) => confirmed === (key === 'confirmed')),
+                      ]}
+                      value={filters.status}
+                      onChange={(value) => updateFilter('status', value)}
+                    />
+                  </th>
                   {!confirmed && <th scope="col">Actions</th>}
                 </tr>
               </thead>

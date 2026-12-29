@@ -1,3 +1,4 @@
+import ColumnFilter, { FilterSummary } from '../components/ColumnFilter.jsx'
 import CampaignPicker from '../components/CampaignPicker.jsx'
 import { useCampaign } from '../lib/useCampaign.js'
 import SelectControl from '../components/SelectControl.jsx'
@@ -214,6 +215,33 @@ function ScreeningWorkspace({ campaign }) {
     }
   }
 
+  const positions = campaign.positions.map((item) => [item.id, item.title])
+  const statuses = [
+    ['submitted', 'Pending Review'],
+    ['shortlisted', 'Shortlisted'],
+    ['rejected', 'Rejected'],
+  ]
+  function sortHeader(key, label, filter) {
+    const sorted = query.sortBy === key
+    const ascending = query.sortOrder === 'asc'
+    const title = (
+      <button
+        type="button"
+        className="screening-sort"
+        disabled={busy}
+        aria-label={`Sort by ${label}`}
+        onClick={() => change({ sortBy: key, sortOrder: sorted && ascending ? 'desc' : 'asc' })}
+      >
+        {label}
+        <span aria-hidden="true">{sorted ? (ascending ? '↑' : '↓') : '↕'}</span>
+      </button>
+    )
+    return (
+      <th scope="col" aria-sort={sorted ? (ascending ? 'ascending' : 'descending') : undefined}>
+        {filter ? <ColumnFilter label={label} title={title} disabled={busy} {...filter} /> : title}
+      </th>
+    )
+  }
   const filtersSettled = !searchError && validSearch && normalizeSearch(search) === normalizeSearch(query.q)
   return (
     <>
@@ -251,83 +279,6 @@ function ScreeningWorkspace({ campaign }) {
       ) : (
         stats.data && <Statistics counts={stats.data} />
       )}
-      <fieldset className="screening-filters" disabled={busy}>
-        <legend>Search and filters</legend>
-        <div className="screening-query">
-          <div className="field">
-            <label htmlFor="screening-search">Search applications</label>
-            <input
-              id="screening-search"
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
-              aria-describedby="screening-search-help screening-search-error"
-            />
-            <span id="screening-search-help">Name, student ID, application ID or email</span>
-            <span id="screening-search-error" className="field-error">
-              {searchError || (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
-            </span>
-          </div>
-          <Select
-            label="Position"
-            value={query.positionId}
-            error={list.error?.fields?.positionId}
-            onChange={(value) => change({ positionId: value })}
-            options={[['', 'All positions'], ...campaign.positions.map((item) => [item.id, item.title])]}
-          />
-          <Select
-            label="Screening status"
-            value={query.status}
-            error={list.error?.fields?.status}
-            onChange={(value) => change({ status: value })}
-            options={[
-              ['', 'All statuses'],
-              ['submitted', 'Pending Review'],
-              ['shortlisted', 'Shortlisted'],
-              ['rejected', 'Rejected'],
-            ]}
-          />
-        </div>
-        <div className="screening-order">
-          <Select
-            label="Sort by"
-            value={query.sortBy}
-            onChange={(value) => change({ sortBy: value })}
-            options={[
-              ['submittedAt', 'Submission time'],
-              ['applicantName', 'Applicant name'],
-              ['positionTitle', 'Position title'],
-              ['status', 'Screening status'],
-            ]}
-          />
-          <Select
-            label="Sort order"
-            value={query.sortOrder}
-            onChange={(value) => change({ sortOrder: value })}
-            options={[
-              ['asc', 'Ascending'],
-              ['desc', 'Descending'],
-            ]}
-          />
-          <Select
-            label="Page size"
-            value={String(query.pageSize)}
-            onChange={(value) => change({ pageSize: value })}
-            options={['10', '25', '50', '100'].map((value) => [value, value])}
-          />
-          <button
-            className="btn"
-            type="button"
-            onClick={() => {
-              setSearch('')
-              change({ q: '', positionId: '', status: '' })
-            }}
-          >
-            Clear filters
-          </button>
-        </div>
-      </fieldset>
       <div className="screening-export btn-row">
         <h2>Applications</h2>
         <button
@@ -345,93 +296,142 @@ function ScreeningWorkspace({ campaign }) {
       </p>
       <div className={`screening-workspace${query.applicationId ? ' screening-with-detail' : ''}`}>
         <section aria-label="Application list" className="screening-list" aria-busy={list.loading}>
-          {list.loading ? (
-            <Loading label="Loading applications" />
-          ) : list.error ? (
+          <FilterSummary
+            filters={[
+              ['q', 'Search', search || query.q],
+              ['positionId', 'Position', positions.find(([id]) => id === query.positionId)?.[1] ?? query.positionId],
+              ['status', 'Status', statuses.find(([id]) => id === query.status)?.[1] ?? query.status],
+            ]}
+            disabled={busy}
+            onRemove={(key) => {
+              if (key === 'q') setSearch('')
+              change({ [key]: '' })
+            }}
+            onClear={() => {
+              setSearch('')
+              change({ q: '', positionId: '', status: '' })
+            }}
+          >
+            {list.data && `Showing ${list.data.applications.length} of ${list.data.pagination.totalItems} applications`}
+          </FilterSummary>
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Applications table, scroll horizontally for more columns"
+            tabIndex={0}
+          >
+            <table>
+              <caption className="visually-hidden">Applications matching current filters</caption>
+              <thead>
+                <tr>
+                  {sortHeader('applicantName', 'Applicant', {
+                    active: search || query.q,
+                    children: (
+                      <div className="field">
+                        <label htmlFor="screening-search">Search applications</label>
+                        <input
+                          id="screening-search"
+                          type="search"
+                          disabled={busy}
+                          value={search}
+                          onChange={(event) => setSearch(event.target.value)}
+                          aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
+                          aria-describedby="screening-search-help screening-search-error"
+                        />
+                        <span id="screening-search-help">Name, student ID, application ID or email</span>
+                        <span id="screening-search-error" className="field-error">
+                          {searchError ||
+                            (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
+                        </span>
+                      </div>
+                    ),
+                  })}
+                  {sortHeader('positionTitle', 'Position', {
+                    active: query.positionId,
+                    options: [['', 'All positions'], ...positions],
+                    value: query.positionId,
+                    error: list.error?.fields?.positionId,
+                    onChange: (positionId) => change({ positionId }),
+                  })}
+                  {sortHeader('submittedAt', 'Submitted (UTC+7)')}
+                  {sortHeader('status', 'Status', {
+                    active: query.status,
+                    options: [['', 'All statuses'], ...statuses],
+                    value: query.status,
+                    error: list.error?.fields?.status,
+                    onChange: (status) => change({ status }),
+                  })}
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.data?.applications.map((row) => (
+                  <tr key={row.id}>
+                    <td>
+                      <strong>{row.applicant.name}</strong>
+                      <br />
+                      {row.applicant.studentId}
+                      <br />
+                      {row.id}
+                    </td>
+                    <td>{row.position.title}</td>
+                    <td>{dateTime(row.submittedAt)}</td>
+                    <td>
+                      <StatusBadge status={row.status} />
+                    </td>
+                    <td>
+                      <button
+                        id={`screening-open-${row.id}`}
+                        className="btn"
+                        type="button"
+                        disabled={busy}
+                        aria-expanded={query.applicationId === row.id}
+                        aria-controls="screening-detail"
+                        onClick={() => change({ applicationId: row.id }, { resetPage: false })}
+                      >
+                        View {row.id}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {list.loading && <Loading label="Loading applications" />}
+          {list.error && (
             <ErrorState error={list.error} onRetry={list.reload} title="Applications could not be loaded" />
-          ) : (
-            list.data && (
-              <>
-                {list.data.applications.length ? (
-                  <div
-                    className="table-wrap"
-                    role="region"
-                    aria-label="Applications table, scroll horizontally for more columns"
-                    tabIndex={0}
-                  >
-                    <table>
-                      <caption className="visually-hidden">Applications matching current filters</caption>
-                      <thead>
-                        <tr>
-                          <th scope="col">Applicant</th>
-                          <th scope="col">Position</th>
-                          <th scope="col">Submitted (UTC+7)</th>
-                          <th scope="col">Status</th>
-                          <th scope="col">Details</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {list.data.applications.map((row) => (
-                          <tr key={row.id}>
-                            <td>
-                              <strong>{row.applicant.name}</strong>
-                              <br />
-                              {row.applicant.studentId}
-                              <br />
-                              {row.id}
-                            </td>
-                            <td>{row.position.title}</td>
-                            <td>{dateTime(row.submittedAt)}</td>
-                            <td>
-                              <StatusBadge status={row.status} />
-                            </td>
-                            <td>
-                              <button
-                                id={`screening-open-${row.id}`}
-                                className="btn"
-                                type="button"
-                                disabled={busy}
-                                aria-expanded={query.applicationId === row.id}
-                                aria-controls="screening-detail"
-                                onClick={() => change({ applicationId: row.id }, { resetPage: false })}
-                              >
-                                View {row.id}
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <EmptyState title="No matching applications">
-                    <p>Try clearing filters or return when applications have been submitted.</p>
-                  </EmptyState>
-                )}
-                <nav className="screening-pagination" aria-label="Application pages">
-                  <button
-                    className="btn"
-                    type="button"
-                    disabled={busy || query.page <= 1}
-                    onClick={() => change({ page: query.page - 1 }, { resetPage: false })}
-                  >
-                    Previous page
-                  </button>
-                  <span>
-                    {list.data.pagination.totalItems} applications · Page{' '}
-                    {list.data.pagination.totalPages ? query.page : 0} of {list.data.pagination.totalPages}
-                  </span>
-                  <button
-                    className="btn"
-                    type="button"
-                    disabled={busy || query.page >= list.data.pagination.totalPages}
-                    onClick={() => change({ page: query.page + 1 }, { resetPage: false })}
-                  >
-                    Next page
-                  </button>
-                </nav>
-              </>
-            )
+          )}
+          {list.data && (
+            <>
+              {!list.data.applications.length && (
+                <EmptyState title="No matching applications">
+                  <p>Try clearing filters or return when applications have been submitted.</p>
+                </EmptyState>
+              )}
+              <nav className="screening-pagination" aria-label="Application pages">
+                <PageSize disabled={busy} value={query.pageSize} onChange={(pageSize) => change({ pageSize })} />
+                <button
+                  className="btn"
+                  type="button"
+                  disabled={busy || query.page <= 1}
+                  onClick={() => change({ page: query.page - 1 }, { resetPage: false })}
+                >
+                  Previous page
+                </button>
+                <span>
+                  {list.data.pagination.totalItems} applications · Page{' '}
+                  {list.data.pagination.totalPages ? query.page : 0} of {list.data.pagination.totalPages}
+                </span>
+                <button
+                  className="btn"
+                  type="button"
+                  disabled={busy || query.page >= list.data.pagination.totalPages}
+                  onClick={() => change({ page: query.page + 1 }, { resetPage: false })}
+                >
+                  Next page
+                </button>
+              </nav>
+            </>
           )}
         </section>
         {/* The wrapper stays for the closing fade; the keyed drawer inside resets per application */}
@@ -461,29 +461,20 @@ function ScreeningWorkspace({ campaign }) {
   )
 }
 
-function Select({ label, value, onChange, options, error }) {
-  const id = `screening-${label.toLowerCase().replaceAll(' ', '-')}`
+function PageSize({ value, onChange, disabled }) {
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor="screening-page-size">Page size</label>
       <SelectControl
-        id={id}
+        id="screening-page-size"
+        disabled={disabled}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
       >
-        {options.map(([key, text]) => (
-          <option key={key} value={key}>
-            {text}
-          </option>
+        {[10, 25, 50, 100].map((size) => (
+          <option key={size}>{size}</option>
         ))}
       </SelectControl>
-      {error && (
-        <span id={`${id}-error`} className="field-error">
-          {error}
-        </span>
-      )}
     </div>
   )
 }
