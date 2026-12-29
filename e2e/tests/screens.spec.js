@@ -134,10 +134,13 @@ test('applicant availability grid supports click, drag, keyboard, select/clear a
 
 test('a student creates an account with an e-mail and password', async ({ page }) => {
   await page.goto('/sign-up')
-  await page.getByRole('button', { name: 'Create account' }).click()
+  const next = page.getByRole('button', { name: 'Next', exact: true })
+  await next.click()
   await expect(page.getByLabel('E-mail')).toHaveAttribute('aria-invalid', 'true')
   await page.getByLabel('E-mail').fill('studenta@clubflow.test') // taken
   await page.getByLabel('Password').fill('winter-round-26')
+  await next.click()
+  await expect(page.getByLabel('Full name')).toBeFocused()
   await page.getByLabel('Full name').fill('Lê Minh Khang')
   await page.getByLabel('Student ID').fill('24127999')
   await page.getByLabel('Faculty').selectOption('Information Technology')
@@ -145,6 +148,8 @@ test('a student creates an account with an e-mail and password', async ({ page }
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByRole('alert')).toContainText('already exists')
   await page.getByLabel('E-mail').fill('khang.le@example.com')
+  await next.click()
+  await expect(page.getByLabel('Phone')).toHaveValue('0901 234 599')
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page).toHaveURL(/\/applicant$/)
   await expect(page.getByText('Lê Minh Khang').first()).toBeVisible()

@@ -20,6 +20,9 @@ const FACULTIES = [
   'Interdisciplinary Science',
 ]
 
+// Step 1, skipped when Google already confirmed the person; every other field is in step 2
+const ACCOUNT_FIELDS = ['email', 'password']
+
 function destinationFor(role, from) {
   const home = HOME[role]
   const path = from?.split(/[?#]/)[0]
@@ -74,6 +77,7 @@ export default function SignUp() {
     faculty: '',
     phone: '',
   }))
+  const [step, setStep] = useState(0) // 0: step 1, nobody has moved yet
   const [errors, setErrors] = useState({})
   const [tried, setTried] = useState(false)
   const [message, setMessage] = useState('')
@@ -116,10 +120,24 @@ export default function SignUp() {
   // Only a student.hcmus.edu.vn address confirmed by Google shows the student ID
   const askStudentId = !registration?.studentId
 
+  const details = Boolean(registration) || step === 2
+  const check = (next) =>
+    Object.fromEntries(
+      Object.entries(validate(next, registration)).filter(([name]) => details || ACCOUNT_FIELDS.includes(name)),
+    )
+
+  function goTo(next) {
+    setStep(next)
+    setTried(false)
+    setErrors({})
+    setMessage('')
+    setConflict(false)
+  }
+
   const change = (e) => {
     const next = { ...values, [e.target.name]: e.target.value }
     setValues(next)
-    if (tried) setErrors(validate(next, registration))
+    if (tried) setErrors(check(next))
   }
 
   async function submit(e) {
@@ -127,9 +145,10 @@ export default function SignUp() {
     setTried(true)
     setMessage('')
     setConflict(false)
-    const found = validate(values, registration)
+    const found = check(values)
     setErrors(found)
     if (Object.keys(found).length) return
+    if (!details) return goTo(2)
 
     setSending(true)
     try {
@@ -146,12 +165,15 @@ export default function SignUp() {
       signIn(token, newUser)
       navigate(destinationFor(newUser.role, from), { replace: true })
     } catch (err) {
+      const { fields = {} } = err
+      if (!registration && (err.status === 409 || ACCOUNT_FIELDS.some((name) => fields[name]))) setStep(1)
       if (err instanceof ApiError && err.status === 400) {
         setErrors(err.fields || {})
         setMessage(err.message)
       } else if (err instanceof ApiError && err.status === 401) {
         setCredential(null)
         setRegistration(null)
+        setStep(1)
         setErrors({})
         setTried(false)
         setMessage(err.message)
@@ -211,11 +233,13 @@ export default function SignUp() {
         <div className="auth-form-pane">
           <div>
             <h1>Create an account</h1>
-            {registration ? (
-              <p className="muted">Confirm your student details to finish setting up your account.</p>
-            ) : (
-              <p className="muted">Fill in your details, or use your school Google account.</p>
-            )}
+            <p className="muted">
+              {registration
+                ? 'Confirm your student details to finish setting up your account.'
+                : details
+                  ? 'Step 2 of 2: your student details.'
+                  : 'Step 1 of 2: your sign-in details.'}
+            </p>
           </div>
 
           {message && (
@@ -232,7 +256,7 @@ export default function SignUp() {
           )}
 
           <form className="form" onSubmit={submit} noValidate>
-            {registration ? (
+            {registration && (
               <dl className="signup-readonly">
                 <div>
                   <dt>E-mail</dt>
@@ -245,52 +269,68 @@ export default function SignUp() {
                   </div>
                 )}
               </dl>
-            ) : (
+            )}
+
+            {!details && (
               <>
-                {field('email', 'E-mail', { type: 'email', autoComplete: 'username' })}
+                {field('email', 'E-mail', { type: 'email', autoComplete: 'username', autoFocus: step === 1 })}
                 {field('password', 'Password', {
                   type: 'password',
                   autoComplete: 'new-password',
                   hint: 'At least 8 characters.',
                 })}
+                <button className="btn btn-primary" type="submit" disabled={sending}>
+                  Next
+                </button>
               </>
             )}
 
-            {field('name', 'Full name', { autoComplete: 'name' })}
-            {askStudentId && field('studentId', 'Student ID', { inputMode: 'numeric', autoComplete: 'off' })}
+            {details && (
+              <>
+                {field('name', 'Full name', { autoComplete: 'name', autoFocus: true })}
+                {askStudentId && field('studentId', 'Student ID', { inputMode: 'numeric', autoComplete: 'off' })}
 
-            <div className="field">
-              <label htmlFor="signup-faculty">Faculty</label>
-              <SelectControl
-                id="signup-faculty"
-                name="faculty"
-                value={values.faculty}
-                onChange={change}
-                aria-invalid={errors.faculty ? true : undefined}
-                aria-describedby={errors.faculty ? 'signup-faculty-error' : undefined}
-              >
-                <option value="">Select your faculty</option>
-                {FACULTIES.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </SelectControl>
-              {errors.faculty && (
-                <p className="field-error" id="signup-faculty-error">
-                  {errors.faculty}
-                </p>
-              )}
-            </div>
+                <div className="field">
+                  <label htmlFor="signup-faculty">Faculty</label>
+                  <SelectControl
+                    id="signup-faculty"
+                    name="faculty"
+                    value={values.faculty}
+                    onChange={change}
+                    aria-invalid={errors.faculty ? true : undefined}
+                    aria-describedby={errors.faculty ? 'signup-faculty-error' : undefined}
+                  >
+                    <option value="">Select your faculty</option>
+                    {FACULTIES.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </SelectControl>
+                  {errors.faculty && (
+                    <p className="field-error" id="signup-faculty-error">
+                      {errors.faculty}
+                    </p>
+                  )}
+                </div>
 
-            {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
+                {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
 
-            <button className="btn btn-primary" type="submit" disabled={sending}>
-              {sending ? 'Creating account…' : 'Create account'}
-            </button>
+                <div className="btn-row">
+                  {!registration && (
+                    <button className="btn" type="button" onClick={() => goTo(1)} disabled={sending}>
+                      Back
+                    </button>
+                  )}
+                  <button className="btn btn-primary" type="submit" disabled={sending}>
+                    {sending ? 'Creating account…' : 'Create account'}
+                  </button>
+                </div>
+              </>
+            )}
           </form>
 
-          {!registration && <GoogleButton mode="sign-up" onCredential={handleGoogleCredential} disabled={sending} />}
+          {!details && <GoogleButton mode="sign-up" onCredential={handleGoogleCredential} disabled={sending} />}
 
           <p className="auth-switch">
             Already have an account?{' '}
