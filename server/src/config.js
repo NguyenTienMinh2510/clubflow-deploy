@@ -32,6 +32,7 @@ export const config = Object.freeze({
   port: Number(process.env.PORT ?? 3001),
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
+  googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || null,
   // The demo's "now" (see BACKEND.md); business rules never read the machine clock.
   appToday,
 });
