@@ -10,10 +10,12 @@ import CampaignSteps from '../components/CampaignSteps.jsx'
 import DateTimeField from '../components/DateTimeField.jsx'
 import { openCalendar } from '../lib/openCalendar.js'
 import { useCampaign } from '../lib/useCampaign.js'
-import { createPayload, errorsFor, formFrom, newPosition, payload } from './campaign-form.js'
+import { addDays, createPayload, errorsFor, formFrom, inOrder, newPosition, payload } from './campaign-form.js'
 import './CampaignEditor.css'
 import './CampaignSetupForms.css'
 
+const OPENS = '00:00:00'
+const CLOSES = '23:59:00'
 const fieldId = (name) => `campaign-${name.replace(/[^\w-]/g, '-')}`
 
 export default function CampaignEditor({ campaignId: suppliedId }) {
@@ -83,8 +85,11 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
   const path = pathOf(campaign.id)
   const [form, setForm] = useState(() => {
     const values = formFrom(campaign)
-    return isNew ? { ...values, positions: [newPosition('first')] } : values
+    return isNew ? { ...inOrder(values, takenDates), positions: [newPosition('first')] } : values
   })
+  const [wholeDays, setWholeDays] = useState(
+    () => (form.opensAt.slice(11) || OPENS) === OPENS && (form.closesAt.slice(11) || CLOSES) === CLOSES,
+  )
   const [tried, setTried] = useState(null)
   const [serverFields, setServerFields] = useState({})
   const [message, setMessage] = useState('')
@@ -102,7 +107,10 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
   }
   const fields = { ...(tried && check(tried)), ...serverFields }
   function change(name, value) {
-    setForm((current) => ({ ...current, [name]: value }))
+    setForm((current) => {
+      const next = { ...current, [name]: value }
+      return isNew && value && (name === 'opensAt' || name === 'closesAt') ? inOrder(next, takenDates) : next
+    })
     setPreview(null)
     setNotice('')
     setServerFields((current) => {
@@ -254,40 +262,48 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
             <div className="campaign-editor-grid">
               {field('club', 'Club name')}
               {field('name', 'Campaign name')}
-
-              {[
-                ['opensAt', 'Applications open (Vietnam time)', '00:00:00'],
-                ['closesAt', 'Applications close (Vietnam time)', '23:59:00'],
-              ].map(([name, label, defaultTime]) => (
-                <DateTimeField
-                  key={name}
-                  id={fieldId(name)}
-                  label={label}
-                  value={form[name]}
-                  error={fields[name]}
-                  defaultTime={defaultTime}
-                  onChange={(value) => change(name, value)}
-                />
-              ))}
-              {isNew && field('interviewDate', 'Interview date', { type: 'date', onClick: openCalendar })}
-              {isDraft && !isNew && (
-                <div className="field">
-                  <p
-                    id="campaign-interviewDate"
-                    tabIndex={-1}
-                    aria-invalid={fields.interviewDate ? true : undefined}
-                    aria-describedby={fields.interviewDate ? 'saved-date-error' : undefined}
-                  >
-                    Interviews on {dayFormat.format(new Date(form.interviewDate + 'T00:00:00+07:00'))}. Change the date
-                    in step 2.
-                  </p>
-                  {fields.interviewDate && (
-                    <p className="field-error" id="saved-date-error">
-                      {fields.interviewDate}
-                    </p>
-                  )}
-                </div>
-              )}
+              <div className={`campaign-dates${wholeDays ? '' : ' with-times'}`}>
+                {[
+                  ['opensAt', 'Applications open', OPENS],
+                  ['closesAt', 'Applications close', CLOSES, form.opensAt.slice(0, 10)],
+                ].map(([name, label, defaultTime, min]) => (
+                  <DateTimeField
+                    key={name}
+                    id={fieldId(name)}
+                    label={label}
+                    value={form[name]}
+                    error={fields[name]}
+                    defaultTime={defaultTime}
+                    wholeDay={wholeDays}
+                    min={min || undefined}
+                    onChange={(value) => change(name, value)}
+                  />
+                ))}
+                {isDraft && (
+                  <div>
+                    {field('interviewDate', 'Interview date', {
+                      type: 'date',
+                      onClick: openCalendar,
+                      readOnly: !isNew,
+                      min: form.closesAt ? addDays(form.closesAt.slice(0, 10), 1) : undefined,
+                    })}
+                    {!isNew && <p>Change it in step 2.</p>}
+                  </div>
+                )}
+                <label className="setup-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={wholeDays}
+                    onChange={(event) => {
+                      setWholeDays(event.target.checked)
+                      if (!event.target.checked) return
+                      if (form.opensAt) change('opensAt', `${form.opensAt.slice(0, 10)}T${OPENS}`)
+                      if (form.closesAt) change('closesAt', `${form.closesAt.slice(0, 10)}T${CLOSES}`)
+                    }}
+                  />
+                  Whole days: open from 00:00, close at 23:59 (Vietnam time)
+                </label>
+              </div>
               {field('description', 'Campaign description', { multiline: true })}
               {field('instructions', 'Application instructions', { multiline: true })}
             </div>

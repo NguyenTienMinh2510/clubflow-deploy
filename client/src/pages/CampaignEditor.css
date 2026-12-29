@@ -50,3 +50,18 @@
 :is(.campaign-editor, .interview-setup):has(.campaign-steps) .section-number {
   display: none;
 }
+.campaign-dates {
+  --column: 12rem;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column)), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.campaign-dates.with-times {
+  --column: 18rem;
+}
+.campaign-dates .setup-checkbox {
+  grid-column: 1 / -1;
+  justify-self: start;
+}

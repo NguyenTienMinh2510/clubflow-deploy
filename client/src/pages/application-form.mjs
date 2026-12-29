@@ -1,4 +1,5 @@
-export const MAX_CV_BYTES = 5 * 1024 * 1024
+// The API takes 5 MB, but Vercel refuses request bodies over 4.5 MB before they reach it
+export const MAX_CV_BYTES = 4 * 1024 * 1024
 export const wordCount = (value) => (value.trim() ? value.trim().split(/\s+/u).length : 0)
 
 export function validateApplication(values, offeredWindows) {
@@ -19,7 +20,7 @@ export function validateApplication(values, offeredWindows) {
   if (!file || file.size === 0) fields.cv = 'Choose a nonempty PDF CV.'
   else if (file.type.toLowerCase() !== 'application/pdf' || !/\.pdf$/iu.test(file.name))
     fields.cv = 'Choose a PDF file (.pdf, application/pdf).'
-  else if (file.size > MAX_CV_BYTES) fields.cv = 'Your CV must be at most 5 MB (5,242,880 bytes).'
+  else if (file.size > MAX_CV_BYTES) fields.cv = 'Your CV must be at most 4 MB.'
   return fields
 }
 

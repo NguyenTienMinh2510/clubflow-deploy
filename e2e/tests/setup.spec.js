@@ -14,7 +14,7 @@ test('offered windows compact hours, all-windows checkbox, and wider saved avail
   await exec.goto('/executive/campaigns/new')
   await exec.getByLabel('Club name').fill('Student Activities Board (SAB)')
   await exec.getByLabel('Campaign name').fill(CAMPAIGN)
-  await exec.getByLabel('Applications close (Vietnam time): Date').fill('2026-11-25')
+  await exec.getByLabel('Applications close').fill('2026-11-25')
   await exec.getByLabel('Interview date').fill('2026-12-05')
   await exec.getByLabel('Campaign description').fill('Join the sound team.')
   for (const [label, value] of [

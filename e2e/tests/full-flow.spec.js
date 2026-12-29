@@ -45,7 +45,15 @@ test('a campaign goes from draft to published results', async ({ browser }, test
     await expect(exec.getByText('Enter the position title.')).toBeVisible()
     await expect(exec.getByLabel('Club name')).toHaveValue('Student Activities Board (SAB)')
     await exec.getByLabel('Campaign name').fill(CAMPAIGN)
-    await exec.getByLabel('Applications close (Vietnam time): Date').fill('2026-11-20')
+    await expect(exec.getByLabel('Applications open')).toHaveValue('2026-10-20')
+    await expect(exec.getByLabel('Applications close')).toHaveValue('2026-11-03')
+    await expect(exec.getByLabel('Interview date')).toHaveValue('2026-11-10')
+    await exec.getByLabel('Applications close').fill('2026-11-20')
+    // The interview date moves along so it stays after the closing date
+    await expect(exec.getByLabel('Interview date')).toHaveValue('2026-11-27')
+    await exec.getByRole('checkbox', { name: /Whole days/ }).uncheck()
+    await exec.getByLabel('Applications close: Time').selectOption('12:00')
+    await exec.getByRole('checkbox', { name: /Whole days/ }).check()
     await exec.getByLabel('Interview date').fill('2026-11-07')
     await expect(exec.getByText('Interview date must be after the acceptance period.')).toBeVisible()
     await exec.getByLabel('Interview date').fill('2026-11-28')
@@ -94,6 +102,7 @@ test('a campaign goes from draft to published results', async ({ browser }, test
 
   await test.step('publishes', async () => {
     await expect(exec.getByRole('definition').filter({ hasText: '09:00–10:40' })).toBeVisible()
+    await expect(exec.getByText('20 November 2026 at 23:59')).toBeVisible()
     await expect(exec.getByText(`${POSITION}, target 2`)).toBeVisible()
     await shot(exec, '03b review')
     await exec.getByRole('button', { name: 'Publish Campaign' }).click()

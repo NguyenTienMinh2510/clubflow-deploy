@@ -331,7 +331,7 @@ function SubmissionForm({ campaign, position, profile }) {
           <p>{campaign.instructions}</p>
         </details>
         <ul>
-          <li>PDF CV up to 5 MB</li>
+          <li>PDF CV up to 4 MB</li>
           <li>Up to 300 words</li>
           <li>At least 3 interview windows</li>
         </ul>
@@ -428,7 +428,7 @@ function SubmissionForm({ campaign, position, profile }) {
             <div className="field">
               <label htmlFor="application-cv">CV (PDF)</label>
               <p id="application-cv-help">
-                One nonempty PDF, at most 5 MB. Your CV is accessible only to authorized users.
+                One nonempty PDF, at most 4 MB. Your CV is accessible only to authorized users.
               </p>
               <input
                 {...attrs('cv', 'application-cv-help')}

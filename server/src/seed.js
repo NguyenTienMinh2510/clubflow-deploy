@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { serverRoot } from './config.js';
-import { pool, withTransaction } from './db.js';
+import { pool, query, withTransaction } from './db.js';
 
 const mockData = resolve(serverRoot, '..', 'mock', 'data');
 const read = (name) => JSON.parse(readFileSync(join(mockData, name), 'utf8'));
@@ -158,7 +158,15 @@ export async function seed() {
   });
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+// A new database has no tables yet: create them with the demo data. Existing data is never touched.
+export async function seedIfEmpty() {
+  const { rows } = await query("SELECT to_regclass('users') IS NULL AS empty");
+  if (!rows[0].empty) return;
+  await seed();
+  console.log('Empty database: seeded the demo data.');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     await seed();
     console.log('Seeded the ClubFlow database.');

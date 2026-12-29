@@ -188,7 +188,7 @@ async function c5() {
     assert.match(await page.locator('#application-statement-error').innerText(), /300/)
     for (const [bad, text] of [
       [file('cv.txt', pdf, 'text/plain'), /PDF/],
-      [file('big.pdf', Buffer.concat([pdf, Buffer.alloc(5 * 1024 * 1024)])), /5 MB/],
+      [file('big.pdf', Buffer.concat([pdf, Buffer.alloc(5 * 1024 * 1024)])), /4 MB/],
       [file('page.pdf', Buffer.from('<html></html>')), /PDF header/],
     ]) {
       await cv.setInputFiles(bad)

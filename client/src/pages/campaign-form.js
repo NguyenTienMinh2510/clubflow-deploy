@@ -13,6 +13,22 @@ export const newPosition = (rowKey) => ({
   requirements: '',
 })
 
+const DAY = 24 * 60 * 60 * 1000
+export const addDays = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10)
+
+// Moves a new campaign's later dates when an earlier one passes them: two weeks to apply, then interviews
+// a week later on a day no other campaign uses.
+export function inOrder(form, takenDates) {
+  const next = { ...form }
+  if (next.opensAt && next.closesAt <= next.opensAt)
+    next.closesAt = `${addDays(next.opensAt.slice(0, 10), 14)}T${next.closesAt.slice(11) || '23:59:00'}`
+  if (next.closesAt && next.interviewDate <= next.closesAt.slice(0, 10)) {
+    next.interviewDate = addDays(next.closesAt.slice(0, 10), 7)
+    while (takenDates.includes(next.interviewDate)) next.interviewDate = addDays(next.interviewDate, 1)
+  }
+  return next
+}
+
 export function blankCampaign(now, club) {
   return {
     status: 'draft',
