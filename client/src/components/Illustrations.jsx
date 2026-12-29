@@ -1,14 +1,12 @@
 // Minimalist inline SVG illustrations tailored to ClubFlow's blue-slate SaaS theme.
 
+// A "C" with one interview slot fitting into its opening. The C takes the text colour, so it works on
+// the white header and on the landing photo; public/favicon.svg is the same mark on a tile.
 export function BrandMark() {
   return (
-    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="24" height="24" rx="7" fill="var(--color-primary)" />
-      <path
-        d="M8.5 14.2C8.5 11.3 10.8 9 13.7 9H19.5V12H13.7C12.5 12 11.5 13 11.5 14.2C11.5 15.4 12.5 16.4 13.7 16.4H17.5V19.4H13.7C10.8 19.4 8.5 17.1 8.5 14.2Z"
-        fill="var(--color-surface)"
-      />
-      <circle cx="18.2" cy="17.9" r="1.8" fill="var(--color-sky)" />
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M25 6H13a8 8 0 0 0-8 8v4a8 8 0 0 0 8 8h12" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <rect x="17" y="12.5" width="12" height="7" rx="3" fill="var(--color-brand-slot)" />
     </svg>
   )
 }
@@ -96,62 +94,6 @@ export function HeroRecruitmentIllustration() {
       />
       <rect x="254" y="172" width="76" height="8" rx="4" fill="var(--color-surface)" />
       <rect x="254" y="187" width="52" height="5" rx="2.5" fill="var(--color-primary-border)" />
-    </svg>
-  )
-}
-
-export function AuthPortalIllustration() {
-  return (
-    <svg viewBox="0 0 320 200" fill="none" aria-hidden="true">
-      <rect
-        x="6"
-        y="8"
-        width="308"
-        height="184"
-        rx="16"
-        fill="var(--color-surface)"
-        stroke="var(--status-info-bg)"
-        strokeWidth="1.5"
-      />
-      {/* Top node: Executive */}
-      <rect
-        x="24"
-        y="28"
-        width="272"
-        height="42"
-        rx="10"
-        fill="var(--color-primary-soft)"
-        stroke="var(--color-primary-border)"
-      />
-      <circle cx="46" cy="49" r="10" fill="var(--color-primary)" />
-      <rect x="66" y="42" width="84" height="7" rx="3.5" fill="var(--art-1e3a8a)" />
-      <rect x="66" y="54" width="136" height="5" rx="2.5" fill="var(--color-border-strong)" />
-      {/* Middle node: Applicant */}
-      <rect
-        x="24"
-        y="80"
-        width="272"
-        height="42"
-        rx="10"
-        fill="var(--art-f8fafc)"
-        stroke="var(--status-neutral-border)"
-      />
-      <circle cx="46" cy="101" r="10" fill="var(--art-16a34a)" />
-      <rect x="66" y="94" width="76" height="7" rx="3.5" fill="var(--color-text)" />
-      <rect x="66" y="106" width="152" height="5" rx="2.5" fill="var(--color-border-strong)" />
-      {/* Bottom node: Interviewer */}
-      <rect
-        x="24"
-        y="132"
-        width="272"
-        height="42"
-        rx="10"
-        fill="var(--art-f8fafc)"
-        stroke="var(--status-neutral-border)"
-      />
-      <circle cx="46" cy="153" r="10" fill="var(--art-0284c7)" />
-      <rect x="66" y="146" width="90" height="7" rx="3.5" fill="var(--color-text)" />
-      <rect x="66" y="158" width="124" height="5" rx="2.5" fill="var(--color-border-strong)" />
     </svg>
   )
 }

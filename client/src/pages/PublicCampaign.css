@@ -246,3 +246,25 @@
     gap: var(--space-2);
   }
 }
+
+/* On the photo: the text stands on it, the cards stay white */
+.on-photo .campaign-hero {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.campaign-public > h1,
+.on-photo :is(.campaign-hero h1, .campaign-instructions h2, .campaign-section-heading h2) {
+  color: var(--color-on-primary);
+}
+
+.on-photo
+  :is(.campaign-club, .campaign-hint, .campaign-hint a, .campaign-hero .lead, .campaign-section-heading .muted) {
+  color: var(--color-primary-border);
+}
+
+.on-photo .card {
+  color: var(--color-text-soft);
+}

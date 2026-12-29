@@ -245,7 +245,7 @@ main.container {
 }
 
 .site-footer p {
-  margin: 0;
+  margin-block: 0;
 }
 
 .page {
@@ -677,6 +677,7 @@ textarea:focus-visible {
 /* ---------- States ---------- */
 .state {
   padding: var(--space-5);
+  color: var(--color-text-soft);
   background: var(--color-surface);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-lg);
@@ -1191,5 +1192,125 @@ summary:focus-visible {
     100% {
       transform: translateX(250%);
     }
+  }
+}
+
+/* ---------- Photo pages: landing, sign in, campaign ---------- */
+/* One fixed photo behind the header, the page and the footer. The ink wash keeps the text readable:
+   dark at the top for the navigation, dark on the left for the copy. */
+#root:has(.on-photo) {
+  --wash-end: rgb(23 37 84 / 0.72);
+  isolation: isolate;
+  color: var(--color-primary-border);
+}
+
+#root:has(.on-photo)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(23 37 84 / 0.7), transparent 10rem),
+    linear-gradient(to right, rgb(23 37 84 / 0.72), var(--wash-end)),
+    url('../assets/hero/room.webp') center / cover,
+    var(--color-ink);
+}
+
+@media (min-width: 900px) {
+  #root:has(.landing, .sign-in-page) {
+    --wash-end: rgb(23 37 84 / 0.15);
+  }
+}
+
+/* Full width, so the slide between two of these pages runs from edge to edge */
+main:has(.on-photo) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* Not sticky here: a see-through header must not slide over the copy */
+#root:has(.on-photo) .site-header {
+  position: static;
+  border: 0;
+  background: none;
+}
+
+#root:has(.on-photo) .site-footer {
+  border: 0;
+  background: none;
+  color: var(--color-primary-border);
+}
+
+#root:has(.on-photo) :is(.brand, .back-campaign, .nav-links a, .nav-name, .nav-role) {
+  color: var(--color-on-primary);
+}
+
+#root:has(.on-photo) .nav-links a:is(:hover, .active) {
+  background: var(--color-on-primary);
+  color: var(--color-ink);
+}
+
+/* Sign in: only the form is white, the welcome text stands on the photo */
+.on-photo .auth-split {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.on-photo .auth-visual {
+  border: 0;
+  background: none;
+}
+
+.on-photo .auth-visual :is(.eyebrow, .auth-title) {
+  color: var(--color-on-primary);
+}
+
+.on-photo .auth-visual p {
+  color: var(--color-primary-border);
+}
+
+.on-photo .auth-form-pane {
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Slide between the photo pages (components/SlideLink.jsx) ---------- */
+[data-slide] main {
+  view-transition-name: page;
+}
+
+/* The photo and the header stay still; only the page moves */
+[data-slide]::view-transition-group(page),
+[data-slide]::view-transition-old(page),
+[data-slide]::view-transition-new(page) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-slide]::view-transition-old(page) {
+  animation-name: slide-out;
+}
+
+[data-slide]::view-transition-new(page) {
+  animation-name: slide-in;
+}
+
+[data-slide='back']::view-transition-old(page),
+[data-slide='back']::view-transition-new(page) {
+  --slide: -1;
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(calc(var(--slide, 1) * -100vw));
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(calc(var(--slide, 1) * 100vw));
   }
 }

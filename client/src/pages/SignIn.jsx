@@ -1,7 +1,6 @@
 // C2: sign in with a demo account (docs/api/01-auth.md), then back to the page asked for or the role's home.
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { AuthPortalIllustration } from '../components/Illustrations.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
 
@@ -78,7 +77,7 @@ export default function SignIn() {
   )
 
   return (
-    <section className="page sign-in-page">
+    <section className="container page sign-in-page on-photo">
       <div className="auth-split">
         <div className="auth-visual">
           <div>
@@ -86,7 +85,6 @@ export default function SignIn() {
             <p className="auth-title">Your next chapter starts here.</p>
             <p>Find your team, meet candidates and manage interviews in one place.</p>
           </div>
-          <AuthPortalIllustration />
         </div>
 
         <div className="auth-form-pane">

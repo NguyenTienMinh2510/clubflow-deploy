@@ -24,7 +24,7 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
   const campaign = data?.campaigns[0]
 
   return (
-    <section className="page campaign-public">
+    <section className="container page campaign-public on-photo">
       {loading ? (
         <>
           <h1>Recruitment campaign</h1>
