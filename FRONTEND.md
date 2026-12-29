@@ -45,7 +45,8 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 
 | Path | Role | Steps | Endpoints |
 |---|---|---|---|
-| `/`, `/campaign` | anyone | C1 | `GET /api/campaigns` |
+| `/` | anyone | – | none: the landing page, with links to sign in and the campaign |
+| `/campaign` | anyone | C1 | `GET /api/campaigns` |
 | `/sign-in` | anyone | C2 | `POST /api/auth/login` |
 | `/executive` | executive | C2 | `GET /api/auth/me` |
 | `/executive/campaign` | executive | C3 | `GET /api/campaigns` to select the campaign, then the same endpoints as the edit route |

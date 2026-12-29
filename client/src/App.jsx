@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import { motion } from 'motion/react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
+import Landing from './pages/Landing.jsx'
 import PublicCampaign from './pages/PublicCampaign.jsx'
 import { useApi } from './lib/useApi.js'
 import InterviewScheduling from './pages/InterviewScheduling.jsx'
@@ -36,7 +37,7 @@ export default function App() {
           transition={{ duration: 0.22, ease: 'easeOut' }}
         >
           <Routes>
-            <Route path="/" element={<PublicCampaign />} />
+            <Route path="/" element={<Landing />} />
             <Route path="/campaign" element={<PublicCampaign />} />
             <Route path="/sign-in" element={<SignIn />} />
             <Route

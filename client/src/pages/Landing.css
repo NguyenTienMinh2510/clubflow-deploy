@@ -1,0 +1,188 @@
+/* The hero fills the screen between the header and the footer */
+main:has(.landing) {
+  display: grid;
+  max-width: none;
+  padding: 0;
+}
+
+main:has(.landing) > * {
+  display: grid;
+  min-width: 0;
+}
+
+.landing {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  background: var(--color-ink);
+  color: var(--color-primary-border);
+}
+
+.landing-inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+  padding-block: var(--space-7);
+}
+
+.landing-copy {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.landing-copy > * {
+  margin: 0;
+}
+
+.landing-copy h1 {
+  max-width: 16ch;
+  color: var(--color-on-primary);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.landing-copy p {
+  max-width: 46ch;
+  font-size: var(--text-xl);
+}
+
+.landing-copy .btn {
+  padding-inline: var(--space-5);
+}
+
+.landing .landing-secondary {
+  border-color: var(--color-sky);
+  background: transparent;
+  color: var(--color-on-primary);
+}
+
+.landing .landing-secondary:hover {
+  background: var(--color-on-primary);
+  color: var(--color-ink);
+}
+
+.landing .btn:focus-visible {
+  outline-color: var(--color-on-primary);
+}
+
+/* ---------- Schedule board ---------- */
+.board {
+  --row: 4.75rem;
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, var(--row));
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+}
+
+.board-room {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+.board-time {
+  padding-block-start: var(--space-2);
+  padding-inline-end: var(--space-2);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.board-slot {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+
+.board-free {
+  border: 2px dashed var(--color-border);
+  background: none;
+}
+
+.board-moved {
+  position: relative;
+  z-index: 1;
+  background: var(--status-success-solid);
+  color: var(--color-on-primary);
+}
+
+.board-status {
+  display: grid;
+}
+
+.board-status > * {
+  grid-area: 1 / 1;
+}
+
+.board-before {
+  opacity: 0;
+}
+
+@media (min-width: 900px) {
+  .landing-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding-block: var(--space-8);
+  }
+
+  .board {
+    --row: 6rem;
+    padding: var(--space-5);
+  }
+}
+
+/* Once per visit: the clashing interview turns up in red at 09:00, then drops to the free 09:40 slot */
+@media (prefers-reduced-motion: no-preference) {
+  .board-moved {
+    animation: board-move 2.4s ease-in-out backwards;
+  }
+
+  .board-moved::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-danger);
+    opacity: 0;
+    animation: board-before 2.4s linear backwards;
+  }
+
+  .board-before {
+    animation: board-before 2.4s linear backwards;
+  }
+
+  .board-after {
+    animation: board-after 2.4s linear backwards;
+  }
+
+  @keyframes board-move {
+    0%,
+    65% {
+      transform: translateY(calc(-2 * (var(--row) + var(--space-2))));
+    }
+  }
+
+  @keyframes board-before {
+    0%,
+    88% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes board-after {
+    0%,
+    88% {
+      opacity: 0;
+    }
+  }
+}
