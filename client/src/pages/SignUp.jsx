@@ -26,13 +26,20 @@ function destinationFor(role, from) {
   return path === home || path?.startsWith(home + '/') ? from : home
 }
 
-function validate({ name, studentId, faculty, phone }, askStudentId) {
+// registration: the details Google confirmed; without it the student chooses an e-mail and a password
+function validate({ email, password, name, studentId, faculty, phone }, registration) {
   const errors = {}
+  if (!registration) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || email.trim().length > 254)
+      errors.email = 'Enter an e-mail address like name@example.com.'
+    if ([...password].length < 8) errors.password = 'Use at least 8 characters.'
+    else if (new TextEncoder().encode(password).length > 72) errors.password = 'This password is too long.'
+  }
   const trimmedName = name.trim()
   if (!trimmedName) errors.name = 'Enter your full name.'
   else if (trimmedName.length > 100) errors.name = 'Full name must be 100 characters or fewer.'
 
-  if (askStudentId && !/^\d{8}$/.test(studentId.trim())) errors.studentId = 'Enter your 8-digit student ID.'
+  if (!registration?.studentId && !/^\d{8}$/.test(studentId.trim())) errors.studentId = 'Enter your 8-digit student ID.'
 
   if (!FACULTIES.includes(faculty)) errors.faculty = 'Select your faculty.'
 
@@ -60,6 +67,8 @@ export default function SignUp() {
   const [credential, setCredential] = useState(() => locationState.credential ?? null)
   const [registration, setRegistration] = useState(() => locationState.registration ?? null)
   const [values, setValues] = useState(() => ({
+    email: '',
+    password: '',
     name: locationState.registration?.name ?? '',
     studentId: '',
     faculty: '',
@@ -91,7 +100,7 @@ export default function SignUp() {
       if (data.registration) {
         setCredential(nextCredential)
         setRegistration(data.registration)
-        setValues({ name: data.registration.name ?? '', studentId: '', faculty: '', phone: '' })
+        setValues((current) => ({ ...current, name: data.registration.name || current.name, password: '' }))
         setTried(false)
         setSending(false)
         return
@@ -104,13 +113,13 @@ export default function SignUp() {
     }
   }
 
-  // A clc.fitus.edu.vn address does not show the student ID, so the student types it
-  const askStudentId = Boolean(registration) && !registration.studentId
+  // Only a student.hcmus.edu.vn address confirmed by Google shows the student ID
+  const askStudentId = !registration?.studentId
 
   const change = (e) => {
     const next = { ...values, [e.target.name]: e.target.value }
     setValues(next)
-    if (tried) setErrors(validate(next, askStudentId))
+    if (tried) setErrors(validate(next, registration))
   }
 
   async function submit(e) {
@@ -118,16 +127,16 @@ export default function SignUp() {
     setTried(true)
     setMessage('')
     setConflict(false)
-    const found = validate(values, askStudentId)
+    const found = validate(values, registration)
     setErrors(found)
     if (Object.keys(found).length) return
 
     setSending(true)
     try {
-      const { token, user: newUser } = await api('/api/auth/register', {
+      const { token, user: newUser } = await api(registration ? '/api/auth/register' : '/api/auth/sign-up', {
         method: 'POST',
         body: {
-          credential,
+          ...(registration ? { credential } : { email: values.email.trim(), password: values.password }),
           name: values.name.trim(),
           ...(askStudentId && { studentId: values.studentId.trim() }),
           faculty: values.faculty,
@@ -156,6 +165,36 @@ export default function SignUp() {
     }
   }
 
+  const field = (name, label, { hint, ...props }) => {
+    const id = `signup-${name}`
+    return (
+      <div className="field">
+        <label htmlFor={id}>{label}</label>
+        <input
+          id={id}
+          name={name}
+          type="text"
+          value={values[name]}
+          onChange={change}
+          aria-invalid={errors[name] ? true : undefined}
+          aria-describedby={errors[name] ? `${id}-error` : hint ? `${id}-hint` : undefined}
+          {...props}
+        />
+        {errors[name] ? (
+          <p className="field-error" id={`${id}-error`}>
+            {errors[name]}
+          </p>
+        ) : (
+          hint && (
+            <p className="muted" id={`${id}-hint`}>
+              {hint}
+            </p>
+          )
+        )}
+      </div>
+    )
+  }
+
   const signInState = from ? { from } : undefined
 
   return (
@@ -165,7 +204,7 @@ export default function SignUp() {
           <div>
             <p className="eyebrow">ClubFlow</p>
             <p className="auth-title">Join the next recruitment round.</p>
-            <p>Create your student account with your school Google e-mail to apply and track your interviews.</p>
+            <p>Create your student account with your e-mail or Google to apply and track your interviews.</p>
           </div>
         </div>
 
@@ -175,9 +214,7 @@ export default function SignUp() {
             {registration ? (
               <p className="muted">Confirm your student details to finish setting up your account.</p>
             ) : (
-              <p className="muted">
-                Use your school Google account: an address ending in @student.hcmus.edu.vn or @clc.fitus.edu.vn.
-              </p>
+              <p className="muted">Fill in your details, or use your school Google account.</p>
             )}
           </div>
 
@@ -194,10 +231,8 @@ export default function SignUp() {
             </div>
           )}
 
-          {!registration ? (
-            <GoogleButton mode="sign-up" onCredential={handleGoogleCredential} disabled={sending} />
-          ) : (
-            <form className="form" onSubmit={submit} noValidate>
+          <form className="form" onSubmit={submit} noValidate>
+            {registration ? (
               <dl className="signup-readonly">
                 <div>
                   <dt>E-mail</dt>
@@ -210,96 +245,52 @@ export default function SignUp() {
                   </div>
                 )}
               </dl>
+            ) : (
+              <>
+                {field('email', 'E-mail', { type: 'email', autoComplete: 'username' })}
+                {field('password', 'Password', {
+                  type: 'password',
+                  autoComplete: 'new-password',
+                  hint: 'At least 8 characters.',
+                })}
+              </>
+            )}
 
-              <div className="field">
-                <label htmlFor="signup-name">Full name</label>
-                <input
-                  id="signup-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  value={values.name}
-                  onChange={change}
-                  aria-invalid={errors.name ? true : undefined}
-                  aria-describedby={errors.name ? 'signup-name-error' : undefined}
-                />
-                {errors.name && (
-                  <p className="field-error" id="signup-name-error">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
+            {field('name', 'Full name', { autoComplete: 'name' })}
+            {askStudentId && field('studentId', 'Student ID', { inputMode: 'numeric', autoComplete: 'off' })}
 
-              {askStudentId && (
-                <div className="field">
-                  <label htmlFor="signup-student-id">Student ID</label>
-                  <input
-                    id="signup-student-id"
-                    name="studentId"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    value={values.studentId}
-                    onChange={change}
-                    aria-invalid={errors.studentId ? true : undefined}
-                    aria-describedby={errors.studentId ? 'signup-student-id-error' : undefined}
-                  />
-                  {errors.studentId && (
-                    <p className="field-error" id="signup-student-id-error">
-                      {errors.studentId}
-                    </p>
-                  )}
-                </div>
+            <div className="field">
+              <label htmlFor="signup-faculty">Faculty</label>
+              <SelectControl
+                id="signup-faculty"
+                name="faculty"
+                value={values.faculty}
+                onChange={change}
+                aria-invalid={errors.faculty ? true : undefined}
+                aria-describedby={errors.faculty ? 'signup-faculty-error' : undefined}
+              >
+                <option value="">Select your faculty</option>
+                {FACULTIES.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </SelectControl>
+              {errors.faculty && (
+                <p className="field-error" id="signup-faculty-error">
+                  {errors.faculty}
+                </p>
               )}
+            </div>
 
-              <div className="field">
-                <label htmlFor="signup-faculty">Faculty</label>
-                <SelectControl
-                  id="signup-faculty"
-                  name="faculty"
-                  value={values.faculty}
-                  onChange={change}
-                  aria-invalid={errors.faculty ? true : undefined}
-                  aria-describedby={errors.faculty ? 'signup-faculty-error' : undefined}
-                >
-                  <option value="">Select your faculty</option>
-                  {FACULTIES.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </SelectControl>
-                {errors.faculty && (
-                  <p className="field-error" id="signup-faculty-error">
-                    {errors.faculty}
-                  </p>
-                )}
-              </div>
+            {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
 
-              <div className="field">
-                <label htmlFor="signup-phone">Phone</label>
-                <input
-                  id="signup-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  value={values.phone}
-                  onChange={change}
-                  aria-invalid={errors.phone ? true : undefined}
-                  aria-describedby={errors.phone ? 'signup-phone-error' : undefined}
-                />
-                {errors.phone && (
-                  <p className="field-error" id="signup-phone-error">
-                    {errors.phone}
-                  </p>
-                )}
-              </div>
+            <button className="btn btn-primary" type="submit" disabled={sending}>
+              {sending ? 'Creating account…' : 'Create account'}
+            </button>
+          </form>
 
-              <button className="btn btn-primary" type="submit" disabled={sending}>
-                {sending ? 'Creating account…' : 'Create account'}
-              </button>
-            </form>
-          )}
+          {!registration && <GoogleButton mode="sign-up" onCredential={handleGoogleCredential} disabled={sending} />}
 
           <p className="auth-switch">
             Already have an account?{' '}

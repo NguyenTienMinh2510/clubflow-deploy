@@ -1083,7 +1083,6 @@ summary:focus-visible {
 
 /* Pointing at a choice or a card makes it stand out, with or without motion */
 @media (hover: hover) {
-  .application-window:has(:enabled):hover,
   .setup-checkbox:has(:enabled):hover,
   .select-control:has(:enabled):hover select {
     border-color: var(--color-primary);
@@ -1101,7 +1100,6 @@ summary:focus-visible {
 
 @media (prefers-reduced-motion: no-preference) {
   .btn,
-  .application-window,
   .setup-checkbox,
   .select-control,
   .hub-card,
@@ -1111,7 +1109,6 @@ summary:focus-visible {
 
   @media (hover: hover) {
     .btn:hover:not(:disabled),
-    .application-window:has(:enabled):hover,
     .setup-checkbox:has(:enabled):hover,
     .select-control:has(:enabled):hover {
       transform: scale(1.03);
@@ -1131,7 +1128,6 @@ summary:focus-visible {
   .table-wrap tbody tr,
   .hub-grid > *,
   .setup-options > *,
-  .application-window-grid > *,
   .interview-list .card,
   .state-empty,
   .field-error,

@@ -146,11 +146,9 @@ export default function GoogleButton({ mode = 'sign-in', onCredential, disabled 
 
   return (
     <div className="google-block">
-      {mode === 'sign-in' && (
-        <div className="google-divider" aria-hidden="true">
-          <span>or</span>
-        </div>
-      )}
+      <div className="google-divider" aria-hidden="true">
+        <span>or</span>
+      </div>
 
       {status === 'disabled' && (
         <>
@@ -159,9 +157,7 @@ export default function GoogleButton({ mode = 'sign-in', onCredential, disabled 
             {mode === 'sign-up' ? 'Sign up with Google' : 'Sign in with Google'}
           </button>
           <div role="status">
-            {asked && (
-              <p className="google-note">Google is not connected yet. Sign in with an e-mail and password instead.</p>
-            )}
+            {asked && <p className="google-note">Google is not connected yet. Use an e-mail and password instead.</p>}
           </div>
         </>
       )}

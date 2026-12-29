@@ -495,6 +495,8 @@ function SubmissionForm({ campaign, position, profile }) {
                   )}
                   <div
                     className={minutes === null ? 'time-grid-rows full-ranges' : 'time-grid-rows'}
+                    role="group"
+                    aria-label={`Interview times on ${date}`}
                     tabIndex={index === 0 && fields.windowIds ? -1 : undefined}
                     aria-invalid={fields.windowIds ? true : undefined}
                     aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
