@@ -51,7 +51,7 @@ export function fromServer(text) {
   if (vi[text]) return vi[text]
   for (const [pattern, translate] of patterns) {
     const match = pattern.exec(text)
-    if (match) return translate(...match.slice(1))
+    if (match) return translate(...match)
   }
   return text
 }

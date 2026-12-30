@@ -5,10 +5,11 @@ import { useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
+import { dateFormat, fromServer, t } from '../lib/i18n.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 
-const timeInVietnam = new Intl.DateTimeFormat('en-GB', {
+const timeInVietnam = dateFormat({
   timeZone: 'Asia/Ho_Chi_Minh',
   hour: '2-digit',
   minute: '2-digit',
@@ -20,19 +21,19 @@ export default function ConfirmSchedule() {
 
   return (
     <section className="page confirm-page form">
-      <h1>Confirm interview schedule</h1>
+      <h1>{t('Confirm interview schedule')}</h1>
       {loading ? (
-        <Loading label="Loading campaigns" />
+        <Loading label={t('Loading campaigns')} />
       ) : error ? (
-        <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
+        <ErrorState error={error} onRetry={reload} title={t('Campaigns could not be loaded')} />
       ) : campaign ? (
         <>
           <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
           <ScheduleReview key={campaign.id} campaign={campaign} />
         </>
       ) : (
-        <EmptyState title="No published campaign">
-          <p>Publish a campaign before reviewing its schedule.</p>
+        <EmptyState title={t('No published campaign')}>
+          <p>{t('Publish a campaign before reviewing its schedule.')}</p>
         </EmptyState>
       )}
     </section>
@@ -58,14 +59,14 @@ function ScheduleReview({ campaign }) {
     }
   }
 
-  if (loading) return <Loading label="Loading the interview schedule" />
-  if (error) return <ErrorState error={error} onRetry={reload} title="The schedule could not be loaded" />
+  if (loading) return <Loading label={t('Loading the interview schedule')} />
+  if (error) return <ErrorState error={error} onRetry={reload} title={t('The schedule could not be loaded')} />
 
   const { status, rows, params } = data.schedule
   if (status === 'none') {
     return (
-      <EmptyState title="No schedule draft">
-        <p>Generate a draft in Interview Scheduling before confirming it.</p>
+      <EmptyState title={t('No schedule draft')}>
+        <p>{t('Generate a draft in Interview Scheduling before confirming it.')}</p>
       </EmptyState>
     )
   }
@@ -82,32 +83,32 @@ function ScheduleReview({ campaign }) {
         </p>
         {params?.date && (
           <p>
-            Interview date <time dateTime={params.date}>{params.date}</time> (Vietnam time)
+            {t('Interview date (Vietnam time)')}: <time dateTime={params.date}>{params.date}</time>
           </p>
         )}
-        <div className="btn-row" role="group" aria-label="Schedule summary">
+        <div className="btn-row" role="group" aria-label={t('Schedule summary')}>
           {confirmed ? (
-            <strong>{rows.length} confirmed interviews</strong>
+            <strong>{t('{count} confirmed interviews', { count: rows.length })}</strong>
           ) : (
             <>
-              <StatusBadge status="proposed" label={`${count('proposed')} Proposed`} />
-              <StatusBadge status="conflict" label={`${count('conflict')} Conflict`} />
-              <StatusBadge status="unassigned" label={`${count('unassigned')} Unassigned`} />
+              <StatusBadge status="proposed" label={`${count('proposed')} ${t('Proposed')}`} />
+              <StatusBadge status="conflict" label={`${count('conflict')} ${t('Conflict')}`} />
+              <StatusBadge status="unassigned" label={`${count('unassigned')} ${t('Unassigned')}`} />
             </>
           )}
         </div>
       </div>
-      {confirmed && <p role="status">The confirmed schedule is read-only.</p>}
+      {confirmed && <p role="status">{t('The confirmed schedule is read-only.')}</p>}
       {rows.length > 0 ? (
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Interview schedule">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={t('Interview schedule')}>
           <table>
-            <caption className="visually-hidden">Interview schedule by application</caption>
+            <caption className="visually-hidden">{t('Interview schedule by application')}</caption>
             <thead>
               <tr>
-                <th scope="col">Application</th>
-                <th scope="col">Time</th>
-                <th scope="col">Interviewer and room</th>
-                <th scope="col">Status</th>
+                <th scope="col">{t('Application')}</th>
+                <th scope="col">{t('Time')}</th>
+                <th scope="col">{t('Interviewer and room')}</th>
+                <th scope="col">{t('Status')}</th>
               </tr>
             </thead>
             <tbody>
@@ -139,7 +140,7 @@ function ScheduleReview({ campaign }) {
                   </td>
                   <td>
                     <StatusBadge status={confirmed ? 'confirmed' : row.status} />
-                    {row.reason && <div className="row-reason">{row.reason}</div>}
+                    {row.reason && <div className="row-reason">{fromServer(row.reason)}</div>}
                   </td>
                 </tr>
               ))}
@@ -147,15 +148,15 @@ function ScheduleReview({ campaign }) {
           </table>
         </div>
       ) : (
-        <EmptyState title="No interview rows">
-          <p>There are no interviews to show.</p>
+        <EmptyState title={t('No interview rows')}>
+          <p>{t('There are no interviews to show.')}</p>
         </EmptyState>
       )}
-      {confirmError && <ErrorState error={confirmError} title="The schedule could not be confirmed" />}
+      {confirmError && <ErrorState error={confirmError} title={t('The schedule could not be confirmed')} />}
       {status === 'draft' && rows.length > 0 && (
         <div className="btn-row">
           <button className="btn btn-primary btn-success" type="button" onClick={confirm} disabled={saving}>
-            {saving ? 'Confirming…' : 'Approve & Confirm Schedule'}
+            {saving ? t('Confirming…') : t('Approve & Confirm Schedule')}
           </button>
         </div>
       )}

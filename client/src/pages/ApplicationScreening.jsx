@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { RequireRole, useAuth } from '../lib/auth.jsx'
 import { api } from '../lib/api.js'
+import { dateFormat, formatNumber, t } from '../lib/i18n.js'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { useScreeningResource } from './useScreeningResource.js'
@@ -20,10 +21,8 @@ import {
 } from './screening-query.mjs'
 import './ApplicationScreening.css'
 
-const dateTime = (value) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium', timeStyle: 'short' }).format(
-    new Date(value),
-  )
+const moment = dateFormat({ timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium', timeStyle: 'short' })
+const dateTime = (value) => moment.format(new Date(value))
 const emptyCounts = {
   totalApplications: 0,
   totalApplicants: 0,
@@ -46,11 +45,11 @@ function ScreeningCampaign() {
   const campaign = requested && current?.id !== requested ? null : current
   return (
     <section className="screening page form">
-      <h1>Application screening</h1>
+      <h1>{t('Application screening')}</h1>
       {campaigns.loading ? (
-        <Loading label="Loading campaigns" />
+        <Loading label={t('Loading campaigns')} />
       ) : campaigns.error ? (
-        <ErrorState error={campaigns.error} onRetry={campaigns.reload} title="Campaigns could not be loaded" />
+        <ErrorState error={campaigns.error} onRetry={campaigns.reload} title={t('Campaigns could not be loaded')} />
       ) : campaign ? (
         <>
           <CampaignPicker campaigns={campaigns.data.campaigns} campaign={campaign} onChoose={choose} />
@@ -60,11 +59,13 @@ function ScreeningCampaign() {
         <>
           <Statistics counts={emptyCounts} />
           <EmptyState
-            title={requested && campaigns.data?.campaigns.length ? 'Campaign unavailable' : 'No published campaign'}
+            title={
+              requested && campaigns.data?.campaigns.length ? t('Campaign unavailable') : t('No published campaign')
+            }
           >
-            <p>Choose a published campaign before reviewing applications.</p>
+            <p>{t('Choose a published campaign before reviewing applications.')}</p>
             <Link className="btn" to="/executive/applications">
-              View current campaign
+              {t('View current campaign')}
             </Link>
           </EmptyState>
         </>
@@ -75,7 +76,7 @@ function ScreeningCampaign() {
 
 function Statistics({ counts }) {
   return (
-    <dl className="screening-counts" aria-label="Application statistics">
+    <dl className="screening-counts" aria-label={t('Application statistics')}>
       {[
         [counts.totalApplications, 'Applications'],
         [counts.totalApplicants, 'Distinct applicants'],
@@ -84,7 +85,7 @@ function Statistics({ counts }) {
         [counts.byStatus.rejected, 'Rejected'],
       ].map(([value, label]) => (
         <div className="card" key={label}>
-          <dt>{label}</dt>
+          <dt>{t(label)}</dt>
           <dd>
             {/* key: a changed count replays the fade */}
             <motion.span key={value} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
@@ -109,7 +110,7 @@ function ScreeningWorkspace({ campaign }) {
   const exportLock = useRef(false)
   const [exportError, setExportError] = useState(null)
   const [notice, setNotice] = useState('')
-  const searchError = codePoints(normalizeSearch(search)) > 100 ? 'Use at most 100 characters for search.' : ''
+  const searchError = codePoints(normalizeSearch(search)) > 100 ? t('Use at most 100 characters for search.') : ''
   const validSearch = codePoints(normalizeSearch(query.q)) <= 100
   const list = useScreeningResource(validSearch ? screeningPath('list', query, campaign.id) : null)
   const stats = useScreeningResource(validSearch ? screeningPath('statistics', query, campaign.id) : null)
@@ -176,7 +177,7 @@ function ScreeningWorkspace({ campaign }) {
   }
 
   function reviewed(application) {
-    setNotice(`${application.id}: screening decision saved.`)
+    setNotice(t('{id}: screening decision saved.', { id: application.id }))
     // Apply the mutation answer immediately, then reconcile membership, order,
     // distinct applicants and pagination with the server's filtered relation.
     if (list.data)
@@ -206,7 +207,7 @@ function ScreeningWorkspace({ campaign }) {
       link.download = 'clubflow-applications.csv'
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
-      setNotice('CSV exported: all matching applications, across every page.')
+      setNotice(t('CSV exported: all matching applications, across every page.'))
     } catch (error) {
       if (!controller.signal.aborted) setExportError(error)
     } finally {
@@ -217,9 +218,9 @@ function ScreeningWorkspace({ campaign }) {
 
   const positions = campaign.positions.map((item) => [item.id, item.title])
   const statuses = [
-    ['submitted', 'Pending Review'],
-    ['shortlisted', 'Shortlisted'],
-    ['rejected', 'Rejected'],
+    ['submitted', t('Pending Review')],
+    ['shortlisted', t('Shortlisted')],
+    ['rejected', t('Rejected')],
   ]
   function sortHeader(key, label, filter) {
     const sorted = query.sortBy === key
@@ -229,7 +230,7 @@ function ScreeningWorkspace({ campaign }) {
         type="button"
         className="screening-sort"
         disabled={busy}
-        aria-label={`Sort by ${label}`}
+        aria-label={t('Sort by {column}', { column: label })}
         onClick={() => change({ sortBy: key, sortOrder: sorted && ascending ? 'desc' : 'asc' })}
       >
         {label}
@@ -249,58 +250,66 @@ function ScreeningWorkspace({ campaign }) {
         <div>
           <h2>{campaign.name}</h2>
           <p>
-            Closes {dateTime(campaign.closesAt)} · Interview date {campaign.interviewDate} · Vietnam time (UTC+7)
+            {t('Closes {closes} · Interview date {date} · Vietnam time (UTC+7)', {
+              closes: dateTime(campaign.closesAt),
+              date: campaign.interviewDate,
+            })}
           </p>
         </div>
         <Link className="btn" to={`/executive/schedule?campaignId=${encodeURIComponent(campaign.id)}`}>
-          Continue to Interview Scheduling
+          {t('Continue to Interview Scheduling')}
         </Link>
       </div>
       <p>
-        Draft scheduling uses Shortlisted applications. Confirmation requires closed intake and every application
-        reviewed.
+        {t(
+          'Draft scheduling uses Shortlisted applications. Confirmation requires closed intake and every application reviewed.',
+        )}
       </p>
       {schedule.loading ? (
-        <Loading label="Checking schedule lock" lines={1} />
+        <Loading label={t('Checking schedule lock')} lines={1} />
       ) : schedule.error ? (
-        <ErrorState error={schedule.error} onRetry={schedule.reload} title="Review permissions could not be checked" />
+        <ErrorState
+          error={schedule.error}
+          onRetry={schedule.reload}
+          title={t('Review permissions could not be checked')}
+        />
       ) : locked ? (
         <p className="state" role="status">
-          Schedule Confirmed. Application notes and screening decisions are read-only.
+          {t('Schedule Confirmed. Application notes and screening decisions are read-only.')}
         </p>
       ) : (
-        <p>Screening is editable until the schedule is Confirmed, including after intake closes.</p>
+        <p>{t('Screening is editable until the schedule is Confirmed, including after intake closes.')}</p>
       )}
-      <p>Statistics and CSV cover all matching applications in this campaign, before pagination.</p>
+      <p>{t('Statistics and CSV cover all matching applications in this campaign, before pagination.')}</p>
       {stats.loading ? (
-        <Loading label="Loading application statistics" lines={2} />
+        <Loading label={t('Loading application statistics')} lines={2} />
       ) : stats.error ? (
-        <ErrorState error={stats.error} onRetry={stats.reload} title="Statistics could not be loaded" />
+        <ErrorState error={stats.error} onRetry={stats.reload} title={t('Statistics could not be loaded')} />
       ) : (
         stats.data && <Statistics counts={stats.data} />
       )}
       <div className="screening-export btn-row">
-        <h2>Applications</h2>
+        <h2>{t('Applications')}</h2>
         <button
           className="btn"
           type="button"
           disabled={busy || exporting || !filtersSettled || list.loading || Boolean(list.error)}
           onClick={exportCsv}
         >
-          {exporting ? 'Exporting…' : 'Export CSV'}
+          {exporting ? t('Exporting…') : t('Export CSV')}
         </button>
       </div>
-      {exportError && <ErrorState error={exportError} onRetry={exportCsv} title="CSV export failed" />}
+      {exportError && <ErrorState error={exportError} onRetry={exportCsv} title={t('CSV export failed')} />}
       <p role="status" aria-live="polite">
         {notice}
       </p>
       <div className={`screening-workspace${query.applicationId ? ' screening-with-detail' : ''}`}>
-        <section aria-label="Application list" className="screening-list" aria-busy={list.loading}>
+        <section aria-label={t('Application list')} className="screening-list" aria-busy={list.loading}>
           <FilterSummary
             filters={[
-              ['q', 'Search', search || query.q],
-              ['positionId', 'Position', positions.find(([id]) => id === query.positionId)?.[1] ?? query.positionId],
-              ['status', 'Status', statuses.find(([id]) => id === query.status)?.[1] ?? query.status],
+              ['q', t('Search'), search || query.q],
+              ['positionId', t('Position'), positions.find(([id]) => id === query.positionId)?.[1] ?? query.positionId],
+              ['status', t('Status'), statuses.find(([id]) => id === query.status)?.[1] ?? query.status],
             ]}
             disabled={busy}
             onRemove={(key) => {
@@ -312,23 +321,27 @@ function ScreeningWorkspace({ campaign }) {
               change({ q: '', positionId: '', status: '' })
             }}
           >
-            {list.data && `Showing ${list.data.applications.length} of ${list.data.pagination.totalItems} applications`}
+            {list.data &&
+              t('Showing {shown} of {total} applications', {
+                shown: list.data.applications.length,
+                total: list.data.pagination.totalItems,
+              })}
           </FilterSummary>
           <div
             className="table-wrap"
             role="region"
-            aria-label="Applications table, scroll horizontally for more columns"
+            aria-label={t('Applications table, scroll horizontally for more columns')}
             tabIndex={0}
           >
             <table>
-              <caption className="visually-hidden">Applications matching current filters</caption>
+              <caption className="visually-hidden">{t('Applications matching current filters')}</caption>
               <thead>
                 <tr>
-                  {sortHeader('applicantName', 'Applicant', {
+                  {sortHeader('applicantName', t('Applicant'), {
                     active: search || query.q,
                     children: (
                       <div className="field">
-                        <label htmlFor="screening-search">Search applications</label>
+                        <label htmlFor="screening-search">{t('Search applications')}</label>
                         <input
                           id="screening-search"
                           type="search"
@@ -338,30 +351,30 @@ function ScreeningWorkspace({ campaign }) {
                           aria-invalid={Boolean(searchError || !validSearch || list.error?.fields?.q)}
                           aria-describedby="screening-search-help screening-search-error"
                         />
-                        <span id="screening-search-help">Name, student ID, application ID or email</span>
+                        <span id="screening-search-help">{t('Name, student ID, application ID or email')}</span>
                         <span id="screening-search-error" className="field-error">
                           {searchError ||
-                            (!validSearch ? 'Use at most 100 characters for search.' : list.error?.fields?.q)}
+                            (!validSearch ? t('Use at most 100 characters for search.') : list.error?.fields?.q)}
                         </span>
                       </div>
                     ),
                   })}
-                  {sortHeader('positionTitle', 'Position', {
+                  {sortHeader('positionTitle', t('Position'), {
                     active: query.positionId,
-                    options: [['', 'All positions'], ...positions],
+                    options: [['', t('All positions')], ...positions],
                     value: query.positionId,
                     error: list.error?.fields?.positionId,
                     onChange: (positionId) => change({ positionId }),
                   })}
-                  {sortHeader('submittedAt', 'Submitted (UTC+7)')}
-                  {sortHeader('status', 'Status', {
+                  {sortHeader('submittedAt', t('Submitted (UTC+7)'))}
+                  {sortHeader('status', t('Status'), {
                     active: query.status,
-                    options: [['', 'All statuses'], ...statuses],
+                    options: [['', t('All statuses')], ...statuses],
                     value: query.status,
                     error: list.error?.fields?.status,
                     onChange: (status) => change({ status }),
                   })}
-                  <th scope="col">Details</th>
+                  <th scope="col">{t('Details')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -389,7 +402,7 @@ function ScreeningWorkspace({ campaign }) {
                         aria-controls="screening-detail"
                         onClick={() => change({ applicationId: row.id }, { resetPage: false })}
                       >
-                        View {row.id}
+                        {t('View {id}', { id: row.id })}
                       </button>
                     </td>
                   </tr>
@@ -397,18 +410,18 @@ function ScreeningWorkspace({ campaign }) {
               </tbody>
             </table>
           </div>
-          {list.loading && <Loading label="Loading applications" />}
+          {list.loading && <Loading label={t('Loading applications')} />}
           {list.error && (
-            <ErrorState error={list.error} onRetry={list.reload} title="Applications could not be loaded" />
+            <ErrorState error={list.error} onRetry={list.reload} title={t('Applications could not be loaded')} />
           )}
           {list.data && (
             <>
               {!list.data.applications.length && (
-                <EmptyState title="No matching applications">
-                  <p>Try clearing filters or return when applications have been submitted.</p>
+                <EmptyState title={t('No matching applications')}>
+                  <p>{t('Try clearing filters or return when applications have been submitted.')}</p>
                 </EmptyState>
               )}
-              <nav className="screening-pagination" aria-label="Application pages">
+              <nav className="screening-pagination" aria-label={t('Application pages')}>
                 <PageSize disabled={busy} value={query.pageSize} onChange={(pageSize) => change({ pageSize })} />
                 <button
                   className="btn"
@@ -416,11 +429,14 @@ function ScreeningWorkspace({ campaign }) {
                   disabled={busy || query.page <= 1}
                   onClick={() => change({ page: query.page - 1 }, { resetPage: false })}
                 >
-                  Previous page
+                  {t('Previous page')}
                 </button>
                 <span>
-                  {list.data.pagination.totalItems} applications · Page{' '}
-                  {list.data.pagination.totalPages ? query.page : 0} of {list.data.pagination.totalPages}
+                  {t('{total} applications · Page {page} of {pages}', {
+                    total: list.data.pagination.totalItems,
+                    page: list.data.pagination.totalPages ? query.page : 0,
+                    pages: list.data.pagination.totalPages,
+                  })}
                 </span>
                 <button
                   className="btn"
@@ -428,7 +444,7 @@ function ScreeningWorkspace({ campaign }) {
                   disabled={busy || query.page >= list.data.pagination.totalPages}
                   onClick={() => change({ page: query.page + 1 }, { resetPage: false })}
                 >
-                  Next page
+                  {t('Next page')}
                 </button>
               </nav>
             </>
@@ -464,7 +480,7 @@ function ScreeningWorkspace({ campaign }) {
 function PageSize({ value, onChange, disabled }) {
   return (
     <div className="field">
-      <label htmlFor="screening-page-size">Page size</label>
+      <label htmlFor="screening-page-size">{t('Page size')}</label>
       <SelectControl
         id="screening-page-size"
         disabled={disabled}
@@ -505,17 +521,17 @@ function ApplicationDrawer({ id, campaign, onClose, onReviewed, onBusy, locked, 
       }}
     >
       <h2 id="screening-detail-title" ref={heading} tabIndex={-1}>
-        Application {id}
+        {t('Application {id}', { id })}
       </h2>
       <button className="btn" type="button" disabled={busy} onClick={onClose}>
-        Close details
+        {t('Close details')}
       </button>
       {detail.loading ? (
-        <Loading label="Loading application details" />
+        <Loading label={t('Loading application details')} />
       ) : detail.error ? (
-        <ErrorState error={detail.error} onRetry={detail.reload} title="Application details could not be loaded" />
+        <ErrorState error={detail.error} onRetry={detail.reload} title={t('Application details could not be loaded')} />
       ) : detail.data?.application.campaignId !== campaign.id ? (
-        <p role="alert">This application does not belong to the selected campaign.</p>
+        <p role="alert">{t('This application does not belong to the selected campaign.')}</p>
       ) : (
         <ApplicationReview
           key={detail.data.application.id}
@@ -564,8 +580,8 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
     [cvUrl],
   )
   const readOnly = locked || application.reviewLocked
-  const noteError = attempted.note ? validateNote(note) || failure?.fields?.note : ''
-  const reasonError = attempted.screening ? validateReason(reason) || failure?.fields?.rejectionReason : ''
+  const noteError = attempted.note ? t(validateNote(note)) || failure?.fields?.note : ''
+  const reasonError = attempted.screening ? t(validateReason(reason)) || failure?.fields?.rejectionReason : ''
 
   async function mutate(kind, status) {
     if (readOnly || actionLock.current || (kind === 'screening' && application.status !== 'submitted')) return
@@ -665,57 +681,63 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
           ['Submitted (UTC+7)', dateTime(application.submittedAt)],
         ].map(([label, value]) => (
           <div key={label}>
-            <dt>{label}</dt>
+            <dt>{t(label)}</dt>
             <dd>{value}</dd>
           </div>
         ))}
       </dl>
-      <h3>Statement of purpose</h3>
+      <h3>{t('Statement of purpose')}</h3>
       <p className="screening-prose">{application.statement}</p>
-      <h3>Availability (UTC+7)</h3>
+      <h3>{t('Availability (UTC+7)')}</h3>
       <ul>
         {application.windowIds.map((id) => {
           const window = campaign.interviewWindows.find((item) => item.id === id)
           return <li key={id}>{window ? `${dateTime(window.start)} – ${dateTime(window.end)}` : id}</li>
         })}
       </ul>
-      <h3>CV</h3>
+      <h3>{t('CV')}</h3>
       {application.cv ? (
         <>
           <p>
-            {application.cv.fileName} · {application.cv.sizeBytes.toLocaleString('en-GB')} bytes
+            {application.cv.fileName} · {t('{size} bytes', { size: formatNumber(application.cv.sizeBytes) })}
           </p>
           {!cvUrl && (
             <button className="btn" type="button" disabled={cvLoading} onClick={loadCv}>
-              {cvLoading ? 'Loading CV…' : 'Load CV'}
+              {cvLoading ? t('Loading CV…') : t('Load CV')}
             </button>
           )}
           {cvUrl && (
             <>
               <a className="btn" href={cvUrl} target="_blank" rel="noopener noreferrer">
-                Open CV PDF in new tab
+                {t('Open CV PDF in new tab')}
               </a>
-              <iframe className="screening-cv" title={`CV for application ${application.id}`} src={cvUrl} />
+              <iframe
+                className="screening-cv"
+                title={t('CV for application {id}', { id: application.id })}
+                src={cvUrl}
+              />
             </>
           )}
-          {cvError && <ErrorState error={cvError} onRetry={loadCv} title="CV could not be loaded" />}
+          {cvError && <ErrorState error={cvError} onRetry={loadCv} title={t('CV could not be loaded')} />}
         </>
       ) : (
-        <p>No CV available.</p>
+        <p>{t('No CV available.')}</p>
       )}
-      {readOnly && <p role="status">Review is read-only. A Confirmed schedule locks notes and screening decisions.</p>}
+      {readOnly && (
+        <p role="status">{t('Review is read-only. A Confirmed schedule locks notes and screening decisions.')}</p>
+      )}
       {failure && (
         <div className="alert" role="alert">
           <p>{failure.message}</p>
           {readOnly && (
             <button className="btn" type="button" disabled={Boolean(action)} onClick={onRefresh}>
-              Refresh application
+              {t('Refresh application')}
             </button>
           )}
         </div>
       )}
       <p role="status" aria-live="polite">
-        {message}
+        {t(message)}
       </p>
       <form
         className="form"
@@ -725,9 +747,9 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
         }}
         noValidate
       >
-        <h3>Internal note</h3>
+        <h3>{t('Internal note')}</h3>
         <div className="field">
-          <label htmlFor="screening-note">Private to the Executive</label>
+          <label htmlFor="screening-note">{t('Private to the Executive')}</label>
           <textarea
             id="screening-note"
             rows={5}
@@ -738,13 +760,13 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
             aria-invalid={Boolean(noteError)}
             aria-describedby="screening-note-count screening-note-error"
           />
-          <span id="screening-note-count">{codePoints(note)} / 2,000 characters</span>
+          <span id="screening-note-count">{t('{count} / 2,000 characters', { count: codePoints(note) })}</span>
           <span id="screening-note-error" className="field-error">
             {noteError}
           </span>
         </div>
         <button className="btn" type="submit" disabled={readOnly || Boolean(action)}>
-          {action === 'note' ? 'Saving…' : 'Save Changes'}
+          {action === 'note' ? t('Saving…') : t('Save Changes')}
         </button>
       </form>
       <form
@@ -755,12 +777,12 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
         }}
         noValidate
       >
-        <h3>CV screening decision</h3>
+        <h3>{t('CV screening decision')}</h3>
         {application.status === 'submitted' ? (
           <>
-            <p>The decision applies only to {application.id} and cannot be reversed here.</p>
+            <p>{t('The decision applies only to {id} and cannot be reversed here.', { id: application.id })}</p>
             <div className="field">
-              <label htmlFor="screening-reason">Public rejection reason (optional)</label>
+              <label htmlFor="screening-reason">{t('Public rejection reason (optional)')}</label>
               <textarea
                 id="screening-reason"
                 rows={3}
@@ -772,7 +794,7 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
                 aria-describedby="screening-reason-help screening-reason-error"
               />
               <span id="screening-reason-help">
-                Visible to the applicant only when rejected. Maximum 500 characters.
+                {t('Visible to the applicant only when rejected. Maximum 500 characters.')}
               </span>
               <span id="screening-reason-error" className="field-error">
                 {reasonError}
@@ -785,7 +807,7 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
             )}
             <div className="btn-row">
               <button className="btn btn-danger" type="submit" disabled={readOnly || Boolean(action)}>
-                Reject Candidate
+                {t('Reject Candidate')}
               </button>
               <button
                 className="btn btn-primary btn-success"
@@ -793,14 +815,14 @@ function ApplicationReview({ application: initial, draft, onDraft, campaign, loc
                 disabled={readOnly || Boolean(action)}
                 onClick={() => mutate('screening', 'shortlisted')}
               >
-                Shortlist Candidate
+                {t('Shortlist Candidate')}
               </button>
             </div>
           </>
         ) : (
           <p>
-            This application's screening decision is final.{' '}
-            {application.rejectionReason && <>Public reason: {application.rejectionReason}</>}
+            {t('The screening decision of this application is final.')}{' '}
+            {application.rejectionReason && t('Public reason: {reason}', { reason: application.rejectionReason })}
           </p>
         )}
       </form>

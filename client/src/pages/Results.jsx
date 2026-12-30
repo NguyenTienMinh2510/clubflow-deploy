@@ -5,10 +5,11 @@ import { Fragment, useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
+import { dateFormat, fromServer, t } from '../lib/i18n.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 
-const notificationTime = new Intl.DateTimeFormat('en-GB', {
+const notificationTime = dateFormat({
   timeZone: 'Asia/Ho_Chi_Minh',
   dateStyle: 'medium',
   timeStyle: 'short',
@@ -20,19 +21,19 @@ export default function Results() {
 
   return (
     <section className="page results-page form">
-      <h1>Recruitment results</h1>
+      <h1>{t('Recruitment results')}</h1>
       {loading ? (
-        <Loading label="Loading campaigns" />
+        <Loading label={t('Loading campaigns')} />
       ) : error ? (
-        <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
+        <ErrorState error={error} onRetry={reload} title={t('Campaigns could not be loaded')} />
       ) : campaign ? (
         <>
           <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
           <CampaignResults key={campaign.id} campaign={campaign} />
         </>
       ) : (
-        <EmptyState title="No published campaign">
-          <p>Publish a campaign before recording its results.</p>
+        <EmptyState title={t('No published campaign')}>
+          <p>{t('Publish a campaign before recording its results.')}</p>
         </EmptyState>
       )}
     </section>
@@ -47,31 +48,31 @@ const CRITERIA = [
 
 function AssessmentDetails({ row }) {
   const { data, loading, error, reload } = useApi(`/api/interviews/${encodeURIComponent(row.interviewId)}/assessment`)
-  if (loading) return <Loading label="Loading the assessment" />
-  if (error) return <ErrorState error={error} onRetry={reload} title="The assessment could not be loaded" />
+  if (loading) return <Loading label={t('Loading the assessment')} />
+  if (error) return <ErrorState error={error} onRetry={reload} title={t('The assessment could not be loaded')} />
   const { assessment } = data
-  if (!assessment) return <p>No assessment has been submitted.</p>
+  if (!assessment) return <p>{t('No assessment has been submitted.')}</p>
   return (
-    <section className="assessment-details" aria-label={`Assessment of ${row.applicationId}`}>
+    <section className="assessment-details" aria-label={t('Assessment of {id}', { id: row.applicationId })}>
       <dl>
         <div>
-          <dt>Recommendation</dt>
-          <dd>{assessment.recommendation ? <StatusBadge status={assessment.recommendation} /> : 'Not given'}</dd>
+          <dt>{t('Recommendation')}</dt>
+          <dd>{assessment.recommendation ? <StatusBadge status={assessment.recommendation} /> : t('Not given')}</dd>
         </div>
         {CRITERIA.map(([key, label]) => (
           <div key={key}>
-            <dt>{label}</dt>
-            <dd>{assessment.scores[key] ? `${assessment.scores[key]} / 5` : 'Not scored'}</dd>
+            <dt>{t(label)}</dt>
+            <dd>{assessment.scores[key] ? `${assessment.scores[key]} / 5` : t('Not scored')}</dd>
           </div>
         ))}
         <div>
-          <dt>Submitted</dt>
+          <dt>{t('Submitted')}</dt>
           <dd>
             <time dateTime={assessment.submittedAt}>{notificationTime.format(new Date(assessment.submittedAt))}</time>
           </dd>
         </div>
       </dl>
-      <h3>Interviewer comment</h3>
+      <h3>{t('Interviewer comment')}</h3>
       <p className="assessment-comment">{assessment.comment}</p>
     </section>
   )
@@ -104,8 +105,8 @@ function CampaignResults({ campaign }) {
     }
   }
 
-  if (loading) return <Loading label="Loading recruitment results" />
-  if (error) return <ErrorState error={error} onRetry={reload} title="Results could not be loaded" />
+  if (loading) return <Loading label={t('Loading recruitment results')} />
+  if (error) return <ErrorState error={error} onRetry={reload} title={t('Results could not be loaded')} />
 
   const { status, rows } = data.results
   const published = status === 'published'
@@ -117,25 +118,25 @@ function CampaignResults({ campaign }) {
       <div className="card">
         <h2>{campaign.name}</h2>
         <p>
-          <StatusBadge status={status} label={published ? 'Published' : 'Unpublished'} />
+          <StatusBadge status={status} label={published ? t('Published') : t('Unpublished')} />
         </p>
-        <div className="btn-row" role="group" aria-label="Results summary">
-          <StatusBadge status="pass" label={`${count('pass')} Pass`} />
-          <StatusBadge status="fail" label={`${count('fail')} Fail`} />
-          <StatusBadge status="info" label={`${count(null)} Not decided`} />
-          <StatusBadge status="unassigned" label={`${missing} Assessment missing`} />
+        <div className="btn-row" role="group" aria-label={t('Results summary')}>
+          <StatusBadge status="pass" label={`${count('pass')} ${t('Pass')}`} />
+          <StatusBadge status="fail" label={`${count('fail')} ${t('Fail')}`} />
+          <StatusBadge status="info" label={`${count(null)} ${t('Not decided')}`} />
+          <StatusBadge status="unassigned" label={`${missing} ${t('Assessment missing')}`} />
         </div>
       </div>
-      {published && <p role="status">Results are published and read-only.</p>}
+      {published && <p role="status">{t('Results are published and read-only.')}</p>}
       {rows.length > 0 ? (
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Application results">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={t('Application results')}>
           <table>
-            <caption className="visually-hidden">Decisions by application</caption>
+            <caption className="visually-hidden">{t('Decisions by application')}</caption>
             <thead>
               <tr>
-                <th scope="col">Application</th>
-                <th scope="col">Assessment</th>
-                <th scope="col">Decision</th>
+                <th scope="col">{t('Application')}</th>
+                <th scope="col">{t('Assessment')}</th>
+                <th scope="col">{t('Decision')}</th>
               </tr>
             </thead>
             <tbody>
@@ -153,17 +154,25 @@ function CampaignResults({ campaign }) {
                           className="btn"
                           type="button"
                           aria-expanded={reading === row.applicationId}
-                          aria-label={`${reading === row.applicationId ? 'Hide' : 'Read'} assessment of ${row.applicationId}`}
+                          aria-label={t(
+                            reading === row.applicationId ? 'Hide assessment of {id}' : 'Read assessment of {id}',
+                            {
+                              id: row.applicationId,
+                            },
+                          )}
                           onClick={() => setReading(reading === row.applicationId ? null : row.applicationId)}
                         >
-                          {reading === row.applicationId ? 'Hide assessment' : 'Read assessment'}
+                          {reading === row.applicationId ? t('Hide assessment') : t('Read assessment')}
                         </button>
                       ) : (
-                        <StatusBadge status="unassigned" label="Assessment missing" />
+                        <StatusBadge status="unassigned" label={t('Assessment missing')} />
                       )}
                     </td>
                     <td>
-                      <StatusBadge status={row.decision ?? 'info'} label={row.decision ? undefined : 'Not decided'} />
+                      <StatusBadge
+                        status={row.decision ?? 'info'}
+                        label={row.decision ? undefined : t('Not decided')}
+                      />
                       {!published && (
                         <div className="btn-row">
                           <button
@@ -174,7 +183,7 @@ function CampaignResults({ campaign }) {
                             disabled={Boolean(action)}
                             onClick={() => update('pass', row.applicationId)}
                           >
-                            Pass
+                            {t('Pass')}
                           </button>
                           <button
                             className="btn"
@@ -184,7 +193,7 @@ function CampaignResults({ campaign }) {
                             disabled={Boolean(action)}
                             onClick={() => update('fail', row.applicationId)}
                           >
-                            Fail
+                            {t('Fail')}
                           </button>
                         </div>
                       )}
@@ -203,16 +212,16 @@ function CampaignResults({ campaign }) {
           </table>
         </div>
       ) : (
-        <EmptyState title="No results to display">
+        <EmptyState title={t('No results to display')}>
           <p>
             {published
-              ? 'There are no result rows to show.'
-              : 'Confirm the interview schedule before recording results.'}
+              ? t('There are no result rows to show.')
+              : t('Confirm the interview schedule before recording results.')}
           </p>
         </EmptyState>
       )}
-      {actionError && <ErrorState {...actionError} />}
-      {action && <p role="status">{action}</p>}
+      {actionError && <ErrorState error={actionError.error} title={t(actionError.title)} />}
+      {action && <p role="status">{t(action)}</p>}
       {!published && rows.length > 0 && (
         <div className="btn-row">
           <button
@@ -221,7 +230,7 @@ function CampaignResults({ campaign }) {
             onClick={() => update()}
             disabled={Boolean(action)}
           >
-            Publish Results
+            {t('Publish Results')}
           </button>
         </div>
       )}
@@ -234,24 +243,24 @@ export function Notifications() {
 
   return (
     <section className="page form">
-      <h1>Notifications</h1>
+      <h1>{t('Notifications')}</h1>
       {loading ? (
-        <Loading label="Loading notifications" />
+        <Loading label={t('Loading notifications')} />
       ) : error ? (
-        <ErrorState error={error} onRetry={reload} title="Notifications could not be loaded" />
+        <ErrorState error={error} onRetry={reload} title={t('Notifications could not be loaded')} />
       ) : data.notifications.length ? (
         data.notifications.map((notice) => (
           <article className="card" key={notice.id}>
-            <h2>Application {notice.applicationId}</h2>
-            <p>{notice.message}</p>
+            <h2>{t('Application {id}', { id: notice.applicationId })}</h2>
+            <p>{fromServer(notice.message)}</p>
             <time dateTime={notice.createdAt}>
-              {notificationTime.format(new Date(notice.createdAt))} (Vietnam time)
+              {notificationTime.format(new Date(notice.createdAt))} ({t('Vietnam time')})
             </time>
           </article>
         ))
       ) : (
-        <EmptyState icon="notifications" title="No notifications yet">
-          <p>Your published results will appear here.</p>
+        <EmptyState icon="notifications" title={t('No notifications yet')}>
+          <p>{t('Your published results will appear here.')}</p>
         </EmptyState>
       )}
     </section>

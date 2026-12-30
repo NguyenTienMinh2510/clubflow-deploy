@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
+import { dateFormat, fromServer, t } from '../lib/i18n.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
 import './InterviewScheduling.css'
@@ -18,7 +19,7 @@ const vietnamTime = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
   hourCycle: 'h23',
 })
-const longDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', dateStyle: 'long' })
+const longDate = dateFormat({ timeZone: 'UTC', dateStyle: 'long' })
 const clock = (value) => vietnamTime.format(new Date(value))
 const statuses = { proposed: 'Proposed', conflict: 'Conflict', unassigned: 'Unassigned', confirmed: 'Confirmed' }
 const editActions = { proposed: 'Edit', conflict: 'Resolve', unassigned: '+ Assign Slot' }
@@ -35,9 +36,9 @@ const slotFields = Object.keys(requiredSlotMessages)
 // Each count is also the filter for its status
 function ScheduleCounts({ rows, confirmed = false, picked, onPick }) {
   return (
-    <div className="btn-row" role="group" aria-label="Schedule summary">
+    <div className="btn-row" role="group" aria-label={t('Schedule summary')}>
       {confirmed ? (
-        <strong>{rows.length} confirmed interviews</strong>
+        <strong>{t('{count} confirmed interviews', { count: rows.length })}</strong>
       ) : (
         Object.entries(statuses)
           .filter(([status]) => status !== 'confirmed')
@@ -50,7 +51,10 @@ function ScheduleCounts({ rows, confirmed = false, picked, onPick }) {
               aria-pressed={picked === status}
               onClick={() => onPick(picked === status ? '' : status)}
             >
-              <StatusBadge status={status} label={`${rows.filter((row) => row.status === status).length} ${label}`} />
+              <StatusBadge
+                status={status}
+                label={`${rows.filter((row) => row.status === status).length} ${t(label)}`}
+              />
             </button>
           ))
       )}
@@ -64,11 +68,11 @@ export default function InterviewScheduling() {
 
   return (
     <section className="page schedule-page form">
-      <h1>Interview scheduling</h1>
+      <h1>{t('Interview scheduling')}</h1>
       {loading ? (
-        <Loading label="Loading campaigns" />
+        <Loading label={t('Loading campaigns')} />
       ) : error ? (
-        <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
+        <ErrorState error={error} onRetry={reload} title={t('Campaigns could not be loaded')} />
       ) : campaign ? (
         <>
           <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
@@ -77,8 +81,8 @@ export default function InterviewScheduling() {
       ) : (
         <>
           <ScheduleCounts rows={[]} />
-          <EmptyState title="No published campaign">
-            <p>Publish a campaign before scheduling interviews.</p>
+          <EmptyState title={t('No published campaign')}>
+            <p>{t('Publish a campaign before scheduling interviews.')}</p>
           </EmptyState>
         </>
       )}
@@ -97,13 +101,13 @@ function CampaignSchedule({ campaign }) {
   const queries = [schedule, setup, interviewers, rooms]
   const failed = queries.filter((query) => query.error)
 
-  if (queries.some((query) => query.loading)) return <Loading label="Loading the schedule and interview setup" />
+  if (queries.some((query) => query.loading)) return <Loading label={t('Loading the schedule and interview setup')} />
   if (failed.length) {
     return (
       <ErrorState
         error={failed[0].error}
         onRetry={() => failed.forEach((query) => query.reload())}
-        title="Scheduling data could not be loaded"
+        title={t('Scheduling data could not be loaded')}
       />
     )
   }
@@ -148,7 +152,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       : []
   })
   const updateFilter = (key, value) => setFilters({ ...filters, [key]: value })
-  const choices = (key) => [['', 'All'], ...valuesOf(key).map((value) => [value, value])]
+  const choices = (key) => [['', t('All')], ...valuesOf(key).map((value) => [value, value])]
   // A row being edited stays in view, so an unsaved change is never hidden
   const visibleRows = rows.filter(
     (row) =>
@@ -273,34 +277,38 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
           {status !== 'none' && <StatusBadge status={status} />}
         </div>
         <p>
-          Interviews on {longDate.format(new Date(`${setup.interviewDate}T00:00:00Z`))}, {setup.slotMinutes} minutes
-          each, Vietnam time.{' '}
+          {t('Interviews on {date}, {minutes} minutes each, Vietnam time.', {
+            date: longDate.format(new Date(`${setup.interviewDate}T00:00:00Z`)),
+            minutes: setup.slotMinutes,
+          })}{' '}
           {!confirmed && (
-            <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>Change in Setup</Link>
+            <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>
+              {t('Change in Setup')}
+            </Link>
           )}
         </p>
         {!confirmed && (
           <form className="schedule-fields" onSubmit={generate} noValidate>
             <Field
               id="schedule-start"
-              label="Earliest start"
+              label={t('Earliest start')}
               options={rangeOptions('start')}
               disabled={Boolean(action)}
               value={range.start}
               onChange={(e) => changeRange('start', e.target.value)}
-              error={generateError?.fields?.start}
+              error={t(generateError?.fields?.start)}
             />
             <Field
               id="schedule-end"
-              label="Latest end"
+              label={t('Latest end')}
               options={rangeOptions('end')}
               disabled={Boolean(action)}
               value={range.end}
               onChange={(e) => changeRange('end', e.target.value)}
-              error={generateError?.fields?.end}
+              error={t(generateError?.fields?.end)}
             />
             <button className="btn btn-primary" disabled={Boolean(action) || pending.length > 0}>
-              {action === 'generate' ? 'Generating…' : 'Generate Draft'}
+              {action === 'generate' ? t('Generating…') : t('Generate Draft')}
             </button>
           </form>
         )}
@@ -311,7 +319,9 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
               .join(' ')}
           </p>
         )}
-        {!confirmed && pending.length > 0 && <p>Save or cancel your slot edits before generating another draft.</p>}
+        {!confirmed && pending.length > 0 && (
+          <p>{t('Save or cancel your slot edits before generating another draft.')}</p>
+        )}
         <ScheduleCounts
           rows={rows}
           confirmed={confirmed}
@@ -319,43 +329,43 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
           onPick={(value) => setFilters({ ...filters, status: value })}
         />
       </div>
-      {confirmed && <p role="status">The confirmed schedule is read-only.</p>}
+      {confirmed && <p role="status">{t('The confirmed schedule is read-only.')}</p>}
       {rows.length > 0 && (
         <FilterSummary
           filters={[
-            ['search', 'Search', filters.search],
-            ['position', 'Position', filters.position],
-            ['interviewer', 'Interviewer', filters.interviewer],
-            ['room', 'Room', filters.room],
-            ['status', 'Status', statuses[filters.status]],
+            ['search', t('Search'), filters.search],
+            ['position', t('Position'), filters.position],
+            ['interviewer', t('Interviewer'), filters.interviewer],
+            ['room', t('Room'), filters.room],
+            ['status', t('Status'), t(statuses[filters.status])],
           ]}
           onRemove={(key) => updateFilter(key, '')}
           onClear={() => setFilters(noFilters)}
         >
-          Showing {visibleRows.length} of {rows.length} interviews
+          {t('Showing {shown} of {total} interviews', { shown: visibleRows.length, total: rows.length })}
         </FilterSummary>
       )}
       {rows.length ? (
         <form className="form" onSubmit={save} noValidate>
-          <div className="table-wrap schedule-slots" tabIndex={0} role="region" aria-label="Interview slots">
+          <div className="table-wrap schedule-slots" tabIndex={0} role="region" aria-label={t('Interview slots')}>
             <table>
-              <caption className="visually-hidden">Interview slots grouped by application</caption>
+              <caption className="visually-hidden">{t('Interview slots grouped by application')}</caption>
               <thead>
                 <tr>
                   <th scope="col">
                     <ColumnFilter
-                      label="Application"
+                      label={t('Application')}
                       active={filters.search || filters.position}
                       options={choices('positionTitle')}
                       value={filters.position}
                       onChange={(value) => updateFilter('position', value)}
                     >
                       <div className="field">
-                        <label htmlFor="slots-search">Search</label>
+                        <label htmlFor="slots-search">{t('Search')}</label>
                         <input
                           id="slots-search"
                           type="search"
-                          placeholder="Name or application ID"
+                          placeholder={t('Name or application ID')}
                           value={filters.search}
                           onChange={(e) => updateFilter('search', e.target.value)}
                           onKeyDown={(e) => {
@@ -363,13 +373,13 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                           }}
                         />
                       </div>
-                      <strong>Position</strong>
+                      <strong>{t('Position')}</strong>
                     </ColumnFilter>
                   </th>
-                  <th scope="col">Time</th>
+                  <th scope="col">{t('Time')}</th>
                   <th scope="col">
                     <ColumnFilter
-                      label="Interviewer"
+                      label={t('Interviewer')}
                       active={filters.interviewer}
                       options={choices('interviewerName')}
                       value={filters.interviewer}
@@ -378,7 +388,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                   </th>
                   <th scope="col">
                     <ColumnFilter
-                      label="Room"
+                      label={t('Room')}
                       active={filters.room}
                       options={choices('roomName')}
                       value={filters.room}
@@ -387,23 +397,25 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                   </th>
                   <th scope="col">
                     <ColumnFilter
-                      label="Status"
+                      label={t('Status')}
                       active={filters.status}
                       options={[
-                        ['', 'All statuses'],
-                        ...Object.entries(statuses).filter(([key]) => confirmed === (key === 'confirmed')),
+                        ['', t('All statuses')],
+                        ...Object.entries(statuses)
+                          .filter(([key]) => confirmed === (key === 'confirmed'))
+                          .map(([key, text]) => [key, t(text)]),
                       ]}
                       value={filters.status}
                       onChange={(value) => updateFilter('status', value)}
                     />
                   </th>
-                  {!confirmed && <th scope="col">Actions</th>}
+                  {!confirmed && <th scope="col">{t('Actions')}</th>}
                 </tr>
               </thead>
               <tbody>
                 {visibleRows.length === 0 && (
                   <tr>
-                    <td colSpan={confirmed ? 5 : 6}>No interview matches these filters.</td>
+                    <td colSpan={confirmed ? 5 : 6}>{t('No interview matches these filters.')}</td>
                   </tr>
                 )}
                 {visibleRows.map((row) => {
@@ -412,7 +424,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                   const index = saveFeedback?.ids.indexOf(applicationId)
                   const rowError = (field) => {
                     if (showRequiredErrors && incompleteRows.has(applicationId) && !edit[field]) {
-                      return requiredSlotMessages[field]
+                      return t(requiredSlotMessages[field])
                     }
                     return saveFeedback?.error.fields?.[`rows[${index}].${field}`]
                   }
@@ -434,7 +446,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                         {edit ? (
                           <Field
                             id={`time-${applicationId}`}
-                            label="Start time"
+                            label={t('Start time')}
                             disabled={Boolean(action)}
                             value={edit.start}
                             options={timeOptions}
@@ -451,7 +463,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                         {edit ? (
                           <Field
                             id={`interviewer-${applicationId}`}
-                            label="Interviewer"
+                            label={t('Interviewer')}
                             disabled={Boolean(action)}
                             value={edit.interviewerId}
                             options={interviewerOptions}
@@ -466,7 +478,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                         {edit ? (
                           <Field
                             id={`room-${applicationId}`}
-                            label="Room"
+                            label={t('Room')}
                             disabled={Boolean(action)}
                             value={edit.roomId}
                             options={roomOptions}
@@ -479,7 +491,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                       </td>
                       <td>
                         <StatusBadge status={confirmed ? 'confirmed' : row.status} />
-                        {row.reason && <div className="row-reason">{row.reason}</div>}
+                        {row.reason && <div className="row-reason">{fromServer(row.reason)}</div>}
                       </td>
                       {!confirmed && (
                         <td>
@@ -489,7 +501,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
                             disabled={Boolean(action)}
                             onClick={() => (edit ? cancelEdit(applicationId) : startEditing(row))}
                           >
-                            {edit ? 'Cancel edit' : editActions[row.status]}
+                            {edit ? t('Cancel edit') : t(editActions[row.status])}
                           </button>
                         </td>
                       )}
@@ -501,35 +513,37 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
           </div>
           {showRequiredErrors && incompleteRows.size > 0 ? (
             <ErrorState
-              error={{ message: 'Complete the selected slots before saving.' }}
-              title="Changes could not be saved"
+              error={{ message: t('Complete the selected slots before saving.') }}
+              title={t('Changes could not be saved')}
             />
           ) : (
-            saveFeedback && <ErrorState error={saveFeedback.error} title="Changes could not be saved" />
+            saveFeedback && <ErrorState error={saveFeedback.error} title={t('Changes could not be saved')} />
           )}
           <div className="btn-row">
             <button className="btn" type="button" onClick={() => exportSchedule(schedule)} disabled={Boolean(action)}>
-              Export CSV
+              {t('Export CSV')}
             </button>
             {!action && pending.length === 0 && (
               <Link
                 className="btn btn-end"
                 to={`/executive/schedule/confirm?campaignId=${encodeURIComponent(campaign.id)}`}
               >
-                {confirmed ? 'View confirmed schedule' : 'Continue to schedule confirmation'}
+                {confirmed ? t('View confirmed schedule') : t('Continue to schedule confirmation')}
               </Link>
             )}
             {!confirmed && (
               <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
-                {action === 'save' ? 'Saving…' : 'Save Changes'}
+                {action === 'save' ? t('Saving…') : t('Save Changes')}
               </button>
             )}
           </div>
         </form>
       ) : (
-        <EmptyState title="No interview slots">
+        <EmptyState title={t('No interview slots')}>
           <p>
-            {status === 'none' ? 'Generate a draft to see the interview schedule.' : 'There are no interviews to show.'}
+            {status === 'none'
+              ? t('Generate a draft to see the interview schedule.')
+              : t('There are no interviews to show.')}
           </p>
         </EmptyState>
       )}
@@ -545,7 +559,7 @@ function Field({ id, label, error, options, ...props }) {
       <label htmlFor={id}>{label}</label>
       {options ? (
         <SelectControl id={id} {...aria} {...props}>
-          <option value="">Select {label.toLowerCase()}</option>
+          <option value="">{t('Select {field}', { field: label.toLowerCase() })}</option>
           {options.map(({ value, label }) => (
             <option key={value} value={value}>
               {label}
@@ -576,7 +590,7 @@ function exportSchedule({ campaignId, status, rows }) {
       'Room',
       'Status',
       'Reason',
-    ],
+    ].map((heading) => t(heading)),
     ...rows.map((row) => [
       row.applicationId,
       row.applicantName,
@@ -585,8 +599,8 @@ function exportSchedule({ campaignId, status, rows }) {
       row.end,
       row.interviewerName,
       row.roomName,
-      statuses[status === 'confirmed' ? 'confirmed' : row.status],
-      row.reason,
+      t(statuses[status === 'confirmed' ? 'confirmed' : row.status]),
+      fromServer(row.reason),
     ]),
   ]
   const csv = table
