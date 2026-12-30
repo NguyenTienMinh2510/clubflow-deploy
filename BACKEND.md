@@ -21,6 +21,7 @@ npm test                    # in another terminal; tests reseed the database the
 |---|---|
 | `PORT` | Port the API listens on (`3001`) |
 | `DATABASE_URL` | PostgreSQL connection string; the only way the server finds the database |
+| `AWS_ENDPOINT_URL_S3` | Optional S3-compatible bucket endpoint for CVs, with `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. On Vercel name the last three `S3_…`, because it reserves the `AWS_…` names |
 | `JWT_SECRET` | Signs and checks tokens. No default: without it the server exits with a message (S2) |
 | `APP_TODAY` | The demo's "now" (`2026-10-20T10:00:00+07:00`). Every rule that compares a date with today reads it, never the machine clock. One value for every contract file and the whole C1–C11 walk: applications are open at this moment |
 
@@ -82,7 +83,7 @@ Test files are in `server/test/`; `npm test` runs them all.
 
 ## 5. Uploads
 
-One upload: the CV of an application. Accepted: a non-empty file starting with `%PDF-`, at most 5 MB (5,242,880 bytes). The file name and the declared type are not checked (contract 04 → *Changes*). `%PDF-` is a check of the first five bytes, not a check of the PDF structure: a damaged file that starts with `%PDF-` is stored. It is read into memory, then written to the `cv_files` table with a UUID name the server makes up; the uploaded name is kept only for display. It is part of the same transaction as the application, so a failure leaves neither. No file on disk (hosts such as Render clear it) and no object store.
+One upload: the CV of an application. Accepted: a non-empty file starting with `%PDF-`, at most 5 MB (5,242,880 bytes). The file name and the declared type are not checked (contract 04 → *Changes*). `%PDF-` is a check of the first five bytes, not a check of the PDF structure: a damaged file that starts with `%PDF-` is stored. It is read into memory, then stored by `src/storage.js` under a UUID name the server makes up: in the private bucket `uploads` when `AWS_ENDPOINT_URL_S3` is set, otherwise in the `cv_files` table; the uploaded name is kept only for display. The upload is the last step of the application's transaction, so a failed upload saves no application; if only the final commit fails, an unused file can stay in the bucket. No file on disk (hosts such as Render clear it).
 
 Only `GET /api/applications/:id/cv` serves it, as `application/pdf` with `Cache-Control: private, no-store`, to the owning applicant, the Executive, or the qualified interviewer assigned to that application in a Confirmed schedule. A stored name with no row in `cv_files` is a 404.
 

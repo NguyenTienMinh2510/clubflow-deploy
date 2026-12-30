@@ -5,6 +5,7 @@ import { badRequest, forbidden, notFound, conflict } from '../errors.js';
 import { loadCampaign, timestamp } from './campaigns.js';
 import { assertNotConfirmed } from './schedule.js';
 import { config } from '../config.js';
+import { readCv, saveCv } from '../storage.js';
 import { accepting } from './campaigns.js';
 import { randomUUID } from 'node:crypto';
 
@@ -306,7 +307,6 @@ export async function createApplication(user, body, file) {
     ).rows[0].value;
     const id = 'A' + String(next).padStart(2, '0');
     const stored = randomUUID() + '.pdf';
-    await db.query('INSERT INTO cv_files (name, data) VALUES ($1, $2)', [stored, file.buffer]);
     const email = body.email.trim(),
       phone = body.phone.trim(),
       statement = body.statement.trim();
@@ -330,6 +330,8 @@ export async function createApplication(user, body, file) {
     );
     for (const windowId of windowIds)
       await db.query('INSERT INTO application_windows(application_id,window_id) VALUES ($1,$2)', [id, windowId]);
+    // Last, so a refused application leaves no file and a failed upload leaves no application.
+    await saveCv(db, stored, file.buffer);
     return {
       id,
       campaignId: campaign.id,
@@ -416,7 +418,7 @@ export async function applicationCv(user, id) {
       );
       if (!qualified.rowCount) throw denied();
     }
-    const bytes = (await db.query('SELECT data FROM cv_files WHERE name = $1', [a.cv_path])).rows[0]?.data;
+    const bytes = await readCv(db, a.cv_path);
     if (!bytes) throw missing();
     return bytes;
   });
