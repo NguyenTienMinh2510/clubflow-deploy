@@ -1,5 +1,5 @@
 #!/bin/sh
-# ClubFlow team pre-commit hook. Enable once per clone:
+# ClubFlow pre-commit hook. Enable once per clone:
 #   git config core.hooksPath .githooks
 # Each check below is a rule from CLAUDE.md turned into code.
 
@@ -16,7 +16,7 @@ is_agent() {
 # 1. No commit straight to main (CLAUDE.md → Git).
 [ "$(git symbolic-ref --short -q HEAD)" = "main" ] && fail \
   "Không commit thẳng lên main." \
-  "Tạo nhánh từ main mới nhất: git switch -c <scope>/<số issue>-<mô tả> rồi mở PR."
+  "Tạo nhánh từ main mới nhất: git switch -c <scope>/<mô tả> rồi mở PR."
 
 staged=$(git diff --cached --name-only --diff-filter=ACMR)
 
@@ -28,7 +28,7 @@ envfiles=$(printf '%s\n' "$staged" | grep -E '(^|/)\.env(\.[^/]*)?$' | grep -vE 
 # 3. No installed packages or build output.
 built=$(printf '%s\n' "$staged" | grep -E '(^|/)node_modules/|^client/dist/' | head -5)
 [ -n "$built" ] && fail "Không commit node_modules/ hay client/dist/:" "$built" \
-  "Bỏ khỏi stage: git restore --staged <thư mục>. client/dist/ chỉ đưa vào zip nộp."
+  "Bỏ khỏi stage: git restore --staged <thư mục>."
 
 # 4. No string that looks like a real API key or token in added lines.
 # Report file:line and the kind only; never print the value itself.
@@ -50,9 +50,8 @@ secrets=$(git diff --cached -U0 --diff-filter=ACMR | awk '
 [ -n "$secrets" ] && fail "Có chuỗi giống key, token hoặc mật khẩu DB (giá trị không in ra):" "$secrets" \
   "Chuyển vào .env (đã gitignore), trong code đọc từ process.env."
 
-# 5. A test is committed with its real assertions (#106; PA4 rubric, Not weakened):
-# the grader runs each test file as first committed against the final code, so a placeholder
-# assert.fail, .skip, .only or todo in that commit can never be fixed by a later commit.
+# 5. A test is committed with its real assertions, so a placeholder
+# assert.fail, .skip, .only or todo never hides a missing check.
 placeholders=$(git diff --cached -U0 --diff-filter=ACMR -- '*.test.js' '*.test.mjs' | awk '
   /^\+\+\+ / { file = substr($0, 7); next }
   /^@@/ { split($3, p, ","); line = substr(p[1], 2) - 1; next }
@@ -65,15 +64,14 @@ placeholders=$(git diff --cached -U0 --diff-filter=ACMR -- '*.test.js' '*.test.m
       print file ":" line
   }')
 [ -n "$placeholders" ] && fail "Test có chỗ giữ chỗ, .skip, .only hoặc todo:" "$placeholders" \
-  "Viết assertion thật trước khi commit test. Commit đầu tiên của file test là bản thầy chạy lại trên code cuối;" \
-  "sửa ở commit sau vẫn bị tính là làm yếu test. Test đỏ vì chưa có route là đúng, không cần giữ chỗ."
+  "Viết assertion thật trước khi commit test."
 
 # 6. An assistant creates Markdown only where the project keeps it.
 if is_agent && [ "$(git config --bool hooks.allowAgentMarkdown)" != "true" ]; then
   newmd=$(git diff --cached --name-only --diff-filter=A | grep -iE '\.md$' | grep -viE \
-    '^(brief|ai-log|docs|tasks|results|checks|\.claude|\.agents)/|(^|/)README\.md$|^(CLAUDE|AGENTS|FRONTEND|BACKEND|HARNESS|AI-LOG|SELF_ASSESSMENT_REPORT|brief)\.md$')
+    '^(docs|tasks|results|\.claude|\.agents)/|(^|/)README\.md$|^(CLAUDE|AGENTS|FRONTEND|BACKEND)\.md$')
   [ -n "$newmd" ] && fail "Assistant không được tạo file Markdown ở đây:" "$newmd" \
-    "Chỗ cho phép: brief/, ai-log/, docs/, tasks/, results/, checks/ và các file nộp ở gốc." \
+    "Chỗ cho phép: docs/, tasks/, results/ và các file tài liệu ở gốc." \
     "Ghi chú nội bộ để trong task_plan.md, findings.md, progress.md (Git bỏ qua)."
 fi
 

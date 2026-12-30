@@ -1,8 +1,4 @@
 # Internal planning files (not part of the submission)
-PA2-meeting-prep.md
-PA2-meeting-prep.docx
-PA2-checklist.md
-PA2-checklist.docx
 /pa2-flow.png
 task_plan.md
 findings.md
@@ -13,10 +9,10 @@ node_modules/
 .obsidian/
 .playwright-mcp/
 
-# PA#3: the build goes into the hand-in zip, not into Git
+# The build is made on deploy
 client/dist/
 
-# PA#4: uploaded CVs stay on the server machine
+# Uploaded CVs stay on the server machine
 server/uploads/
 
 # End-to-end test output

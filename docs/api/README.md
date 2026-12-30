@@ -1,6 +1,6 @@
 # ClubFlow API contract
 
-This folder is the contract between the React app in `client/` and the API. The mock (`mock/server.mjs`) answers exactly as written here, and in PA#4 the Express server takes its place without the front end changing. Front-end code calls only the endpoints in the table below.
+This folder is the contract between the React app in `client/` and the API. The mock (`mock/server.mjs`) answers exactly as written here, and so does the Express server. Front-end code calls only the endpoints in the table below.
 
 ## Base path
 

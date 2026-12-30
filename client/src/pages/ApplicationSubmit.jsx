@@ -259,7 +259,7 @@ function SubmissionForm({ campaign, position, profile }) {
       const index = firstError(failure.fields || {})
       if (index >= 0) showStep(index, true)
       else requestAnimationFrame(() => formRef.current?.querySelector('[role="alert"]')?.focus())
-      // The mock says it without the ID, the PA#4 server adds it: "…position (A01)."
+      // The mock says it without the ID, the server adds it: "…position (A01)."
       if (failure.status === 409 && failure.message.startsWith('You already applied for this position'))
         await findDuplicate()
     } finally {

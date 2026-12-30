@@ -1,4 +1,4 @@
-// Loading, error and empty states every data screen needs (CLAUDE.md → Luôn luôn).
+// Loading, error and empty states every data screen needs (CLAUDE.md → Giao diện).
 //   if (loading) return <Loading label="Loading the schedule" />
 //   if (error) return <ErrorState error={error} onRetry={reload} />
 //   if (!rows.length) return <EmptyState title="No applications yet">…</EmptyState>

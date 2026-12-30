@@ -1,14 +1,6 @@
-# FRONTEND.md — ClubFlow PA#3
+# ClubFlow — Front end
 
-## 1. Team
-
-| Name | Student ID |
-|---|---|
-| Phạm Nhựt Anh | 24127014 |
-| Nguyễn Tiến Minh | 24127079 |
-| Nguyễn Trường Sơn | 24127233 |
-
-## 2. How to run it
+## 1. How to run it
 
 Use Node.js 22.12 or newer for the client. Node.js 20.19 or newer in the 20.x line also works with the locked Vite and lint packages. The mock and contract checker run on Node.js 18 or newer without package installation. From the repository root:
 
@@ -31,7 +23,7 @@ Both `npm run dev` and `npx vite preview` forward `/api` to the mock (`client/vi
 
 Check the contract against a freshly started mock: `node tools/contract-check.mjs --base http://localhost:3001`.
 
-## 3. Demo accounts
+## 2. Demo accounts
 
 | Name in examples | Role | E-mail | Password |
 |---|---|---|---|
@@ -41,7 +33,7 @@ Check the contract against a freshly started mock: `node tools/contract-check.mj
 | int-comms | Interviewer for Communications | int-comms@clubflow.test | int-comms-demo |
 | int-events | Interviewer for Event Operations | int-events@clubflow.test | int-events-demo |
 
-## 4. Routes
+## 3. Routes
 
 | Path | Role | Steps | Endpoints |
 |---|---|---|---|
@@ -87,43 +79,32 @@ Any other path shows the not-found screen.
 - `GoogleButton` (`client/src/components/GoogleButton.jsx` + `.css`): always shown on `/sign-in` and `/sign-up`. When `GET /api/auth/google` returns a `clientId`, it loads Google Identity Services on demand and renders Google's button; otherwise it shows a placeholder button that explains Google is not connected yet when clicked.
 - Assessment panel on `/executive/results`: each row with a submitted assessment has a **Read assessment** button that loads `GET /api/interviews/:id/assessment` on demand and shows the interviewer's recommendation, 1–5 scores, submission time and written comment.
 
-### UI review (#204)
+## 4. Business rules
 
-The header groups links by role and collapses into a keyboard-accessible menu on smaller screens. Each role starts on its existing home route. Shared CSS keeps visible fieldset titles inside the panel. SelectControl retains the native select. Sign in manually with an account for the active backend. The mock uses the accounts in section 3. For Express, see [BACKEND.md](BACKEND.md#3-demo-accounts).
+What the screens and the server follow.
 
-Campaign and interview setup use native disclosure groups. Validation opens the groups containing errors. The application form keeps its three steps mounted so the selected CV survives Back. Only the final submission sends the multipart request. Routes, API fields and dependencies are unchanged. See the [screenshots and review checklist](checks/ui/204-preview.md).
+| Topic | Decision |
+|---|---|
+| Editing after Published; closing early | The Executive may still edit a published campaign while it accepts applications: add positions, change quotas, extend or **close applications early**. Positions that have applications stay. The interview date and the time windows offered to applicants lock when the first valid application arrives. After the schedule is Confirmed, the campaign, applications and schedule are read-only. |
+| Time zone and closing time | Vietnam time (UTC+7). Applications are accepted before the closing moment and refused from that moment on; a closing date alone means 00:00 of the next day. |
+| First-fit scheduling | Only Shortlisted applications, in submission order (application id breaks ties); earliest slot first; interviewers and rooms in a fixed order; no valid combination → Unassigned with its reason. No global optimisation. |
+| Application form | Required: full name, student ID, faculty, e-mail, phone, prefilled from the account; e-mail and phone editable, the other three read-only. |
+| Applicant availability | The Executive sets the interview date and the time windows; each applicant picks **at least three distinct windows** from that list. The interview slot is assigned later by scheduling. |
+| Assessment | One per completed interview by the assigned interviewer; a written assessment is enough; 1–5 scores (fit, communication, motivation) and a Pass/Fail recommendation are optional. Editing a sent assessment is optional (only before results are published). |
+| Final decision | The Executive may record Pass/Fail without an assessment; the screen shows that the assessment is missing or the applicant was absent. |
+| Publishing results | All at once for the campaign, when every Shortlisted application has Pass/Fail and every interview case is handled; not in batches. A missing assessment alone does not block it. |
+| Applicant after CV rejection | Sees "Rejected at CV screening" on that application, with the reason if the Executive gave one; internal notes stay private. |
+| When the applicant sees the CV screening status | The applicant sees Pending Review, Shortlisted or Rejected as soon as the Executive saves the decision; only the final Pass/Fail waits for Publish Results. The business description separates the applicant's *status* from *published results* and has no separate step for publishing CV screening results; the Q6 reply's "once CV screening results are published" is read as that saved decision. |
+| Notifications | In-app only; e-mail is out of scope. |
+| Withdraw or edit an application | Optional; if built, only while the campaign accepts applications and before the application is reviewed. A confirmed schedule is read-only. |
+| CV access | PDF, at most 5 MB. Applicants see only their own CV, interviewers only the CVs of assigned applications, the Executive the CVs of the campaign, also when the file URL is opened directly. |
 
-## 5. Product owner decisions
-
-Answers under the post "ClubFlow — questions for the product owners" (https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/) and the product owners' business description v1.1 (`docs/clubflow/ClubFlow_Business_Description-v1.1.docx`).
-
-| Topic | Decision | Source |
-|---|---|---|
-| Editing after Published; closing early | The Executive may still edit a published campaign while it accepts applications: add positions, change quotas, extend or **close applications early**. Positions that have applications stay. The interview date and the time windows offered to applicants lock when the first valid application arrives. After the schedule is Confirmed, the campaign, applications and schedule are read-only. | [Q-03](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-| Time zone and closing time | Vietnam time (UTC+7). Applications are accepted before the closing moment and refused from that moment on; a closing date alone means 00:00 of the next day. | [Q-02](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-| First-fit scheduling | Only Shortlisted applications, in submission order (application id breaks ties); earliest slot first; interviewers and rooms in a fixed order; no valid combination → Unassigned with its reason. No global optimisation. | [Q-01](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-| Application form | Required: full name, student ID, faculty, e-mail, phone, prefilled from the account; e-mail and phone editable, the other three read-only. | [Q1](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854) |
-| Applicant availability | The Executive sets the interview date and the time windows; each applicant picks **at least three distinct windows** from that list. The interview slot is assigned later by scheduling. | [Q2](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854) |
-| Assessment | One per completed interview by the assigned interviewer; a written assessment is enough; 1–5 scores (fit, communication, motivation) and a Pass/Fail recommendation are optional. Editing a sent assessment is optional (only before results are published). | [Q3](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854), [Q-04/Q-06](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-| Final decision | The Executive may record Pass/Fail without an assessment; the screen shows that the assessment is missing or the applicant was absent. | [Q4, Q7](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854) |
-| Publishing results | All at once for the campaign, when every Shortlisted application has Pass/Fail and every interview case is handled; not in batches. A missing assessment alone does not block it. | [Q5, Q7](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854) |
-| Applicant after CV rejection | Sees "Rejected at CV screening" on that application, with the reason if the Executive gave one; internal notes stay private. | [Q6](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854) |
-| When the applicant sees the CV screening status | **Team reading (2026-11-18), no explicit answer:** the applicant sees Pending Review, Shortlisted or Rejected as soon as the Executive saves the decision; only the final Pass/Fail waits for Publish Results. The business description separates the applicant's *status* from *published results* and has no separate step for publishing CV screening results; the Q6 reply's "once CV screening results are published" is read as that saved decision. | Business description v1.1, section 2 and section 6.3; [Q6](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28742432092122256&reply_comment_id=28745446111820854) |
-| Notifications | In-app only; e-mail is out of scope. | [Q-05](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-| Withdraw or edit an application | Optional; if built, only while the campaign accepts applications and before the application is reviewed. A confirmed schedule is read-only. | [Q-06](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-| CV access | PDF, at most 5 MB. Applicants see only their own CV, interviewers only the CVs of assigned applications, the Executive the CVs of the campaign, also when the file URL is opened directly. | [Q-07](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572271735804960/?comment_id=28728568636841935&reply_comment_id=28731471893218276) |
-
-## 6. Libraries
+## 5. Libraries
 
 | Library | Why |
 |---|---|
-| React + Vite | Required by the assignment |
+| React + Vite | Component UI with a fast build |
 | React Router (`react-router-dom`) | Routes for every screen, protected routes, Back button; `BrowserRouter` |
 | Motion (`motion`) | Short transitions (drawer, status changes, notifications), off when the user prefers reduced motion |
-| Plain CSS | Tokens, spacing scale and self-hosted Inter carried over from PA#2; no CSS framework |
+| Plain CSS | Tokens, spacing scale and self-hosted Inter; no CSS framework |
 | Google Identity Services (`https://accounts.google.com/gsi/client`) | Loaded once on demand by `GoogleButton` (always shown on `/sign-in` and `/sign-up`) when `GET /api/auth/google` returns a `clientId`, to render Google's sign-in and sign-up button for school student accounts |
-
-## 7. Not done
-
-- Main at `02ae7d6` (app unchanged since `282a479`) includes C1 (#75), C7 (#80), and C10 (#81). The production preview passed C1–C11 through the UI with four demo accounts and the original mock.
-- X1 (#48, evidence merged in #84), X2 and X3 are complete. Final submission checks are pending. [X1 report](https://github.com/NguyenTienMinh2510/clubflow/issues/48#issuecomment-7249907048) · [X3 cross-check](https://github.com/NguyenTienMinh2510/clubflow/issues/50#issuecomment-7250290932)

@@ -93,9 +93,9 @@ Success 201 Created {assessment: Assessment}. The persisted row and subsequent r
 
 The assigned-row condition is checked per interview. Existing unauthorized/unconfirmed resource -> 403; missing resource -> 404. Empty own list remains 200 with [].
 
-## PA4 fresh-seed sequence and canonical 05/06/07 linkage
+## Fresh-seed sequence and canonical 05/06/07 linkage
 
-Run this file alone after fresh PA4 seed/start; do not execute 04 or 05 first. The preparation requests below use existing 04/02/03/05 endpoints to shortlist A12, reject seeded studentB A13, close intake, extend Event Operations availability, generate/resolve and confirm exactly nine rows. No application is created and no A14 is needed. A01–A08/A12 are Shortlisted; A09–A11/A13 are Rejected, with no Pending Review application. A08 remains inside real interviewer availability (BR-10). These calls require the corresponding implementations to be merged; their presence here is not a runtime PASS claim. The following is the final Confirmed mapping from 05, ordered by start then applicationId (all times UTC+7 on 2026-11-07):
+Run this file alone after fresh seed/start; do not execute 04 or 05 first. The preparation requests below use existing 04/02/03/05 endpoints to shortlist A12, reject seeded studentB A13, close intake, extend Event Operations availability, generate/resolve and confirm exactly nine rows. No application is created and no A14 is needed. A01–A08/A12 are Shortlisted; A09–A11/A13 are Rejected, with no Pending Review application. A08 remains inside real interviewer availability (BR-10). These calls require the corresponding implementations to be merged; their presence here is not a runtime PASS claim. The following is the final Confirmed mapping from 05, ordered by start then applicationId (all times UTC+7 on 2026-11-07):
 
 | Interview | Application | Interviewer | Start–end | Room |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ Run this file alone after fresh PA4 seed/start; do not execute 04 or 05 first. T
 | I-A12 | A12 | u-int-events | 09:40–10:00 | r-c |
 | I-A08 | A08 | u-int-events | 11:00–11:20 | r-a |
 
-PA4 clock decision (#104, superseded on 2026-12-03 and applied here on 2026-12-04): every contract and the whole C1-C11 walk use the same default APP_TODAY=2026-10-20T10:00:00+07:00 from server/.env.example. Confirm does not advance time. Assessment requires Confirmed assignment and uniqueness, without waiting for interview end. Full acceptance still requires the unimplemented 04/06 routes.
+Clock decision (#104, superseded on 2026-12-03 and applied here on 2026-12-04): every contract and the whole C1-C11 walk use the same default APP_TODAY=2026-10-20T10:00:00+07:00 from server/.env.example. Confirm does not advance time. Assessment requires Confirmed assignment and uniqueness, without waiting for interview end. Full acceptance still requires the unimplemented 04/06 routes.
 
 This file has one body-less PDF response: T10, GET /api/applications/A01/cv. Under --strict-values, contract-check reports "the example shows no body" for that response. Verify PDF bytes and protected response headers separately; this file has no CSV response.
 The existing T10 PDF response stays body-less; its bytes and headers need separate protected-transport verification.
@@ -129,7 +129,7 @@ npm.cmd start
 
 In a second terminal run `node tools/contract-check.mjs --base http://localhost:3001 --only 06-assessments.md`. Keep the shared default APP_TODAY=2026-10-20T10:00:00+07:00 for this file as for every other contract. Do not override the clock for assessment, reseed midway or add a clock endpoint.
 
-PA4 requires a fresh seed for this file. P01–P07 prepare state using documented APIs; T01 onward retain their original wire expectations, with the shared default clock described above. Do not run the unchanged whole 01–07 traversal against this per-file preparation.
+This file requires a fresh seed. P01–P07 prepare state using documented APIs; T01 onward retain their original wire expectations, with the shared default clock described above. Do not run the unchanged whole 01–07 traversal against this per-file preparation.
 
 ### P01 Shortlist A12 from the fresh seed
 

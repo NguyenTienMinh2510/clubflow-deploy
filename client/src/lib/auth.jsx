@@ -1,4 +1,4 @@
-// Signed-in user and token (CLAUDE.md → Luôn luôn). Read them with useAuth(); never from the URL.
+// Signed-in user and token (CLAUDE.md → Giao diện). Read them with useAuth(); never from the URL.
 // Kept in localStorage so a reload stays signed in; the mock's token-<user id> still works after it restarts.
 import { createContext, useContext, useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'

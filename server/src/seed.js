@@ -1,8 +1,8 @@
 // `npm run seed`: drops and recreates every table from db/schema.sql, then inserts the demo data,
 // in one transaction. Running it on an empty or an already seeded database gives the same state.
 //
-// The demo data is the PA#3 mock's (mock/data/*.json), so the contract examples keep their IDs,
-// plus the PA#4 additions agreed in the meeting: studentB with one application (A13) and a
+// The demo data is the mock's (mock/data/*.json), so the contract examples keep their IDs,
+// plus studentB with one application (A13) and a
 // private note on A01. No real student data.
 import bcrypt from 'bcryptjs';
 import { readFileSync } from 'node:fs';

@@ -255,7 +255,10 @@ test('arrow keys walk through a column filter, a click applies and closes it', a
   await page.goto('/executive/applications?campaignId=sab-2026')
   const panel = page.getByRole('group', { name: 'Status', exact: true })
   await page.getByRole('button', { name: 'Filter by Status' }).click()
+  // The panel focuses the current choice once it has opened
+  await expect(panel.getByRole('radio', { name: 'All statuses' })).toBeFocused()
   await page.keyboard.press('ArrowDown')
+  await expect(panel.getByRole('radio', { name: 'Pending Review' })).toBeChecked()
   await page.keyboard.press('ArrowDown')
   await expect(panel.getByRole('radio', { name: 'Shortlisted' })).toBeChecked()
   await panel.getByText('Rejected').click()

@@ -1,6 +1,6 @@
 name: CI
 
-# The same commands as on a developer machine (HARNESS.md → How to run them).
+# The same commands as on a developer machine (README.md → Kiểm tra).
 on:
   push:
   pull_request:
