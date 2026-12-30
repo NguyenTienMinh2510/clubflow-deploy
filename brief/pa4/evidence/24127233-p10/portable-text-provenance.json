@@ -1,7 +1,0 @@
-{
-  "file": "operations-red-output.txt",
-  "originalLocalPath": "local-evidence/pa4-24127233/p10/runtime-operations-red/operations-red-output.txt",
-  "originalSha256": "c55ffe8a08f8096a844a1b0d1cd1c3308871222a5662af2d26b16226cb1cb9fa",
-  "portableSha256": "ef645be639493ab15e8a55694ac06648bac1d7f85caefd7695970ef06edd1c45",
-  "transformation": "Only trailing line whitespace removed for git diff --check. All test results, error messages and stack traces unchanged. Original raw output retained locally."
-}

@@ -1,7 +1,0 @@
-# Results API review — 3 December 2026
-
-Exact PR #150 head: 86816c826c31f31221d6e8f2b1c4a5df8298da44. Read the complete source/tests and contract 07. Ran the supplied results.test.js independently: 4/4 pass. The detached worktree reuses the already installed dependency directory through a junction after unchanged package requirements; no new dependency or production source change. Database review150 and uploads are dedicated to this review in the owned loopback-only PostgreSQL 17.7 cluster.
-
-Independent real-HTTP finding: valid string decision pass returns 200; the array ["pass"] returns 500 SERVER_ERROR. Contract 07 requires indexed 400 VALIDATION_ERROR for a non-string decision. Existing A01 decision remains pass, so rollback works. Source validates String(item.decision), which admits this array; node-postgres sends an array literal and the DB CHECK rejects it. The request-changes review asks Minh for a regression before an exact-string validation fix. No contract/DB-constraint weakening or teammate source edit.
-
-The probe uses the same seven-confirmed-interview SQL fixture as the supplied results suite and actual Generate/Confirm endpoints. This is not full contract 02/03/04 integration. Application result projection in Son's route 04 remains a dependency. The probe's temp worktree/output paths identify this run and must be adapted for replay; DATABASE_URL/JWT_SECRET/APP_TODAY/UPLOAD_DIR are supplied externally. No token is recorded.

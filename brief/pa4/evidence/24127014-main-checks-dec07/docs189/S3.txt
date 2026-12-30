@@ -1,7 +1,0 @@
-contract-check — 195 example(s) in 17 file(s) of docs\api, sent to http://127.0.0.1:61318
-sign-in example: POST /api/auth/login (01-auth.md:39)
-
-PASS  review189-S3.md:3  GET /api/auth/me → 401 (68 ms)
-
-
-1/1 examples answered as written; 0 FAIL line(s)

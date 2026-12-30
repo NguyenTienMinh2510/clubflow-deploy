@@ -1,7 +1,8 @@
 import { WorkspaceArt } from '../components/Illustrations.jsx'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
+import '../components/TimeGrid.css'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
@@ -134,7 +135,22 @@ function SubmissionForm({ campaign, position, profile }) {
     [duplicateError, setDuplicateError] = useState(null)
   const pending = useRef(false),
     fileVersion = useRef(0),
-    formRef = useRef(null)
+    formRef = useRef(null),
+    painting = useRef(null),
+    handled = useRef(false)
+  useEffect(() => {
+    const stop = () => {
+      painting.current = null
+    }
+    window.addEventListener('pointerup', stop)
+    window.addEventListener('pointercancel', stop)
+    window.addEventListener('blur', stop)
+    return () => {
+      window.removeEventListener('pointerup', stop)
+      window.removeEventListener('pointercancel', stop)
+      window.removeEventListener('blur', stop)
+    }
+  }, [])
   const validation = validateApplication(values, campaign.interviewWindows)
   const visibleErrors = Object.fromEntries(
     steps
@@ -144,11 +160,27 @@ function SubmissionForm({ campaign, position, profile }) {
   const fields = { ...visibleErrors, ...(fileError ? { cv: fileError } : {}), ...serverFields }
   const disabled =
     busy || closedDuringSubmission || !campaign.acceptingApplications || campaign.interviewWindows.length < 3
+  const allWindowIds = campaign.interviewWindows.map((w) => w.id)
+  const allSelected = allWindowIds.length > 0 && allWindowIds.every((id) => values.windowIds.includes(id))
   function change(name, value) {
     setValues((current) => ({ ...current, [name]: value }))
     setServerFields((current) => {
       const next = { ...current }
       delete next[name]
+      return next
+    })
+  }
+  function setWindows(ids, on) {
+    setValues((current) => ({
+      ...current,
+      windowIds: on
+        ? [...new Set([...current.windowIds, ...ids])]
+        : current.windowIds.filter((id) => !ids.includes(id)),
+    }))
+    setServerFields((current) => {
+      if (!current.windowIds) return current
+      const next = { ...current }
+      delete next.windowIds
       return next
     })
   }
@@ -227,7 +259,7 @@ function SubmissionForm({ campaign, position, profile }) {
       const index = firstError(failure.fields || {})
       if (index >= 0) showStep(index, true)
       else requestAnimationFrame(() => formRef.current?.querySelector('[role="alert"]')?.focus())
-      // The mock says it without the ID, the PA#4 server adds it: "…position (A01)."
+      // The mock says it without the ID, the server adds it: "…position (A01)."
       if (failure.status === 409 && failure.message.startsWith('You already applied for this position'))
         await findDuplicate()
     } finally {
@@ -263,11 +295,11 @@ function SubmissionForm({ campaign, position, profile }) {
         </div>
         <p>Your application and CV were saved together. Other applications remain separate.</p>
         <div className="btn-row">
-          <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(created.id)}`}>
-            View application {created.id}
-          </Link>
           <Link className="btn" to="/campaign">
             Explore other positions
+          </Link>
+          <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(created.id)}`}>
+            View application {created.id}
           </Link>
         </div>
       </div>
@@ -299,7 +331,7 @@ function SubmissionForm({ campaign, position, profile }) {
           <p>{campaign.instructions}</p>
         </details>
         <ul>
-          <li>PDF CV up to 5 MB</li>
+          <li>PDF CV up to 4 MB</li>
           <li>Up to 300 words</li>
           <li>At least 3 interview windows</li>
         </ul>
@@ -396,7 +428,7 @@ function SubmissionForm({ campaign, position, profile }) {
             <div className="field">
               <label htmlFor="application-cv">CV (PDF)</label>
               <p id="application-cv-help">
-                One nonempty PDF, at most 5 MB. Your CV is accessible only to authorized users.
+                One nonempty PDF, at most 4 MB. Your CV is accessible only to authorized users.
               </p>
               <input
                 {...attrs('cv', 'application-cv-help')}
@@ -433,73 +465,97 @@ function SubmissionForm({ campaign, position, profile }) {
               Choose at least three distinct windows. All times are Vietnam time; your interview is assigned later.
             </p>
 
-            {[...days].map(([date, hours], index) => (
-              <div className="availability-day" key={date}>
-                <strong>{date} · Vietnam time</strong>
-                {index === 0 && minutes !== null && (
-                  <p className="availability-duration">
-                    Times shown are start times. Each window lasts {minutes} {minutes === 1 ? 'minute' : 'minutes'}.
-                  </p>
-                )}
-                {[...hours].map(([hour, windows]) => {
-                  const ids = windows.map((w) => w.id)
-                  const all = ids.every((id) => values.windowIds.includes(id))
-                  const action = all ? 'Clear' : 'Select all'
-                  return (
-                    <div key={hour} className="availability-hour">
-                      <div className="availability-heading">
-                        <strong>{hour}</strong>
-                        <button
-                          type="button"
-                          className="btn"
-                          aria-label={`${action} ${hour} windows on ${date}`}
-                          onClick={() =>
-                            change(
-                              'windowIds',
-                              all
-                                ? values.windowIds.filter((id) => !ids.includes(id))
-                                : [...new Set([...values.windowIds, ...ids])],
-                            )
-                          }
-                        >
-                          {action}
-                        </button>
-                      </div>
-                      <div
-                        className={minutes === null ? 'application-window-grid full-ranges' : 'application-window-grid'}
-                      >
-                        {windows.map((window) => {
-                          const start = clock.format(Date.parse(window.start))
-                          const range = `${start} – ${clock.format(Date.parse(window.end))}`
-                          return (
-                            <label className="application-window" key={window.id}>
-                              <input
-                                type="checkbox"
-                                name="availability"
-                                aria-label={range}
-                                checked={values.windowIds.includes(window.id)}
-                                aria-invalid={fields.windowIds ? true : undefined}
-                                aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
-                                onChange={() =>
-                                  change(
-                                    'windowIds',
-                                    values.windowIds.includes(window.id)
-                                      ? values.windowIds.filter((id) => id !== window.id)
-                                      : [...values.windowIds, window.id],
-                                  )
-                                }
-                              />
-
-                              <span>{minutes === null ? range : start}</span>
-                            </label>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  )
-                })}
+            <div className="time-grid">
+              <div className="btn-row">
+                <button
+                  className="btn"
+                  type="button"
+                  disabled={allSelected}
+                  onClick={() => setWindows(allWindowIds, true)}
+                >
+                  Select all
+                </button>
+                <button
+                  className="btn btn-end"
+                  type="button"
+                  disabled={!values.windowIds.length}
+                  onClick={() => change('windowIds', [])}
+                >
+                  Clear all
+                </button>
               </div>
-            ))}
+              <p className="time-grid-hint">Click a time, drag over several, or click an hour for the whole row.</p>
+              {[...days].map(([date, hours], index) => (
+                <div className="availability-day" key={date}>
+                  <strong>{date} · Vietnam time</strong>
+                  {index === 0 && minutes !== null && (
+                    <p className="availability-duration">
+                      Times shown are start times. Each window lasts {minutes} {minutes === 1 ? 'minute' : 'minutes'}.
+                    </p>
+                  )}
+                  <div
+                    className={minutes === null ? 'time-grid-rows full-ranges' : 'time-grid-rows'}
+                    role="group"
+                    aria-label={`Interview times on ${date}`}
+                    tabIndex={index === 0 && fields.windowIds ? -1 : undefined}
+                    aria-invalid={fields.windowIds ? true : undefined}
+                    aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
+                  >
+                    {[...hours].map(([hour, windows]) => {
+                      const ids = windows.map((w) => w.id)
+                      const all = ids.every((id) => values.windowIds.includes(id))
+                      return (
+                        <div className="time-grid-row" key={hour}>
+                          <button
+                            className="time-grid-hour"
+                            type="button"
+                            aria-label={`${all ? 'Clear' : 'Select'} ${hour} windows on ${date}`}
+                            onClick={() => setWindows(ids, !all)}
+                          >
+                            {hour}
+                          </button>
+                          {windows.map((window) => {
+                            const start = clock.format(Date.parse(window.start))
+                            const range = `${start} – ${clock.format(Date.parse(window.end))}`
+                            const on = values.windowIds.includes(window.id)
+                            return (
+                              <button
+                                key={window.id}
+                                className="time-grid-cell"
+                                type="button"
+                                aria-pressed={on}
+                                aria-label={days.size > 1 ? `${date}, ${range}` : range}
+                                onPointerDown={(event) => {
+                                  handled.current = event.pointerType === 'mouse' && event.button === 0
+                                  if (!handled.current) return
+                                  painting.current = !on
+                                  setWindows([window.id], !on)
+                                }}
+                                onPointerEnter={(event) => {
+                                  if (painting.current === null) return
+                                  if (event.pointerType !== 'mouse' || !(event.buttons & 1)) {
+                                    painting.current = null
+                                    return
+                                  }
+                                  setWindows([window.id], painting.current)
+                                }}
+                                onClick={(event) => {
+                                  // detail 0: keyboard or assistive technology
+                                  if (event.detail && handled.current) return
+                                  setWindows([window.id], !on)
+                                }}
+                              >
+                                {minutes === null ? range : start}
+                              </button>
+                            )
+                          })}
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
             <p className="selection-total" role="status">
               {summary}
             </p>
@@ -567,10 +623,10 @@ function SubmissionForm({ campaign, position, profile }) {
                     : 'Submit application'}
               </button>
             )}
-            <Link className="application-return" to="/applicant/applications">
-              Back to My applications
-            </Link>
           </div>
+          <Link className="application-return" to="/applicant/applications">
+            Back to My applications
+          </Link>
         </form>
       </div>
     </div>

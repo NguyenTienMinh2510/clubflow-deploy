@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { CommunityArt } from '../components/Illustrations.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
@@ -21,10 +21,15 @@ const day = new Intl.DateTimeFormat('en-GB', {
 export default function PublicCampaign({ applicationPath = '/applicant/apply' }) {
   const { data, loading, error, reload } = useApi('/api/campaigns')
   const { user } = useAuth()
-  const campaign = data?.campaigns[0]
+  const [params] = useSearchParams()
+  const campaigns = data?.campaigns ?? []
+  const campaign =
+    campaigns.find((c) => c.id === params.get('campaignId')) ??
+    campaigns.find((c) => c.acceptingApplications) ??
+    campaigns[0]
 
   return (
-    <section className="page campaign-public">
+    <section className="container page campaign-public on-photo">
       {loading ? (
         <>
           <h1>Recruitment campaign</h1>
@@ -44,6 +49,19 @@ export default function PublicCampaign({ applicationPath = '/applicant/apply' })
         </>
       ) : (
         <>
+          {campaigns.length > 1 && (
+            <nav className="campaign-switch" aria-label="Campaigns">
+              {campaigns.map((c) => (
+                <Link
+                  key={c.id}
+                  to={`/campaign?${new URLSearchParams({ campaignId: c.id })}`}
+                  aria-current={c.id === campaign.id ? 'page' : undefined}
+                >
+                  {c.name}
+                </Link>
+              ))}
+            </nav>
+          )}
           <div className="campaign-hero">
             <div className="campaign-hero-copy">
               <div className="campaign-hero-meta">

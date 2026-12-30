@@ -19,6 +19,12 @@ export function notFoundHandler(req, res, next) {
   next(notFound(`No endpoint ${req.method} ${req.baseUrl}${req.path}.`));
 }
 
+// Unique values that another request can take between our check and our write.
+const TAKEN = {
+  campaigns_interview_date_key: { interviewDate: 'Another campaign already interviews on this date.' },
+  interview_windows_pkey: { interviewWindows: 'Another campaign already uses one of these window IDs.' },
+};
+
 // Last middleware. Never sends a stack trace or a database message to the client.
 // Express recognises an error handler by its four parameters, so _next stays.
 export function errorHandler(err, req, res, _next) {
@@ -29,6 +35,8 @@ export function errorHandler(err, req, res, _next) {
   } else if (err.code === '22021' || err.code === '22P05') {
     // PostgreSQL cannot store a NUL character (or another character it cannot convert): the input is wrong.
     err = badRequest({}, 'The request contains a character that cannot be stored.');
+  } else if (err.code === '23505' && TAKEN[err.constraint]) {
+    err = badRequest(TAKEN[err.constraint]);
   }
   if (!(err instanceof ApiError)) {
     console.error(err);

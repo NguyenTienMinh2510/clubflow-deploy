@@ -9,10 +9,15 @@ import InterviewScheduling from './pages/InterviewScheduling.jsx'
 import InterviewerSchedule from './pages/InterviewerSchedule.jsx'
 import InterviewAssessment from './pages/InterviewAssessment.jsx'
 import CampaignEditor from './pages/CampaignEditor.jsx'
+import CreateCampaign from './pages/CreateCampaign.jsx'
+import PublishCampaign from './pages/PublishCampaign.jsx'
 import { ErrorState, Loading } from './components/States.jsx'
 import { BrandMark, HeroRecruitmentIllustration, WorkspaceArt, WorkflowIcon } from './components/Illustrations.jsx'
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
+import SignUp from './pages/SignUp.jsx'
+import Footer from './components/Footer.jsx'
+import SlideLink from './components/SlideLink.jsx'
 import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
 import ApplicationSubmit from './pages/ApplicationSubmit.jsx'
 import MyApplications from './pages/MyApplications.jsx'
@@ -29,10 +34,10 @@ export default function App() {
     <>
       <Header key={pathname} />
       <main className="container">
-        {/* Screen change: a short fade and rise; the content is in the DOM at once */}
+        {/* Screen change: a short fade and rise, unless SlideLink is sliding; the content is in the DOM at once */}
         <motion.div
           key={pathname}
-          initial={{ opacity: 0, y: 8 }}
+          initial={document.documentElement.dataset.slide ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
         >
@@ -40,6 +45,7 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/campaign" element={<PublicCampaign />} />
             <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/sign-up" element={<SignUp />} />
             <Route
               path="/executive/schedule/confirm"
               element={
@@ -65,10 +71,26 @@ export default function App() {
               }
             />
             <Route
+              path="/executive/campaigns/new"
+              element={
+                <RequireRole roles={['executive']}>
+                  <CreateCampaign />
+                </RequireRole>
+              }
+            />
+            <Route
               path="/executive/campaigns/:campaignId/edit"
               element={
                 <RequireRole roles={['executive']}>
                   <CampaignEditor />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="/executive/campaigns/:campaignId/publish"
+              element={
+                <RequireRole roles={['executive']}>
+                  <PublishCampaign />
                 </RequireRole>
               }
             />
@@ -180,9 +202,7 @@ export default function App() {
           </Routes>
         </motion.div>
       </main>
-      <footer className="site-footer">
-        <p className="container">ClubFlow · club recruitment.</p>
-      </footer>
+      <Footer />
     </>
   )
 }
@@ -200,6 +220,7 @@ function Header() {
   const toggle = useRef(null)
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const Brand = user ? Link : SlideLink
   const out = () => {
     signOut()
     navigate('/sign-in')
@@ -216,10 +237,10 @@ function Header() {
           }
         }}
       >
-        <Link className="brand" to={user ? HOME[user.role] : '/'}>
+        <Brand className="brand" to={user ? HOME[user.role] : '/'} {...(!user && { back: true })}>
           <BrandMark />
           <span>ClubFlow</span>
-        </Link>
+        </Brand>
         {user ? (
           <>
             <button
@@ -248,7 +269,7 @@ function Header() {
                   <>
                     <NavLink
                       to="/executive/campaign"
-                      className={({ isActive }) => (isActive || pathname.endsWith('/edit') ? 'active' : '')}
+                      className={({ isActive }) => (isActive || /\/(edit|new|publish)$/.test(pathname) ? 'active' : '')}
                     >
                       Campaign
                     </NavLink>
@@ -288,15 +309,15 @@ function Header() {
               </div>
             </div>
           </>
-        ) : pathname === '/sign-in' ? (
-          <Link className="back-campaign" to="/campaign">
+        ) : pathname === '/sign-in' || pathname === '/sign-up' ? (
+          <SlideLink className="back-campaign" to="/campaign">
             View campaign
-          </Link>
+          </SlideLink>
         ) : (
           <div className="nav-user">
-            <NavLink className="btn btn-primary" to="/sign-in">
+            <SlideLink className="btn btn-primary" to="/sign-in">
               Sign in
-            </NavLink>
+            </SlideLink>
           </div>
         )}
       </nav>
@@ -309,6 +330,12 @@ const ROLE_GROUPS = {
     {
       heading: '01  Campaign setup',
       cards: [
+        {
+          title: 'New campaign',
+          desc: 'Three steps: details and positions, interview times, then publish.',
+          to: '/executive/campaigns/new',
+          cta: 'Create a campaign',
+        },
         {
           title: 'Campaign editor',
           desc: 'Configure campaign dates, instructions, positions, quotas, and publish status.',

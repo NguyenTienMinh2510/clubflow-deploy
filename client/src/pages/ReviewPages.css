@@ -94,3 +94,26 @@
 .confirm-page .row-reason {
   overflow-wrap: anywhere;
 }
+
+.results-page .table-wrap .assessment-details {
+  white-space: normal;
+}
+.assessment-details dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-4);
+}
+.assessment-details dt {
+  color: var(--color-muted);
+}
+.assessment-details dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+}
+.assessment-details .assessment-comment {
+  max-width: var(--measure);
+  margin: var(--space-2) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

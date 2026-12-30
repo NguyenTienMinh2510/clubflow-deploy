@@ -1,7 +1,0 @@
-{
-  "separateNodeProcesses": true,
-  "reseedBetweenProcesses": false,
-  "roomIds": [],
-  "catalogueRooms": 3,
-  "canonicalProjectionMatches": true
-}

@@ -1,7 +1,6 @@
 /* The hero fills the screen between the header and the footer */
 main:has(.landing) {
   display: grid;
-  max-width: none;
   padding: 0;
 }
 
@@ -14,7 +13,6 @@ main:has(.landing) > * {
   display: grid;
   align-items: center;
   min-width: 0;
-  background: var(--color-ink);
   color: var(--color-primary-border);
 }
 
@@ -50,7 +48,11 @@ main:has(.landing) > * {
 }
 
 .landing-copy .btn {
-  padding-inline: var(--space-5);
+  flex: 1 1 auto;
+  min-height: 3.75rem;
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-xl);
 }
 
 .landing .landing-secondary {
@@ -109,6 +111,10 @@ main:has(.landing) > * {
   background: none;
 }
 
+.board-target {
+  grid-area: 4 / 3;
+}
+
 .board-moved {
   position: relative;
   z-index: 1;
@@ -128,6 +134,12 @@ main:has(.landing) > * {
   opacity: 0;
 }
 
+@media (min-width: 480px) {
+  .landing-copy .btn {
+    flex: none;
+  }
+}
+
 @media (min-width: 900px) {
   .landing-inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -140,10 +152,20 @@ main:has(.landing) > * {
   }
 }
 
-/* Once per visit: the clashing interview turns up in red at 09:00, then drops to the free 09:40 slot */
+/* Loops: the clashing interview turns up in red at 09:00, drops to the free 09:40 slot, turns green,
+   then fades out and starts again. Pointing at the board pauses it. */
 @media (prefers-reduced-motion: no-preference) {
-  .board-moved {
-    animation: board-move 2.4s ease-in-out backwards;
+  .board-moved,
+  .board-moved::before,
+  .board-before,
+  .board-after,
+  .board-clash {
+    animation: board-move 5s ease-in-out infinite;
+  }
+
+  .board:hover *,
+  .board:hover *::before {
+    animation-play-state: paused;
   }
 
   .board-moved::before {
@@ -154,35 +176,81 @@ main:has(.landing) > * {
     border-radius: inherit;
     background: var(--color-danger);
     opacity: 0;
-    animation: board-before 2.4s linear backwards;
+    animation-name: board-before;
   }
 
   .board-before {
-    animation: board-before 2.4s linear backwards;
+    animation-name: board-before;
   }
 
   .board-after {
-    animation: board-after 2.4s linear backwards;
+    animation-name: board-after;
+  }
+
+  .board-clash {
+    animation-name: board-clash;
   }
 
   @keyframes board-move {
-    0%,
-    65% {
+    0% {
+      opacity: 0;
       transform: translateY(calc(-2 * (var(--row) + var(--space-2))));
+    }
+
+    5%,
+    28% {
+      opacity: 1;
+      transform: translateY(calc(-2 * (var(--row) + var(--space-2))));
+    }
+
+    44%,
+    92% {
+      opacity: 1;
+      transform: none;
+    }
+
+    98%,
+    100% {
+      opacity: 0;
+      transform: none;
     }
   }
 
   @keyframes board-before {
     0%,
-    88% {
+    44% {
       opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
     }
   }
 
   @keyframes board-after {
     0%,
-    88% {
+    44% {
       opacity: 0;
+    }
+
+    50%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* The interview it clashes with is outlined until the other one moves away */
+  @keyframes board-clash {
+    0%,
+    34%,
+    100% {
+      box-shadow: inset 0 0 0 2px transparent;
+    }
+
+    8%,
+    28% {
+      box-shadow: inset 0 0 0 2px var(--color-danger);
     }
   }
 }

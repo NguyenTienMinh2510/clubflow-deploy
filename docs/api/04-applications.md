@@ -82,7 +82,7 @@ account; unlisted body fields cannot override server-owned identity, ID, time,
 role or screening status. Ignore unlisted multipart fields. The applicant user
 schema in PR #52's version of 01-auth.md supplies name, studentId, faculty,
 email and phone through login and GET /api/auth/me. That profile extension is
-present on PA4 main through M-3 (#117); use the authenticated account projection. C5 shows the first
+present on main through M-3 (#117); use the authenticated account projection. C5 shows the first
 three read-only; email/phone remain editable and are stored for this application,
 without editing the account.
 
@@ -97,9 +97,9 @@ resource lookup -> remaining field validation -> duplicate -> intake -> create.
 Missing identifiers are 400; unknown campaign or a position not belonging to it
 is 404. A valid new application requires a published campaign, now >= opensAt,
 now < closesAt, no closedEarlyAt and a schedule that is not Confirmed. Use the
-authoritative server time (`config.appToday` on PA4), never the browser/host clock.
-The PA4 sample APP_TODAY is 2026-10-20T10:00:00+07:00; clock.json and the
-post-Confirm clock transition describe only the PA3 mock.
+authoritative server time (`config.appToday`), never the browser/host clock.
+The sample APP_TODAY is 2026-10-20T10:00:00+07:00; clock.json and the
+post-Confirm clock transition describe only the mock.
 
 Uniqueness is (applicantId, campaignId, positionId), including CV-rejected
 records. A valid duplicate returns 409 before the intake check and changes
@@ -280,7 +280,7 @@ locks all application/note/screening edits, including same-target retries, with
 409 and no mutation. Intake closure alone does not lock screening. Reads and
 later interview assessments/final decisions remain separate operations.
 
-### PA4 upload fixtures and oversized-CV errors
+### Upload fixtures and oversized-CV errors
 
 For a field-level PDF/size/statement/window violation, retain the existing
 400 VALIDATION_ERROR envelope and named fields, including a CV of 5,242,881
@@ -303,7 +303,7 @@ not claim that a status-only PASS verifies transport.
 
 ## Executable examples
 
-Run this file alone with `--only 04-applications.md`, after a fresh PA4 seed
+Run this file alone with `--only 04-applications.md`, after a fresh seed
 and server start. Do not run 02/03/05/06 examples first. Authentication bootstrap
 uses documented 01 sign-in. The seed already supplies published sab-2026, its
 stable positions/windows, open intake at sample APP_TODAY, schedule none,
@@ -311,7 +311,7 @@ A01–A12 plus studentB/u-studentb's A13 (p-events, submitted).
 
 The valid Student A Events submission is intended to receive sequential fixture
 A14. This is the agreed fixture expectation after seeded A13, not a verified
-PA4 allocator implementation; all clients treat returned IDs as opaque. The
+allocator implementation; all clients treat returned IDs as opaque. The
 POST acknowledgement/list keep opaque IDs, while later A14 requests require
 that fixture allocation. If actual allocation differs, stop and coordinate
 with Minh before claiming this traversal passed. Do not rewrite seed to fit it.
@@ -331,12 +331,12 @@ shortlisted=8, rejected=3. After 26/27: submitted=1, shortlisted=9, rejected=4.
 Example 31 rejects seeded studentB A13 separately; final totals are 14/12,
 submitted=0, shortlisted=9, rejected=5. Only A01–A08/A12 proceed to 05.
 
-These PA4 fixtures intentionally differ from the unchanged PA3 mock (12 seed
+These fixtures intentionally differ from the unchanged mock (12 seed
 applications, no studentB). An original-mock run is a compatibility diagnostic,
-not proof of PA4 acceptance. Run each PA4 file from its own seed; the old
+not proof of acceptance. Run each file from its own seed; the old
 single-process 01–07 traversal is not an acceptance command for these updates.
 
-### P00 Verify fresh PA4 campaign and seed application
+### P00 Verify fresh campaign and seed application
 
 ```http
 GET /api/campaigns/sab-2026
@@ -902,7 +902,7 @@ Content-Type: application/json
 {"application":{"id":"A13","status":"rejected","rejectionReason":null}}
 ```
 
-### 32 Final statistics for the PA4 schedule handoff
+### 32 Final statistics for the schedule handoff
 
 ```http
 GET /api/applications/statistics?campaignId=sab-2026

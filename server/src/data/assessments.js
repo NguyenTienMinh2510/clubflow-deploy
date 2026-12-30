@@ -27,12 +27,10 @@ function queryDate(params, allowDate = false) {
   return date;
 }
 
-async function activeCampaign(db) {
-  // This version has one club and one published active campaign, without an ownership registry.
-  // Fail closed if that canonical context is absent or ambiguous; never authorize arbitrary campaigns.
-  const { rows } = await db.query('SELECT id FROM campaigns WHERE status=$1', ['published']);
-  if (rows.length !== 1) throw new Error('The active campaign is unavailable.');
-  return rows[0].id;
+// In id order, so concurrent requests lock the schedules in the same order.
+async function publishedCampaigns(db) {
+  const { rows } = await db.query('SELECT id FROM campaigns WHERE status=$1 ORDER BY id', ['published']);
+  return rows.map((row) => row.id);
 }
 
 async function schedule(db, campaignId) {
@@ -96,7 +94,7 @@ async function authorize(db, user, id, executiveRead = false) {
   if (!locked[0]) throw missing();
   const row = (await interviews(db, campaignId, id))[0];
   if (!row) throw missing();
-  if (campaignId !== (await activeCampaign(db)) || !canonical(row, state)) throw denied();
+  if (!(await publishedCampaigns(db)).includes(campaignId) || !canonical(row, state)) throw denied();
   if (user.role === 'executive' && executiveRead) {
     if (!(await db.query('SELECT id FROM users WHERE id=$1 AND role=$2', [user.id, 'executive'])).rowCount)
       throw denied();
@@ -131,17 +129,21 @@ const presentAssessment = (row, applicationId) => ({
 export async function readInterviews(user, params) {
   const date = queryDate(params, true);
   return withTransaction(async (db) => {
-    const campaignId = await activeCampaign(db),
-      state = await schedule(db, campaignId);
-    if (state.status !== 'confirmed' || !validTime(state.confirmed_at)) return [];
-    return (await interviews(db, campaignId))
-      .filter(
-        (row) =>
-          canonical(row, state) &&
-          row.interviewer_id === user.id &&
-          (!date || toVN(row.starts_at.getTime()).slice(0, 10) === date),
-      )
-      .map(presentInterview);
+    const mine = [];
+    for (const campaignId of await publishedCampaigns(db)) {
+      const state = await schedule(db, campaignId);
+      if (state.status !== 'confirmed' || !validTime(state.confirmed_at)) continue;
+      mine.push(
+        ...(await interviews(db, campaignId)).filter(
+          (row) =>
+            canonical(row, state) &&
+            row.interviewer_id === user.id &&
+            (!date || toVN(row.starts_at.getTime()).slice(0, 10) === date),
+        ),
+      );
+    }
+    // Campaigns never share an interview date, so the start decides; rows of one campaign keep their order.
+    return mine.sort((a, b) => a.starts_at - b.starts_at).map(presentInterview);
   });
 }
 

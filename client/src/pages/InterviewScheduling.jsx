@@ -1,5 +1,8 @@
+import ColumnFilter, { FilterSummary } from '../components/ColumnFilter.jsx'
 import SelectControl from '../components/SelectControl.jsx'
 import './ReviewPages.css'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import { useCampaign } from '../lib/useCampaign.js'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge.jsx'
@@ -15,6 +18,7 @@ const vietnamTime = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
   hourCycle: 'h23',
 })
+const longDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', dateStyle: 'long' })
 const clock = (value) => vietnamTime.format(new Date(value))
 const statuses = { proposed: 'Proposed', conflict: 'Conflict', unassigned: 'Unassigned', confirmed: 'Confirmed' }
 const editActions = { proposed: 'Edit', conflict: 'Resolve', unassigned: '+ Assign Slot' }
@@ -23,9 +27,13 @@ const requiredSlotMessages = {
   interviewerId: 'Choose an interviewer.',
   roomId: 'Choose a selected room.',
 }
+const noFilters = { search: '', position: '', interviewer: '', room: '', status: '' }
+// Without letter case and Vietnamese marks, so "do duc" finds "Đỗ Đức"
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().trim()
 const slotFields = Object.keys(requiredSlotMessages)
 
-function ScheduleCounts({ rows, confirmed = false }) {
+// Each count is also the filter for its status
+function ScheduleCounts({ rows, confirmed = false, picked, onPick }) {
   return (
     <div className="btn-row" role="group" aria-label="Schedule summary">
       {confirmed ? (
@@ -34,11 +42,16 @@ function ScheduleCounts({ rows, confirmed = false }) {
         Object.entries(statuses)
           .filter(([status]) => status !== 'confirmed')
           .map(([status, label]) => (
-            <StatusBadge
+            <button
               key={status}
-              status={status}
-              label={`${rows.filter((row) => row.status === status).length} ${label}`}
-            />
+              className="count-filter"
+              type="button"
+              disabled={!rows.length}
+              aria-pressed={picked === status}
+              onClick={() => onPick(picked === status ? '' : status)}
+            >
+              <StatusBadge status={status} label={`${rows.filter((row) => row.status === status).length} ${label}`} />
+            </button>
           ))
       )}
     </div>
@@ -47,7 +60,7 @@ function ScheduleCounts({ rows, confirmed = false }) {
 
 export default function InterviewScheduling() {
   const { data, loading, error, reload } = useApi('/api/campaigns')
-  const campaign = data?.campaigns[0]
+  const [campaign, choose] = useCampaign(data?.campaigns)
 
   return (
     <section className="page schedule-page form">
@@ -57,7 +70,10 @@ export default function InterviewScheduling() {
       ) : error ? (
         <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
       ) : campaign ? (
-        <CampaignSchedule campaign={campaign} />
+        <>
+          <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
+          <CampaignSchedule key={campaign.id} campaign={campaign} />
+        </>
       ) : (
         <>
           <ScheduleCounts rows={[]} />
@@ -119,6 +135,7 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
     return { start: params?.start ?? first, end: params?.end ?? last }
   })
   const [edits, setEdits] = useState({})
+  const [filters, setFilters] = useState(noFilters)
   const [action, setAction] = useState(null)
   const [generateError, setGenerateError] = useState(null)
   const [showRequiredErrors, setShowRequiredErrors] = useState(false)
@@ -130,6 +147,19 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
       ? [{ applicationId: row.applicationId, ...draft }]
       : []
   })
+  const updateFilter = (key, value) => setFilters({ ...filters, [key]: value })
+  const choices = (key) => [['', 'All'], ...valuesOf(key).map((value) => [value, value])]
+  // A row being edited stays in view, so an unsaved change is never hidden
+  const visibleRows = rows.filter(
+    (row) =>
+      edits[row.applicationId] ||
+      (plain(`${row.applicantName} ${row.applicationId}`).includes(plain(filters.search)) &&
+        (!filters.position || row.positionTitle === filters.position) &&
+        (!filters.interviewer || row.interviewerName === filters.interviewer) &&
+        (!filters.room || row.roomName === filters.room) &&
+        (!filters.status || row.status === filters.status)),
+  )
+  const valuesOf = (key) => [...new Set(rows.map((row) => row[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b))
   const incompleteRows = new Set(
     pending.filter((row) => slotFields.some((field) => !row[field])).map((row) => row.applicationId),
   )
@@ -137,6 +167,12 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
     .filter((window) => Date.parse(window.end) - Date.parse(window.start) >= setup.slotMinutes * 60_000)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
     .map((window) => ({ value: window.start, label: clock(window.start) }))
+  // Interviews only fit inside offered windows, so their edges are the only useful limits
+  const rangeOptions = (side) =>
+    [...new Set([...setup.interviewWindows.map((window) => clock(window[side])), range[side]])]
+      .filter(Boolean)
+      .sort()
+      .map((value) => ({ value, label: value }))
   const roomOptions = rooms
     .filter((room) => setup.roomIds.includes(room.id))
     .map(({ id, name }) => ({ value: id, label: name }))
@@ -231,22 +267,24 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
 
   return (
     <>
-      {!confirmed && (
-        <form className="card form" onSubmit={generate} noValidate>
-          <h2>Create a draft</h2>
-          <div className="schedule-fields">
-            <Field
-              id="schedule-date"
-              label="Interview date"
-              type="date"
-              value={setup.interviewDate}
-              readOnly
-              error={generateError?.fields?.date}
-            />
+      <div className="card schedule-summary">
+        <div className="schedule-title">
+          <h2>{campaign.name}</h2>
+          {status !== 'none' && <StatusBadge status={status} />}
+        </div>
+        <p>
+          Interviews on {longDate.format(new Date(`${setup.interviewDate}T00:00:00Z`))}, {setup.slotMinutes} minutes
+          each, Vietnam time.{' '}
+          {!confirmed && (
+            <Link to={`/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`}>Change in Setup</Link>
+          )}
+        </p>
+        {!confirmed && (
+          <form className="schedule-fields" onSubmit={generate} noValidate>
             <Field
               id="schedule-start"
               label="Earliest start"
-              type="time"
+              options={rangeOptions('start')}
               disabled={Boolean(action)}
               value={range.start}
               onChange={(e) => changeRange('start', e.target.value)}
@@ -255,45 +293,48 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
             <Field
               id="schedule-end"
               label="Latest end"
-              type="time"
+              options={rangeOptions('end')}
               disabled={Boolean(action)}
               value={range.end}
               onChange={(e) => changeRange('end', e.target.value)}
               error={generateError?.fields?.end}
             />
-            <Field
-              id="schedule-length"
-              label="Slot length (minutes)"
-              type="number"
-              value={setup.slotMinutes}
-              readOnly
-              error={generateError?.fields?.slotMinutes}
-            />
-          </div>
-          <p>Times use Vietnam time. Change the date or slot length in Interview Setup.</p>
-          {generateError?.message && (
-            <p className="alert" role="alert">
-              {generateError.message}
-            </p>
-          )}
-          <div className="btn-row">
             <button className="btn btn-primary" disabled={Boolean(action) || pending.length > 0}>
               {action === 'generate' ? 'Generating…' : 'Generate Draft'}
             </button>
-          </div>
-          {pending.length > 0 && <p>Save or cancel your slot edits before generating another draft.</p>}
-        </form>
-      )}
-      <div className="card">
-        <h2>{campaign.name}</h2>
-        {status !== 'none' && (
-          <p>
-            <StatusBadge status={status} />
+          </form>
+        )}
+        {generateError?.message && (
+          <p className="alert" role="alert">
+            {[generateError.message, generateError.fields?.date, generateError.fields?.slotMinutes]
+              .filter(Boolean)
+              .join(' ')}
           </p>
         )}
-        <ScheduleCounts rows={rows} confirmed={confirmed} />
+        {!confirmed && pending.length > 0 && <p>Save or cancel your slot edits before generating another draft.</p>}
+        <ScheduleCounts
+          rows={rows}
+          confirmed={confirmed}
+          picked={filters.status}
+          onPick={(value) => setFilters({ ...filters, status: value })}
+        />
       </div>
       {confirmed && <p role="status">The confirmed schedule is read-only.</p>}
+      {rows.length > 0 && (
+        <FilterSummary
+          filters={[
+            ['search', 'Search', filters.search],
+            ['position', 'Position', filters.position],
+            ['interviewer', 'Interviewer', filters.interviewer],
+            ['room', 'Room', filters.room],
+            ['status', 'Status', statuses[filters.status]],
+          ]}
+          onRemove={(key) => updateFilter(key, '')}
+          onClear={() => setFilters(noFilters)}
+        >
+          Showing {visibleRows.length} of {rows.length} interviews
+        </FilterSummary>
+      )}
       {rows.length ? (
         <form className="form" onSubmit={save} noValidate>
           <div className="table-wrap schedule-slots" tabIndex={0} role="region" aria-label="Interview slots">
@@ -301,16 +342,71 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
               <caption className="visually-hidden">Interview slots grouped by application</caption>
               <thead>
                 <tr>
-                  <th scope="col">Application</th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Application"
+                      active={filters.search || filters.position}
+                      options={choices('positionTitle')}
+                      value={filters.position}
+                      onChange={(value) => updateFilter('position', value)}
+                    >
+                      <div className="field">
+                        <label htmlFor="slots-search">Search</label>
+                        <input
+                          id="slots-search"
+                          type="search"
+                          placeholder="Name or application ID"
+                          value={filters.search}
+                          onChange={(e) => updateFilter('search', e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') e.preventDefault()
+                          }}
+                        />
+                      </div>
+                      <strong>Position</strong>
+                    </ColumnFilter>
+                  </th>
                   <th scope="col">Time</th>
-                  <th scope="col">Interviewer</th>
-                  <th scope="col">Room</th>
-                  <th scope="col">Status</th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Interviewer"
+                      active={filters.interviewer}
+                      options={choices('interviewerName')}
+                      value={filters.interviewer}
+                      onChange={(value) => updateFilter('interviewer', value)}
+                    />
+                  </th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Room"
+                      active={filters.room}
+                      options={choices('roomName')}
+                      value={filters.room}
+                      onChange={(value) => updateFilter('room', value)}
+                    />
+                  </th>
+                  <th scope="col">
+                    <ColumnFilter
+                      label="Status"
+                      active={filters.status}
+                      options={[
+                        ['', 'All statuses'],
+                        ...Object.entries(statuses).filter(([key]) => confirmed === (key === 'confirmed')),
+                      ]}
+                      value={filters.status}
+                      onChange={(value) => updateFilter('status', value)}
+                    />
+                  </th>
                   {!confirmed && <th scope="col">Actions</th>}
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => {
+                {visibleRows.length === 0 && (
+                  <tr>
+                    <td colSpan={confirmed ? 5 : 6}>No interview matches these filters.</td>
+                  </tr>
+                )}
+                {visibleRows.map((row) => {
                   const { applicationId } = row
                   const edit = !confirmed && edits[applicationId]
                   const index = saveFeedback?.ids.indexOf(applicationId)
@@ -412,18 +508,21 @@ function ScheduleWorkspace({ campaign, path, schedule, setSchedule, setup, inter
             saveFeedback && <ErrorState error={saveFeedback.error} title="Changes could not be saved" />
           )}
           <div className="btn-row">
-            {!confirmed && (
-              <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
-                {action === 'save' ? 'Saving…' : 'Save Changes'}
-              </button>
-            )}
             <button className="btn" type="button" onClick={() => exportSchedule(schedule)} disabled={Boolean(action)}>
               Export CSV
             </button>
             {!action && pending.length === 0 && (
-              <Link className="btn" to="/executive/schedule/confirm">
+              <Link
+                className="btn btn-end"
+                to={`/executive/schedule/confirm?campaignId=${encodeURIComponent(campaign.id)}`}
+              >
                 {confirmed ? 'View confirmed schedule' : 'Continue to schedule confirmation'}
               </Link>
+            )}
+            {!confirmed && (
+              <button className="btn btn-primary" disabled={Boolean(action) || !pending.length}>
+                {action === 'save' ? 'Saving…' : 'Save Changes'}
+              </button>
             )}
           </div>
         </form>

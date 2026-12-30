@@ -1,6 +1,6 @@
 # Campaigns — C1 and C3
 
-Owner: Pham Nhut Anh. Original contract: issue #28; PA4 contract checkpoint: issue #94, 2026-12-01. The PA3 mock is implemented; acceptance of a database-backed PA4 server is recorded separately. Sources: business description v1.1 BR-01–04/14; FRONTEND.md Q-02/Q-03; shared API conventions. Resource lists use named keys. Executive paths are retained from prep #27 because PR #52 already calls Close Applications; permission always comes from the token, never the path spelling.
+Sources: business description v1.1 BR-01–04/14; FRONTEND.md Q-02/Q-03; shared API conventions. Resource lists use named keys. Executive paths are retained from prep #27 because PR #52 already calls Close Applications; permission always comes from the token, never the path spelling.
 
 ## Endpoints
 
@@ -8,13 +8,46 @@ Owner: Pham Nhut Anh. Original contract: issue #28; PA4 contract checkpoint: iss
 |---|---|---|---|
 | GET | /api/campaigns | anyone | 200 {campaigns: CampaignPublic[]} |
 | GET | /api/campaigns/:campaignId | anyone | 200 {campaign: CampaignPublic} |
+| GET | /api/executive/campaigns | executive | 200 {now, campaigns: CampaignSummary[]} |
+| POST | /api/executive/campaigns | executive | 201 {campaign: CampaignEditable} |
 | GET | /api/executive/campaigns/:campaignId | executive | 200 {campaign: CampaignEditable} |
 | PUT | /api/executive/campaigns/:campaignId/draft | executive | 200 {campaign: CampaignEditable} |
 | POST | /api/executive/campaigns/:campaignId/preview | executive | 200 {campaign: Preview} |
 | POST | /api/executive/campaigns/:campaignId/publish | executive | 200 {campaign: CampaignEditable} |
 | POST | /api/executive/campaigns/:campaignId/close-applications | executive | 200 {campaign: CampaignPublic} |
 
-There is one campaign. These endpoints do not introduce multi-club management or concurrent campaigns. The existing endpoints are registered in the coordinator-owned docs/api/README.md and consumed by the PA3 client. Any future endpoint change still needs contract review and consumer coordination before implementation.
+A club can run several campaigns. Each has its own positions, setup, applications, schedule and results. There is no multi-club management. The existing endpoints are registered in the coordinator-owned docs/api/README.md and consumed by the client. Any future endpoint change still needs contract review and consumer coordination before implementation.
+
+## List and create campaigns
+
+`GET /api/executive/campaigns` returns every campaign, drafts included. CampaignSummary = {id,name,status,interviewDate}; name and status are those of the saved working draft when there is one. `now` is the server's authoritative clock, so a new form can start from it. Order: opensAt, then id; `GET /api/campaigns` uses the same order.
+
+`POST /api/executive/campaigns` creates an empty draft with a 20-minute slot length, every room selected, no positions, no offered windows and no interviewers. The campaign is not public until Publish. Body, all required, nothing else accepted:
+
+| Field | Rule |
+|---|---|
+| club, name | nonblank strings, trimmed |
+| opensAt, closesAt | offset timestamps, opensAt < closesAt |
+| interviewDate | YYYY-MM-DD, after the acceptance period, not the interview date of another campaign |
+
+Two campaigns never share an interview date (also checked when the setup in 03 is saved: 400 `fields.interviewDate`). So a room, an interviewer or an applicant cannot be booked twice by two campaigns.
+
+Errors: 401, 403, 400 `VALIDATION_ERROR` with `fields`, 500.
+
+```http
+POST /api/executive/campaigns
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"club":"Student Activities Board (SAB)","name":" ","opensAt":"2026-11-10T00:00:00+07:00","closesAt":"2026-11-20T23:59:00+07:00","interviewDate":"2026-11-07"}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error":{"code":"VALIDATION_ERROR","message":"Some fields are not valid.","fields":{"name":"Enter the campaign name.","interviewDate":"Interview date must be after the acceptance period."}}}
+```
 
 ## Schemas
 
@@ -79,19 +112,19 @@ Error body is exactly the shared {error:{code,message,fields?}}; only 400 carrie
 
 POST close-applications accepts no body or {}. It requires Executive and a published campaign. Unknown input fields are 400. If currently accepting, set closedEarlyAt=now() and return acceptingApplications=false, preserving configured closesAt and all existing applications. Before opening/draft -> 409; naturally closed or already closed early -> 200 without changing the original timestamp; confirmed -> 409. No reopen endpoint. This is an explicit user action; UI asks confirmation and does not trigger it merely by reading a page.
 
-The successful Close example is executed in 05-schedule.md AFTER 04's successful application examples, following the integration change proposed in PR #52. Do not add a successful early Close in 02: all files run on ONE mock, so doing so would invalidate file 04. This is the integrated PA3 placement and supersedes the older placement sentence in issue #28. 02 includes unauthorized/invalid close examples that do not close the campaign; 05 covers the successful endpoint and read-only lifecycle errors.
+The successful Close example is executed in 05-schedule.md AFTER 04's successful application examples, following the integration change proposed in PR #52. Do not add a successful early Close in 02: all files run on ONE mock, so doing so would invalidate file 04. This is the integrated placement and supersedes the older placement sentence in issue #28. 02 includes unauthorized/invalid close examples that do not close the campaign; 05 covers the successful endpoint and read-only lifecycle errors.
 
-## PA4 persistence and fresh-seed boundary
+## Persistence and fresh-seed boundary
 
-The wire contract stays the same when moving from the PA3 in-memory mock to the PA4 Express server. Minh owns the database schema, seed, authentication and clock configuration (#115); this file does not prescribe SQL column names or add a reset/clock-control endpoint. Public campaign content, the independent saved working draft, stable position identities and the canonical setup must survive a server restart without reseeding. Preview remains non-persistent. A failed save/publication must preserve both saved versions and setup, including when requests run concurrently.
+The wire contract stays the same when moving from the in-memory mock to the Express server. Minh owns the database schema, seed, authentication and clock configuration (#115); this file does not prescribe SQL column names or add a reset/clock-control endpoint. Public campaign content, the independent saved working draft, stable position identities and the canonical setup must survive a server restart without reseeding. Preview remains non-persistent. A failed save/publication must preserve both saved versions and setup, including when requests run concurrently.
 
-For this file's standalone sequence, start from the published `sab-2026` scenario with its existing position/window IDs, an open intake according to the shared server clock, existing applications that activate the date/window locks, and an unconfirmed schedule. The sequence saves its own working draft and performs its own valid publication; it does not depend on running 03 or any other resource sequence first. `{{token:exec}}` is resolved through the checker's existing authentication bootstrap. Tokens come from the target server's sign-in response; the PA3 mock's token spelling is not a PA4 JWT specification.
+For this file's standalone sequence, start from the published `sab-2026` scenario with its existing position/window IDs, an open intake according to the shared server clock, existing applications that activate the date/window locks, and an unconfirmed schedule. The sequence saves its own working draft and performs its own valid publication; it does not depend on running 03 or any other resource sequence first. `{{token:exec}}` is resolved through the checker's existing authentication bootstrap. Tokens come from the target server's sign-in response; the mock's token spelling is not a JWT specification.
 
-The added PA4 `studentB` application does not require renumbering examples here: this file neither creates an application nor asserts a newly allocated application ID. Keep the established campaign, position and window identities. Confirm these preconditions against the actual #115 seed before claiming PA4 backend acceptance; a passing PA3 mock check is only the contract baseline.
+The added `studentB` application does not require renumbering examples here: this file neither creates an application nor asserts a newly allocated application ID. Keep the established campaign, position and window identities. Confirm these preconditions against the actual #115 seed before claiming backend acceptance; a passing mock check is only the contract baseline.
 
 ## Executable examples
 
-Run in file order on a fresh normal mock, independently of other resource sequences. Ellipsis wildcards are used only in expected responses. The existing published seed retains its exact position/window IDs and dates through the normal sequence. Additional fresh-state boundaries are listed after the sequence. For the PA4 backend, reseed before this file and verify the preconditions above.
+Run in file order on a fresh normal mock, independently of other resource sequences. Ellipsis wildcards are used only in expected responses. The existing published seed retains its exact position/window IDs and dates through the normal sequence. Additional fresh-state boundaries are listed after the sequence. For the backend, reseed before this file and verify the preconditions above.
 
 ### 01 Public collection
 
@@ -105,6 +138,20 @@ Content-Type: application/json
 
 {"campaigns": [{"id":"sab-2026","status":"published","acceptingApplications":true, …}]}
 ```
+### Every campaign, for the executive
+
+```http
+GET /api/executive/campaigns
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"now":"2026-10-20T10:00:00+07:00","campaigns":[{"id":"sab-2026","name":"SAB Recruitment 2026","status":"published","interviewDate":"2026-11-07"}]}
+```
+
 ### 02 Public detail
 
 ```http
@@ -586,7 +633,7 @@ Content-Type: application/json
 {"error":{"code":"VALIDATION_ERROR","message":"The body is not valid JSON.","fields":{}}}
 ```
 
-After file 05 has confirmed the schedule, the following request is expected to return 409. It is shown as an isolated phase check, not an http block in 02's executable sequence: POST /api/executive/campaigns/sab-2026/close-applications with token exec -> {error:{code:CONFLICT,message:"The schedule is confirmed and read-only."}}. Likewise PUT draft, POST preview and POST publish are refused after confirmation without modifying data. The PA3 boundary evidence is recorded in brief/pa3/C3-verification-24127014.md and brief/pa3/C4-verification-24127014.md. Re-run these boundaries against the PA4 database-backed routes; historical mock acceptance does not establish PA4 acceptance.
+After file 05 has confirmed the schedule, the following request is expected to return 409. It is shown as an isolated phase check, not an http block in 02's executable sequence: POST /api/executive/campaigns/sab-2026/close-applications with token exec -> {error:{code:CONFLICT,message:"The schedule is confirmed and read-only."}}. Likewise PUT draft, POST preview and POST publish are refused after confirmation without modifying data.
 
 The Executive can save incomplete initial data as a working draft and Publish it later under the schemas above. The default seed is published already; replaying initial publication from that seed must not destroy 04's applications. A separate coordinated initial-state fixture is needed to demonstrate that transition independently; it is not an extra campaign endpoint.
 
@@ -607,7 +654,7 @@ The seven endpoint rows are registered in docs/api/README.md. Minh retains owner
 
 ## Isolated C3 -> C4 -> Public regression (before first application)
 
-Scenario data: brief/pa3/fixtures/C3-C4-public-24127014.json. This is an explicit fixture description for a later A3 run, NOT an installed/reset API, NOT a second campaign and NOT a claim that the server has passed. A separate fresh fixture has the SAME sab-2026 identity, no applications and no schedule draft; the default 12-application sequence above must not be modified to run it. This section uses text blocks rather than executable http blocks so the teacher's default 01–07 traversal cannot accidentally change its fixture.
+Scenario data. A separate fresh fixture has the SAME sab-2026 identity, no applications and no schedule draft; the default 12-application sequence above must not be modified to run it. This section uses text blocks rather than executable http blocks so the default 01–07 traversal cannot accidentally change its fixture.
 
 1. GET Executive campaign -> snapshot A. Save a working draft with a changed name and A assertions; Preview shows the name, but public content still has its previous name.
 2. PUT C4 setup with snapshot B (interviewDate 2026-11-08; new offered window IDs/times in the JSON fixture); expect 200 setup B. This is allowed only in this no-application/no-draft fixture.
@@ -630,7 +677,7 @@ The same stale response is required for PUT .../draft and POST .../preview. Thes
 
 ## Isolated assigned-position deletion regression
 
-Fixture: brief/pa3/fixtures/C3-C4-position-reference-24127014.json. This is PLANNED_NOT_EXECUTED until A3 implements the API; no reset endpoint or change to the default seed is introduced. The default seed has applications for all positions, which would mask this assignment-only guard. Use a separate in-memory test fixture with no applications, the seed windows and an extra published position p-spare assigned to u-int-content.
+The default seed has applications for all positions, which would mask this assignment-only guard. Use a separate in-memory test fixture with no applications, the seed windows and an extra published position p-spare assigned to u-int-content.
 
 1. Read public campaign, Executive working draft and setup; capture complete snapshots.
 2. POST Publish with the complete fixture payload, omitting p-spare but preserving current setup assertions. Expect 409 with the exact assignment-reference message above, without fields.
@@ -639,4 +686,4 @@ Fixture: brief/pa3/fixtures/C3-C4-position-reference-24127014.json. This is PLAN
 5. Retry the same Publish payload; expect 200, p-spare absent from public/Executive positions, all assignment IDs still resolve.
 6. On a separate initial-unpublished fixture, persist a draft row, assign it in C4, then try removing it through PUT draft: expect the same 409 and unchanged snapshots. On the published fixture, a newly saved draft-only row is not selectable in C4 (400 assignments[i].positionIds[j]) until published. Preview cannot allocate a selectable position ID.
 
-The JSON records explicit request bodies and assertions for A3. These isolated cases are outside the default teacher HTTP traversal so they cannot erase the applications needed by 04/05.
+The JSON records explicit request bodies and assertions for A3. These isolated cases are outside the default HTTP traversal so they cannot erase the applications needed by 04/05.

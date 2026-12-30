@@ -1,0 +1,11 @@
+/*
+!api
+!client
+!mock
+!server
+!vercel.json
+.env*
+node_modules
+client/dist
+client/test
+server/test

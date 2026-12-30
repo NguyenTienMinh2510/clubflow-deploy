@@ -1,0 +1,26 @@
+.date-time {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.date-time > legend {
+  padding: 0;
+  color: var(--color-text);
+  font-weight: 650;
+}
+.date-time-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-3);
+}
+.date-time .field label {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.date-time :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}

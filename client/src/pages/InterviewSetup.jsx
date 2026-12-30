@@ -1,11 +1,18 @@
 import SelectControl from '../components/SelectControl.jsx'
 import { revealFormErrors } from './revealFormErrors.js'
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import { useApi } from '../lib/useApi.js'
+import { openCalendar } from '../lib/openCalendar.js'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import CampaignSteps from '../components/CampaignSteps.jsx'
+import FormSection from '../components/FormSection.jsx'
+import TimeGrid from '../components/TimeGrid.jsx'
+import { coversRanges, mergeRanges, moveToDate, resizeWindows, setAvailability, setWindows } from '../lib/timeRanges.js'
+import { useCampaign } from '../lib/useCampaign.js'
 import './InterviewSetup.css'
 import './CampaignSetupForms.css'
 
@@ -13,27 +20,43 @@ const localTime = (value) => (value ? new Date(Date.parse(value) + 7 * 60 * 60 *
 const offsetTime = (value) => (value ? `${value.length === 16 ? value + ':00' : value}+07:00` : null)
 const fieldId = (name) => `setup-${name.replace(/[^\w-]/g, '-')}`
 function editable(setup) {
+  const interviewWindows = setup.interviewWindows.map((w) => ({
+    ...w,
+    start: localTime(w.start),
+    end: localTime(w.end),
+  }))
   return {
     interviewDate: setup.interviewDate || '',
     slotMinutes: setup.slotMinutes,
     roomIds: [...setup.roomIds],
-    interviewWindows: setup.interviewWindows.map((w) => ({ ...w, start: localTime(w.start), end: localTime(w.end) })),
-    assignments: setup.assignments.map((a) => ({
-      ...a,
-      positionIds: [...a.positionIds],
-      availability: a.availability.map((r) => ({ start: localTime(r.start), end: localTime(r.end) })),
-    })),
+    interviewWindows,
+    assignments: setup.assignments.map((a) => {
+      const availability = a.availability.map((r) => ({ start: localTime(r.start), end: localTime(r.end) }))
+      return {
+        ...a,
+        positionIds: [...a.positionIds],
+        availability,
+        allWindows: coversRanges(availability, interviewWindows),
+      }
+    }),
   }
 }
 function payload(form) {
   return {
     ...form,
     interviewWindows: form.interviewWindows.map((w) => ({ ...w, start: offsetTime(w.start), end: offsetTime(w.end) })),
-    assignments: form.assignments.map((a) => ({
-      ...a,
-      availability: a.availability.map((r) => ({ start: offsetTime(r.start), end: offsetTime(r.end) })),
+    assignments: form.assignments.map(({ interviewerId, positionIds, availability }) => ({
+      interviewerId,
+      positionIds,
+      availability: availability.map((r) => ({ start: offsetTime(r.start), end: offsetTime(r.end) })),
     })),
   }
+}
+const initialOpen = (assignments) =>
+  new Set(assignments.filter((a) => !a.positionIds.length || !a.availability.length).map((a) => a.interviewerId))
+const syncAllWindows = (assignments, windows) => {
+  const merged = mergeRanges(windows)
+  return assignments.map((a) => (a.allWindows ? { ...a, availability: merged } : a))
 }
 function validate(form, campaign) {
   const fields = {}
@@ -68,8 +91,9 @@ function validate(form, campaign) {
 export default function InterviewSetup({ campaignId: suppliedId }) {
   const params = useParams(),
     id = suppliedId || params.campaignId
-  const list = useApi(id ? null : '/api/campaigns')
-  const selected = id || list.data?.campaigns[0]?.id
+  const list = useApi(id ? null : '/api/executive/campaigns')
+  const [current, choose] = useCampaign(list.data?.campaigns)
+  const selected = id || current?.id
   if (!selected)
     return (
       <section className="page">
@@ -85,9 +109,15 @@ export default function InterviewSetup({ campaignId: suppliedId }) {
         )}
       </section>
     )
-  return <LoadSetup key={selected} id={selected} />
+  return (
+    <LoadSetup
+      key={selected}
+      id={selected}
+      picker={<CampaignPicker campaigns={list.data?.campaigns} campaign={current} onChoose={choose} />}
+    />
+  )
 }
-function LoadSetup({ id }) {
+function LoadSetup({ id, picker }) {
   const path = `/api/executive/campaigns/${encodeURIComponent(id)}`
   const executive = useApi(path),
     published = useApi(`/api/campaigns/${encodeURIComponent(id)}`)
@@ -100,6 +130,7 @@ function LoadSetup({ id }) {
   return (
     <section className="page interview-setup">
       <h1>Interview setup</h1>
+      {picker}
       {loading ? (
         <Loading label="Loading interview setup and resources" />
       ) : failed.length ? (
@@ -110,6 +141,7 @@ function LoadSetup({ id }) {
         />
       ) : (
         <SetupForm
+          isDraft={executive.data.campaign.status === 'draft'}
           campaign={published.error ? executive.data.campaign : published.data.campaign}
           setup={setup.data.setup}
           path={`${path}/interview-setup`}
@@ -121,9 +153,12 @@ function LoadSetup({ id }) {
     </section>
   )
 }
-function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
+// isDraft: the campaign has unpublished changes, also when an earlier version is already public
+function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSetup }) {
   const { token } = useAuth()
+  const navigate = useNavigate()
   const [form, setForm] = useState(() => editable(setup))
+  const [openCards, setOpenCards] = useState(() => initialOpen(editable(setup).assignments))
   const [tried, setTried] = useState(false),
     [serverFields, setServerFields] = useState({})
   const [message, setMessage] = useState(''),
@@ -144,15 +179,39 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
     )
   }
   const change = (key, value) => update((current) => ({ ...current, [key]: value }), key)
-  function changeWindow(i, key, value) {
-    update(
-      (current) => ({
+  // Windows and availability follow the interview date
+  function changeDate(date) {
+    update((current) => {
+      if (!date) return { ...current, interviewDate: '' }
+      const interviewWindows = moveToDate(current.interviewWindows, date)
+      const merged = mergeRanges(interviewWindows)
+      return {
         ...current,
-        interviewWindows: current.interviewWindows.map((w, index) => (index === i ? { ...w, [key]: value } : w)),
-      }),
-      `interviewWindows[${i}].${key}`,
-    )
+        interviewDate: date,
+        interviewWindows,
+        assignments: current.assignments.map((a) => ({
+          ...a,
+          availability: a.allWindows ? merged : moveToDate(a.availability, date),
+        })),
+      }
+    }, 'interviewDate')
   }
+  function changeLength(slotMinutes) {
+    update((current) => {
+      if (setup.locks.interviewWindows) return { ...current, slotMinutes }
+      const interviewWindows = resizeWindows(current.interviewWindows, slotMinutes)
+      return {
+        ...current,
+        slotMinutes,
+        interviewWindows,
+        assignments: syncAllWindows(current.assignments, interviewWindows),
+      }
+    }, 'slotMinutes')
+  }
+  const errorsUnder = (prefix) =>
+    Object.entries(fields)
+      .filter(([key]) => key === prefix || key.startsWith(prefix + '['))
+      .map(([, message]) => message)
   function changeAssignment(i, fn, prefix = '') {
     update(
       (current) => ({ ...current, assignments: current.assignments.map((a, index) => (index === i ? fn(a) : a)) }),
@@ -162,6 +221,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
   async function save(event) {
     event.preventDefault()
     const element = event.currentTarget
+    const next = event.nativeEvent.submitter?.value === 'next'
     if (saving || readOnly) return
     setTried(true)
     setMessage('')
@@ -171,8 +231,11 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
     setSaving(true)
     try {
       const result = await api(path, { method: 'PUT', token, body: payload(form) })
+      if (next) return navigate(`/executive/campaigns/${encodeURIComponent(campaign.id)}/publish`)
+      const saved = editable(result.setup)
       setSetup(result.setup)
-      setForm(editable(result.setup))
+      setForm(saved)
+      setOpenCards(initialOpen(saved.assignments))
       setTried(false)
       setNotice('Interview setup saved. Campaign and scheduling reads use these saved values.')
     } catch (error) {
@@ -189,8 +252,10 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
     setMessage('')
     try {
       const result = await api(path, { token })
+      const next = editable(result.setup)
       setSetup(result.setup)
-      setForm(editable(result.setup))
+      setForm(next)
+      setOpenCards(initialOpen(next.assignments))
       setServerFields({})
       setTried(false)
       setNotice('Saved interview setup loaded.')
@@ -203,6 +268,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
   const checked = (values, id) => (values.includes(id) ? values.filter((v) => v !== id) : [...values, id])
   return (
     <>
+      {isDraft && <CampaignSteps campaignId={campaign.id} step={2} />}
       <p>{campaign.name} · All times use Vietnam time.</p>
       {readOnly ? (
         <p role="status">Interview setup is read-only after schedule confirmation.</p>
@@ -217,10 +283,14 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
       <form className="form" onSubmit={save} noValidate>
         <fieldset className="form" disabled={saving || readOnly}>
           <legend className="visually-hidden">Interview resources</legend>
-          <div className="card form">
-            <h2>
-              <span className="section-number">01</span> Interview configuration
-            </h2>
+          <FormSection
+            id="setup-times"
+            icon="clock"
+            title="Interview times"
+            hint="Applicants choose from these."
+            state={form.interviewWindows.length ? `${form.interviewWindows.length} offered` : 'None yet'}
+            done={form.interviewWindows.length > 0}
+          >
             <div className="setup-field-grid">
               <SetupField
                 name="interviewDate"
@@ -229,7 +299,8 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                 value={form.interviewDate}
                 error={fields.interviewDate}
                 readOnly={setup.locks.interviewDate}
-                onChange={(e) => change('interviewDate', e.target.value)}
+                onClick={openCalendar}
+                onChange={(e) => changeDate(e.target.value)}
               />
               <div className="field">
                 <label htmlFor="setup-slotMinutes">Slot length (minutes)</label>
@@ -238,7 +309,7 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                   value={form.slotMinutes}
                   aria-invalid={fields.slotMinutes ? true : undefined}
                   aria-describedby={fields.slotMinutes ? 'setup-slot-error' : undefined}
-                  onChange={(e) => change('slotMinutes', Number(e.target.value))}
+                  onChange={(e) => changeLength(Number(e.target.value))}
                 >
                   {[15, 20, 30].map((value) => (
                     <option key={value} value={value}>
@@ -253,102 +324,56 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                 )}
               </div>
             </div>
-          </div>
-          <div className="setup-columns">
-            <section className="card form">
-              <h2>
-                <span className="section-number">02</span> Offered windows
-              </h2>
-              {!form.interviewWindows.length && (
-                <EmptyState title="No offered windows">
-                  <p>Add a window before saving this setup.</p>
-                </EmptyState>
-              )}
-              {fields.interviewWindows && <p className="field-error">{fields.interviewWindows}</p>}
-              {setup.locks.interviewWindows &&
-              !Object.keys(fields).some((key) => key.startsWith('interviewWindows[')) ? (
-                <ol className="locked-windows" aria-label="Saved windows">
-                  {form.interviewWindows.map((w) => (
-                    <li key={w.id}>
-                      <time dateTime={w.start}>{w.start.slice(11, 16)}</time> –{' '}
-                      <time dateTime={w.end}>{w.end.slice(11, 16)}</time>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <>
-                  {form.interviewWindows.map((w, i) => (
-                    <fieldset className="form setup-range" key={w.id}>
-                      <legend>Window {i + 1}</legend>
-                      <div className="setup-field-grid">
-                        {['start', 'end'].map((side) => (
-                          <SetupField
-                            key={side}
-                            name={`interviewWindows[${i}].${side}`}
-                            label={
-                              <>
-                                <span className="visually-hidden">Window {i + 1} </span>
-                                {side === 'start' ? 'Start' : 'End'}
-                              </>
-                            }
-                            type="datetime-local"
-                            step="1"
-                            value={w[side]}
-                            error={fields[`interviewWindows[${i}].${side}`]}
-                            readOnly={setup.locks.interviewWindows}
-                            onChange={(e) => changeWindow(i, side, e.target.value)}
-                          />
-                        ))}
-                      </div>
-                      <button
-                        className="btn"
-                        type="button"
-                        disabled={setup.locks.interviewWindows}
-                        onClick={() =>
-                          change(
-                            'interviewWindows',
-                            form.interviewWindows.filter((_, index) => index !== i),
-                          )
-                        }
-                      >
-                        Remove window {i + 1}
-                      </button>
-                    </fieldset>
-                  ))}
-                  <button
-                    className="btn"
-                    type="button"
-                    disabled={setup.locks.interviewWindows}
-                    onClick={() =>
-                      change('interviewWindows', [
-                        ...form.interviewWindows,
-                        { id: `w-${crypto.randomUUID()}`, start: '', end: '' },
-                      ])
-                    }
-                  >
-                    Add window
-                  </button>
-                </>
-              )}
-              <p>
-                Appointments must fit a window selected by the applicant and the interviewer's availability; a longer
-                slot may leave an application Unassigned.
-              </p>
-            </section>
+            {setup.locks.interviewWindows && !Object.keys(fields).some((key) => key.startsWith('interviewWindows[')) ? (
+              <ol className="locked-windows" aria-label="Saved windows">
+                {form.interviewWindows.map((w) => (
+                  <li key={w.id}>
+                    <time dateTime={w.start}>{w.start.slice(11, 16)}</time> –{' '}
+                    <time dateTime={w.end}>{w.end.slice(11, 16)}</time>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <>
+                <TimeGrid
+                  id="setup-interviewWindows"
+                  label="Offered windows"
+                  date={form.interviewDate}
+                  step={form.slotMinutes}
+                  ranges={form.interviewWindows}
+                  errors={errorsUnder('interviewWindows')}
+                  compactHours
+                  onSet={(cells, on) =>
+                    update((current) => {
+                      const interviewWindows = setWindows(current.interviewWindows, cells, on)
+                      return {
+                        ...current,
+                        interviewWindows,
+                        assignments: syncAllWindows(current.assignments, interviewWindows),
+                      }
+                    }, 'interviewWindows')
+                  }
+                />
+              </>
+            )}
+          </FormSection>
+          <FormSection
+            id="setup-rooms"
+            icon="door"
+            tone="green"
+            title="Rooms"
+            state={form.roomIds.length ? `${form.roomIds.length} of ${rooms.length} selected` : 'None yet'}
+            done={form.roomIds.length > 0}
+          >
             <fieldset
-              className="card form setup-rooms"
+              className="bare form setup-rooms"
               aria-invalid={Object.keys(fields).some((key) => key.startsWith('roomIds')) ? true : undefined}
               aria-describedby={
                 Object.keys(fields).some((key) => key.startsWith('roomIds')) ? 'setup-room-errors' : undefined
               }
             >
-              <legend>
-                <span className="section-number">03</span> Selected rooms
-              </legend>
-              <strong>
-                {form.roomIds.length} of {rooms.length} selected
-              </strong>
-              <p>With no rooms selected, interviews will remain unassigned.</p>
+              <legend className="visually-hidden">Rooms</legend>
+              {!form.roomIds.length && <p>Without a room, interviews stay unassigned.</p>}
               {!rooms.length && (
                 <EmptyState title="No rooms available">
                   <p>The room catalogue is empty.</p>
@@ -376,11 +401,16 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                   ))}
               </div>
             </fieldset>
-          </div>
-          <section className="form" aria-labelledby="setup-interviewers">
-            <h2 id="setup-interviewers">
-              <span className="section-number">04</span> Interviewers and availability
-            </h2>
+          </FormSection>
+          <FormSection
+            id="setup-interviewers"
+            icon="people"
+            tone="ink"
+            title="Interviewers"
+            hint="Who interviews for which position, and when."
+            state={form.assignments.length ? `${form.assignments.length} added` : 'None yet'}
+            done={form.assignments.length > 0}
+          >
             {!form.assignments.length && (
               <EmptyState title="No assigned interviewers">
                 <p>Add an interviewer and select the positions they interview.</p>
@@ -388,19 +418,35 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
             )}
             {form.assignments.map((assignment, i) => {
               const person = interviewers.find((user) => user.id === assignment.interviewerId)
+              const hasError = Object.keys(fields).some((key) => key.startsWith(`assignments[${i}]`))
+              const availErrors = errorsUnder(`assignments[${i}].availability`)
+              const availabilitySummary = !assignment.availability.length
+                ? 'no availability'
+                : assignment.allWindows
+                  ? 'all offered windows'
+                  : mergeRanges(assignment.availability)
+                      .map((r) => `${r.start.slice(11, 16)}–${r.end.slice(11, 16)}`)
+                      .join(', ')
               return (
                 <details
                   className="card editor-group"
                   key={assignment.interviewerId}
-                  open={i === 0 || !setup.assignments.some((item) => item.interviewerId === assignment.interviewerId)}
+                  open={hasError || openCards.has(assignment.interviewerId)}
+                  onToggle={(e) => {
+                    const isOpen = e.currentTarget.open
+                    setOpenCards((prev) => {
+                      if (prev.has(assignment.interviewerId) === isOpen) return prev
+                      const next = new Set(prev)
+                      if (isOpen) next.add(assignment.interviewerId)
+                      else next.delete(assignment.interviewerId)
+                      return next
+                    })
+                  }}
                 >
                   <summary>
                     {person?.name || 'Interviewer account unavailable'} · {assignment.positionIds.length}{' '}
-                    {assignment.positionIds.length === 1 ? 'position' : 'positions'} · {assignment.availability.length}{' '}
-                    {assignment.availability.length === 1 ? 'time range' : 'time ranges'}
-                    {Object.keys(fields).some((key) => key.startsWith(`assignments[${i}]`)) && (
-                      <span className="field-error"> · Check fields</span>
-                    )}
+                    {assignment.positionIds.length === 1 ? 'position' : 'positions'} · {availabilitySummary}
+                    {hasError && <span className="field-error"> · Check fields</span>}
                   </summary>
                   <fieldset className="form">
                     <legend className="visually-hidden">{person?.name || 'Interviewer account unavailable'}</legend>
@@ -453,77 +499,63 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                       </div>
                     </fieldset>
                     <h3>Availability for {person?.name || assignment.interviewerId}</h3>
-                    {!assignment.availability.length && (
-                      <p>No availability entered. This interviewer cannot receive an appointment yet.</p>
-                    )}
-                    {assignment.availability.map((range, j) => (
-                      <fieldset className="form setup-range" key={j}>
-                        <legend>Availability {j + 1}</legend>
-                        <div className="setup-field-grid">
-                          {['start', 'end'].map((side) => (
-                            <SetupField
-                              key={side}
-                              name={`assignments[${i}].availability[${j}].${side}`}
-                              label={
-                                <>
-                                  <span className="visually-hidden">
-                                    {person?.name || assignment.interviewerId} availability {j + 1}{' '}
-                                  </span>
-                                  {side === 'start' ? 'Start' : 'End'}
-                                </>
-                              }
-                              type="datetime-local"
-                              step="1"
-                              value={range[side]}
-                              error={fields[`assignments[${i}].availability[${j}].${side}`]}
-                              onChange={(e) =>
-                                changeAssignment(
-                                  i,
-                                  (a) => ({
-                                    ...a,
-                                    availability: a.availability.map((r, index) =>
-                                      index === j ? { ...r, [side]: e.target.value } : r,
-                                    ),
-                                  }),
-                                  `.availability[${j}].${side}`,
-                                )
-                              }
-                            />
-                          ))}
-                        </div>
-                        <button
-                          className="btn"
-                          type="button"
-                          onClick={() =>
-                            changeAssignment(
-                              i,
-                              (a) => ({ ...a, availability: a.availability.filter((_, index) => index !== j) }),
-                              '.availability',
-                            )
-                          }
-                        >
-                          Remove availability {j + 1}
-                          <span className="visually-hidden"> for {person?.name || assignment.interviewerId}</span>
-                        </button>
-                      </fieldset>
-                    ))}
-                    <div className="btn-row">
-                      <button
-                        className="btn"
-                        type="button"
-                        onClick={() =>
+                    <label className="setup-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={assignment.allWindows}
+                        onChange={(e) =>
                           changeAssignment(
                             i,
-                            (a) => ({ ...a, availability: [...a.availability, { start: '', end: '' }] }),
+                            (a) => ({
+                              ...a,
+                              allWindows: e.target.checked,
+                              availability: e.target.checked ? mergeRanges(form.interviewWindows) : a.availability,
+                            }),
                             '.availability',
                           )
                         }
-                      >
-                        Add availability
-                        <span className="visually-hidden"> for {person?.name || assignment.interviewerId}</span>
-                      </button>
+                      />
+                      Available for all offered windows
+                    </label>
+                    {assignment.allWindows ? (
+                      <>
+                        {!form.interviewWindows.length && <p>Add offered windows above to set availability.</p>}
+                        {availErrors.length > 0 && (
+                          <div id={`setup-availability-${i}-error`}>
+                            {[...new Set(availErrors)].map((err) => (
+                              <p className="field-error" key={err}>
+                                {err}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        {!assignment.availability.length && (
+                          <p>No availability entered. This interviewer cannot receive an appointment yet.</p>
+                        )}
+                        <TimeGrid
+                          id={`setup-availability-${i}`}
+                          label={`Availability for ${person?.name || assignment.interviewerId}`}
+                          date={form.interviewDate}
+                          step={form.slotMinutes}
+                          ranges={assignment.availability}
+                          onlyHours={form.interviewWindows}
+                          errors={availErrors}
+                          onSet={(cells, on) =>
+                            changeAssignment(
+                              i,
+                              (a) => ({ ...a, availability: setAvailability(a.availability, cells, on) }),
+                              '.availability',
+                            )
+                          }
+                        />
+                      </>
+                    )}
+                    <div className="btn-row">
                       <button
-                        className="btn"
+                        className="btn btn-end btn-remove"
                         type="button"
                         onClick={() =>
                           change(
@@ -563,17 +595,23 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
                 type="button"
                 disabled={!newInterviewer}
                 onClick={() => {
-                  change('assignments', [
-                    ...form.assignments,
-                    { interviewerId: newInterviewer, positionIds: [], availability: [] },
-                  ])
+                  const added = {
+                    interviewerId: newInterviewer,
+                    positionIds: campaign.positions.length === 1 ? [campaign.positions[0].id] : [],
+                    availability: mergeRanges(form.interviewWindows),
+                    allWindows: true,
+                  }
+                  change('assignments', [...form.assignments, added])
+                  if (!added.positionIds.length || !added.availability.length) {
+                    setOpenCards((prev) => new Set(prev).add(added.interviewerId))
+                  }
                   setNewInterviewer('')
                 }}
               >
                 Add selected interviewer
               </button>
             </div>
-          </section>
+          </FormSection>
         </fieldset>
         {message && (
           <p className="alert" role="alert">
@@ -582,15 +620,25 @@ function SetupForm({ campaign, setup, path, interviewers, rooms, setSetup }) {
         )}
         {notice && <p role="status">{notice}</p>}
         <div className="btn-row">
-          <button className="btn btn-primary" type="submit" disabled={saving || readOnly}>
+          {isDraft ? (
+            <Link className="btn" to={`/executive/campaign?campaignId=${encodeURIComponent(campaign.id)}`}>
+              Back
+            </Link>
+          ) : (
+            <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
+              Reload saved setup
+            </button>
+          )}
+          <button className={`btn${isDraft ? '' : ' btn-primary'}`} type="submit" disabled={saving || readOnly}>
             {saving ? 'Working…' : 'Save Interview Setup'}
           </button>
-
-          <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
-            Reload saved setup
-          </button>
+          {isDraft && (
+            <button className="btn btn-primary" type="submit" value="next" disabled={saving || readOnly}>
+              Next: review and publish
+            </button>
+          )}
         </div>
-        <p>Reloading the saved setup replaces unsaved settings.</p>
+        {!isDraft && <p>Reloading the saved setup replaces unsaved settings.</p>}
       </form>
     </>
   )

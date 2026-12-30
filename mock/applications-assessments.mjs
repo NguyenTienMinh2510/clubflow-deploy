@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 
 export function createApplicationRoutes({ db, ApiError, requireRole, now, getSchedule, getResults,
-  mode = 'normal', canManageCampaign = (_user, campaign) => campaign.id === db.campaigns[0]?.id }) {
+  mode = 'normal', canManageCampaign = () => true }) {
   for (const callback of [requireRole, now, getSchedule, getResults, canManageCampaign]) {
     if (typeof callback !== 'function') throw new TypeError('S3 requires authoritative integration callbacks.');
   }
@@ -355,8 +355,7 @@ export function createApplicationRoutes({ db, ApiError, requireRole, now, getSch
       if (query.has('date') && (query.getAll('date').length !== 1 || !/^\d{4}-\d{2}-\d{2}$/u.test(date)
         || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)) invalid({ date: 'Enter a valid date as YYYY-MM-DD.' });
       const interviews = [];
-      const campaign = db.campaigns[0];
-      if (!campaign) throw new Error('Active campaign unavailable.');
+      for (const campaign of db.campaigns.filter((c) => c.status === 'published')) {
       const schedule = scheduleOf(campaign.id);
       if (mode !== 'empty' && schedule.status === 'confirmed' && Number.isFinite(instant(schedule.confirmedAt))) {
         for (const row of schedule.rows.filter((r) => r.interviewerId === user.id)) {
@@ -366,6 +365,7 @@ export function createApplicationRoutes({ db, ApiError, requireRole, now, getSch
           const day = new Date(instant(row.start) + 7 * 3600000).toISOString().slice(0, 10);
           if (date === null || date === day) interviews.push(interviewRead(app, row));
         }
+      }
       }
       interviews.sort((a, b) => instant(a.start) - instant(b.start) || cmp(a.id, b.id));
       return reply({ interviews });

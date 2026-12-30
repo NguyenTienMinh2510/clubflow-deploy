@@ -1,4 +1,6 @@
 // Campaign-owned mock handlers, contracts 02/03. Node built-ins only.
+import { randomUUID } from 'node:crypto';
+
 // Coordinator integration: provide the shared now()/scheduleOf() callbacks when M4 lands.
 export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
   now = () => db.clock.now, getSchedule = (id) => db.schedules?.[id] || { status: 'none' } }) {
@@ -161,12 +163,32 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
     if (operation === 'publish') { Object.assign(c,copy(values),{status:'published'}); drafts.delete(c.id); }
     return {status:200,body:{campaign:editable(c)}};
   };
+  const byOpening = (a, b) => instant(a.opensAt) - instant(b.opensAt) || (a.id < b.id ? -1 : 1);
+  const freeDate = (day, id) => {
+    if (db.campaigns.some((c) => c.id !== id && c.interviewDate === day)) invalid({interviewDate:'Another campaign already interviews on this date.'});
+  };
   const routes = [
-    ['GET','/api/campaigns',() => ({status:200,body:{campaigns:db.campaigns.filter((c) => c.status === 'published').map((c) => publicView(c))}})],
+    ['GET','/api/campaigns',() => ({status:200,body:{campaigns:db.campaigns.filter((c) => c.status === 'published').sort(byOpening).map((c) => publicView(c))}})],
     ['GET','/api/campaigns/:campaignId',({params}) => {
       const c = db.campaigns.find((x) => x.id === params.campaignId && x.status === 'published');
       if (!c) fail(404,'NOT_FOUND',`No published campaign ${params.campaignId}.`);
       return {status:200,body:{campaign:publicView(c)}};
+    }],
+    ['GET','/api/executive/campaigns',({req}) => {
+      requireRole(req,'executive');
+      return {status:200,body:{now:now(),campaigns:[...db.campaigns].sort(byOpening).map((c) => ({id:c.id,
+        name:(drafts.get(c.id) || c).name,status:drafts.has(c.id) ? 'draft' : c.status,interviewDate:c.interviewDate}))}};
+    }],
+    ['POST','/api/executive/campaigns',async ({req}) => {
+      requireRole(req,'executive');
+      const {body,fields} = await bodyOf(req,['club','name','opensAt','closesAt','interviewDate']);
+      validateContent({positions:[]},body,fields,true); invalid(fields);
+      freeDate(body.interviewDate);
+      const c = {id:`c-${randomUUID()}`,club:body.club.trim(),name:body.name.trim(),description:'',instructions:'',
+        opensAt:body.opensAt,closesAt:body.closesAt,status:'draft',interviewDate:body.interviewDate,slotMinutes:20,
+        positions:[],interviewWindows:[],roomIds:db.rooms.map((r) => r.id)};
+      db.campaigns.push(c);
+      return {status:201,body:{campaign:editable(c)}};
     }],
     ['GET','/api/executive/campaigns/:campaignId',({req,params}) => ({status:200,body:{campaign:editable(protectedCampaign(req,params))}})],
     ...['draft','preview','publish'].map((operation) => [operation === 'draft' ? 'PUT' : 'POST',`/api/executive/campaigns/:campaignId/${operation}`,campaignWrite(operation)]),
@@ -182,12 +204,12 @@ export function createCampaignRoutes({ db, ApiError, readJson, requireRole,
       return {status:200,body:{campaign:publicView(c)}};
     }],
   ];
-  return {routes, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
+  return {routes, editable, freeDate, setup, campaignOf, catalogue, protectedCampaign, copy, object, date, instant, localDate,
     invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, fail, unchangedWindows, vietnamTimestamp};
 }
 
 export function createSetupRoutes(api, { db }) {
-  const { setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
+  const { editable, freeDate, setup, catalogue, protectedCampaign, copy, object, date, instant, localDate,
     invalid, conflict, bodyOf, windows, snapshotGuard, confirmed, getSchedule, same, unchangedWindows, vietnamTimestamp } = api;
   const set = (list) => [...list].sort();
   const routes = [
@@ -211,7 +233,8 @@ export function createSetupRoutes(api, { db }) {
       const {body,fields} = await bodyOf(req,['interviewDate','interviewWindows','slotMinutes','roomIds','assignments']);
       if (confirmed(c)) conflict('The interview setup is locked after schedule confirmation.');
       if (Object.hasOwn(body,'interviewDate') && !date(body.interviewDate)) fields.interviewDate = 'Enter a valid interview date.';
-      if (date(body.interviewDate) && Number.isFinite(instant(c.closesAt)) && body.interviewDate <= localDate(c.closesAt)) fields.interviewDate = 'Interview date must be after the acceptance period.';
+      const {closesAt} = c.status === 'published' ? c : editable(c);
+      if (date(body.interviewDate) && Number.isFinite(instant(closesAt)) && body.interviewDate <= localDate(closesAt)) fields.interviewDate = 'Interview date must be after the acceptance period.';
       if (Object.hasOwn(body,'interviewWindows')) {
         windows(body.interviewWindows,body.interviewDate,fields);
         if (Array.isArray(body.interviewWindows) && !body.interviewWindows.length) fields.interviewWindows = 'Add at least one offered window.';
@@ -268,6 +291,7 @@ export function createSetupRoutes(api, { db }) {
         }
       }
       invalid(fields);
+      freeDate(body.interviewDate,c.id);
       const old = setup(c);
       if (old.locks.interviewDate) snapshotGuard(c,body);
       if (getSchedule(c.id).status === 'draft') {

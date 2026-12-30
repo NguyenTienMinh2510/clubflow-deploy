@@ -116,6 +116,15 @@ export function validateCampaign(c, body, publish) {
   validateContent(c, body, fields, publish);
   if (Object.keys(fields).length) throw badRequest(fields);
 }
+export function validateNewCampaign(body) {
+  if (!object(body)) throw badRequest({}, 'Send a JSON object.');
+  const keys = ['club', 'name', 'opensAt', 'closesAt', 'interviewDate'];
+  const fields = Object.create(null);
+  for (const key of Object.keys(body)) if (!keys.includes(key)) fields[key] = 'This field is not accepted.';
+  for (const key of keys) if (!Object.hasOwn(body, key)) fields[key] = 'Include this field.';
+  validateContent({ positions: [] }, body, fields, true);
+  if (Object.keys(fields).length) throw badRequest(fields);
+}
 export function sameWindows(a, b) {
   const normalized = (ws) =>
     ws.map((w) => [w.id, instant(w.start), instant(w.end)]).sort((x, y) => x[0].localeCompare(y[0]));

@@ -1,3 +1,4 @@
+import CampaignName from '../components/CampaignName.jsx'
 import SelectControl from '../components/SelectControl.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -55,7 +56,9 @@ function InterviewInformation({ interview }) {
       </div>
       <div>
         <dt>Campaign</dt>
-        <dd>{interview.campaignId}</dd>
+        <dd>
+          <CampaignName id={interview.campaignId} />
+        </dd>
       </div>
       <div>
         <dt>Position</dt>

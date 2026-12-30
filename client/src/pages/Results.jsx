@@ -1,5 +1,7 @@
 import './ReviewPages.css'
-import { useState } from 'react'
+import CampaignPicker from '../components/CampaignPicker.jsx'
+import { useCampaign } from '../lib/useCampaign.js'
+import { Fragment, useState } from 'react'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
@@ -14,7 +16,7 @@ const notificationTime = new Intl.DateTimeFormat('en-GB', {
 
 export default function Results() {
   const { data, loading, error, reload } = useApi('/api/campaigns')
-  const campaign = data?.campaigns[0]
+  const [campaign, choose] = useCampaign(data?.campaigns)
 
   return (
     <section className="page results-page form">
@@ -24,12 +26,53 @@ export default function Results() {
       ) : error ? (
         <ErrorState error={error} onRetry={reload} title="Campaigns could not be loaded" />
       ) : campaign ? (
-        <CampaignResults campaign={campaign} />
+        <>
+          <CampaignPicker campaigns={data.campaigns} campaign={campaign} onChoose={choose} />
+          <CampaignResults key={campaign.id} campaign={campaign} />
+        </>
       ) : (
         <EmptyState title="No published campaign">
           <p>Publish a campaign before recording its results.</p>
         </EmptyState>
       )}
+    </section>
+  )
+}
+
+const CRITERIA = [
+  ['fit', 'Role fit'],
+  ['communication', 'Communication'],
+  ['motivation', 'Motivation'],
+]
+
+function AssessmentDetails({ row }) {
+  const { data, loading, error, reload } = useApi(`/api/interviews/${encodeURIComponent(row.interviewId)}/assessment`)
+  if (loading) return <Loading label="Loading the assessment" />
+  if (error) return <ErrorState error={error} onRetry={reload} title="The assessment could not be loaded" />
+  const { assessment } = data
+  if (!assessment) return <p>No assessment has been submitted.</p>
+  return (
+    <section className="assessment-details" aria-label={`Assessment of ${row.applicationId}`}>
+      <dl>
+        <div>
+          <dt>Recommendation</dt>
+          <dd>{assessment.recommendation ? <StatusBadge status={assessment.recommendation} /> : 'Not given'}</dd>
+        </div>
+        {CRITERIA.map(([key, label]) => (
+          <div key={key}>
+            <dt>{label}</dt>
+            <dd>{assessment.scores[key] ? `${assessment.scores[key]} / 5` : 'Not scored'}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Submitted</dt>
+          <dd>
+            <time dateTime={assessment.submittedAt}>{notificationTime.format(new Date(assessment.submittedAt))}</time>
+          </dd>
+        </div>
+      </dl>
+      <h3>Interviewer comment</h3>
+      <p className="assessment-comment">{assessment.comment}</p>
     </section>
   )
 }
@@ -40,6 +83,7 @@ function CampaignResults({ campaign }) {
   const { data, loading, error, reload, setData } = useApi(path)
   const [action, setAction] = useState(null)
   const [actionError, setActionError] = useState(null)
+  const [reading, setReading] = useState(null) // the application whose assessment is open
 
   async function update(decision, applicationId) {
     const publishing = decision === undefined
@@ -96,43 +140,64 @@ function CampaignResults({ campaign }) {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.applicationId}>
-                  <th scope="row">
-                    {row.applicantName}
-                    <br />
-                    {row.applicationId} · {row.positionTitle}
-                  </th>
-                  <td>
-                    {row.hasAssessment ? 'Received' : <StatusBadge status="unassigned" label="Assessment missing" />}
-                  </td>
-                  <td>
-                    <StatusBadge status={row.decision ?? 'info'} label={row.decision ? undefined : 'Not decided'} />
-                    {!published && (
-                      <div className="btn-row">
+                <Fragment key={row.applicationId}>
+                  <tr>
+                    <th scope="row">
+                      {row.applicantName}
+                      <br />
+                      {row.applicationId} · {row.positionTitle}
+                    </th>
+                    <td>
+                      {row.hasAssessment ? (
                         <button
                           className="btn"
                           type="button"
-                          data-decision="pass"
-                          aria-pressed={row.decision === 'pass'}
-                          disabled={Boolean(action)}
-                          onClick={() => update('pass', row.applicationId)}
+                          aria-expanded={reading === row.applicationId}
+                          aria-label={`${reading === row.applicationId ? 'Hide' : 'Read'} assessment of ${row.applicationId}`}
+                          onClick={() => setReading(reading === row.applicationId ? null : row.applicationId)}
                         >
-                          Pass
+                          {reading === row.applicationId ? 'Hide assessment' : 'Read assessment'}
                         </button>
-                        <button
-                          className="btn"
-                          type="button"
-                          data-decision="fail"
-                          aria-pressed={row.decision === 'fail'}
-                          disabled={Boolean(action)}
-                          onClick={() => update('fail', row.applicationId)}
-                        >
-                          Fail
-                        </button>
-                      </div>
-                    )}
-                  </td>
-                </tr>
+                      ) : (
+                        <StatusBadge status="unassigned" label="Assessment missing" />
+                      )}
+                    </td>
+                    <td>
+                      <StatusBadge status={row.decision ?? 'info'} label={row.decision ? undefined : 'Not decided'} />
+                      {!published && (
+                        <div className="btn-row">
+                          <button
+                            className="btn"
+                            type="button"
+                            data-decision="pass"
+                            aria-pressed={row.decision === 'pass'}
+                            disabled={Boolean(action)}
+                            onClick={() => update('pass', row.applicationId)}
+                          >
+                            Pass
+                          </button>
+                          <button
+                            className="btn"
+                            type="button"
+                            data-decision="fail"
+                            aria-pressed={row.decision === 'fail'}
+                            disabled={Boolean(action)}
+                            onClick={() => update('fail', row.applicationId)}
+                          >
+                            Fail
+                          </button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                  {reading === row.applicationId && (
+                    <tr>
+                      <td colSpan={3}>
+                        <AssessmentDetails row={row} />
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
               ))}
             </tbody>
           </table>

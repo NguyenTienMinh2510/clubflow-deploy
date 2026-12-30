@@ -50,6 +50,28 @@ function userFromToken(req) {
   return m ? db.users.find((u) => u.id === m[1]) : undefined;
 }
 
+const faculties = [
+  'Information Technology',
+  'Mathematics and Computer Science',
+  'Physics and Engineering Physics',
+  'Chemistry',
+  'Biology and Biotechnology',
+  'Environment',
+  'Geology',
+  'Materials Science and Technology',
+  'Electronics and Telecommunications',
+  'Interdisciplinary Science',
+];
+
+function refuseGoogle(body, required) {
+  const missing = required.filter((key) => typeof body[key] !== 'string' || !body[key].trim());
+  if (missing.length) {
+    const fields = Object.fromEntries(missing.map((key) => [key, 'This field is required.']));
+    throw new ApiError(400, 'VALIDATION_ERROR', 'Some fields are not valid.', fields);
+  }
+  throw new ApiError(401, 'UNAUTHENTICATED', 'The Google sign-in is not valid. Try again.');
+}
+
 // Throws 401/403 unless the caller is signed in with one of the roles.
 function requireRole(req, ...roles) {
   const user = userFromToken(req);
@@ -221,13 +243,39 @@ const campaignApi = createCampaignRoutes({ db, ApiError, readJson, requireRole, 
 const routes = [
   ...campaignApi.routes,
   ...createSetupRoutes(campaignApi, { db }),
+  ['POST', '/api/auth/sign-up', async ({ req }) => {
+    const body = (await readJson(req)) ?? {};
+    const fields = {};
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+    if (!name || name.length > 100) fields.name = 'Enter a name of 1 to 100 characters.';
+    if (!faculties.includes(body.faculty)) fields.faculty = 'Choose your faculty.';
+    if (phone.length > 15 || !/^\+?[0-9 ]+$/.test(phone) || phone.replace(/\D/g, '').length < 9)
+      fields.phone = 'Enter at least 9 digits and at most 15 characters.';
+    const studentId = typeof body.studentId === 'string' ? body.studentId.trim() : '';
+    if (!/^\d{8}$/.test(studentId)) fields.studentId = 'Enter your 8-digit student ID.';
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const { password } = body;
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      fields.email = 'Enter a valid e-mail of at most 254 characters.';
+    if (typeof password !== 'string' || Buffer.byteLength(password) > 72 || [...password].length < 8)
+      fields.password = 'Enter at least 8 characters and at most 72 bytes.';
+    if (Object.keys(fields).length) throw new ApiError(400, 'VALIDATION_ERROR', 'Some fields are not valid.', fields);
+    if (db.users.some((u) => u.email.toLowerCase() === email))
+      throw new ApiError(409, 'CONFLICT', 'An account with this e-mail already exists.');
+    const user = {
+      id: `u-sign-up-${db.users.length}`, name, email, password, role: 'applicant', studentId, faculty: body.faculty, phone,
+    };
+    db.users.push(user);
+    return { status: 201, body: { token: tokenFor(user), user: publicUser(user) } };
+  }],
   ['POST', '/api/auth/login', async ({ req }) => {
     const { email, password } = await readJson(req);
     const fields = {};
     if (typeof email !== 'string' || !email.trim()) fields.email = 'Enter your e-mail.';
     if (typeof password !== 'string' || !password) fields.password = 'Enter your password.';
     if (Object.keys(fields).length) throw new ApiError(400, 'VALIDATION_ERROR', 'Some fields are not valid.', fields);
-    const user = db.users.find((u) => u.password && u.email === email.trim().toLowerCase() && u.password === password);
+    const user = db.users.find((u) => u.password && u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password);
     if (!user) throw new ApiError(401, 'UNAUTHENTICATED', 'The e-mail or password is not correct.');
     return { status: 200, body: { token: tokenFor(user), user: publicUser(user) } };
   }],
@@ -235,6 +283,11 @@ const routes = [
     const user = requireRole(req);
     return { status: 200, body: { user: publicUser(user) } };
   }],
+  // The mock has no Google client, so the front end hides the button and every credential is refused.
+  ['GET', '/api/auth/google', () => ({ status: 200, body: { clientId: null } })],
+  ['POST', '/api/auth/google', async ({ req }) => refuseGoogle(await readJson(req), ['credential'])],
+  ['POST', '/api/auth/register', async ({ req }) =>
+    refuseGoogle(await readJson(req), ['credential', 'name', 'faculty', 'phone'])],
 
   // 05-schedule.md
   ...createApplicationRoutes({ db, ApiError, requireRole, now, getSchedule: scheduleOf, getResults: resultsOf, mode: MODE }),

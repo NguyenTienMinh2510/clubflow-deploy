@@ -9,7 +9,8 @@ import { AuthProvider } from './lib/auth.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Navigation commits at once, so SlideLink can animate between the two pages */}
+    <BrowserRouter useTransitions={false}>
       <AuthProvider>
         <MotionConfig reducedMotion="user">
           <App />

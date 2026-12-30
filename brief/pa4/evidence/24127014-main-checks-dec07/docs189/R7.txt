@@ -1,8 +1,0 @@
-contract-check — 191 example(s) in 15 file(s) of docs\api, sent to http://127.0.0.1:61309
-sign-in example: POST /api/auth/login (01-auth.md:39)
-
-PASS  review189-R7.md:5  POST /api/campaigns/sab-2026/schedule/confirm → 409 (44 ms)
-        note : $.error.message: example "Cannot confirm: the campaign still accepts applications; A1, answer "Generate a draft first."
-
-
-1/1 examples answered as written; 0 FAIL line(s)

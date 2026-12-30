@@ -36,3 +36,20 @@
   padding-block: var(--space-3);
   cursor: pointer;
 }
+.review-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+}
+/* A pair of text areas starts on its own row */
+.campaign-editor-grid > .field:not(:has(textarea)) + .field:has(textarea) {
+  grid-column-start: 1;
+}
+.editor-more {
+  align-self: start;
+}
+.editor-more > summary {
+  color: var(--color-primary);
+  font-weight: 600;
+}

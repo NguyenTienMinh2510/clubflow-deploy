@@ -1,4 +1,4 @@
-/* ClubFlow local UI polish — Modern Minimal SaaS tokens aligned with WAD03 & PA#3 standards:
+/* ClubFlow local UI polish — Modern Minimal SaaS tokens:
    - Strict spacing scale (--space-1..8), zero magic numbers
    - Body text >= 16px (1rem), line-height 1.5, contrast >= 4.5:1
    - Standalone tap targets >= 44px (--tap) */
@@ -109,13 +109,14 @@
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 12px rgb(15 23 42 / 0.04);
   --shadow-md: 0 4px 10px rgb(15 23 42 / 0.06), 0 12px 28px rgb(15 23 42 / 0.06);
   --ring: 0 0 0 3px rgb(29 78 216 / 0.18);
-  --tap: 44px; /* minimum tap target height (WAD03 Slide 16 & PA#3) */
+  --tap: 44px; /* minimum tap target height */
   --container: 76rem;
   --wide: 88rem;
   --hero: clamp(1.875rem, 3.2vw, 2.5rem);
   --color-art: #3b82f6;
   --color-sky: #93c5fd;
   --color-ink: #172554;
+  --color-brand-slot: #f97316; /* logo only, never behind text */
   --art-skin: #fcc59f;
   --art-94a3b8: #94a3b8;
   --art-16a34a: #16a34a;

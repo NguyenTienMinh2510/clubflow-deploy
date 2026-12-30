@@ -9,14 +9,15 @@
   justify-self: start;
   max-width: 100%;
 }
+.campaign-editor .form > .btn-end {
+  justify-self: end;
+}
+.campaign-editor .new-campaign-fields {
+  border: 0;
+  padding: 0;
+}
 :is(.campaign-editor, .interview-setup) p {
   margin-block: 0;
-}
-:is(.campaign-editor, .interview-setup) .section-number {
-  color: var(--color-primary);
-  margin-right: var(--space-2);
-  font-size: var(--text-base);
-  font-weight: 700;
 }
 :is(.campaign-editor, .interview-setup) .editor-group {
   padding-block: var(--space-2);
@@ -217,9 +218,6 @@
   }
   .editor-top > fieldset:first-child .campaign-editor-grid > .field:has(textarea) {
     grid-column: 1/-1;
-  }
-  .campaign-editor form > .btn-row .btn-primary {
-    margin-left: auto;
   }
   .editor-top .editor-saved .btn {
     width: 100%;

@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import { forbidden, unauthenticated } from '../errors.js';
 
-const TOKEN_LIFETIME = '8h'; // rubric: exp at most 24 hours
+const TOKEN_LIFETIME = '8h';
 
 // The only place a token is made: sign-in (01-auth.md) and the test helper.
 export const signToken = (user) =>

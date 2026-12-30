@@ -1,6 +1,6 @@
 # ClubFlow API contract
 
-This folder is the contract between the React app in `client/` and the API. The mock (`mock/server.mjs`) answers exactly as written here, and in PA#4 the Express server takes its place without the front end changing. Front-end code calls only the endpoints in the table below.
+This folder is the contract between the React app in `client/` and the API. The mock (`mock/server.mjs`) answers exactly as written here, and so does the Express server. Front-end code calls only the endpoints in the table below.
 
 ## Base path
 
@@ -54,9 +54,15 @@ Every error answer, for every endpoint, has this body:
 | Method | Path | Roles | File |
 |---|---|---|---|
 | `POST` | `/api/auth/login` | anyone | `01-auth.md` |
+| `POST` | `/api/auth/sign-up` | anyone | `01-auth.md` |
 | `GET` | `/api/auth/me` | executive, applicant, interviewer | `01-auth.md` |
+| `GET` | `/api/auth/google` | anyone | `01-auth.md` |
+| `POST` | `/api/auth/google` | anyone | `01-auth.md` |
+| `POST` | `/api/auth/register` | anyone with a Google credential of the school | `01-auth.md` |
 | `GET` | `/api/campaigns` | anyone | `02-campaigns.md` |
 | `GET` | `/api/campaigns/:campaignId` | anyone | `02-campaigns.md` |
+| `GET` | `/api/executive/campaigns` | executive | `02-campaigns.md` |
+| `POST` | `/api/executive/campaigns` | executive | `02-campaigns.md` |
 | `GET` | `/api/executive/campaigns/:campaignId` | executive | `02-campaigns.md` |
 | `PUT` | `/api/executive/campaigns/:campaignId/draft` | executive | `02-campaigns.md` |
 | `POST` | `/api/executive/campaigns/:campaignId/preview` | executive | `02-campaigns.md` |
@@ -119,3 +125,4 @@ Each file ends with a `## Changes` section. Once front-end code calls an endpoin
 - 2026-11-24: register the campaign endpoints in `02-campaigns.md` (#64) and the application endpoints in `04-applications.md` (#66).
 - 2026-11-25: register the interview and assessment endpoints in `06-assessments.md` (#68).
 - 2026-11-25: restore one continuous endpoint table for the submission guide.
+- 2026-12-29: register the Google sign-in and sign-up endpoints in `01-auth.md`.

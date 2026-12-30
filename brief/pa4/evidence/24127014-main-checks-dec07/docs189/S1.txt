@@ -1,9 +1,0 @@
-contract-check — 194 example(s) in 16 file(s) of docs\api, sent to http://127.0.0.1:61313
-sign-in example: POST /api/auth/login (01-auth.md:39)
-
-PASS  review189-S1.md:5  GET /api/applications?campaignId=sab-2026&q=%27%20OR%20%271%27%3D%271 → 200 (38 ms)
-PASS  review189-S1.md:17  GET /api/applications?campaignId=sab-2026&sortBy=%27%3B%20DROP%20TABLE%20users%3B%20-- → 400 (6 ms)
-PASS  review189-S1.md:29  GET /api/applications?campaignId=sab-2026&status=%27%20OR%20%271%27%3D%271 → 400 (6 ms)
-
-
-3/3 examples answered as written; 0 FAIL line(s)

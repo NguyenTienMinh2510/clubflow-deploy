@@ -1,4 +1,4 @@
-/* ClubFlow local UI polish — WAD03 & PA#3 compliant base styles (mobile-first, spacing scale only, >=44px tap targets, >=16px text). */
+/* ClubFlow local UI polish — base styles (mobile-first, spacing scale only, >=44px tap targets, >=16px text). */
 
 *,
 *::before,
@@ -134,9 +134,12 @@ main.container {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--color-surface);
+  background: var(--color-ink);
+  color: var(--color-on-primary);
+}
 
-  border-bottom: 1px solid var(--color-border-soft);
+.site-header :focus-visible {
+  outline-color: var(--color-sky);
 }
 
 .nav {
@@ -153,15 +156,11 @@ main.container {
   align-items: center;
   gap: var(--space-2);
   min-height: var(--tap);
-  color: var(--color-text);
+  color: var(--color-on-primary);
   font-weight: 700;
   font-size: var(--text-lg);
   letter-spacing: -0.02em;
   text-decoration: none;
-}
-
-.brand:hover {
-  color: var(--color-text);
 }
 
 .nav-links {
@@ -177,19 +176,17 @@ main.container {
   min-height: var(--tap);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  color: var(--color-muted);
+  color: var(--color-on-primary);
   font-weight: 550;
   text-decoration: none;
 }
 
-.nav-links a:hover {
-  background: var(--color-subtle);
-  color: var(--color-text);
+.nav-links a:is(:hover, .active) {
+  background: var(--color-on-primary);
+  color: var(--color-ink);
 }
 
 .nav-links a.active {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
   font-weight: 700;
 }
 
@@ -227,25 +224,24 @@ main.container {
   gap: var(--space-1);
   overflow-wrap: anywhere;
   line-height: 1.25;
-  color: var(--color-text);
   font-weight: 600;
 }
 
 .nav-role {
-  color: var(--color-muted);
+  color: var(--color-primary-border);
   font-size: var(--text-base);
   font-weight: 400;
 }
 
 .site-footer {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border-soft);
-  color: var(--color-muted);
-  padding-block: var(--space-4);
+  background: var(--color-ink);
+  border-top: 1px solid var(--color-primary-hover);
+  color: var(--color-primary-border);
+  padding-block: var(--space-6);
 }
 
 .site-footer p {
-  margin: 0;
+  margin-block: 0;
 }
 
 .page {
@@ -453,6 +449,32 @@ textarea:focus-visible {
   align-items: center;
   gap: var(--space-3);
 }
+/* Secondary actions on the left, the action that moves the work forward on the right */
+.btn-end,
+.btn-row > .btn-primary:last-child {
+  margin-left: auto;
+}
+.btn-end ~ .btn-primary:last-child {
+  margin-left: 0;
+}
+.btn-remove {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+.btn-remove:hover:not(:disabled) {
+  background: var(--color-danger);
+}
+.campaign-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+.campaign-picker {
+  width: min(100%, 24rem);
+}
 
 /* ---------- Role Home Workflow Hub ---------- */
 .hub-banner {
@@ -460,10 +482,22 @@ textarea:focus-visible {
   gap: var(--space-5);
   align-items: center;
   padding: var(--space-5);
-  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-soft) 100%);
-  border: 1px solid var(--color-primary-border);
+  /* The photo of the public pages, once: the work screens behind it stay plain */
+  background:
+    linear-gradient(to right, rgb(23 37 84 / 0.85), rgb(23 37 84 / 0.35)),
+    url('../assets/hero/room.webp') center / cover,
+    var(--color-ink);
+  color: var(--color-on-primary);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
+}
+
+.hub-banner :is(h1, .eyebrow) {
+  color: inherit;
+}
+
+.hub-banner .lead {
+  color: var(--color-primary-border);
 }
 
 .hub-banner-copy > :last-child {
@@ -677,6 +711,7 @@ textarea:focus-visible {
 /* ---------- States ---------- */
 .state {
   padding: var(--space-5);
+  color: var(--color-text-soft);
   background: var(--color-surface);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-lg);
@@ -890,6 +925,7 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
 }
@@ -935,15 +971,22 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
   color: var(--color-text);
   margin-block: var(--space-3);
 }
-.auth-visual .eyebrow {
-  color: var(--color-primary);
-}
 .auth-form-pane > div > p {
   margin-bottom: 0;
 }
 .auth-form-pane {
   align-content: center;
   min-width: 0;
+}
+.auth-switch {
+  margin: 0;
+  color: var(--color-muted);
+}
+.auth-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
 }
 .nav-toggle:focus-visible,
 summary:focus-visible {
@@ -1046,7 +1089,6 @@ summary:focus-visible {
 
 /* Pointing at a choice or a card makes it stand out, with or without motion */
 @media (hover: hover) {
-  .application-window:has(:enabled):hover,
   .setup-checkbox:has(:enabled):hover,
   .select-control:has(:enabled):hover select {
     border-color: var(--color-primary);
@@ -1064,7 +1106,6 @@ summary:focus-visible {
 
 @media (prefers-reduced-motion: no-preference) {
   .btn,
-  .application-window,
   .setup-checkbox,
   .select-control,
   .hub-card,
@@ -1074,7 +1115,6 @@ summary:focus-visible {
 
   @media (hover: hover) {
     .btn:hover:not(:disabled),
-    .application-window:has(:enabled):hover,
     .setup-checkbox:has(:enabled):hover,
     .select-control:has(:enabled):hover {
       transform: scale(1.03);
@@ -1094,10 +1134,7 @@ summary:focus-visible {
   .table-wrap tbody tr,
   .hub-grid > *,
   .setup-options > *,
-  .application-window-grid > *,
   .interview-list .card,
-  .campaign-position,
-  .campaign-hero-copy > *,
   .state-empty,
   .field-error,
   .alert,
@@ -1105,15 +1142,15 @@ summary:focus-visible {
     animation: rise 180ms ease-out backwards;
   }
 
-  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(2) {
+  :is(.table-wrap tbody tr, .hub-grid > *):nth-child(2) {
     animation-delay: 30ms;
   }
 
-  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(3) {
+  :is(.table-wrap tbody tr, .hub-grid > *):nth-child(3) {
     animation-delay: 60ms;
   }
 
-  :is(.table-wrap tbody tr, .hub-grid > *, .campaign-position, .campaign-hero-copy > *):nth-child(n + 4) {
+  :is(.table-wrap tbody tr, .hub-grid > *):nth-child(n + 4) {
     animation-delay: 90ms;
   }
 
@@ -1191,5 +1228,190 @@ summary:focus-visible {
     100% {
       transform: translateX(250%);
     }
+  }
+}
+
+/* ---------- Photo pages: landing, sign in, campaign ---------- */
+/* One fixed photo behind the header, the page and the footer. The ink wash keeps the text readable:
+   dark at the top for the navigation, dark on the left for the copy. */
+#root:has(.on-photo) {
+  --wash-end: rgb(23 37 84 / 0.72);
+  isolation: isolate;
+  background: var(--color-ink);
+  color: var(--color-primary-border);
+}
+
+#root:has(.on-photo)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(23 37 84 / 0.7), transparent 10rem),
+    linear-gradient(to right, rgb(23 37 84 / 0.72), var(--wash-end)),
+    url('../assets/hero/room.webp') center / cover,
+    var(--color-ink);
+}
+
+@media (min-width: 900px) {
+  #root:has(.landing, .sign-in-page) {
+    --wash-end: rgb(23 37 84 / 0.15);
+  }
+}
+
+/* Full width, so the slide between two of these pages runs from edge to edge */
+main:has(.on-photo) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* Not sticky here: a see-through header must not slide over the copy */
+#root:has(.on-photo) .site-header {
+  position: static;
+  border: 0;
+  background: none;
+}
+
+#root:has(.on-photo) .site-footer {
+  border: 0;
+  background: none;
+  color: var(--color-primary-border);
+}
+
+@media (min-width: 1024px) {
+  .on-photo .auth-split {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+  }
+}
+
+/* Sign in: only the form is white, the welcome text stands on the photo */
+.on-photo .auth-split {
+  gap: var(--space-6);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.on-photo .auth-visual {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+}
+
+.on-photo .auth-visual p {
+  max-width: 34rem;
+  color: var(--color-primary-border);
+  font-size: var(--text-xl);
+}
+
+.on-photo .auth-visual :is(.auth-brand, .auth-title) {
+  color: var(--color-on-primary);
+}
+
+.on-photo .auth-visual .auth-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.auth-brand svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.on-photo .auth-visual .auth-title {
+  margin-block: var(--space-5) var(--space-4);
+  font-size: clamp(2.75rem, 4.8vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.on-photo .auth-form-pane {
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Slide between the photo pages (components/SlideLink.jsx) ---------- */
+[data-slide] main {
+  view-transition-name: page;
+}
+
+/* The photo and the header stay still; only the page moves */
+[data-slide]::view-transition-group(page),
+[data-slide]::view-transition-old(page),
+[data-slide]::view-transition-new(page) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-slide]::view-transition-old(page) {
+  animation-name: slide-out;
+}
+
+[data-slide]::view-transition-new(page) {
+  animation-name: slide-in;
+}
+
+[data-slide='back']::view-transition-old(page),
+[data-slide='back']::view-transition-new(page) {
+  --slide: -1;
+}
+
+/* The footer sits at another height on each page: the old one goes at once, the new one comes last */
+[data-slide] .site-footer {
+  view-transition-name: footer;
+}
+
+[data-slide]::view-transition-group(footer) {
+  animation: none;
+}
+
+[data-slide]::view-transition-old(footer) {
+  display: none;
+}
+
+[data-slide]::view-transition-new(footer) {
+  animation-duration: 160ms;
+  animation-delay: 400ms;
+}
+
+[data-slide='up']::view-transition-old(page) {
+  animation-name: leave-up;
+}
+
+[data-slide='up']::view-transition-new(page) {
+  animation-name: enter-up;
+}
+
+@keyframes leave-up {
+  to {
+    opacity: 0;
+    transform: translateY(-30vh);
+  }
+}
+
+@keyframes enter-up {
+  from {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(calc(var(--slide, 1) * -100vw));
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(calc(var(--slide, 1) * 100vw));
   }
 }
