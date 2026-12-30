@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 import SelectControl from '../components/SelectControl.jsx'
 import { revealFormErrors } from './revealFormErrors.js'
 import { useState } from 'react'
@@ -60,26 +61,27 @@ const syncAllWindows = (assignments, windows) => {
 }
 function validate(form, campaign) {
   const fields = {}
-  if (!form.interviewDate) fields.interviewDate = 'Enter the interview date.'
+  if (!form.interviewDate) fields.interviewDate = t('Enter the interview date.')
   if (campaign.closesAt && form.interviewDate && form.interviewDate <= localTime(campaign.closesAt).slice(0, 10))
-    fields.interviewDate = 'Interview date must be after the acceptance period.'
-  if (![15, 20, 30].includes(form.slotMinutes)) fields.slotMinutes = 'Choose 15, 20 or 30 minutes.'
-  if (!form.interviewWindows.length) fields.interviewWindows = 'Add at least one offered window.'
+    fields.interviewDate = t('Interview date must be after the acceptance period.')
+  if (![15, 20, 30].includes(form.slotMinutes)) fields.slotMinutes = t('Choose 15, 20 or 30 minutes.')
+  if (!form.interviewWindows.length) fields.interviewWindows = t('Add at least one offered window.')
   function ranges(items, prefix) {
     const seen = []
     items.forEach((r, i) => {
       const key = `${prefix}[${i}]`
       for (const side of ['start', 'end']) {
-        if (!r[side]) fields[`${key}.${side}`] = `Enter the ${side} time.`
+        if (!r[side])
+          fields[`${key}.${side}`] = side === 'start' ? t('Enter the start time.') : t('Enter the end time.')
         else if (form.interviewDate && r[side].slice(0, 10) !== form.interviewDate)
-          fields[`${key}.${side}`] = 'Use the interview date.'
+          fields[`${key}.${side}`] = t('Use the interview date.')
       }
       if (r.start && r.end) {
         const start = Date.parse(offsetTime(r.start)),
           end = Date.parse(offsetTime(r.end))
-        if (end <= start) fields[`${key}.end`] = 'End must be after start.'
+        if (end <= start) fields[`${key}.end`] = t('End must be after start.')
         if (seen.some((old) => start < old.end && end > old.start))
-          fields[`${key}.start`] = 'Time ranges must not overlap.'
+          fields[`${key}.start`] = t('Time ranges must not overlap.')
         seen.push({ start, end })
       }
     })
@@ -97,14 +99,14 @@ export default function InterviewSetup({ campaignId: suppliedId }) {
   if (!selected)
     return (
       <section className="page">
-        <h1>Interview setup</h1>
+        <h1>{t('Interview setup')}</h1>
         {list.loading ? (
-          <Loading label="Loading campaigns" />
+          <Loading label={t('Loading campaigns')} />
         ) : list.error ? (
           <ErrorState error={list.error} onRetry={list.reload} />
         ) : (
-          <EmptyState title="No campaign selected">
-            <p>Open the saved campaign from its Executive link to configure an unpublished draft.</p>
+          <EmptyState title={t('No campaign selected')}>
+            <p>{t('Open the saved campaign from its Executive link to configure an unpublished draft.')}</p>
           </EmptyState>
         )}
       </section>
@@ -129,15 +131,15 @@ function LoadSetup({ id, picker }) {
   const loading = queries.some((q) => q.loading)
   return (
     <section className="page interview-setup">
-      <h1>Interview setup</h1>
+      <h1>{t('Interview setup')}</h1>
       {picker}
       {loading ? (
-        <Loading label="Loading interview setup and resources" />
+        <Loading label={t('Loading interview setup and resources')} />
       ) : failed.length ? (
         <ErrorState
           error={failed[0].error}
           onRetry={() => failed.forEach((q) => q.reload())}
-          title="Interview setup could not be loaded"
+          title={t('Interview setup could not be loaded')}
         />
       ) : (
         <SetupForm
@@ -269,32 +271,39 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
   return (
     <>
       {isDraft && <CampaignSteps campaignId={campaign.id} step={2} />}
-      <p>{campaign.name} · All times use Vietnam time.</p>
+      <p>
+        {campaign.name} · {t('All times use Vietnam time.')}
+      </p>
       {readOnly ? (
-        <p role="status">Interview setup is read-only after schedule confirmation.</p>
+        <p role="status">{t('Interview setup is read-only after schedule confirmation.')}</p>
       ) : (
         setup.locks.interviewDate && (
           <p>
-            Interview date and offered windows are locked after the first application. Availability, room and duration
-            changes are still subject to schedule-state checks.
+            {t(
+              'Interview date and offered windows are locked after the first application. Availability, room and duration changes are still subject to schedule-state checks.',
+            )}
           </p>
         )
       )}
       <form className="form" onSubmit={save} noValidate>
         <fieldset className="form" disabled={saving || readOnly}>
-          <legend className="visually-hidden">Interview resources</legend>
+          <legend className="visually-hidden">{t('Interview resources')}</legend>
           <FormSection
             id="setup-times"
             icon="clock"
-            title="Interview times"
-            hint="Applicants choose from these."
-            state={form.interviewWindows.length ? `${form.interviewWindows.length} offered` : 'None yet'}
+            title={t('Interview times')}
+            hint={t('Applicants choose from these.')}
+            state={
+              form.interviewWindows.length
+                ? t('{count} offered', { count: form.interviewWindows.length })
+                : t('None yet')
+            }
             done={form.interviewWindows.length > 0}
           >
             <div className="setup-field-grid">
               <SetupField
                 name="interviewDate"
-                label="Interview date"
+                label={t('Interview date')}
                 type="date"
                 value={form.interviewDate}
                 error={fields.interviewDate}
@@ -303,7 +312,7 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                 onChange={(e) => changeDate(e.target.value)}
               />
               <div className="field">
-                <label htmlFor="setup-slotMinutes">Slot length (minutes)</label>
+                <label htmlFor="setup-slotMinutes">{t('Slot length (minutes)')}</label>
                 <SelectControl
                   id="setup-slotMinutes"
                   value={form.slotMinutes}
@@ -325,7 +334,7 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
               </div>
             </div>
             {setup.locks.interviewWindows && !Object.keys(fields).some((key) => key.startsWith('interviewWindows[')) ? (
-              <ol className="locked-windows" aria-label="Saved windows">
+              <ol className="locked-windows" aria-label={t('Saved windows')}>
                 {form.interviewWindows.map((w) => (
                   <li key={w.id}>
                     <time dateTime={w.start}>{w.start.slice(11, 16)}</time> –{' '}
@@ -337,7 +346,7 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
               <>
                 <TimeGrid
                   id="setup-interviewWindows"
-                  label="Offered windows"
+                  label={t('Offered windows')}
                   date={form.interviewDate}
                   step={form.slotMinutes}
                   ranges={form.interviewWindows}
@@ -361,8 +370,12 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
             id="setup-rooms"
             icon="door"
             tone="green"
-            title="Rooms"
-            state={form.roomIds.length ? `${form.roomIds.length} of ${rooms.length} selected` : 'None yet'}
+            title={t('Rooms')}
+            state={
+              form.roomIds.length
+                ? t('{count} of {total} selected', { count: form.roomIds.length, total: rooms.length })
+                : t('None yet')
+            }
             done={form.roomIds.length > 0}
           >
             <fieldset
@@ -372,11 +385,11 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                 Object.keys(fields).some((key) => key.startsWith('roomIds')) ? 'setup-room-errors' : undefined
               }
             >
-              <legend className="visually-hidden">Rooms</legend>
-              {!form.roomIds.length && <p>Without a room, interviews stay unassigned.</p>}
+              <legend className="visually-hidden">{t('Rooms')}</legend>
+              {!form.roomIds.length && <p>{t('Without a room, interviews stay unassigned.')}</p>}
               {!rooms.length && (
-                <EmptyState title="No rooms available">
-                  <p>The room catalogue is empty.</p>
+                <EmptyState title={t('No rooms available')}>
+                  <p>{t('The room catalogue is empty.')}</p>
                 </EmptyState>
               )}
               <div className="setup-options">
@@ -406,14 +419,14 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
             id="setup-interviewers"
             icon="people"
             tone="ink"
-            title="Interviewers"
-            hint="Who interviews for which position, and when."
-            state={form.assignments.length ? `${form.assignments.length} added` : 'None yet'}
+            title={t('Interviewers')}
+            hint={t('Who interviews for which position, and when.')}
+            state={form.assignments.length ? t('{count} added', { count: form.assignments.length }) : t('None yet')}
             done={form.assignments.length > 0}
           >
             {!form.assignments.length && (
-              <EmptyState title="No assigned interviewers">
-                <p>Add an interviewer and select the positions they interview.</p>
+              <EmptyState title={t('No assigned interviewers')}>
+                <p>{t('Add an interviewer and select the positions they interview.')}</p>
               </EmptyState>
             )}
             {form.assignments.map((assignment, i) => {
@@ -421,9 +434,9 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
               const hasError = Object.keys(fields).some((key) => key.startsWith(`assignments[${i}]`))
               const availErrors = errorsUnder(`assignments[${i}].availability`)
               const availabilitySummary = !assignment.availability.length
-                ? 'no availability'
+                ? t('no availability')
                 : assignment.allWindows
-                  ? 'all offered windows'
+                  ? t('all offered windows')
                   : mergeRanges(assignment.availability)
                       .map((r) => `${r.start.slice(11, 16)}–${r.end.slice(11, 16)}`)
                       .join(', ')
@@ -444,12 +457,15 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                   }}
                 >
                   <summary>
-                    {person?.name || 'Interviewer account unavailable'} · {assignment.positionIds.length}{' '}
-                    {assignment.positionIds.length === 1 ? 'position' : 'positions'} · {availabilitySummary}
-                    {hasError && <span className="field-error"> · Check fields</span>}
+                    {person?.name || t('Interviewer account unavailable')} ·{' '}
+                    {assignment.positionIds.length === 1
+                      ? t('{count} position', { count: 1 })
+                      : t('{count} positions', { count: assignment.positionIds.length })}{' '}
+                    · {availabilitySummary}
+                    {hasError && <span className="field-error"> · {t('Check fields')}</span>}
                   </summary>
                   <fieldset className="form">
-                    <legend className="visually-hidden">{person?.name || 'Interviewer account unavailable'}</legend>
+                    <legend className="visually-hidden">{person?.name || t('Interviewer account unavailable')}</legend>
                     {fields[`assignments[${i}].interviewerId`] && (
                       <p className="field-error">{fields[`assignments[${i}].interviewerId`]}</p>
                     )}
@@ -466,9 +482,9 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                           : undefined
                       }
                     >
-                      <legend>Positions for {person?.name || assignment.interviewerId}</legend>
+                      <legend>{t('Positions for {name}', { name: person?.name || assignment.interviewerId })}</legend>
                       {!campaign.positions.length && (
-                        <p>No saved positions are available in this campaign catalogue.</p>
+                        <p>{t('No saved positions are available in this campaign catalogue.')}</p>
                       )}
                       <div className="setup-options">
                         {campaign.positions.map((position) => (
@@ -498,7 +514,7 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                           ))}
                       </div>
                     </fieldset>
-                    <h3>Availability for {person?.name || assignment.interviewerId}</h3>
+                    <h3>{t('Availability for {name}', { name: person?.name || assignment.interviewerId })}</h3>
                     <label className="setup-checkbox">
                       <input
                         type="checkbox"
@@ -515,11 +531,11 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                           )
                         }
                       />
-                      Available for all offered windows
+                      {t('Available for all offered windows')}
                     </label>
                     {assignment.allWindows ? (
                       <>
-                        {!form.interviewWindows.length && <p>Add offered windows above to set availability.</p>}
+                        {!form.interviewWindows.length && <p>{t('Add offered windows above to set availability.')}</p>}
                         {availErrors.length > 0 && (
                           <div id={`setup-availability-${i}-error`}>
                             {[...new Set(availErrors)].map((err) => (
@@ -533,11 +549,11 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                     ) : (
                       <>
                         {!assignment.availability.length && (
-                          <p>No availability entered. This interviewer cannot receive an appointment yet.</p>
+                          <p>{t('No availability entered. This interviewer cannot receive an appointment yet.')}</p>
                         )}
                         <TimeGrid
                           id={`setup-availability-${i}`}
-                          label={`Availability for ${person?.name || assignment.interviewerId}`}
+                          label={t('Availability for {name}', { name: person?.name || assignment.interviewerId })}
                           date={form.interviewDate}
                           step={form.slotMinutes}
                           ranges={assignment.availability}
@@ -564,7 +580,7 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                           )
                         }
                       >
-                        Remove interviewer
+                        {t('Remove interviewer')}
                         <span className="visually-hidden"> {person?.name || assignment.interviewerId}</span>
                       </button>
                     </div>
@@ -574,13 +590,13 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
             })}
             <div className="setup-add">
               <div className="field">
-                <label htmlFor="setup-add-interviewer">Add interviewer</label>
+                <label htmlFor="setup-add-interviewer">{t('Add interviewer')}</label>
                 <SelectControl
                   id="setup-add-interviewer"
                   value={newInterviewer}
                   onChange={(e) => setNewInterviewer(e.target.value)}
                 >
-                  <option value="">Choose an interviewer</option>
+                  <option value="">{t('Choose an interviewer')}</option>
                   {interviewers
                     .filter((user) => !form.assignments.some((a) => a.interviewerId === user.id))
                     .map((user) => (
@@ -608,7 +624,7 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
                   setNewInterviewer('')
                 }}
               >
-                Add selected interviewer
+                {t('Add selected interviewer')}
               </button>
             </div>
           </FormSection>
@@ -618,27 +634,27 @@ function SetupForm({ isDraft, campaign, setup, path, interviewers, rooms, setSet
             {message}
           </p>
         )}
-        {notice && <p role="status">{notice}</p>}
+        {notice && <p role="status">{t(notice)}</p>}
         <div className="btn-row">
           {isDraft ? (
             <Link className="btn" to={`/executive/campaign?campaignId=${encodeURIComponent(campaign.id)}`}>
-              Back
+              {t('Back')}
             </Link>
           ) : (
             <button className="btn" type="button" disabled={saving} onClick={reloadSaved}>
-              Reload saved setup
+              {t('Reload saved setup')}
             </button>
           )}
           <button className={`btn${isDraft ? '' : ' btn-primary'}`} type="submit" disabled={saving || readOnly}>
-            {saving ? 'Working…' : 'Save Interview Setup'}
+            {saving ? t('Working…') : t('Save Interview Setup')}
           </button>
           {isDraft && (
             <button className="btn btn-primary" type="submit" value="next" disabled={saving || readOnly}>
-              Next: review and publish
+              {t('Next: review and publish')}
             </button>
           )}
         </div>
-        {!isDraft && <p>Reloading the saved setup replaces unsaved settings.</p>}
+        {!isDraft && <p>{t('Reloading the saved setup replaces unsaved settings.')}</p>}
       </form>
     </>
   )

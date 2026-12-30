@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 // A date from the browser's calendar and a time from a half-hour list.
 // The value is a local ISO string ('2026-11-20T23:59:00'), or '' until a date is chosen.
 import { useState } from 'react'
@@ -21,7 +22,8 @@ export default function DateTimeField({ id, label, value, error, defaultTime = '
       <div className="date-time-inputs">
         <div className="field">
           <label htmlFor={id}>
-            <span className="visually-hidden">{label}: </span>Date
+            <span className="visually-hidden">{label}: </span>
+            {t('Date')}
           </label>
           <input
             id={id}
@@ -34,7 +36,8 @@ export default function DateTimeField({ id, label, value, error, defaultTime = '
         </div>
         <div className="field">
           <label htmlFor={`${id}-time`}>
-            <span className="visually-hidden">{label}: </span>Time
+            <span className="visually-hidden">{label}: </span>
+            {t('Time')}
           </label>
           <SelectControl
             id={`${id}-time`}

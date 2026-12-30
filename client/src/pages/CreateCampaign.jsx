@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 import { useState } from 'react'
 import CampaignSteps from '../components/CampaignSteps.jsx'
 import { ErrorState, Loading } from '../components/States.jsx'
@@ -11,12 +12,12 @@ export default function CreateCampaign() {
   const published = useApi('/api/campaigns') // only for the club name, so its failure does not matter
   return (
     <section className="page campaign-editor">
-      <h1>New campaign</h1>
+      <h1>{t('New campaign')}</h1>
       <CampaignSteps campaignId="" step={1} />
       {list.loading || published.loading ? (
-        <Loading label="Loading campaigns" />
+        <Loading label={t('Loading campaigns')} />
       ) : list.error ? (
-        <ErrorState error={list.error} onRetry={list.reload} title="Campaigns could not be loaded" />
+        <ErrorState error={list.error} onRetry={list.reload} title={t('Campaigns could not be loaded')} />
       ) : (
         <NewCampaign list={list.data} club={published.data?.campaigns.at(-1)?.club ?? ''} />
       )}
