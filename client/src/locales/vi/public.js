@@ -4,7 +4,7 @@ export default {
   'Recruit your next club members without the scheduling mess':
     'Tuyển thành viên CLB gọn gàng, không còn rối lịch phỏng vấn',
   'Collect applications, screen CVs, plan interviews that never overlap and publish every result from one place.':
-    'Nhận đơn, duyệt CV, xếp lịch phỏng vấn không trùng giờ và công bố kết quả — tất cả trên một nơi.',
+    'Nhận đơn, duyệt CV, xếp lịch phỏng vấn không trùng giờ và công bố kết quả trên cùng một nơi.',
   'Go to your workspace': 'Vào khu vực làm việc',
   'Room A': 'Phòng A',
   'Room B': 'Phòng B',
@@ -99,7 +99,6 @@ export default {
   'Recruitment details will appear here when a campaign is published.':
     'Thông tin tuyển thành viên sẽ hiện ở đây khi chiến dịch được công bố.',
   Campaigns: 'Các chiến dịch',
-  'Applications open': 'Đang mở đơn',
   'Not accepting applications': 'Không nhận đơn',
   'Choose a position below. Sign in with an Applicant account to submit your application.':
     'Chọn một vị trí bên dưới. Đăng nhập bằng tài khoản Ứng viên để nộp đơn.',
@@ -109,7 +108,6 @@ export default {
   'Recruitment timeline': 'Mốc thời gian tuyển',
   'All dates and times use Vietnam time (UTC+7).': 'Mọi ngày giờ tính theo giờ Việt Nam (UTC+7).',
   'Applications closed early': 'Đóng đơn sớm',
-  'Applications close': 'Hạn đóng đơn',
   'Interview date': 'Ngày phỏng vấn',
   'Not configured': 'Chưa thiết lập',
   'How to apply': 'Hướng dẫn nộp đơn',
@@ -201,8 +199,6 @@ export default {
     'Chọn ít nhất ba khung giờ khác nhau. Mọi giờ tính theo giờ Việt Nam; buổi phỏng vấn sẽ được xếp sau.',
   'Select all': 'Chọn tất cả',
   'Clear all': 'Bỏ chọn tất cả',
-  'Click a time, drag over several, or click an hour for the whole row.':
-    'Nhấn chọn một khung giờ, kéo qua nhiều ô, hoặc nhấn vào cột giờ để chọn cả hàng.',
   '{date} · Vietnam time': '{date} · giờ Việt Nam',
   'Times shown are start times. Each window lasts {minutes} minute.':
     'Giờ hiển thị là giờ bắt đầu. Mỗi khung giờ kéo dài {minutes} phút.',
@@ -233,12 +229,10 @@ export default {
   'Your applications': 'Đơn của bạn',
   '{count} application': '{count} đơn',
   '{count} applications': '{count} đơn',
-  Application: 'Đơn ứng tuyển',
   'CV screening': 'Duyệt CV',
   Interview: 'Phỏng vấn',
   'Final result': 'Kết quả cuối',
   Details: 'Chi tiết',
-  Submitted: 'Đã nộp',
   'View {id}': 'Xem {id}',
 
   // ApplicationDetail
@@ -288,7 +282,6 @@ export default {
   'Applicant CV': 'CV ứng viên',
   'Retry CV': 'Tải lại CV',
   'Download CV (PDF)': 'Tải CV (PDF)',
-  'Load CV': 'Tải CV',
   'Loading the protected PDF.': 'Đang tải file PDF bảo vệ.',
   'CV access is checked against your assignment on every request.':
     'Quyền xem CV được kiểm tra theo phân công của bạn ở mỗi lượt tải.',

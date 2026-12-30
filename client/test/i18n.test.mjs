@@ -25,6 +25,18 @@ test('a translation keeps the placeholders of its sentence', () => {
   for (const [english, vietnamese] of Object.entries(vi)) assert.deepEqual(names(vietnamese), names(english), english)
 })
 
+test('a sentence is translated in one dictionary only, or the same way in each', async () => {
+  const seen = {}
+  const conflicts = []
+  for (const name of ['server', 'campaign', 'review', 'public', 'common']) {
+    const { default: dictionary } = await import(`../src/locales/vi/${name}.js`)
+    for (const [english, vietnamese] of Object.entries(dictionary)) {
+      if ((seen[english] ??= vietnamese) !== vietnamese) conflicts.push(english)
+    }
+  }
+  assert.deepEqual(conflicts, [])
+})
+
 test('the language changes the text and fills in the values', () => {
   setLanguage('en')
   assert.equal(t('Welcome, {name}', { name: 'An' }), 'Welcome, An')

@@ -5,7 +5,6 @@ export default {
   'No campaign yet': 'Chưa có chiến dịch',
   'Create a campaign to start recruiting.': 'Tạo chiến dịch để bắt đầu tuyển thành viên.',
   'Loading the campaign editor': 'Đang tải trang sửa chiến dịch',
-  'Another campaign already interviews on this date.': 'Một chiến dịch khác đã chọn ngày này để phỏng vấn.',
   'Preview loaded from your unsaved form. Nothing has been published.':
     'Đang xem trước các thay đổi chưa lưu. Bạn chưa công bố nội dung nào.',
   'Campaign published.': 'Đã công bố chiến dịch.',
@@ -213,7 +212,6 @@ export default {
   'Closing must be after opening.': 'Thời điểm đóng đơn phải sau thời điểm mở đơn.',
   'Choose the interview times applicants can pick.': 'Chọn khung giờ phỏng vấn để ứng viên đăng ký.',
   'Add at least one position.': 'Thêm ít nhất một vị trí.',
-  'Enter a positive whole-number quota.': 'Nhập chỉ tiêu là số nguyên dương.',
 
   'position {number}': 'vị trí {number}',
   'Enter the start time.': 'Nhập giờ bắt đầu.',

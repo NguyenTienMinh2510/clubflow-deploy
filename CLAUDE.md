@@ -4,7 +4,8 @@ Quy tắc cho mọi assistant và mọi người sửa repo này. Cách chạy: 
 
 ## Ngôn ngữ
 
-- `README.md`, `CLAUDE.md`, `AGENTS.md` viết tiếng Việt. `FRONTEND.md`, `BACKEND.md`, `docs/api/`, commit message và chữ trên giao diện viết tiếng Anh.
+- `README.md`, `CLAUDE.md`, `AGENTS.md` viết tiếng Việt. `FRONTEND.md`, `BACKEND.md`, `docs/api/` và commit message viết tiếng Anh.
+- Giao diện có tiếng Việt và tiếng Anh: viết câu tiếng Anh trong `t(...)`, thêm bản dịch vào `client/src/locales/vi/`. Không gọi `t()` ở cấp module. Câu mới từ API thêm vào `server.js`.
 
 ## Stack
 

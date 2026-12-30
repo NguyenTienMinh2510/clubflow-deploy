@@ -404,7 +404,7 @@ function SubmissionForm({ campaign, position, profile }) {
               ].map(([key, label]) => (
                 <div className="field" key={key}>
                   <label htmlFor={`application-profile-${key}`}>{t(label)}</label>
-                  <input id={`application-profile-${key}`} value={profile[key]} readOnly />
+                  <input id={`application-profile-${key}`} value={t(profile[key])} readOnly />
                 </div>
               ))}
             </div>

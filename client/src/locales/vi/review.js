@@ -1,7 +1,6 @@
 // Vietnamese for the screening, scheduling, confirmation, results and notification screens.
 export default {
   // Shared by these screens
-  'Loading campaigns': 'Đang tải chiến dịch',
   'Campaigns could not be loaded': 'Không tải được danh sách chiến dịch',
   'No published campaign': 'Chưa có chiến dịch nào được công bố',
   'Vietnam time': 'giờ Việt Nam',
@@ -9,7 +8,6 @@ export default {
   'Application {id}': 'Đơn {id}',
   Position: 'Vị trí',
   Room: 'Phòng',
-  Time: 'Thời gian',
   Status: 'Trạng thái',
   Actions: 'Thao tác',
   Details: 'Chi tiết',
@@ -84,12 +82,11 @@ export default {
   'Student ID': 'MSSV',
   Faculty: 'Khoa',
   Email: 'Email',
-  Phone: 'Điện thoại',
   'Statement of purpose': 'Bài giới thiệu',
   'Availability (UTC+7)': 'Giờ rảnh (UTC+7)',
   CV: 'CV',
   '{size} bytes': '{size} byte',
-  'Load CV': 'Xem CV',
+  'Load CV': 'Mở CV',
   'Loading CV…': 'Đang tải CV…',
   'Open CV PDF in new tab': 'Mở CV trong tab mới',
   'CV for application {id}': 'CV của đơn {id}',

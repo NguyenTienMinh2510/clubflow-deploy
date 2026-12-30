@@ -60,7 +60,7 @@ function Detail({ id }) {
               {[
                 ['Full name', application.applicant.name],
                 ['Student ID', application.applicant.studentId],
-                ['Faculty', application.applicant.faculty],
+                ['Faculty', t(application.applicant.faculty)],
                 ['Email', application.email],
                 ['Phone', application.phone],
               ].map(([label, value]) => (
