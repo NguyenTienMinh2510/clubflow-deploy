@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../lib/api.js'
+import { t } from '../lib/i18n.js'
 import './GoogleButton.css'
 
 const GSI_SRC = 'https://accounts.google.com/gsi/client'
@@ -147,32 +148,34 @@ export default function GoogleButton({ mode = 'sign-in', onCredential, disabled 
   return (
     <div className="google-block">
       <div className="google-divider" aria-hidden="true">
-        <span>or</span>
+        <span>{t('or')}</span>
       </div>
 
       {status === 'disabled' && (
         <>
           <button className="btn google-placeholder" type="button" onClick={() => setAsked(true)}>
             <GoogleMark />
-            {mode === 'sign-up' ? 'Sign up with Google' : 'Sign in with Google'}
+            {mode === 'sign-up' ? t('Sign up with Google') : t('Sign in with Google')}
           </button>
           <div role="status">
-            {asked && <p className="google-note">Google is not connected yet. Use an e-mail and password instead.</p>}
+            {asked && (
+              <p className="google-note">{t('Google is not connected yet. Use an e-mail and password instead.')}</p>
+            )}
           </div>
         </>
       )}
 
       {status === 'loading' && (
         <p className="google-status muted" role="status">
-          {mode === 'sign-up' ? 'Loading Google sign-up…' : 'Loading Google sign-in…'}
+          {mode === 'sign-up' ? t('Loading Google sign-up…') : t('Loading Google sign-in…')}
         </p>
       )}
 
       {status === 'error' && (
         <div className="google-error" role="alert">
-          <p>{errorMessage}</p>
+          <p>{t(errorMessage)}</p>
           <button className="btn" type="button" onClick={() => setAttempt((n) => n + 1)}>
-            Retry
+            {t('Retry')}
           </button>
         </div>
       )}

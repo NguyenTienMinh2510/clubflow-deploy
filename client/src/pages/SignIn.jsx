@@ -6,6 +6,7 @@ import { BrandMark } from '../components/Illustrations.jsx'
 import SlideLink from '../components/SlideLink.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
+import { t } from '../lib/i18n.js'
 
 function check({ email, password }) {
   const errors = {}
@@ -102,7 +103,7 @@ export default function SignIn() {
       />
       {errors[name] && (
         <p className="field-error" id={`${name}-error`}>
-          {errors[name]}
+          {t(errors[name])}
         </p>
       )}
     </div>
@@ -117,36 +118,36 @@ export default function SignIn() {
               <BrandMark />
               ClubFlow
             </p>
-            <p className="auth-title">Your next chapter starts here.</p>
-            <p>Find your team, meet candidates and manage interviews in one place.</p>
+            <p className="auth-title">{t('Your next chapter starts here.')}</p>
+            <p>{t('Find your team, meet candidates and manage interviews in one place.')}</p>
           </div>
         </div>
 
         <div className="auth-form-pane">
           <div>
-            <h1>Sign in</h1>
-            <p className="muted">Use your ClubFlow account to continue.</p>
+            <h1>{t('Sign in')}</h1>
+            <p className="muted">{t('Use your ClubFlow account to continue.')}</p>
           </div>
 
           <form className="form" onSubmit={submit} noValidate>
             {message && (
               <p className="alert" role="alert">
-                {message}
+                {t(message)}
               </p>
             )}
-            {field('email', 'E-mail', 'email', 'username')}
-            {field('password', 'Password', 'password', 'current-password')}
+            {field('email', t('E-mail'), 'email', 'username')}
+            {field('password', t('Password'), 'password', 'current-password')}
             <button className="btn btn-primary" type="submit" disabled={sending}>
-              {sending ? 'Signing in…' : 'Sign in'}
+              {sending ? t('Signing in…') : t('Sign in')}
             </button>
           </form>
 
           <GoogleButton mode="sign-in" onCredential={handleGoogleCredential} disabled={sending} />
 
           <p className="auth-switch">
-            New student?{' '}
+            {t('New student?')}{' '}
             <SlideLink to="/sign-up" state={from ? { from } : undefined}>
-              Create an account
+              {t('Create an account')}
             </SlideLink>
           </p>
         </div>
