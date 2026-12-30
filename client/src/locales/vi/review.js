@@ -43,7 +43,7 @@ export default {
     'Đóng đơn {closes} · Ngày phỏng vấn {date} · Giờ Việt Nam (UTC+7)',
   'Continue to Interview Scheduling': 'Tiếp tục xếp lịch phỏng vấn',
   'Draft scheduling uses Shortlisted applications. Confirmation requires closed intake and every application reviewed.':
-    'Lịch nháp chỉ xếp các đơn đã vào vòng phỏng vấn. Muốn xác nhận lịch thì phải đóng nhận đơn và duyệt hết mọi đơn.',
+    'Lịch nháp chỉ xếp các đơn đã qua vòng CV. Muốn xác nhận lịch thì phải đóng nhận đơn và duyệt hết mọi đơn.',
   'Checking schedule lock': 'Đang kiểm tra lịch đã chốt chưa',
   'Review permissions could not be checked': 'Không kiểm tra được quyền duyệt đơn',
   'Schedule Confirmed. Application notes and screening decisions are read-only.':
@@ -72,7 +72,7 @@ export default {
   'Previous page': 'Trang trước',
   'Next page': 'Trang sau',
   '{total} applications · Page {page} of {pages}': '{total} đơn · Trang {page}/{pages}',
-  'Page size': 'Số đơn mỗi trang',
+  'Page size': 'Số dòng',
   'Close details': 'Đóng chi tiết',
   'Loading application details': 'Đang tải chi tiết đơn',
   'Application details could not be loaded': 'Không tải được chi tiết đơn',
@@ -108,7 +108,7 @@ export default {
   'Visible to the applicant only when rejected. Maximum 500 characters.':
     'Ứng viên chỉ thấy lý do này khi bị từ chối. Tối đa 500 ký tự.',
   'Reject Candidate': 'Từ chối',
-  'Shortlist Candidate': 'Chọn vào phỏng vấn',
+  'Shortlist Candidate': 'Cho qua vòng CV',
   'The screening decision of this application is final.': 'Đơn này đã có quyết định duyệt cuối cùng.',
   'Public reason: {reason}': 'Lý do gửi ứng viên: {reason}',
 

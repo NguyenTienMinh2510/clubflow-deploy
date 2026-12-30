@@ -24,7 +24,7 @@ export default {
 
   // Statuses
   'Pending Review': 'Chờ duyệt',
-  Shortlisted: 'Vào vòng phỏng vấn',
+  Shortlisted: 'Qua vòng CV',
   Rejected: 'Từ chối',
   Draft: 'Bản nháp',
   Published: 'Đã công bố',

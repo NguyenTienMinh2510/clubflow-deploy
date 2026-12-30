@@ -39,7 +39,7 @@ export default {
   'Upload exactly one PDF file.': 'Hãy tải lên đúng một file PDF.',
   'The field is too large.': 'Nội dung ô này quá dài.',
   'This application has already been reviewed.': 'Đơn này đã được duyệt.',
-  'Choose Shortlisted or Rejected.': 'Hãy chọn Vào vòng phỏng vấn hoặc Từ chối.',
+  'Choose Shortlisted or Rejected.': 'Hãy chọn Qua vòng CV hoặc Từ chối.',
   'Enter a note of at most 2000 characters.': 'Ghi chú tối đa 2.000 ký tự.',
   'Enter a reason of at most 500 characters.': 'Lý do tối đa 500 ký tự.',
   'A shortlisted application cannot have a rejection reason.': 'Đơn được vào phỏng vấn thì không có lý do từ chối.',
