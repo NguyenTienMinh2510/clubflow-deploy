@@ -143,7 +143,7 @@ main:has(.landing) > * {
 @media (min-width: 900px) {
   .landing-inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    padding-block: var(--space-8);
+    padding-block: var(--space-5);
   }
 
   .board {

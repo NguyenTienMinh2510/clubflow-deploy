@@ -233,17 +233,6 @@ main.container {
   font-weight: 400;
 }
 
-.site-footer {
-  background: var(--color-ink);
-  border-top: 1px solid var(--color-primary-hover);
-  color: var(--color-primary-border);
-  padding-block: var(--space-6);
-}
-
-.site-footer p {
-  margin-block: 0;
-}
-
 .page {
   display: grid;
   gap: var(--space-5);
@@ -954,8 +943,12 @@ main:has(.screening, .schedule-page, .confirm-page, .results-page) {
 .hub-banner-copy h1 {
   margin-block: var(--space-2);
 }
+/* The form sits in the middle of whatever height the header and the footer leave */
+main:has(.sign-in-page) {
+  display: grid;
+  padding-block: var(--space-2);
+}
 .sign-in-page {
-  min-height: calc(100svh - 14rem);
   align-content: center;
 }
 .auth-visual {
@@ -1272,12 +1265,6 @@ main:has(.on-photo) {
   background: none;
 }
 
-#root:has(.on-photo) .site-footer {
-  border: 0;
-  background: none;
-  color: var(--color-primary-border);
-}
-
 @media (min-width: 1024px) {
   .on-photo .auth-split {
     max-width: none;
@@ -1365,7 +1352,8 @@ main:has(.on-photo) {
   --slide: -1;
 }
 
-/* The footer sits at another height on each page: the old one goes at once, the new one comes last */
+/* The footer stays still while the pages slide. On small screens its height on the page differs, so there the
+   old one goes at once and the new one comes last. */
 [data-slide] .site-footer {
   view-transition-name: footer;
 }
@@ -1381,6 +1369,12 @@ main:has(.on-photo) {
 [data-slide]::view-transition-new(footer) {
   animation-duration: 160ms;
   animation-delay: 400ms;
+}
+
+@media (min-width: 1024px) {
+  [data-slide]::view-transition-new(footer) {
+    animation: none;
+  }
 }
 
 [data-slide='up']::view-transition-old(page) {

@@ -404,3 +404,29 @@ test("switching the language keeps what is typed, and the choice survives a relo
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 });
+
+for (const locale of ["en-US", "vi-VN"]) {
+  test.describe(`footer (${locale})`, () => {
+    test.use({ locale, viewport: { width: 1280, height: 720 } });
+
+    test("stays at the bottom of the screen on every short page", async ({
+      page,
+    }) => {
+      const expectFooterAtBottom = async (name) => {
+        const { y, height } = await page.locator(".site-footer").boundingBox();
+        expect.soft(Math.round(y + height), name).toBe(720);
+      };
+      for (const path of ["/", "/sign-in", "/no-such-page", "/sign-up"]) {
+        await page.goto(path);
+        if (path.startsWith("/sign"))
+          await page.locator(".google-placeholder").waitFor();
+        await expectFooterAtBottom(path);
+      }
+      await page.locator("#signup-email").fill("nvan2410@clc.fitus.edu.vn");
+      await page.locator("#signup-password").fill("a-long-password");
+      await page.locator('.sign-up-page form button[type="submit"]').click();
+      await page.locator("#signup-name").waitFor();
+      await expectFooterAtBottom("/sign-up, step 2");
+    });
+  });
+}

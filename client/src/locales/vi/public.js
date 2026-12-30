@@ -13,11 +13,8 @@ export default {
   'No conflict': 'Hết trùng',
 
   // Footer
-  'Club recruitment, from open call to final result.':
-    'Tuyển thành viên câu lạc bộ, từ lúc mở đơn đến khi báo kết quả.',
-  'ClubFlow is a student project of the course CSC13008.': 'Đồ án sinh viên môn CSC13008.',
+  'Student project, course CSC13008.': 'Đồ án sinh viên môn CSC13008.',
   Team: 'Nhóm thực hiện',
-  'School contact details': 'Thông tin liên hệ trường',
   'VNUHCM – University of Science': 'Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM',
 
   // GoogleButton
