@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 // Pick times of one day on an hour-by-hour grid: click a time, drag with the mouse over several,
 // or click the hour for the whole row. The parent turns onSet(cells, on) into its own ranges.
 import { useEffect, useRef, useState } from 'react'
@@ -37,8 +38,8 @@ export default function TimeGrid({
     }
   }, [])
 
-  if (!date) return <p>Choose the interview date first.</p>
-  if (onlyHours && !onlyHours.length) return <p>Add offered windows first.</p>
+  if (!date) return <p>{t('Choose the interview date first.')}</p>
+  if (onlyHours && !onlyHours.length) return <p>{t('Add offered windows first.')}</p>
   const merged = mergeRanges(ranges)
   const rows = onlyHours
     ? hourRows(date, step, ranges, { only: onlyHours })
@@ -49,7 +50,7 @@ export default function TimeGrid({
 
   const grid = (
     <>
-      <p className="time-grid-hint">Click a time, drag over several, or click an hour for the whole row.</p>
+      <p className="time-grid-hint">{t('Click a time, drag over several, or click an hour for the whole row.')}</p>
       <div className="time-grid-rows">
         {rows.map(({ hour, cells }) => {
           const all = cells.every(isOn)
@@ -58,7 +59,7 @@ export default function TimeGrid({
               <button
                 className="time-grid-hour"
                 type="button"
-                aria-label={`${all ? 'Clear' : 'Select'} the hour ${hour}`}
+                aria-label={all ? t('Clear the hour {hour}', { hour }) : t('Select the hour {hour}', { hour })}
                 onClick={() => onSet(cells, !all)}
               >
                 {hour}
@@ -70,9 +71,12 @@ export default function TimeGrid({
                 const whole = ranges.filter(
                   (r) => r.id && overlaps(r, cell) && (r.start < cell.start || r.end > cell.end),
                 )
-                const baseLabel = `${time(cell.start)} to ${time(cell.end)}`
+                const baseLabel = t('{start} to {end}', { start: time(cell.start), end: time(cell.end) })
                 const cellLabel = whole.length
-                  ? `${baseLabel} (clicking removes ${whole.map((r) => `${time(r.start)}–${time(r.end)}`).join(', ')})`
+                  ? t('{time} (clicking removes {ranges})', {
+                      time: baseLabel,
+                      ranges: whole.map((r) => `${time(r.start)}–${time(r.end)}`).join(', '),
+                    })
                   : baseLabel
                 return (
                   <button
@@ -112,7 +116,7 @@ export default function TimeGrid({
       {compactHours && (
         <div className="btn-row">
           <button className="btn" type="button" onClick={() => setExpanded((v) => !v)}>
-            {expanded ? 'Hide earlier and later hours' : 'Show earlier and later hours'}
+            {expanded ? t('Hide earlier and later hours') : t('Show earlier and later hours')}
           </button>
         </div>
       )}
@@ -137,10 +141,10 @@ export default function TimeGrid({
         {!onlyHours && (
           <>
             <button className="btn" type="button" onClick={() => onSet(between('08:00', '12:00'), true)}>
-              Morning 08:00–12:00
+              {t('Morning 08:00–12:00')}
             </button>
             <button className="btn" type="button" onClick={() => onSet(between('13:00', '17:00'), true)}>
-              Afternoon 13:00–17:00
+              {t('Afternoon 13:00–17:00')}
             </button>
           </>
         )}
@@ -150,7 +154,7 @@ export default function TimeGrid({
           disabled={!ranges.length}
           onClick={() => onSet([{ start: `${date}T00:00:00`, end: `${date}T23:59:59` }], false)}
         >
-          Clear all
+          {t('Clear all')}
         </button>
       </div>
       {!onlyHours && (
@@ -160,7 +164,7 @@ export default function TimeGrid({
             ['To', lastEnd, ends, setTo],
           ].map(([name, value, options, set]) => (
             <div className="field" key={name}>
-              <label htmlFor={`${id}-${name}`}>{name}</label>
+              <label htmlFor={`${id}-${name}`}>{t(name)}</label>
               <SelectControl id={`${id}-${name}`} value={value} onChange={(event) => set(event.target.value)}>
                 {options.map((option) => (
                   <option key={option}>{option}</option>
@@ -178,7 +182,7 @@ export default function TimeGrid({
               )
             }
           >
-            Add time
+            {t('Add time')}
           </button>
         </div>
       )}
@@ -188,7 +192,11 @@ export default function TimeGrid({
             const text = `${time(range.start)}–${time(range.end)}`
             return (
               <li key={range.start}>
-                <button type="button" aria-label={`Remove ${text}`} onClick={() => onSet([range], false)}>
+                <button
+                  type="button"
+                  aria-label={t('Remove {time}', { time: text })}
+                  onClick={() => onSet([range], false)}
+                >
                   {text} <span aria-hidden="true">×</span>
                 </button>
               </li>
@@ -200,14 +208,14 @@ export default function TimeGrid({
         grid
       ) : (
         <details>
-          <summary>Pick single times</summary>
+          <summary>{t('Pick single times')}</summary>
           <div className="time-grid">{grid}</div>
         </details>
       )}
       <p role="status" className={merged.length ? 'visually-hidden' : undefined}>
         {merged.length
-          ? `Selected: ${merged.map((r) => `${time(r.start)}–${time(r.end)}`).join(', ')}`
-          : 'No time selected.'}
+          ? t('Selected: {times}', { times: merged.map((r) => `${time(r.start)}–${time(r.end)}`).join(', ') })
+          : t('No time selected.')}
       </p>
       {errors.length > 0 && (
         <div id={`${id}-error`}>

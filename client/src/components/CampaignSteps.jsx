@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 import { Link } from 'react-router-dom'
 import './CampaignSteps.css'
 
@@ -10,12 +11,12 @@ export default function CampaignSteps({ campaignId, step }) {
     ['Review and publish'],
   ]
   return (
-    <ol className="campaign-steps" aria-label="Steps to publish">
+    <ol className="campaign-steps" aria-label={t('Steps to publish')}>
       {steps.map(([label, to], i) => {
         const text = (
           <>
             <span className="campaign-step-number">{i + 1}</span>
-            {label}
+            {t(label)}
           </>
         )
         return (
