@@ -36,7 +36,7 @@ const storage = process.env.AWS_ENDPOINT_URL_S3
       region: storageEnv('REGION'),
       accessKeyId: storageEnv('ACCESS_KEY_ID'),
       secretAccessKey: storageEnv('SECRET_ACCESS_KEY'),
-      bucket: 'uploads', // declared in neon.ts
+      bucket: 'scanner', // declared in neon.ts
     }
   : null;
 

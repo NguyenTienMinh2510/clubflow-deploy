@@ -44,7 +44,7 @@ test('an uploaded CV goes to the bucket, not the table, and downloads unchanged'
   assert.equal(created.status, 201);
   const id = created.body.application.id;
   const { cv_path: name } = (await pool.query('SELECT cv_path FROM applications WHERE id = $1', [id])).rows[0];
-  assert.deepEqual([...objects.keys()], [`/uploads/cv/${name}`]);
+  assert.deepEqual([...objects.keys()], [`/scanner/cv/${name}`]);
   assert.equal((await pool.query('SELECT 1 FROM cv_files WHERE name = $1', [name])).rowCount, 0);
   const file = await download(token, id);
   assert.equal(file.status, 200);
