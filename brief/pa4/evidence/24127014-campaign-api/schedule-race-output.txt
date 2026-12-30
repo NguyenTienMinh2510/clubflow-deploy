@@ -1,1 +1,0 @@
-{"waitingObserved":true,"responseStatus":201,"currentSlotMinutes":30,"generatedDurations":[20],"expected":"400 slotMinutes mismatch, or schedule based on current 30-minute setting"}

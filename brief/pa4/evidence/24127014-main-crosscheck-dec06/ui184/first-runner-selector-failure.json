@@ -1,5 +1,0 @@
-{
-  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(metric.timeCells.length>0)\n",
-  "checks": [],
-  "errors": []
-}

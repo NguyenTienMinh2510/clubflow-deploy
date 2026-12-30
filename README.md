@@ -59,9 +59,6 @@ Kế hoạch, timeline và task của PA#3: **`docs/pa3/PA3-meeting-prep.md`**.
 │   ├── pa1/                3 màn hình gốc của brief
 │   └── pa3/                rubric PA#3, kế hoạch + task
 ├── tools/contract-check.mjs   tool thầy dùng chấm contract (kèm README)
-├── brief/pa<N>/            prompt của từng người theo mốc
-├── ai-log/pa<N>/           AI-LOG của từng người theo mốc
-├── brief.md, AI-LOG.md     bản gộp để nộp
 ├── FRONTEND.md             cách chạy, tài khoản demo, routes, thư viện (nộp PA#3)
 ├── SELF_ASSESSMENT_REPORT.md
 └── CLAUDE.md, AGENTS.md    rules
@@ -142,7 +139,7 @@ Mỗi task là một GitHub issue, có người làm, hạn và điều kiện "
 2. **Mock:** thêm route vào `mock/server.mjs` (và dữ liệu vào `mock/data/` nếu cần) trả lời đúng như contract. Chạy `contract-check` trên mock mới. Commit.
 3. **Màn hình:** commit trước, rồi mới nhờ assistant nối màn hình vào contract (đưa file contract cho nó làm theo). Sau mỗi lần assistant sửa: `git diff -- docs/api mock`. Có thay đổi mình không yêu cầu thì từ chối.
 4. **Kiểm tra:** mở route trực tiếp ở 360/768/1280, chạy mock đủ 4 chế độ, đọc log request của mock, form đúng quy tắc trong `CLAUDE.md`.
-5. **Ghi lại:** prompt vào `brief/pa<N>/brief-<MSSV>.md`, entry vào `ai-log/pa<N>/AI-LOG-<MSSV>.md`, commit cùng công việc. Comment kết quả vào issue.
+5. **Ghi lại:** comment kết quả vào issue.
 6. **Pull Request:** push nhánh, mở PR vào `main`, chờ người review approve rồi merge (mục 6).
 
 Khi front end đã gọi một endpoint, mọi thay đổi sau đó của endpoint đó phải có một dòng trong `## Changes` cuối file contract (ngày, đổi gì, vì sao).
@@ -172,14 +169,12 @@ Khi front end đã gọi một endpoint, mọi thay đổi sau đó của endpoi
 
 ## 7. Brief và AI-LOG
 
-- **Brief** = prompt **nguyên văn** mình đưa cho assistant, theo thứ tự, không phải bản tóm tắt viết lại. Ghi ngày, tool, ngữ cảnh đã đưa.
-- **AI-LOG**: mỗi lần giao việc cho assistant là một entry, tiếng Anh, gồm: *Tool, Asked for, Kept, Changed, Rejected, Checks, Commit*. Thầy đọc **Changed** và **Rejected** đầu tiên: ghi cụ thể assistant sai chỗ nào, check nào bắt được (chế độ mock, log request, mở route trực tiếp, `git diff -- docs/api mock`, độ rộng màn hình), mình đã bảo nó sửa thế nào. Mẫu: `docs/pa3/PA3-meeting-prep.md` → Phụ lục B.
-- Minh gộp file của 3 người thành `brief.md` và `AI-LOG.md` ở thư mục gốc trước khi nộp.
+Prompt (brief) và AI-LOG của ba thành viên nằm ở [repo gốc của môn học](https://github.com/NguyenTienMinh2510/clubflow). Đường dẫn `brief/…` và `ai-log/…` trong các tài liệu khác trỏ về đó.
 
 ## 8. Ai sửa file nào
 
-- Mỗi người sửa phần được giao trong issue của mình: file contract, route của mock, màn hình, và brief/log của mình.
-- File chung do **Minh** sửa: `CLAUDE.md`, `AGENTS.md`, `README.md`, `FRONTEND.md`, `docs/api/README.md`, phần chung của `mock/server.mjs`, phần dùng chung trong `client/src/` (router, đăng nhập, `lib/api.js`, layout, styles), `client/package.json`, `client/vite.config.js`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`. Cần đổi thì nhắn nhóm.
+- Mỗi người sửa phần được giao trong issue của mình: file contract, route của mock, màn hình.
+- File chung do **Minh** sửa: `CLAUDE.md`, `AGENTS.md`, `README.md`, `FRONTEND.md`, `docs/api/README.md`, phần chung của `mock/server.mjs`, phần dùng chung trong `client/src/` (router, đăng nhập, `lib/api.js`, layout, styles), `client/package.json`, `client/vite.config.js`, `SELF_ASSESSMENT_REPORT.md`. Cần đổi thì nhắn nhóm.
 - Thêm thư viện mới: hỏi Minh trước, rồi ghi vào `FRONTEND.md` → *Libraries*.
 
 ## 9. Quyết định của nhóm

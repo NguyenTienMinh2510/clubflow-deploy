@@ -1,3 +1,0 @@
-ClubFlow mock on http://localhost:61905 (MOCK_MODE=empty)
-GET /api/campaigns 200
-GET /api/interviews 200

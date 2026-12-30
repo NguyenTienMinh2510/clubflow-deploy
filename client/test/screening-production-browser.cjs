@@ -7,7 +7,7 @@ const { spawn, spawnSync } = require('node:child_process')
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const which = 's5',
   root = path.resolve(__dirname, '../..')
-const out = path.join(root, 'brief/pa3/evidence/completion-' + which)
+const out = path.join(root, 'client/test-results/completion-' + which)
 fs.mkdirSync(out, { recursive: true })
 const children = [],
   results = [],

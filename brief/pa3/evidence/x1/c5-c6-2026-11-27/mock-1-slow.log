@@ -1,5 +1,0 @@
-ClubFlow mock on http://localhost:62764 (MOCK_MODE=slow)
-GET /api/campaigns/sab-2026 200
-GET /api/auth/me 200
-GET /api/applications 200
-GET /api/applications/A01 200

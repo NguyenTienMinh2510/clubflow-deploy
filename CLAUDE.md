@@ -7,20 +7,20 @@ Mốc hiện tại: **PA#4 — Back end in Express** và **PA#5 — Harness and 
 ## Ngôn ngữ
 
 - Tài liệu nhóm đọc (`README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/pa<N>/` kế hoạch, comment trong issue) viết **tiếng Việt**. Thuật ngữ kỹ thuật, tên lệnh, tên file giữ nguyên.
-- File nộp mà rubric bắt buộc tiếng Anh thì viết **tiếng Anh**: `FRONTEND.md`, `docs/api/`, `brief.md` (riêng prompt giữ nguyên văn), `AI-LOG.md` và `ai-log/`, `SELF_ASSESSMENT_REPORT.md`. Commit message tiếng Anh.
+- File nộp mà rubric bắt buộc tiếng Anh thì viết **tiếng Anh**: `FRONTEND.md`, `docs/api/`, `SELF_ASSESSMENT_REPORT.md`. Commit message tiếng Anh.
 - Chữ trên giao diện tiếng Anh như brief (tên nút mà script chấm sẽ bấm: Publish Campaign, Shortlist Candidate, Approve & Confirm Schedule…). Tên người tiếng Việt.
 - Không sửa file gốc của thầy hoặc product owner (`docs/pa<N>/` rubric, `docs/clubflow/`, `tools/`).
 
 ## Thành viên và phạm vi sửa
 
-| Thành viên | MSSV | File log của mình |
+| Thành viên | MSSV | Vai trò |
 |---|---|---|
-| Phạm Nhựt Anh | 24127014 | `brief/pa<N>/brief-24127014.md`, `ai-log/pa<N>/AI-LOG-24127014.md` |
-| Nguyễn Trường Sơn | 24127233 | `brief/pa<N>/brief-24127233.md`, `ai-log/pa<N>/AI-LOG-24127233.md` |
-| Nguyễn Tiến Minh | 24127079 | `brief/pa<N>/brief-24127079.md`, `ai-log/pa<N>/AI-LOG-24127079.md`, điều phối |
+| Phạm Nhựt Anh | 24127014 | Thành viên |
+| Nguyễn Trường Sơn | 24127233 | Thành viên |
+| Nguyễn Tiến Minh | 24127079 | Điều phối |
 
 - Mỗi người sở hữu các bước (C1–C11), file contract trong `docs/api/`, route của mock và màn hình được giao trong issue của mình. Chỉ sửa phần của mình.
-- File chung do Minh sửa: `CLAUDE.md`, `AGENTS.md`, `README.md`, `FRONTEND.md`, `docs/api/README.md`, phần chung của `mock/server.mjs` (chế độ, đăng nhập, routing), phần dùng chung trong `client/src/` (router, auth context, API helper, layout, styles), `client/package.json`, `client/vite.config.js`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`. Cần đổi thì nhắn nhóm.
+- File chung do Minh sửa: `CLAUDE.md`, `AGENTS.md`, `README.md`, `FRONTEND.md`, `docs/api/README.md`, phần chung của `mock/server.mjs` (chế độ, đăng nhập, routing), phần dùng chung trong `client/src/` (router, auth context, API helper, layout, styles), `client/package.json`, `client/vite.config.js`, `SELF_ASSESSMENT_REPORT.md`. Cần đổi thì nhắn nhóm.
 - Khi được nhờ sửa file ngoài phạm vi của người yêu cầu, assistant phải dừng lại và nói rõ.
 
 ## Stack
@@ -57,7 +57,6 @@ Mốc hiện tại: **PA#4 — Back end in Express** và **PA#5 — Harness and 
 - Trạng thái không bao giờ chỉ thể hiện bằng màu: badge nào cũng có chữ.
 - A01 và A02 là hai đơn riêng: quyết định trên đơn này không bao giờ đổi đơn kia.
 - Commit trước mỗi lần nhờ assistant, để mỗi thay đổi của nó là một diff riêng.
-- Sau mỗi phiên làm với assistant: dán prompt nguyên văn vào `brief/pa<N>/brief-<MSSV>.md`, thêm entry vào `ai-log/pa<N>/AI-LOG-<MSSV>.md` (Tool, Asked for, Kept, Changed, Rejected, Checks, Commit), rồi commit cùng công việc.
 - Trước khi nói một bước đã xong: mở route của bước đó trực tiếp ở 360/768/1280, chạy mock đủ 4 chế độ, đọc log request của mock, chạy `contract-check` trên mock mới.
 
 ## Fix these (theo brief, phải đúng trên mọi màn hình)

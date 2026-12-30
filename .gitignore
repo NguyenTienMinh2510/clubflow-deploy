@@ -25,3 +25,4 @@ e2e/playwright-report/
 
 .vercel
 .env.local
+client/test-results/
