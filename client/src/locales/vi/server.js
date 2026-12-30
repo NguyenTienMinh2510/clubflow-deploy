@@ -67,11 +67,11 @@ export default {
   'Campaign configuration cannot change after acceptance has ended.':
     'Không sửa được chiến dịch sau khi đã hết hạn nhận đơn.',
   'A position is assigned to an interviewer. Remove its assignment in Interview Setup before deleting it.':
-    'Vị trí này đang được phân công cho người phỏng vấn. Hãy bỏ phân công trong phần thiết lập trước khi xoá.',
+    'Vị trí này đang được phân công cho người phỏng vấn. Hãy bỏ phân công trong phần thiết lập trước khi xóa.',
   'The interview setup changed. Reload it before saving or publishing the campaign.':
     'Thiết lập phỏng vấn vừa thay đổi. Hãy tải lại trước khi lưu hoặc công bố.',
   'The interview date and offered windows are locked after the first application.':
-    'Ngày và khung giờ phỏng vấn bị khoá sau khi có đơn đầu tiên.',
+    'Ngày và khung giờ phỏng vấn bị khóa sau khi có đơn đầu tiên.',
   'Only unchanged setup or extended interviewer availability may be saved while a schedule draft exists.':
     'Khi đã có lịch nháp, bạn chỉ có thể thêm giờ rảnh cho người phỏng vấn.',
   'Choose 15, 20 or 30 minutes.': 'Hãy chọn 15, 20 hoặc 30 phút.',
@@ -157,7 +157,7 @@ export const patterns = [
   [/^The interview setup uses (\d+) minutes\.$/, (_, minutes) => `Phần thiết lập đang dùng buổi ${minutes} phút.`],
   [
     /^Position (.+) has applications and cannot be removed\.$/,
-    (_, position) => `Vị trí ${position} đã có đơn nên không xoá được.`,
+    (_, position) => `Vị trí ${position} đã có đơn nên không xóa được.`,
   ],
   [/^(\w+) has no interview to decide on\.$/, (_, id) => `${id} không có buổi phỏng vấn để quyết định.`],
   [/^No (?:published )?campaign (.+)\.$/, (_, id) => `Không tìm thấy chiến dịch ${id}.`],

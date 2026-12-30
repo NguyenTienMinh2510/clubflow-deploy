@@ -63,6 +63,8 @@ for (const [locale, account, paths] of RUNS) {
         await page.setViewportSize({ width, height: 900 })
         const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
         expect.soft(scrollWidth, `${path} at ${width}px`).toBeLessThanOrEqual(width)
+        if (width === 1280)
+          expect.soft((await page.locator('.site-header').boundingBox()).height, `${path}: menu in one row`).toBeLessThan(90)
         if (width !== 768) await screenshot(page, testInfo, `${path} ${width}px ${locale}`)
       }
     }

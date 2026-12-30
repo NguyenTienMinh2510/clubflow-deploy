@@ -26,7 +26,7 @@ export default {
   'Filter by {column}': 'Lọc theo {column}',
   'Filter by {column}, on': 'Lọc theo {column}, đang bật',
   'Remove filter {filter}': 'Bỏ lọc {filter}',
-  'Clear filters': 'Xoá bộ lọc',
+  'Clear filters': 'Xóa bộ lọc',
 
   // Application screening
   'Campaign unavailable': 'Không mở được chiến dịch này',
@@ -34,7 +34,7 @@ export default {
   'View current campaign': 'Xem chiến dịch hiện tại',
   'Application statistics': 'Thống kê đơn',
   'Distinct applicants': 'Số ứng viên',
-  'Use at most 100 characters for search.': 'Từ khoá tìm kiếm tối đa 100 ký tự.',
+  'Use at most 100 characters for search.': 'Từ khóa tìm kiếm tối đa 100 ký tự.',
   '{id}: screening decision saved.': '{id}: đã lưu quyết định duyệt đơn.',
   'CSV exported: all matching applications, across every page.':
     'Đã xuất CSV gồm mọi đơn khớp bộ lọc, ở tất cả các trang.',
@@ -67,7 +67,7 @@ export default {
   'Applications could not be loaded': 'Không tải được danh sách đơn',
   'No matching applications': 'Không có đơn nào phù hợp',
   'Try clearing filters or return when applications have been submitted.':
-    'Hãy xoá bộ lọc, hoặc quay lại khi đã có đơn được nộp.',
+    'Hãy xóa bộ lọc, hoặc quay lại khi đã có đơn được nộp.',
   'Application pages': 'Các trang đơn',
   'Previous page': 'Trang trước',
   'Next page': 'Trang sau',
@@ -96,7 +96,7 @@ export default {
   'CV could not be loaded': 'Không tải được CV',
   'No CV available.': 'Đơn này không có CV.',
   'Review is read-only. A Confirmed schedule locks notes and screening decisions.':
-    'Đơn này chỉ còn xem được. Khi lịch đã xác nhận, ghi chú và quyết định duyệt đơn bị khoá.',
+    'Đơn này chỉ còn xem được. Khi lịch đã xác nhận, ghi chú và quyết định duyệt đơn bị khóa.',
   'Refresh application': 'Tải lại đơn',
   'Internal note': 'Ghi chú nội bộ',
   'Private to the Executive': 'Chỉ Ban điều hành xem được',
@@ -129,7 +129,7 @@ export default {
   'Generate Draft': 'Tạo lịch nháp',
   'Generating…': 'Đang tạo…',
   'Save or cancel your slot edits before generating another draft.':
-    'Hãy lưu hoặc huỷ các thay đổi trước khi tạo lịch nháp khác.',
+    'Hãy lưu hoặc hủy các thay đổi trước khi tạo lịch nháp khác.',
   'The confirmed schedule is read-only.': 'Lịch đã xác nhận, chỉ còn xem được.',
   'Showing {shown} of {total} interviews': 'Hiện {shown} trên {total} buổi',
   'Interview slots': 'Các buổi phỏng vấn',
@@ -144,7 +144,7 @@ export default {
   Edit: 'Sửa',
   Resolve: 'Xử lý',
   '+ Assign Slot': '+ Xếp buổi',
-  'Cancel edit': 'Huỷ sửa',
+  'Cancel edit': 'Hủy sửa',
   'Complete the selected slots before saving.': 'Hãy điền đủ các buổi đang sửa trước khi lưu.',
   'Changes could not be saved': 'Không lưu được thay đổi',
   'View confirmed schedule': 'Xem lịch đã xác nhận',

@@ -11,7 +11,7 @@ export default {
   'Close menu': 'Đóng menu',
   Home: 'Trang chủ',
   Campaign: 'Chiến dịch',
-  Setup: 'Lịch phỏng vấn',
+  Setup: 'Thiết lập',
   Applications: 'Đơn ứng tuyển',
   Schedule: 'Xếp lịch',
   Results: 'Kết quả',
@@ -85,7 +85,7 @@ export default {
     'Ghi Đạt hoặc Không đạt cho từng đơn và gửi thông báo chính thức.',
   'Open results': 'Mở kết quả',
   'Your applications and updates': 'Đơn và thông báo của bạn',
-  'Published campaign': 'Chiến dịch đang tuyển',
+  'Published campaign': 'Chiến dịch đã công bố',
   'Browse open club positions, requirements, and submit your PDF CV and availability.':
     'Xem các vị trí đang tuyển, yêu cầu, rồi nộp CV PDF và giờ rảnh.',
   'Browse open positions': 'Xem vị trí đang tuyển',
