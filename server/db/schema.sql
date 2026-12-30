@@ -90,7 +90,8 @@ CREATE TABLE interviewer_availability (
   CHECK (starts_at < ends_at)
 );
 
--- 04: CV bytes live here, not on disk, so the server can run on hosts with a temporary file system.
+-- 04: CV bytes when no bucket is configured (src/storage.js), and always the seeded sample CV.
+-- Never on disk: the host's file system may be temporary.
 CREATE TABLE cv_files (
   name text PRIMARY KEY, -- server-generated, never the uploaded file name
   data bytea NOT NULL
@@ -109,7 +110,7 @@ CREATE TABLE applications (
   statement        text NOT NULL,
   cv_file_name     text NOT NULL,     -- the name the applicant uploaded, shown to people
   cv_size_bytes    integer NOT NULL CHECK (cv_size_bytes BETWEEN 1 AND 5242880),
-  cv_path          text NOT NULL,     -- cv_files.name
+  cv_path          text NOT NULL,     -- name in cv_files or in the bucket
   note             text NOT NULL DEFAULT '', -- executive's private note, never shown to others
   UNIQUE (applicant_id, position_id) -- R3: one application per position
 );

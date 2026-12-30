@@ -81,7 +81,7 @@ Một web service chạy cả hai phần: Express trả `/api` và bản build c
 3. `GOOGLE_CLIENT_ID` (tuỳ chọn) bật đăng ký và đăng nhập Google cho mail trường `@student.hcmus.edu.vn` và `@clc.fitus.edu.vn`. Tạo **OAuth Client ID** loại **Web application** trong [Google Cloud Console](https://console.cloud.google.com/apis/credentials), thêm địa chỉ web (và `http://localhost`, `http://localhost:<cổng>` khi chạy trên máy) vào **Authorized JavaScript origins**. Không cần client secret. Để trống thì nút Google tự ẩn.
 4. Lần chạy đầu server thấy database trống nên tự tạo bảng và dữ liệu demo. Các lần sau không đụng tới dữ liệu.
 
-**Vercel** (thay cho Render): `vercel.json` đưa client lên CDN và chạy Express thành một Function (`api/index.mjs`). Trong thư mục gốc: `npx vercel link`, `npx vercel integration add neon` (tạo database và `DATABASE_URL`), thêm biến `JWT_SECRET`, rồi `npx vercel deploy --prod`. Vercel từ chối request trên 4,5 MB nên form nhận CV tối đa 4 MB.
+**Vercel** (thay cho Render): `vercel.json` đưa client lên CDN và chạy Express thành một Function (`api/index.mjs`). Trong thư mục gốc: `npx vercel link`, `npx neon deploy` (tạo bucket trong `neon.ts` và ghi biến vào `.env.local`), thêm lên Vercel `DATABASE_URL`, `AWS_ENDPOINT_URL_S3`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `JWT_SECRET`, rồi `npx vercel deploy --prod`. Vercel từ chối request trên 4,5 MB nên form nhận CV tối đa 4 MB.
 
 Trả demo về ban đầu (**xoá mọi dữ liệu hiện có**): `DATABASE_URL=<connection string> JWT_SECRET=x npm run seed` trong `server/`.
 

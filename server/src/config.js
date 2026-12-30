@@ -28,7 +28,20 @@ if (Number.isNaN(Date.parse(appToday))) {
   process.exit(1);
 }
 
+// AWS_* are the names `neon env pull` writes. Vercel functions reserve them, so S3_* wins there.
+const storageEnv = (name) => process.env[`S3_${name}`] ?? process.env[`AWS_${name}`];
+const storage = process.env.AWS_ENDPOINT_URL_S3
+  ? {
+      endpoint: process.env.AWS_ENDPOINT_URL_S3,
+      region: storageEnv('REGION'),
+      accessKeyId: storageEnv('ACCESS_KEY_ID'),
+      secretAccessKey: storageEnv('SECRET_ACCESS_KEY'),
+      bucket: 'scanner', // declared in neon.ts
+    }
+  : null;
+
 export const config = Object.freeze({
+  storage,
   port: Number(process.env.PORT ?? 3001),
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
