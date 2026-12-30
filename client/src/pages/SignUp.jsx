@@ -293,7 +293,10 @@ export default function SignUp() {
             {details && (
               <>
                 {field('name', t('Full name'), { autoComplete: 'name', autoFocus: true })}
-                {askStudentId && field('studentId', t('Student ID'), { inputMode: 'numeric', autoComplete: 'off' })}
+                <div className="signup-pair">
+                  {askStudentId && field('studentId', t('Student ID'), { inputMode: 'numeric', autoComplete: 'off' })}
+                  {field('phone', t('Phone'), { type: 'tel', autoComplete: 'tel' })}
+                </div>
 
                 <div className="field">
                   <label htmlFor="signup-faculty">{t('Faculty')}</label>
@@ -318,8 +321,6 @@ export default function SignUp() {
                     </p>
                   )}
                 </div>
-
-                {field('phone', t('Phone'), { type: 'tel', autoComplete: 'tel' })}
 
                 <div className="btn-row">
                   {!registration && (

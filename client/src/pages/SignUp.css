@@ -41,3 +41,10 @@
 .sign-up-page .alert p {
   margin: 0;
 }
+
+/* Side by side where both fit; the phone number takes the whole row when no student ID is asked for */
+.signup-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4);
+}

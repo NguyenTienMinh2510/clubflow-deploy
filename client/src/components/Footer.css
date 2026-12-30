@@ -1,128 +1,87 @@
+/* Low enough on a laptop that every short page fits on one screen, with the footer at its bottom edge */
 .site-footer {
-  background: var(--color-ink);
   border-top: 1px solid var(--color-primary-hover);
+  padding-block: var(--space-3);
+  background: var(--color-ink);
   color: var(--color-primary-border);
-  padding-block: var(--space-6);
 }
 
 #root:has(.on-photo) .site-footer {
+  border-color: transparent;
   background: none;
-  border-top: 0;
-  color: var(--color-primary-border);
 }
 
 .footer-grid {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
-.footer-brand,
-.footer-section {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
+.footer-grid > * {
   min-width: 0;
 }
 
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
+.site-footer :is(h2, p, ul) {
   margin: 0;
-  color: var(--color-on-primary);
-  font-size: var(--text-lg);
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .site-footer h2 {
-  margin: 0;
   color: var(--color-on-primary);
   font-size: var(--text-base);
   font-weight: 700;
 }
 
-.site-footer p {
-  margin: 0;
-  color: var(--color-primary-border);
-}
-
-.footer-team {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-1);
-}
-
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  width: fit-content;
-  color: var(--color-on-primary);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
-}
-
-.footer-link:hover {
-  color: var(--color-sky);
-}
-
-.footer-link:focus-visible {
-  outline: 3px solid var(--color-on-primary);
-  outline-offset: 2px;
-}
-
-.footer-school-body {
+.footer-school {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .footer-school-logo {
-  width: var(--space-8);
-  height: auto;
   flex-shrink: 0;
+  width: 3.5rem;
+  height: auto;
 }
 
-.footer-school-info {
-  display: grid;
-  gap: var(--space-1);
-  flex: 1 1 14rem;
-  min-width: 0;
+.footer-team {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  padding: 0;
+  list-style: none;
 }
 
-.footer-school-name {
-  color: var(--color-on-primary);
-  font-weight: 600;
+.footer-team li:not(:last-child)::after {
+  content: ',';
 }
 
-.footer-contact-links {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-4);
 }
 
-@media (min-width: 768px) {
-  .footer-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-6);
-  }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-underline-offset: var(--space-1);
+}
 
-  .footer-school {
-    grid-column: 1 / -1;
-  }
+.footer-links a:hover {
+  color: var(--color-sky);
+}
+
+.footer-links a:focus-visible {
+  outline: 3px solid var(--color-on-primary);
+  outline-offset: 2px;
 }
 
 @media (min-width: 1024px) {
   .footer-grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr) minmax(0, 1.55fr);
-  }
-
-  .footer-school {
-    grid-column: auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-6);
   }
 }
