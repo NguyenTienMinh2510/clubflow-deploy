@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
+import { formatNumber, t } from '../lib/i18n.js'
 import { useApi } from '../lib/useApi.js'
 import { ApplicationResult, ApplicationTime, InterviewSummary, ScreeningStatus } from './application-view.jsx'
 import './ApplicantApplications.css'
@@ -19,15 +20,15 @@ function Detail({ id }) {
   return (
     <section className="page applicant-applications">
       <div className="page-header">
-        <h1>Application details</h1>
+        <h1>{t('Application details')}</h1>
         <Link className="btn" to="/applicant/applications">
-          My applications
+          {t('My applications')}
         </Link>
       </div>
       {loading ? (
-        <Loading label="Loading your application" />
+        <Loading label={t('Loading your application')} />
       ) : error ? (
-        <ErrorState title="This application could not be loaded" error={error} onRetry={reload} />
+        <ErrorState title={t('This application could not be loaded')} error={error} onRetry={reload} />
       ) : (
         <>
           <section className="card form">
@@ -36,42 +37,42 @@ function Detail({ id }) {
             </h2>
             <p>{application.campaign.name}</p>
             <p>
-              Submitted <ApplicationTime value={application.submittedAt} /> (Vietnam time)
+              {t('Submitted')} <ApplicationTime value={application.submittedAt} /> {t('(Vietnam time)')}
             </p>
             <ScreeningStatus status={application.status} />
             {application.status === 'rejected' && application.rejectionReason && (
-              <p>Reason: {application.rejectionReason}</p>
+              <p>{t('Reason: {reason}', { reason: application.rejectionReason })}</p>
             )}
           </section>
           <div className="application-detail-grid">
             <section className="card form">
-              <h2>Interview</h2>
+              <h2>{t('Interview')}</h2>
               <InterviewSummary interview={application.interview} />
             </section>
             <section className="card form">
-              <h2>Recruitment result</h2>
+              <h2>{t('Recruitment result')}</h2>
               <ApplicationResult application={application} />
             </section>
           </div>
           <section className="card form">
-            <h2>Applicant information</h2>
+            <h2>{t('Applicant information')}</h2>
             <dl className="application-profile">
               {[
                 ['Full name', application.applicant.name],
                 ['Student ID', application.applicant.studentId],
-                ['Faculty', application.applicant.faculty],
+                ['Faculty', t(application.applicant.faculty)],
                 ['Email', application.email],
                 ['Phone', application.phone],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <dt>{label}</dt>
+                  <dt>{t(label)}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}
             </dl>
           </section>
           <section className="card form">
-            <h2>Motivation statement</h2>
+            <h2>{t('Motivation statement')}</h2>
             <p className="application-statement">{application.statement}</p>
           </section>
           <section className="card form">
@@ -79,12 +80,15 @@ function Detail({ id }) {
             {application.cv ? (
               <>
                 <p>
-                  {application.cv.fileName} · {application.cv.sizeBytes.toLocaleString('en-GB')} bytes
+                  {t('{fileName} · {size} bytes', {
+                    fileName: application.cv.fileName,
+                    size: formatNumber(application.cv.sizeBytes),
+                  })}
                 </p>
                 <DownloadCv key={application.id} path={`${path}/cv`} fileName={application.cv.fileName} />
               </>
             ) : (
-              <p>No CV is available for this application.</p>
+              <p>{t('No CV is available for this application.')}</p>
             )}
           </section>
         </>
@@ -134,10 +138,10 @@ function DownloadCv({ path, fileName }) {
   return (
     <>
       <button className="btn" type="button" onClick={download} disabled={loading}>
-        {loading ? 'Loading CV…' : 'Download CV'}
+        {loading ? t('Loading CV…') : t('Download CV')}
       </button>
-      {downloaded && <p role="status">CV downloaded.</p>}
-      {error && <ErrorState title="The CV could not be downloaded" error={error} onRetry={download} />}
+      {downloaded && <p role="status">{t('CV downloaded.')}</p>}
+      {error && <ErrorState title={t('The CV could not be downloaded')} error={error} onRetry={download} />}
     </>
   )
 }

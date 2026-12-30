@@ -2,6 +2,7 @@
 //   <StatusBadge status="conflict" />  →  "Conflict" in red
 import { motion } from 'motion/react'
 import { useState } from 'react'
+import { t } from '../lib/i18n.js'
 
 const STATUS = {
   submitted: ['Pending Review', 'warning'],
@@ -17,7 +18,7 @@ const STATUS = {
   fail: ['Fail', 'danger'],
 }
 
-// `label` overrides the text, for example "Rejected at CV screening".
+// `label` overrides the text (already translated), for example "Rejected at CV screening".
 export default function StatusBadge({ status, label }) {
   const [text, tone] = STATUS[status] || [status, 'neutral']
   // Set during render, so the first status on load does not count as a change
@@ -33,7 +34,7 @@ export default function StatusBadge({ status, label }) {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
     >
-      {label || text}
+      {label || t(text)}
     </motion.span>
   )
 }

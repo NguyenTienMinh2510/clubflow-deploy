@@ -1415,3 +1415,30 @@ main:has(.on-photo) {
     transform: translateX(calc(var(--slide, 1) * 100vw));
   }
 }
+
+/* Language: names the other language, in the header on every screen */
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding-inline: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.language-switch:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* Visitors have no Menu button: logo, language and one link share a row on a phone. */
+@media (max-width: 767px) {
+  .nav > .nav-user {
+    gap: var(--space-2);
+  }
+}

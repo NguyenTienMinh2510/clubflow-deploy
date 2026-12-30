@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion } from 'motion/react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { t, useLanguage } from './lib/i18n.js'
 import { HOME, RequireRole, useAuth } from './lib/auth.jsx'
 import Landing from './pages/Landing.jsx'
 import PublicCampaign from './pages/PublicCampaign.jsx'
@@ -16,6 +17,7 @@ import { BrandMark, HeroRecruitmentIllustration, WorkspaceArt, WorkflowIcon } fr
 import Results, { Notifications } from './pages/Results.jsx'
 import SignIn from './pages/SignIn.jsx'
 import SignUp from './pages/SignUp.jsx'
+import LanguageSwitch from './components/LanguageSwitch.jsx'
 import Footer from './components/Footer.jsx'
 import SlideLink from './components/SlideLink.jsx'
 import ConfirmSchedule from './pages/ConfirmSchedule.jsx'
@@ -29,6 +31,7 @@ const ROLE_NAME = { executive: 'Executive', applicant: 'Applicant', interviewer:
 
 // Routes are added step by step (C1–C11); each one is listed in FRONTEND.md → Routes.
 export default function App() {
+  useLanguage() // every screen renders again when the language changes; nothing remounts, so forms keep their text
   const { pathname } = useLocation()
   return (
     <>
@@ -229,7 +232,7 @@ function Header() {
     <header className="site-header">
       <nav
         className="container nav"
-        aria-label="Main"
+        aria-label={t('Main')}
         onKeyDown={(event) => {
           if (event.key === 'Escape' && expanded) {
             setExpanded(false)
@@ -251,7 +254,7 @@ function Header() {
               aria-expanded={expanded}
               onClick={() => setExpanded(!expanded)}
             >
-              {expanded ? 'Close menu' : 'Menu'}
+              {expanded ? t('Close menu') : t('Menu')}
             </button>
             <div
               className="nav-panel"
@@ -263,7 +266,7 @@ function Header() {
             >
               <div className="nav-links">
                 <NavLink to={HOME[user.role]} end>
-                  Home
+                  {t('Home')}
                 </NavLink>
                 {user.role === 'executive' && (
                   <>
@@ -271,52 +274,57 @@ function Header() {
                       to="/executive/campaign"
                       className={({ isActive }) => (isActive || /\/(edit|new|publish)$/.test(pathname) ? 'active' : '')}
                     >
-                      Campaign
+                      {t('Campaign')}
                     </NavLink>
                     <NavLink
                       to="/executive/interview-setup"
                       className={() => (pathname.endsWith('/interview-setup') ? 'active' : '')}
                     >
-                      Setup
+                      {t('Setup')}
                     </NavLink>
-                    <NavLink to="/executive/applications">Applications</NavLink>
-                    <NavLink to="/executive/schedule">Schedule</NavLink>
-                    <NavLink to="/executive/results">Results</NavLink>
+                    <NavLink to="/executive/applications">{t('Applications')}</NavLink>
+                    <NavLink to="/executive/schedule">{t('Schedule')}</NavLink>
+                    <NavLink to="/executive/results">{t('Results')}</NavLink>
                   </>
                 )}
                 {user.role === 'applicant' && (
                   <>
-                    <NavLink to="/campaign">Campaign</NavLink>
-                    <NavLink to="/applicant/applications">My applications</NavLink>
-                    <NavLink to="/applicant/notifications">Notifications</NavLink>
+                    <NavLink to="/campaign">{t('Campaign')}</NavLink>
+                    <NavLink to="/applicant/applications">{t('My applications')}</NavLink>
+                    <NavLink to="/applicant/notifications">{t('Notifications')}</NavLink>
                   </>
                 )}
-                {user.role === 'interviewer' && <NavLink to="/interviewer/interviews">My interviews</NavLink>}
+                {user.role === 'interviewer' && <NavLink to="/interviewer/interviews">{t('My interviews')}</NavLink>}
               </div>
               <div className="nav-user">
+                <LanguageSwitch />
                 <span className="nav-account">
                   <span className="nav-avatar" aria-hidden="true">
                     {initialsOf(user.name)}
                   </span>
                   <span className="nav-name">
                     {user.name}
-                    <span className="nav-role">{ROLE_NAME[user.role]}</span>
+                    <span className="nav-role">{t(ROLE_NAME[user.role])}</span>
                   </span>
                 </span>
                 <button className="btn btn-signout" type="button" onClick={out}>
-                  Sign out
+                  {t('Sign out')}
                 </button>
               </div>
             </div>
           </>
         ) : pathname === '/sign-in' || pathname === '/sign-up' ? (
-          <SlideLink className="back-campaign" to="/campaign">
-            View campaign
-          </SlideLink>
+          <div className="nav-user">
+            <LanguageSwitch />
+            <SlideLink className="back-campaign" to="/campaign">
+              {t('View campaign')}
+            </SlideLink>
+          </div>
         ) : (
           <div className="nav-user">
+            <LanguageSwitch />
             <SlideLink className="btn btn-primary" to="/sign-in">
-              Sign in
+              {t('Sign in')}
             </SlideLink>
           </div>
         )}
@@ -434,21 +442,25 @@ function RoleHome({ role }) {
     <section className="page">
       <div className="hub-banner">
         <div className="hub-banner-copy">
-          <p className="eyebrow">{ROLE_NAME[role]} workspace</p>
-          <h1>{data?.user?.name ? 'Welcome, ' + data.user.name : ROLE_NAME[role] + ' home'}</h1>
+          <p className="eyebrow">{t('{role} workspace', { role: t(ROLE_NAME[role]) })}</p>
+          <h1>
+            {data?.user?.name
+              ? t('Welcome, {name}', { name: data.user.name })
+              : t('{role} home', { role: t(ROLE_NAME[role]) })}
+          </h1>
           {loading ? (
-            <Loading label="Loading your account" lines={2} />
+            <Loading label={t('Loading your account')} lines={2} />
           ) : error ? (
-            <ErrorState error={error} onRetry={reload} title="Your account could not be loaded" />
+            <ErrorState error={error} onRetry={reload} title={t('Your account could not be loaded')} />
           ) : (
             <p className="lead">
-              {
+              {t(
                 {
                   executive: 'Set up your campaign, review candidates and publish results.',
                   applicant: 'Find a position, track your applications and check your interview times.',
                   interviewer: 'Review assigned candidates and record your assessments.',
-                }[role]
-              }
+                }[role],
+              )}
             </p>
           )}
         </div>
@@ -464,7 +476,7 @@ function RoleHome({ role }) {
       {groups.map((group) => (
         <section className="hub-group" key={group.heading}>
           <div className="hub-group-header">
-            <h2>{group.heading}</h2>
+            <h2>{t(group.heading)}</h2>
           </div>
           <div
             className={`hub-grid ${group.cards.length === 1 ? 'hub-single' : group.cards.length >= 3 ? 'hub-grid-3' : ''}`}
@@ -472,9 +484,9 @@ function RoleHome({ role }) {
             {group.cards.map((card) => (
               <Link className="hub-card" key={card.to} to={card.to}>
                 <WorkflowIcon path={card.to} />
-                <h3>{card.title}</h3>
-                <p>{card.desc}</p>
-                <span className="hub-card-cta">{card.cta} →</span>
+                <h3>{t(card.title)}</h3>
+                <p>{t(card.desc)}</p>
+                <span className="hub-card-cta">{t(card.cta)} →</span>
               </Link>
             ))}
           </div>
@@ -487,9 +499,9 @@ function RoleHome({ role }) {
 function NotFound() {
   return (
     <section className="page">
-      <h1>Page not found</h1>
+      <h1>{t('Page not found')}</h1>
       <p>
-        There is no page at this address. <Link to="/">Go to the home page</Link>.
+        {t('There is no page at this address.')} <Link to="/">{t('Go to the home page')}</Link>.
       </p>
     </section>
   )

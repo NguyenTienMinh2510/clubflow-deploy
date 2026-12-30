@@ -1,3 +1,4 @@
+import { t, dateFormat } from '../lib/i18n.js'
 import { revealFormErrors } from './revealFormErrors.js'
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -25,16 +26,16 @@ export default function CampaignEditor({ campaignId: suppliedId }) {
   if (!id)
     return (
       <section className="page">
-        <h1>Recruitment campaign</h1>
+        <h1>{t('Recruitment campaign')}</h1>
         {list.loading ? (
-          <Loading label="Loading campaigns" />
+          <Loading label={t('Loading campaigns')} />
         ) : list.error ? (
           <ErrorState error={list.error} onRetry={list.reload} />
         ) : (
-          <EmptyState title="No campaign yet">
-            <p>Create a campaign to start recruiting.</p>
+          <EmptyState title={t('No campaign yet')}>
+            <p>{t('Create a campaign to start recruiting.')}</p>
             <Link className="btn btn-primary" to="/executive/campaigns/new">
-              New campaign
+              {t('New campaign')}
             </Link>
           </EmptyState>
         )}
@@ -54,14 +55,14 @@ function LoadCampaign({ id, picker }) {
   return (
     <section className="page campaign-editor">
       <div className="campaign-bar">
-        <h1>Recruitment campaign</h1>
+        <h1>{t('Recruitment campaign')}</h1>
         {picker}
         <Link className="btn" to="/executive/campaigns/new">
-          New campaign
+          {t('New campaign')}
         </Link>
       </div>
       {query.loading ? (
-        <Loading label="Loading the campaign editor" />
+        <Loading label={t('Loading the campaign editor')} />
       ) : query.error ? (
         <ErrorState error={query.error} onRetry={query.reload} />
       ) : (
@@ -81,10 +82,20 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
   const isDraft = campaign.status === 'draft'
   const pathOf = (id) => `/api/executive/campaigns/${encodeURIComponent(id)}`
   const path = pathOf(campaign.id)
-  const [form, setForm] = useState(() => {
+  const [input, setForm] = useState(() => {
     const values = formFrom(campaign)
     return isNew ? { ...inOrder(values, takenDates), positions: [newPosition('first')] } : values
   })
+  // Only the untouched suggestion follows language changes. An empty edit stays empty.
+  const form =
+    input.instructions === null
+      ? {
+          ...input,
+          instructions: t(
+            'Attach your CV, write a short motivation statement and choose the interview times that suit you.',
+          ),
+        }
+      : input
   const [tried, setTried] = useState(null)
   const [serverFields, setServerFields] = useState({})
   const [message, setMessage] = useState('')
@@ -97,7 +108,7 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
   function check(operation) {
     const errors = errorsFor(form, isNew && operation === 'draft' ? 'create' : operation)
     if (isNew && takenDates.includes(form.interviewDate))
-      errors.interviewDate ??= 'Another campaign already interviews on this date.'
+      errors.interviewDate ??= t('Another campaign already interviews on this date.')
     return errors
   }
   const fields = { ...(tried && check(tried)), ...serverFields }
@@ -227,7 +238,7 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
   const progress = (keys) => {
     if (!isDraft) return {}
     const left = missing.filter((name) => keys.some((key) => name.startsWith(key))).length
-    return left ? { state: `${left} to fill in` } : { state: 'Complete', done: true }
+    return left ? { state: t('{count} to fill in', { count: left }) } : { state: t('Complete'), done: true }
   }
   const setupLink = `/executive/campaigns/${encodeURIComponent(campaign.id)}/interview-setup`
   const field = (name, label, options = {}) => (
@@ -246,14 +257,14 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
     <>
       {!isNew && (
         <p>
-          {isDraft ? 'Saved working draft' : 'Published campaign'} · {campaign.club}
+          {isDraft ? t('Saved working draft') : t('Published campaign')} · {campaign.club}
         </p>
       )}
       {readOnly && (
         <p role="status">
           {campaign.locks.configuration
-            ? 'The confirmed campaign is read-only.'
-            : 'Applications have been closed. Campaign configuration is read-only.'}
+            ? t('The confirmed campaign is read-only.')
+            : t('Applications have been closed. Campaign configuration is read-only.')}
         </p>
       )}
       <form className="form" onSubmit={submit} noValidate>
@@ -261,17 +272,17 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
           <FormSection
             id="editor-details"
             icon="text"
-            title="Campaign details"
+            title={t('Campaign details')}
             {...progress(['club', 'name', 'description', 'instructions'])}
           >
             <fieldset className="bare campaign-editor-grid" disabled={Boolean(sending) || readOnly}>
-              <legend className="visually-hidden">Campaign details</legend>
-              {field('name', 'Campaign name')}
-              {field('club', 'Club name')}
-              {field('description', 'Campaign description', { multiline: true })}
+              <legend className="visually-hidden">{t('Campaign details')}</legend>
+              {field('name', t('Campaign name'))}
+              {field('club', t('Club name'))}
+              {field('description', t('Campaign description'), { multiline: true })}
               <details className="editor-more">
-                <summary>Application instructions</summary>
-                {field('instructions', <span className="visually-hidden">Application instructions</span>, {
+                <summary>{t('Application instructions')}</summary>
+                {field('instructions', <span className="visually-hidden">{t('Application instructions')}</span>, {
                   multiline: true,
                 })}
               </details>
@@ -279,13 +290,13 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
           </FormSection>
           {!isDraft && (
             <fieldset className="card form editor-saved">
-              <legend>Saved interview setup</legend>
+              <legend>{t('Saved interview setup')}</legend>
               <p>
-                <Link to={setupLink}>Open Interview Setup</Link> to change the date and offered windows.
+                <Link to={setupLink}>{t('Open Interview Setup')}</Link> {t('to change the date and offered windows.')}
               </p>
               <SavedWindows form={form} fields={fields} minutes={campaign.slotMinutes} />
               <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
-                Refresh saved setup
+                {t('Refresh saved setup')}
               </button>
             </fieldset>
           )}
@@ -294,8 +305,8 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
           id="editor-dates"
           icon="calendar"
           tone="orange"
-          title="Dates"
-          hint="When applications open and close, and the interview day."
+          title={t('Dates')}
+          hint={t('When applications open and close, and the interview day.')}
           {...progress(['opensAt', 'closesAt', 'interviewDate'])}
         >
           <CampaignTimeline
@@ -306,7 +317,8 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
             interviewLock={
               !isNew && (
                 <>
-                  The interview date is set with the interview times. <Link to={setupLink}>Change it in Setup</Link>
+                  {t('The interview date is set with the interview times.')}{' '}
+                  <Link to={setupLink}>{t('Change it in Setup')}</Link>
                 </>
               )
             }
@@ -316,27 +328,27 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
           id="editor-positions"
           icon="people"
           tone="green"
-          title="Positions"
-          hint="What people can apply for."
+          title={t('Positions')}
+          hint={t('What people can apply for.')}
           {...progress(['positions'])}
         >
           {fields.positions && <p className="field-error">{fields.positions}</p>}
           {!form.positions.length && (
-            <EmptyState title="No positions">
-              <p>Add a position before publishing the campaign.</p>
+            <EmptyState title={t('No positions')}>
+              <p>{t('Add a position before publishing the campaign.')}</p>
             </EmptyState>
           )}
           {form.positions.map((position, i) => (
             <details className="card editor-group" key={position.rowKey} open={i === 0 || !position.id}>
               <summary>
-                Position {i + 1} · {position.title || 'New position'}{' '}
-                <span className="position-target">Target: {position.quota || '—'}</span>
+                {t('Position {number}', { number: i + 1 })} · {position.title || t('New position')}{' '}
+                <span className="position-target">{t('Target: {quota}', { quota: position.quota || '—' })}</span>
                 {Object.keys(fields).some((key) => key.startsWith(`positions[${i}]`)) && (
-                  <span className="field-error"> · Check fields</span>
+                  <span className="field-error"> · {t('Check fields')}</span>
                 )}
               </summary>
               <fieldset className="form" disabled={Boolean(sending) || readOnly}>
-                <legend className="visually-hidden">Position {i + 1}</legend>
+                <legend className="visually-hidden">{t('Position {number}', { number: i + 1 })}</legend>
                 <div className="campaign-editor-grid">
                   {[
                     'title',
@@ -351,7 +363,7 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
                       name={`positions[${i}].${key}`}
                       label={
                         <>
-                          {
+                          {t(
                             {
                               title: 'Title',
                               shortName: 'Short name',
@@ -359,9 +371,9 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
                               quota: 'Recruitment target',
                               description: 'Description',
                               requirements: 'Requirements',
-                            }[key]
-                          }
-                          <span className="visually-hidden"> — position {i + 1}</span>
+                            }[key],
+                          )}
+                          <span className="visually-hidden"> — {t('position {number}', { number: i + 1 })}</span>
                         </>
                       }
                       type={key === 'quota' ? 'number' : 'text'}
@@ -375,13 +387,13 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
                 </div>
                 {fields[`positions[${i}].id`] && <p className="field-error">{fields[`positions[${i}].id`]}</p>}
                 <button className="btn btn-end btn-remove" type="button" onClick={() => removePosition(i)}>
-                  Remove position {i + 1}
+                  {t('Remove position {number}', { number: i + 1 })}
                 </button>
               </fieldset>
             </details>
           ))}
           <button className="btn" type="button" onClick={addPosition} disabled={Boolean(sending) || readOnly}>
-            Add position
+            {t('Add position')}
           </button>
         </FormSection>
         {message && (
@@ -391,10 +403,10 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
         )}
         {isDraft && !isNew && message && (
           <button className="btn" type="button" onClick={refreshSetup} disabled={Boolean(sending)}>
-            Refresh saved setup
+            {t('Refresh saved setup')}
           </button>
         )}
-        {notice && <p role="status">{notice}</p>}
+        {notice && <p role="status">{t(notice)}</p>}
         <div className="btn-row">
           {[
             ['draft', 'Save as Draft'],
@@ -412,21 +424,24 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
               key={value}
               disabled={Boolean(sending) || readOnly}
             >
-              {sending === value ? 'Working…' : label}
+              {sending === value ? t('Working…') : t(label)}
             </button>
           ))}
         </div>
       </form>
       {preview && (
         <section className="card form" aria-labelledby="campaign-preview">
-          <h2 id="campaign-preview">Campaign preview</h2>
+          <h2 id="campaign-preview">{t('Campaign preview')}</h2>
           <h3>{preview.name || 'Untitled draft'}</h3>
           <p className="campaign-editor-copy">{preview.description}</p>
           <p className="campaign-editor-copy">{preview.instructions}</p>
           <ul>
             {preview.positions.map((p, i) => (
               <li key={p.id || i}>
-                {p.title || 'Untitled position'} · target {p.quota ?? 'not set'}
+                {t('{title} · target {quota}', {
+                  title: p.title || t('Untitled position'),
+                  quota: p.quota ?? t('not set'),
+                })}
               </li>
             ))}
           </ul>
@@ -434,13 +449,15 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
       )}
       {!readOnly && campaign.acceptingApplications && (
         <section className="card form" aria-labelledby="close-applications">
-          <h2 id="close-applications">Close applications</h2>
+          <h2 id="close-applications">{t('Close applications')}</h2>
           <p>
-            Close recruitment early without deleting existing applications. This does not publish unsaved form changes.
+            {t(
+              'Close recruitment early without deleting existing applications. This does not publish unsaved form changes.',
+            )}
           </p>
           {closing ? (
             <>
-              <p>Close applications now? This API does not provide a reopen action.</p>
+              <p>{t('Close applications now? This API does not provide a reopen action.')}</p>
               <div className="btn-row">
                 <button
                   className="btn btn-danger"
@@ -448,10 +465,10 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
                   onClick={closeApplications}
                   disabled={Boolean(sending)}
                 >
-                  Confirm close
+                  {t('Confirm close')}
                 </button>
                 <button className="btn" type="button" onClick={() => setClosing(false)} disabled={Boolean(sending)}>
-                  Cancel
+                  {t('Cancel')}
                 </button>
               </div>
             </>
@@ -462,7 +479,7 @@ export function Editor({ campaign, setCampaign, takenDates = [] }) {
               onClick={() => setClosing(true)}
               disabled={Boolean(sending) || !campaign.acceptingApplications}
             >
-              Close Applications
+              {t('Close Applications')}
             </button>
           )}
         </section>
@@ -492,8 +509,8 @@ function CampaignField({ name, label, error, multiline, type = 'text', ...props 
   )
 }
 
-const dayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' })
-const clockFormat = new Intl.DateTimeFormat('en-GB', {
+const dayFormat = dateFormat({ timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' })
+const clockFormat = dateFormat({
   timeZone: 'Asia/Ho_Chi_Minh',
   hour: '2-digit',
   minute: '2-digit',
@@ -506,14 +523,14 @@ function SavedWindows({ form, fields, minutes }) {
     <>
       <dl className="setup-overview">
         <div>
-          <dt>Interview date</dt>
+          <dt>{t('Interview date')}</dt>
           <dd
             id="campaign-interviewDate"
             tabIndex={-1}
             aria-invalid={fields.interviewDate ? true : undefined}
             aria-describedby={fields.interviewDate ? 'saved-date-error' : undefined}
           >
-            {day || 'Not set'}
+            {day || t('Not set')}
           </dd>
           {fields.interviewDate && (
             <dd className="field-error" id="saved-date-error">
@@ -522,14 +539,14 @@ function SavedWindows({ form, fields, minutes }) {
           )}
         </div>
         <div>
-          <dt>Slot length</dt>
-          <dd>{minutes ? minutes + ' minutes' : 'Not set'}</dd>
+          <dt>{t('Slot length')}</dt>
+          <dd>{minutes ? t('{count} minutes', { count: minutes }) : t('Not set')}</dd>
         </div>
       </dl>
       {interviewWindows.length > 0 && (
         <details>
-          <summary>{interviewWindows.length} offered windows</summary>
-          <p>Vietnam time (UTC+7)</p>
+          <summary>{t('{count} offered windows', { count: interviewWindows.length })}</summary>
+          <p>{t('Vietnam time (UTC+7)')}</p>
           <ol className="locked-windows">
             {interviewWindows.map((window, i) => {
               const key = 'interviewWindows[' + i + ']'
@@ -557,7 +574,7 @@ function SavedWindows({ form, fields, minutes }) {
                     <div id={id}>
                       {errors.map((side) => (
                         <p key={side} className="field-error">
-                          {side === 'start' ? 'Start' : 'End'} · {fields[key + '.' + side]}
+                          {side === 'start' ? t('Start') : t('End')} · {fields[key + '.' + side]}
                         </p>
                       ))}
                     </div>

@@ -5,6 +5,7 @@ import { EmptyState, ErrorState, Loading } from '../components/States.jsx'
 import '../components/TimeGrid.css'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
+import { dateFormat, t } from '../lib/i18n.js'
 import { useApi } from '../lib/useApi.js'
 import { pdfContentError, validateApplication, wordCount } from './application-form.mjs'
 import { ApplicationTime } from './application-view.jsx'
@@ -22,15 +23,15 @@ export default function ApplicationSubmit() {
   ) {
     return (
       <section className="page applicant-applications">
-        <h1>Apply for a position</h1>
-        <EmptyState title="Choose a campaign position">
-          <p>Open a position's Apply link to start your application.</p>
+        <h1>{t('Apply for a position')}</h1>
+        <EmptyState title={t('Choose a campaign position')}>
+          <p>{t("Open a position's Apply link to start your application.")}</p>
         </EmptyState>
         <Link className="btn" to="/campaign">
-          View recruitment campaign
+          {t('View recruitment campaign')}
         </Link>
         <Link className="btn" to="/applicant/applications">
-          My applications
+          {t('My applications')}
         </Link>
       </section>
     )
@@ -46,23 +47,24 @@ function SubmissionContext({ campaignId, positionId }) {
   return (
     <section className="page applicant-applications">
       <div className="page-header">
-        <h1>Apply for a position</h1>
+        <h1>{t('Apply for a position')}</h1>
         <Link className="btn" to="/applicant/applications">
-          My applications
+          {t('My applications')}
         </Link>
       </div>
       {campaign.loading || profile.loading ? (
-        <Loading label="Loading the application form" />
+        <Loading label={t('Loading the application form')} />
       ) : failed.length ? (
         <ErrorState
-          title="The application form could not be loaded"
+          title={t('The application form could not be loaded')}
           error={failed[0].error}
           onRetry={() => failed.forEach((query) => query.reload())}
         />
       ) : !position ? (
-        <EmptyState title="Position unavailable">
+        <EmptyState title={t('Position unavailable')}>
           <p>
-            This position is not in the published campaign. <Link to="/campaign">Choose an available position</Link>.
+            {t('This position is not in the published campaign.')}{' '}
+            <Link to="/campaign">{t('Choose an available position')}</Link>.
           </p>
         </EmptyState>
       ) : (
@@ -78,7 +80,7 @@ const steps = [
   { title: 'Availability', names: ['windowIds'] },
 ]
 
-const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium' })
+const day = dateFormat({ timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium' })
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', timeStyle: 'short' })
 
 function availability(windows, selected) {
@@ -105,11 +107,14 @@ function availability(windows, selected) {
     const prefix = days.size > 1 || overnight ? `${day.format(start)} ` : ''
     return `${prefix}${clock.format(start)} – ${overnight ? day.format(end) + ' ' : ''}${clock.format(end)}`
   })
-  const count = `${selected.length} window${selected.length === 1 ? '' : 's'} selected`
+  const count =
+    selected.length === 1
+      ? t('{count} window selected', { count: selected.length })
+      : t('{count} windows selected', { count: selected.length })
   return {
     days,
     minutes: durations.size === 1 ? [...durations][0] : null,
-    summary: text.length ? `${count}: ${text.join(', ')}` : count,
+    summary: text.length ? t('{count}: {ranges}', { count, ranges: text.join(', ') }) : count,
   }
 }
 
@@ -251,7 +256,7 @@ function SubmissionForm({ campaign, position, profile }) {
       const result = await api('/api/applications', { method: 'POST', token, body })
       setCreated(result.application)
     } catch (failure) {
-      if (failure.status === 409 && failure.message === 'This campaign is not accepting applications.') {
+      if (failure.status === 409 && failure.original === 'This campaign is not accepting applications.') {
         setClosedDuringSubmission(true)
       }
       setError(failure)
@@ -260,7 +265,7 @@ function SubmissionForm({ campaign, position, profile }) {
       if (index >= 0) showStep(index, true)
       else requestAnimationFrame(() => formRef.current?.querySelector('[role="alert"]')?.focus())
       // The mock says it without the ID, the server adds it: "…position (A01)."
-      if (failure.status === 409 && failure.message.startsWith('You already applied for this position'))
+      if (failure.status === 409 && failure.original.startsWith('You already applied for this position'))
         await findDuplicate()
     } finally {
       pending.current = false
@@ -281,25 +286,23 @@ function SubmissionForm({ campaign, position, profile }) {
   const fieldError = (name) =>
     fields[name] && (
       <p id={`application-${name}-error`} className="field-error">
-        {fields[name]}
+        {t(fields[name])}
       </p>
     )
   if (created)
     return (
       <div className="card form">
         <div role="status">
-          <h2>Application submitted</h2>
-          <p>
-            Application {created.id} for {position.title} has been received.
-          </p>
+          <h2>{t('Application submitted')}</h2>
+          <p>{t('Application {id} for {position} has been received.', { id: created.id, position: position.title })}</p>
         </div>
-        <p>Your application and CV were saved together. Other applications remain separate.</p>
+        <p>{t('Your application and CV were saved together. Other applications remain separate.')}</p>
         <div className="btn-row">
           <Link className="btn" to="/campaign">
-            Explore other positions
+            {t('Explore other positions')}
           </Link>
           <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(created.id)}`}>
-            View application {created.id}
+            {t('View application {id}', { id: created.id })}
           </Link>
         </div>
       </div>
@@ -314,75 +317,85 @@ function SubmissionForm({ campaign, position, profile }) {
         <p>
           {campaign.closedEarlyAt ? (
             <>
-              Applications closed early on <ApplicationTime value={campaign.closedEarlyAt} /> (Vietnam time).
+              {t('Applications closed early on')} <ApplicationTime value={campaign.closedEarlyAt} />{' '}
+              {t('(Vietnam time).')}
             </>
           ) : closedDuringSubmission ? (
-            'Applications are closed.'
+            t('Applications are closed.')
           ) : campaign.acceptingApplications ? (
             <>
-              Applications close <ApplicationTime value={campaign.closesAt} /> (Vietnam time).
+              {t('Applications close')} <ApplicationTime value={campaign.closesAt} /> {t('(Vietnam time).')}
             </>
           ) : (
-            'Applications are not open.'
+            t('Applications are not open.')
           )}
         </p>
         <details open className="application-directions">
-          <summary>Application instructions</summary>
+          <summary>{t('Application instructions')}</summary>
           <p>{campaign.instructions}</p>
         </details>
         <ul>
-          <li>PDF CV up to 4 MB</li>
-          <li>Up to 300 words</li>
-          <li>At least 3 interview windows</li>
+          <li>{t('PDF CV up to 4 MB')}</li>
+          <li>{t('Up to 300 words')}</li>
+          <li>{t('At least 3 interview windows')}</li>
         </ul>
         <WorkspaceArt kind="document" />
       </aside>
       <div className="form submission-main">
         {!campaign.acceptingApplications && (
           <p className="alert" role="status">
-            This campaign is not accepting applications. Existing applications remain available in My applications.
+            {t(
+              'This campaign is not accepting applications. Existing applications remain available in My applications.',
+            )}
           </p>
         )}
         {campaign.interviewWindows.length < 3 && (
           <p className="alert" role="status">
-            There are fewer than three offered windows. Submission is unavailable until the campaign provides enough
-            choices.
+            {t(
+              'There are fewer than three offered windows. Submission is unavailable until the campaign provides enough choices.',
+            )}
           </p>
         )}
         {duplicate ? (
           <div className="card form" role="status">
-            <h2>You already applied for this position</h2>
-            <p>Your existing application {duplicate.id} has been preserved.</p>
+            <h2>{t('You already applied for this position')}</h2>
+            <p>{t('Your existing application {id} has been preserved.', { id: duplicate.id })}</p>
             <Link className="btn btn-primary" to={`/applicant/applications/${encodeURIComponent(duplicate.id)}`}>
-              Open existing application {duplicate.id}
+              {t('Open existing application {id}', { id: duplicate.id })}
             </Link>
           </div>
         ) : null}
         <form ref={formRef} className="form" onSubmit={submit} noValidate aria-busy={busy}>
           <p className="application-step-label" aria-live="polite">
-            Step {step + 1} of {steps.length} · {steps[step].title}
+            {t('Step {current} of {total} · {title}', {
+              current: step + 1,
+              total: steps.length,
+              title: t(steps[step].title),
+            })}
           </p>
-          <ol className="application-steps" aria-label="Application progress">
+          <ol className="application-steps" aria-label={t('Application progress')}>
             {steps.map(({ title, names }, index) => (
               <li key={title} aria-current={index === step ? 'step' : undefined} className={index < step ? 'past' : ''}>
                 <span className="progress-number">
-                  <span className="visually-hidden">{index < step ? 'Completed step ' : 'Step '}</span>
                   {index < step ? (
                     <>
+                      <span className="visually-hidden">{t('Completed step {step}', { step: index + 1 })}</span>
                       <span aria-hidden="true">✓</span>
-                      <span className="visually-hidden">{index + 1}</span>
                     </>
                   ) : (
-                    index + 1
+                    <>
+                      <span className="visually-hidden">{t('Step {step}', { step: index + 1 })}</span>
+                      <span aria-hidden="true">{index + 1}</span>
+                    </>
                   )}
                 </span>
-                <strong>{title}</strong>
-                {names.some((name) => fields[name]) && <span className="field-error">Check this step</span>}
+                <strong>{t(title)}</strong>
+                {names.some((name) => fields[name]) && <span className="field-error">{t('Check this step')}</span>}
               </li>
             ))}
           </ol>
           <fieldset hidden={step !== 0} className="card form" disabled={busy || Boolean(duplicate)}>
-            <legend tabIndex={-1}>Applicant information</legend>
+            <legend tabIndex={-1}>{t('Applicant information')}</legend>
             <div className="application-form-grid application-identity">
               {[
                 ['name', 'Full name'],
@@ -390,14 +403,14 @@ function SubmissionForm({ campaign, position, profile }) {
                 ['faculty', 'Faculty'],
               ].map(([key, label]) => (
                 <div className="field" key={key}>
-                  <label htmlFor={`application-profile-${key}`}>{label}</label>
-                  <input id={`application-profile-${key}`} value={profile[key]} readOnly />
+                  <label htmlFor={`application-profile-${key}`}>{t(label)}</label>
+                  <input id={`application-profile-${key}`} value={t(profile[key])} readOnly />
                 </div>
               ))}
             </div>
             <div className="application-form-grid">
               <div className="field">
-                <label htmlFor="application-email">Email</label>
+                <label htmlFor="application-email">{t('Email')}</label>
                 <input
                   {...attrs('email')}
                   type="email"
@@ -409,7 +422,7 @@ function SubmissionForm({ campaign, position, profile }) {
                 {fieldError('email')}
               </div>
               <div className="field">
-                <label htmlFor="application-phone">Phone</label>
+                <label htmlFor="application-phone">{t('Phone')}</label>
                 <input
                   {...attrs('phone')}
                   type="tel"
@@ -421,14 +434,16 @@ function SubmissionForm({ campaign, position, profile }) {
                 {fieldError('phone')}
               </div>
             </div>
-            <p>Only email and phone can be changed for this application. Your account profile stays unchanged.</p>
+            <p>
+              {t('Only email and phone can be changed for this application. Your account profile stays unchanged.')}
+            </p>
           </fieldset>
           <fieldset hidden={step !== 1} className="card form" disabled={busy || Boolean(duplicate)}>
-            <legend tabIndex={-1}>CV and motivation</legend>
+            <legend tabIndex={-1}>{t('CV and motivation')}</legend>
             <div className="field">
-              <label htmlFor="application-cv">CV (PDF)</label>
+              <label htmlFor="application-cv">{t('CV (PDF)')}</label>
               <p id="application-cv-help">
-                One nonempty PDF, at most 4 MB. Your CV is accessible only to authorized users.
+                {t('One nonempty PDF, at most 4 MB. Your CV is accessible only to authorized users.')}
               </p>
               <input
                 {...attrs('cv', 'application-cv-help')}
@@ -440,8 +455,8 @@ function SubmissionForm({ campaign, position, profile }) {
               {fieldError('cv')}
             </div>
             <div className="field">
-              <label htmlFor="application-statement">Motivation statement</label>
-              <p id="application-statement-help">Required. At most 300 whitespace-separated words.</p>
+              <label htmlFor="application-statement">{t('Motivation statement')}</label>
+              <p id="application-statement-help">{t('Required. At most 300 whitespace-separated words.')}</p>
               <textarea
                 {...attrs('statement', 'application-statement-help application-word-count')}
                 rows={7}
@@ -449,7 +464,7 @@ function SubmissionForm({ campaign, position, profile }) {
                 onChange={(event) => change('statement', event.target.value)}
                 required
               />
-              <p id="application-word-count">{wordCount(values.statement)} / 300 words</p>
+              <p id="application-word-count">{t('{count} / 300 words', { count: wordCount(values.statement) })}</p>
               {fieldError('statement')}
             </div>
           </fieldset>
@@ -460,9 +475,11 @@ function SubmissionForm({ campaign, position, profile }) {
             aria-invalid={fields.windowIds ? true : undefined}
             aria-describedby={`application-windows-help${fields.windowIds ? ' application-windowIds-error' : ''}`}
           >
-            <legend tabIndex={-1}>Interview availability</legend>
+            <legend tabIndex={-1}>{t('Interview availability')}</legend>
             <p id="application-windows-help">
-              Choose at least three distinct windows. All times are Vietnam time; your interview is assigned later.
+              {t(
+                'Choose at least three distinct windows. All times are Vietnam time; your interview is assigned later.',
+              )}
             </p>
 
             <div className="time-grid">
@@ -473,7 +490,7 @@ function SubmissionForm({ campaign, position, profile }) {
                   disabled={allSelected}
                   onClick={() => setWindows(allWindowIds, true)}
                 >
-                  Select all
+                  {t('Select all')}
                 </button>
                 <button
                   className="btn btn-end"
@@ -481,22 +498,26 @@ function SubmissionForm({ campaign, position, profile }) {
                   disabled={!values.windowIds.length}
                   onClick={() => change('windowIds', [])}
                 >
-                  Clear all
+                  {t('Clear all')}
                 </button>
               </div>
-              <p className="time-grid-hint">Click a time, drag over several, or click an hour for the whole row.</p>
+              <p className="time-grid-hint">
+                {t('Click a time, drag over several, or click an hour for the whole row.')}
+              </p>
               {[...days].map(([date, hours], index) => (
                 <div className="availability-day" key={date}>
-                  <strong>{date} · Vietnam time</strong>
+                  <strong>{t('{date} · Vietnam time', { date })}</strong>
                   {index === 0 && minutes !== null && (
                     <p className="availability-duration">
-                      Times shown are start times. Each window lasts {minutes} {minutes === 1 ? 'minute' : 'minutes'}.
+                      {minutes === 1
+                        ? t('Times shown are start times. Each window lasts {minutes} minute.', { minutes })
+                        : t('Times shown are start times. Each window lasts {minutes} minutes.', { minutes })}
                     </p>
                   )}
                   <div
                     className={minutes === null ? 'time-grid-rows full-ranges' : 'time-grid-rows'}
                     role="group"
-                    aria-label={`Interview times on ${date}`}
+                    aria-label={t('Interview times on {date}', { date })}
                     tabIndex={index === 0 && fields.windowIds ? -1 : undefined}
                     aria-invalid={fields.windowIds ? true : undefined}
                     aria-describedby={fields.windowIds ? 'application-windowIds-error' : undefined}
@@ -509,7 +530,11 @@ function SubmissionForm({ campaign, position, profile }) {
                           <button
                             className="time-grid-hour"
                             type="button"
-                            aria-label={`${all ? 'Clear' : 'Select'} ${hour} windows on ${date}`}
+                            aria-label={
+                              all
+                                ? t('Clear {hour} windows on {date}', { hour, date })
+                                : t('Select {hour} windows on {date}', { hour, date })
+                            }
                             onClick={() => setWindows(ids, !all)}
                           >
                             {hour}
@@ -561,9 +586,10 @@ function SubmissionForm({ campaign, position, profile }) {
             </p>
             {fieldError('windowIds')}
             <div className="application-summary">
-              <strong>Application summary</strong>
+              <strong>{t('Application summary')}</strong>
               <p>
-                {position.title} · {values.cv?.name} · {wordCount(values.statement)} words · {summary}
+                {position.title} · {values.cv?.name} · {t('{count} words', { count: wordCount(values.statement) })} ·{' '}
+                {summary}
               </p>
             </div>
           </fieldset>
@@ -575,18 +601,18 @@ function SubmissionForm({ campaign, position, profile }) {
                 .map(([key, message]) => (
                   <p key={key}>{message}</p>
                 ))}
-              <p>Your entered information and selected file have been retained.</p>
+              <p>{t('Your entered information and selected file have been retained.')}</p>
             </div>
           )}
           {duplicateError && (
             <ErrorState
-              title="The existing application could not be loaded"
-              error={duplicateError}
+              title={t('The existing application could not be loaded')}
+              error={{ ...duplicateError, message: t(duplicateError.message) }}
               onRetry={findDuplicate}
             />
           )}
           {busy && (
-            <p role="status">{step === 2 ? 'Submitting your application. Please wait.' : 'Checking your CV…'}</p>
+            <p role="status">{step === 2 ? t('Submitting your application. Please wait.') : t('Checking your CV…')}</p>
           )}
           <div className="btn-row">
             {step > 0 && (
@@ -596,7 +622,7 @@ function SubmissionForm({ campaign, position, profile }) {
                 disabled={busy || Boolean(duplicate)}
                 onClick={() => showStep(step - 1)}
               >
-                Back
+                {t('Back')}
               </button>
             )}
             {step < 2 ? (
@@ -607,7 +633,7 @@ function SubmissionForm({ campaign, position, profile }) {
                 disabled={disabled || Boolean(duplicate)}
                 onClick={advance}
               >
-                Next
+                {t('Next')}
               </button>
             ) : (
               <button
@@ -617,15 +643,15 @@ function SubmissionForm({ campaign, position, profile }) {
                 disabled={disabled || Boolean(duplicate)}
               >
                 {busy
-                  ? 'Submitting…'
+                  ? t('Submitting…')
                   : error && error.status !== 400 && error.status !== 409
-                    ? 'Retry submission'
-                    : 'Submit application'}
+                    ? t('Retry submission')
+                    : t('Submit application')}
               </button>
             )}
           </div>
           <Link className="application-return" to="/applicant/applications">
-            Back to My applications
+            {t('Back to My applications')}
           </Link>
         </form>
       </div>

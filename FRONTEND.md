@@ -77,6 +77,7 @@ Any other path shows the not-found screen.
 - `FormSection` (`client/src/components/FormSection.jsx` + `.css`): a form block with a tinted heading, an icon and a text badge saying how much is filled in; used in the campaign form and interview setup.
 - `ColumnFilter` opens a native popover for search or single-choice filters in the screening and scheduling tables. `FilterSummary` shows matching counts and removable filters.
 - `GoogleButton` (`client/src/components/GoogleButton.jsx` + `.css`): always shown on `/sign-in` and `/sign-up`. When `GET /api/auth/google` returns a `clientId`, it loads Google Identity Services on demand and renders Google's button; otherwise it shows a placeholder button that explains Google is not connected yet when clicked.
+- `LanguageSwitch` (`client/src/components/LanguageSwitch.jsx`): switches the interface between English and Vietnamese without a reload, so typed text stays. `client/src/lib/i18n.js` holds the language (`localStorage`; the first visit follows the browser), `t()` for interface text, `fromServer()` for API sentences and `dateFormat()`. The English sentence is the key; translations are in `client/src/locales/vi/`. Text people enter is never translated.
 - Assessment panel on `/executive/results`: each row with a submitted assessment has a **Read assessment** button that loads `GET /api/interviews/:id/assessment` on demand and shows the interviewer's recommendation, 1–5 scores, submission time and written comment.
 
 ## 4. Business rules

@@ -1,3 +1,4 @@
+import { t, dateFormat } from '../lib/i18n.js'
 // The three dates of a campaign on one line. A point opens a small panel with its field and a month.
 // The field takes typing and the keyboard; the month is the same choice for the mouse, so it is not in the tab order.
 import { useRef, useState } from 'react'
@@ -6,12 +7,12 @@ import './CampaignTimeline.css'
 
 const GAP = 8
 const DAY = 24 * 60 * 60 * 1000
-const utc = (options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options })
+const utc = (options) => dateFormat({ timeZone: 'UTC', ...options })
 const short = utc({ weekday: 'short', day: 'numeric', month: 'short' })
 const monthName = utc({ month: 'long', year: 'numeric' })
 const addDays = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10)
 const daysBetween = (from, to) => (Date.parse(to) - Date.parse(from)) / DAY
-const days = (count) => `${count} ${count === 1 ? 'day' : 'days'}`
+const days = (count) => (count === 1 ? t('{count} day', { count }) : t('{count} days', { count }))
 function shiftMonth(month, by) {
   const [year, index] = month.split('-').map(Number)
   return new Date(Date.UTC(year, index - 1 + by, 1)).toISOString().slice(0, 7)
@@ -79,8 +80,8 @@ export default function CampaignTimeline({ values, errors, disabled, interviewLo
               onClick={(event) => pick(i, event.currentTarget)}
             >
               <span className="timeline-dot" />
-              <span>{title}</span>
-              <strong>{dates[i] ? short.format(new Date(dates[i])) : 'Choose a date'}</strong>
+              <span>{t(title)}</span>
+              <strong>{dates[i] ? short.format(new Date(dates[i])) : t('Choose a date')}</strong>
               {time && dates[i] && <span className="timeline-time">{values[name].slice(11, 16)}</span>}
             </button>
             {errors[name] && (
@@ -93,7 +94,10 @@ export default function CampaignTimeline({ values, errors, disabled, interviewLo
       </ol>
       {open && close > open && interview > close && (
         <p className="timeline-summary">
-          Open for {days(daysBetween(open, close) + 1)}, then {days(daysBetween(close, interview))} until interviews.
+          {t('Open for {duration}, then {gap} until interviews.', {
+            duration: days(daysBetween(open, close) + 1),
+            gap: days(daysBetween(close, interview)),
+          })}
         </p>
       )}
       <div className="timeline-panel" popover="auto" ref={panel} onToggle={place}>
@@ -101,19 +105,19 @@ export default function CampaignTimeline({ values, errors, disabled, interviewLo
           <p className="timeline-summary">{interviewLock}</p>
         ) : (
           <fieldset className="timeline-editor" disabled={disabled}>
-            <legend className="visually-hidden">{point.label}</legend>
+            <legend className="visually-hidden">{t(point.label)}</legend>
             {point.time ? (
               <DateTimeField
                 key={picked}
                 id={`timeline-${picked}`}
-                label={point.label}
+                label={t(point.label)}
                 value={values[picked]}
                 defaultTime={point.time}
                 onChange={change}
               />
             ) : (
               <div className="field">
-                <label htmlFor="timeline-interviewDate">Interview date</label>
+                <label htmlFor="timeline-interviewDate">{t('Interview date')}</label>
                 <input
                   id="timeline-interviewDate"
                   type="date"
@@ -145,17 +149,17 @@ function Month({ month, dates: [open, close, interview], min, onMove, onPick }) 
   return (
     <div className="timeline-month">
       <div className="timeline-month-bar">
-        <button type="button" tabIndex={-1} aria-label="Previous month" onClick={() => onMove(-1)}>
+        <button type="button" tabIndex={-1} aria-label={t('Previous month')} onClick={() => onMove(-1)}>
           ‹
         </button>
         <strong>{monthName.format(new Date(first))}</strong>
-        <button type="button" tabIndex={-1} aria-label="Next month" onClick={() => onMove(1)}>
+        <button type="button" tabIndex={-1} aria-label={t('Next month')} onClick={() => onMove(1)}>
           ›
         </button>
       </div>
       <div className="timeline-days">
         {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((name) => (
-          <span key={name}>{name}</span>
+          <span key={name}>{t(name)}</span>
         ))}
         {Array.from({ length: daysBetween(first, `${shiftMonth(month, 1)}-01`) }, (_, i) => {
           const date = addDays(first, i)

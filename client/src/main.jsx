@@ -4,8 +4,11 @@ import { BrowserRouter } from 'react-router-dom'
 import { MotionConfig } from 'motion/react'
 import './styles/tokens.css'
 import './styles/base.css'
+import { currentLanguage } from './lib/i18n.js'
 import App from './App.jsx'
 import { AuthProvider } from './lib/auth.jsx'
+
+document.documentElement.lang = currentLanguage()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,4 +1,5 @@
 import { useId, useRef, useLayoutEffect, useState } from 'react'
+import { t } from '../lib/i18n.js'
 import './ColumnFilter.css'
 
 export default function ColumnFilter({
@@ -53,7 +54,7 @@ export default function ColumnFilter({
         data-active={Boolean(active)}
         disabled={disabled}
         popoverTarget={id}
-        aria-label={`Filter by ${label}${active ? ', on' : ''}`}
+        aria-label={t(active ? 'Filter by {column}, on' : 'Filter by {column}', { column: label })}
       >
         <svg
           width="19"
@@ -122,7 +123,7 @@ export function FilterSummary({ children, filters, onRemove, onClear, disabled }
           key={key}
           type="button"
           disabled={disabled}
-          aria-label={`Remove filter ${label}: ${value}`}
+          aria-label={t('Remove filter {filter}', { filter: `${label}: ${value}` })}
           onClick={() => onRemove(key)}
         >
           {label}: {value} ×
@@ -130,7 +131,7 @@ export function FilterSummary({ children, filters, onRemove, onClear, disabled }
       ))}
       {applied.length > 0 && (
         <button type="button" className="filter-clear" disabled={disabled} onClick={onClear}>
-          Clear filters
+          {t('Clear filters')}
         </button>
       )}
     </div>
