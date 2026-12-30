@@ -2,6 +2,7 @@
 // Relative /api paths only; adds the Bearer token; turns every error answer
 // into an ApiError with the contract's { code, message, fields }.
 
+import { fromServer } from './i18n.js'
 import { storedSession } from './session.js'
 
 // AuthProvider sets this. A 401 on a request that carried the token still in use means the session
@@ -14,10 +15,11 @@ export const setSessionEndedHandler = (handler) => {
 
 export class ApiError extends Error {
   constructor(status, code, message, fields = {}) {
-    super(message)
+    super(fromServer(message))
+    this.original = message // the API's English sentence, for code that has to compare it
     this.status = status // 0 when the server could not be reached
     this.code = code
-    this.fields = fields // per-field messages on 400 VALIDATION_ERROR
+    this.fields = Object.fromEntries(Object.entries(fields).map(([name, text]) => [name, fromServer(text)])) // per-field messages on 400 VALIDATION_ERROR
   }
 }
 
@@ -56,7 +58,7 @@ export async function api(path, { method = 'GET', body, token, signal } = {}) {
   if (!res.ok) {
     const e = (isJson && data?.error) || {}
     if (res.status === 401 && token && token === storedSession()?.token)
-      onSessionEnded(e.message || 'Your session has ended. Sign in again.')
+      onSessionEnded(fromServer(e.message) || fromServer('Your session has ended. Sign in again.'))
     throw new ApiError(res.status, e.code || 'SERVER_ERROR', e.message || `Request failed (${res.status}).`, e.fields)
   }
   return data

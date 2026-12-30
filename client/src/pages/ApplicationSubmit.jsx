@@ -251,7 +251,7 @@ function SubmissionForm({ campaign, position, profile }) {
       const result = await api('/api/applications', { method: 'POST', token, body })
       setCreated(result.application)
     } catch (failure) {
-      if (failure.status === 409 && failure.message === 'This campaign is not accepting applications.') {
+      if (failure.status === 409 && failure.original === 'This campaign is not accepting applications.') {
         setClosedDuringSubmission(true)
       }
       setError(failure)
@@ -260,7 +260,7 @@ function SubmissionForm({ campaign, position, profile }) {
       if (index >= 0) showStep(index, true)
       else requestAnimationFrame(() => formRef.current?.querySelector('[role="alert"]')?.focus())
       // The mock says it without the ID, the server adds it: "…position (A01)."
-      if (failure.status === 409 && failure.message.startsWith('You already applied for this position'))
+      if (failure.status === 409 && failure.original.startsWith('You already applied for this position'))
         await findDuplicate()
     } finally {
       pending.current = false
