@@ -115,7 +115,7 @@ const problem = (text) =>
 // Sentences with names, times or IDs in them: [pattern, (whole, ...groups) => Vietnamese]
 export const patterns = [
   [
-    /^Overlaps I-/,
+    /^Overlaps I-.*$/,
     (whole) =>
       whole.replace(
         /Overlaps (I-\w+) \((\w+), ([\d:–]+)\): (.*?)\.(?= Overlaps I-|$)/g,

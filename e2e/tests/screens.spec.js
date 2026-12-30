@@ -1,5 +1,6 @@
 // Every screen opens directly, has one heading, logs no error and fits phones, tablets and laptops.
 import { expect, test } from '@playwright/test'
+import { vi } from '../../client/src/locales/vi/index.js'
 import { CV, screenshot, signIn } from './helpers.js'
 
 const SCREENS = {
@@ -27,21 +28,42 @@ const SCREENS = {
   'int-content': ['/interviewer', '/interviewer/interviews'],
 }
 
-for (const [account, paths] of Object.entries(SCREENS)) {
-  test(`${account} screens fit 360, 768 and 1280 px`, async ({ browser }, testInfo) => {
-    const page = account === 'visitor' ? await (await browser.newContext()).newPage() : await signIn(browser, account)
+// Visible English sentences that have a Vietnamese translation, so they were not passed through t()
+const leftovers = (page) =>
+  page.evaluate(
+    (known) => {
+      const english = new Set(known)
+      const found = new Set()
+      const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+      while (texts.nextNode()) found.add(texts.currentNode.textContent.trim())
+      for (const element of document.querySelectorAll('[aria-label], [placeholder], [title]'))
+        for (const name of ['aria-label', 'placeholder', 'title']) found.add(element.getAttribute(name))
+      return [...found].filter((text) => english.has(text))
+    },
+    Object.keys(vi).filter((english) => vi[english] !== english),
+  )
+
+const RUNS = ['en-US', 'vi-VN'].flatMap((locale) =>
+  Object.entries(SCREENS).map(([account, paths]) => [locale, account, paths]),
+)
+for (const [locale, account, paths] of RUNS) {
+  test(`${account} screens fit 360, 768 and 1280 px (${locale})`, async ({ browser }, testInfo) => {
+    const page = account === 'visitor' ? await (await browser.newContext({ locale })).newPage() : await signIn(browser, account)
     const problems = []
     page.on('console', (message) => message.type() === 'error' && problems.push(`${page.url()}: ${message.text()}`))
+    if (locale === 'vi-VN' && account !== 'visitor')
+      await page.evaluate(() => localStorage.setItem('clubflow.language', 'vi'))
     for (const path of paths) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       expect.soft(await page.getByRole('heading', { level: 1 }).count(), `${path}: headings`).toBe(1)
-      await expect.soft(page.getByRole('button', { name: 'Retry' }), `${path}: load error`).toHaveCount(0)
+      await expect.soft(page.getByRole('button', { name: /^(Retry|Thử lại)$/ }), `${path}: load error`).toHaveCount(0)
+      if (locale === 'vi-VN') expect.soft(await leftovers(page), `${path}: still in English`).toEqual([])
       for (const width of [360, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 })
         const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
         expect.soft(scrollWidth, `${path} at ${width}px`).toBeLessThanOrEqual(width)
-        if (width !== 768) await screenshot(page, testInfo, `${path} ${width}px`)
+        if (width !== 768) await screenshot(page, testInfo, `${path} ${width}px ${locale}`)
       }
     }
     expect(problems).toEqual([])
@@ -264,4 +286,18 @@ test('arrow keys walk through a column filter, a click applies and closes it', a
   await panel.getByText('Rejected').click()
   await expect(panel).toBeHidden()
   await expect(page.getByRole('button', { name: 'Remove filter Status: Rejected' })).toBeVisible()
+})
+
+test('switching the language keeps what is typed, and the choice survives a reload', async ({ browser }) => {
+  const page = await signIn(browser, 'exec')
+  await page.goto('/executive/campaigns/new')
+  await page.getByLabel('Campaign name').fill('Spring 2027')
+  await page.getByRole('button', { name: 'Tiếng Việt' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
+  await expect(page.getByRole('button', { name: 'Đăng xuất' })).toBeVisible()
+  await expect(page.locator('input').first()).toHaveValue('Spring 2027')
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Đăng xuất' })).toBeVisible()
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
 })
