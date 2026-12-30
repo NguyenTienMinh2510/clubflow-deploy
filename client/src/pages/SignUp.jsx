@@ -6,6 +6,7 @@ import SelectControl from '../components/SelectControl.jsx'
 import SlideLink from '../components/SlideLink.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { HOME, useAuth } from '../lib/auth.jsx'
+import { t } from '../lib/i18n.js'
 import './SignUp.css'
 
 const FACULTIES = [
@@ -205,7 +206,7 @@ export default function SignUp() {
         />
         {errors[name] ? (
           <p className="field-error" id={`${id}-error`}>
-            {errors[name]}
+            {t(errors[name])}
           </p>
         ) : (
           hint && (
@@ -229,30 +230,30 @@ export default function SignUp() {
               <BrandMark />
               ClubFlow
             </p>
-            <p className="auth-title">Join the next recruitment round.</p>
-            <p>Create your student account with your e-mail or Google to apply and track your interviews.</p>
+            <p className="auth-title">{t('Join the next recruitment round.')}</p>
+            <p>{t('Create your student account with your e-mail or Google to apply and track your interviews.')}</p>
           </div>
         </div>
 
         <div className="auth-form-pane">
           <div>
-            <h1>Create an account</h1>
+            <h1>{t('Create an account')}</h1>
             <p className="muted">
               {registration
-                ? 'Confirm your student details to finish setting up your account.'
+                ? t('Confirm your student details to finish setting up your account.')
                 : details
-                  ? 'Step 2 of 2: your student details.'
-                  : 'Step 1 of 2: your sign-in details.'}
+                  ? t('Step 2 of 2: your student details.')
+                  : t('Step 1 of 2: your sign-in details.')}
             </p>
           </div>
 
           {message && (
             <div className="alert" role="alert">
-              <p>{message}</p>
+              <p>{t(message)}</p>
               {conflict && (
                 <p className="signup-conflict-action">
                   <SlideLink to="/sign-in" back state={signInState}>
-                    Go to sign in
+                    {t('Go to sign in')}
                   </SlideLink>
                 </p>
               )}
@@ -263,12 +264,12 @@ export default function SignUp() {
             {registration && (
               <dl className="signup-readonly">
                 <div>
-                  <dt>E-mail</dt>
+                  <dt>{t('E-mail')}</dt>
                   <dd>{registration.email}</dd>
                 </div>
                 {!askStudentId && (
                   <div>
-                    <dt>Student ID</dt>
+                    <dt>{t('Student ID')}</dt>
                     <dd>{registration.studentId}</dd>
                   </div>
                 )}
@@ -277,25 +278,25 @@ export default function SignUp() {
 
             {!details && (
               <>
-                {field('email', 'E-mail', { type: 'email', autoComplete: 'username', autoFocus: step === 1 })}
-                {field('password', 'Password', {
+                {field('email', t('E-mail'), { type: 'email', autoComplete: 'username', autoFocus: step === 1 })}
+                {field('password', t('Password'), {
                   type: 'password',
                   autoComplete: 'new-password',
-                  hint: 'At least 8 characters.',
+                  hint: t('At least 8 characters.'),
                 })}
                 <button className="btn btn-primary" type="submit" disabled={sending}>
-                  Next
+                  {t('Next')}
                 </button>
               </>
             )}
 
             {details && (
               <>
-                {field('name', 'Full name', { autoComplete: 'name', autoFocus: true })}
-                {askStudentId && field('studentId', 'Student ID', { inputMode: 'numeric', autoComplete: 'off' })}
+                {field('name', t('Full name'), { autoComplete: 'name', autoFocus: true })}
+                {askStudentId && field('studentId', t('Student ID'), { inputMode: 'numeric', autoComplete: 'off' })}
 
                 <div className="field">
-                  <label htmlFor="signup-faculty">Faculty</label>
+                  <label htmlFor="signup-faculty">{t('Faculty')}</label>
                   <SelectControl
                     id="signup-faculty"
                     name="faculty"
@@ -304,30 +305,30 @@ export default function SignUp() {
                     aria-invalid={errors.faculty ? true : undefined}
                     aria-describedby={errors.faculty ? 'signup-faculty-error' : undefined}
                   >
-                    <option value="">Select your faculty</option>
+                    <option value="">{t('Select your faculty')}</option>
                     {FACULTIES.map((item) => (
                       <option key={item} value={item}>
-                        {item}
+                        {t(item)}
                       </option>
                     ))}
                   </SelectControl>
                   {errors.faculty && (
                     <p className="field-error" id="signup-faculty-error">
-                      {errors.faculty}
+                      {t(errors.faculty)}
                     </p>
                   )}
                 </div>
 
-                {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
+                {field('phone', t('Phone'), { type: 'tel', autoComplete: 'tel' })}
 
                 <div className="btn-row">
                   {!registration && (
                     <button className="btn" type="button" onClick={() => goTo(1)} disabled={sending}>
-                      Back
+                      {t('Back')}
                     </button>
                   )}
                   <button className="btn btn-primary" type="submit" disabled={sending}>
-                    {sending ? 'Creating account…' : 'Create account'}
+                    {sending ? t('Creating account…') : t('Create account')}
                   </button>
                 </div>
               </>
@@ -337,9 +338,9 @@ export default function SignUp() {
           {!details && <GoogleButton mode="sign-up" onCredential={handleGoogleCredential} disabled={sending} />}
 
           <p className="auth-switch">
-            Already have an account?{' '}
+            {t('Already have an account?')}{' '}
             <SlideLink to="/sign-in" back state={signInState}>
-              Sign in
+              {t('Sign in')}
             </SlideLink>
           </p>
         </div>

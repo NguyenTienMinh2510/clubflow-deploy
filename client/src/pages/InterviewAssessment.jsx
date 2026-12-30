@@ -5,9 +5,12 @@ import { Link, useParams } from 'react-router-dom'
 import { ErrorState, Loading } from '../components/States.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
+import { t } from '../lib/i18n.js'
 import { useInterviewResource } from './useInterviewResource.js'
 import { assessmentBody, assessmentErrors, interviewTime, SCORE_METRICS } from './interview-assessment.js'
 import './InterviewerSchedule.css'
+
+const METRIC_LABELS = { fit: 'Fit', communication: 'Communication', motivation: 'Motivation' }
 
 export default function InterviewAssessment() {
   const { interviewId } = useParams()
@@ -22,13 +25,13 @@ function InterviewDetail({ interviewId }) {
   return (
     <section className="page interview-page">
       <Link className="btn" to="/interviewer/interviews">
-        Back to my interviews
+        {t('Back to my interviews')}
       </Link>
-      <h1>Interview detail and assessment</h1>
+      <h1>{t('Interview detail and assessment')}</h1>
       {detail.loading ? (
-        <Loading label="Loading interview detail" />
+        <Loading label={t('Loading interview detail')} />
       ) : detail.error ? (
-        <ErrorState error={detail.error} onRetry={detail.reload} title="Interview unavailable" />
+        <ErrorState error={detail.error} onRetry={detail.reload} title={t('Interview unavailable')} />
       ) : (
         <div className="assessment-layout">
           <section className="card" aria-labelledby="interview-applicant">
@@ -47,43 +50,43 @@ function InterviewInformation({ interview }) {
   return (
     <dl className="interview-information">
       <div>
-        <dt>Application</dt>
+        <dt>{t('Application')}</dt>
         <dd>{interview.applicationId}</dd>
       </div>
       <div>
-        <dt>Student ID</dt>
+        <dt>{t('Student ID')}</dt>
         <dd>{interview.applicant.studentId}</dd>
       </div>
       <div>
-        <dt>Campaign</dt>
+        <dt>{t('Campaign')}</dt>
         <dd>
           <CampaignName id={interview.campaignId} />
         </dd>
       </div>
       <div>
-        <dt>Position</dt>
+        <dt>{t('Position')}</dt>
         <dd>{interview.position.title}</dd>
       </div>
       <div>
-        <dt>Start (UTC+7)</dt>
+        <dt>{t('Start (UTC+7)')}</dt>
         <dd>
           <time dateTime={interview.start}>{interviewTime(interview.start)}</time>
         </dd>
       </div>
       <div>
-        <dt>End (UTC+7)</dt>
+        <dt>{t('End (UTC+7)')}</dt>
         <dd>
           <time dateTime={interview.end}>{interviewTime(interview.end)}</time>
         </dd>
       </div>
       <div>
-        <dt>Room</dt>
+        <dt>{t('Room')}</dt>
         <dd>{interview.room.name}</dd>
       </div>
       <div>
-        <dt>Schedule</dt>
+        <dt>{t('Schedule')}</dt>
         <dd>
-          <span className="badge badge-success">Confirmed</span>
+          <span className="badge badge-success">{t('Confirmed')}</span>
         </dd>
       </div>
     </dl>
@@ -123,27 +126,27 @@ function InterviewCV({ applicationId }) {
   }
   return (
     <div className="interview-cv">
-      <h3>Applicant CV</h3>
+      <h3>{t('Applicant CV')}</h3>
       {state.error ? (
         <div role="alert">
           <p>{state.error.message}</p>
           <button className="btn" type="button" onClick={load}>
-            Retry CV
+            {t('Retry CV')}
           </button>
         </div>
       ) : state.url ? (
         <a className="btn" href={state.url} download={`${applicationId}-CV.pdf`}>
-          Download CV (PDF)
+          {t('Download CV (PDF)')}
         </a>
       ) : (
         <button className="btn" type="button" disabled={state.loading} onClick={load}>
-          {state.loading ? 'Loading CV…' : 'Load CV'}
+          {state.loading ? t('Loading CV…') : t('Load CV')}
         </button>
       )}
       <p role="status">
         {state.loading
-          ? 'Loading the protected PDF.'
-          : 'CV access is checked against your assignment on every request.'}
+          ? t('Loading the protected PDF.')
+          : t('CV access is checked against your assignment on every request.')}
       </p>
     </div>
   )
@@ -153,11 +156,11 @@ function Assessment({ interview, path }) {
   const resource = useInterviewResource(`${path}/assessment`)
   return (
     <section className="card" aria-labelledby="assessment-heading">
-      <h2 id="assessment-heading">Assessment</h2>
+      <h2 id="assessment-heading">{t('Assessment')}</h2>
       {resource.loading ? (
-        <Loading label="Loading existing assessment" />
+        <Loading label={t('Loading existing assessment')} />
       ) : resource.error ? (
-        <ErrorState error={resource.error} onRetry={resource.reload} title="Assessment could not be loaded" />
+        <ErrorState error={resource.error} onRetry={resource.reload} title={t('Assessment could not be loaded')} />
       ) : (
         <AssessmentForm key={resource.key} interview={interview} path={path} initial={resource.data.assessment} />
       )}
@@ -289,63 +292,70 @@ function AssessmentForm({ interview, path, initial }) {
   if (assessment)
     return (
       <>
-        {notice && <p role="status">{notice}</p>}
+        {notice && <p role="status">{t(notice)}</p>}
         <p>
-          <span className="badge badge-success">Assessment submitted</span>
+          <span className="badge badge-success">{t('Assessment submitted')}</span>
         </p>
         <p>
-          Submitted <time dateTime={assessment.submittedAt}>{interviewTime(assessment.submittedAt)}</time>
+          {t('Submitted')} <time dateTime={assessment.submittedAt}>{interviewTime(assessment.submittedAt)}</time>
         </p>
-        <h3>Written assessment</h3>
+        <h3>{t('Written assessment')}</h3>
         <p className="interview-comment">{assessment.comment}</p>
         <dl className="interview-information">
           {SCORE_METRICS.map((metric) => (
             <div key={metric}>
-              <dt className="interview-capitalize">{metric}</dt>
-              <dd>{assessment.scores[metric] ?? 'Not provided'}</dd>
+              <dt className="interview-capitalize">{t(METRIC_LABELS[metric])}</dt>
+              <dd>{assessment.scores[metric] ?? t('Not provided')}</dd>
             </div>
           ))}
           <div>
-            <dt>Recommendation</dt>
+            <dt>{t('Recommendation')}</dt>
             <dd>
-              {assessment.recommendation ? (assessment.recommendation === 'pass' ? 'Pass' : 'Fail') : 'Not provided'}
+              {assessment.recommendation
+                ? assessment.recommendation === 'pass'
+                  ? t('Pass')
+                  : t('Fail')
+                : t('Not provided')}
             </dd>
           </div>
         </dl>
-        <p>Recommendations are internal. Final recruitment decisions are recorded separately by the Executive.</p>
+        <p>
+          {t('Recommendations are internal. Final recruitment decisions are recorded separately by the Executive.')}
+        </p>
       </>
     )
   // A true schedule flag with a null read is inconsistent; never offer a second create.
   if (interview.assessmentSubmitted && !initial)
     return (
       <div role="alert">
-        <p>The schedule reports an existing assessment. Check the saved assessment before continuing.</p>
+        <p>{t('The schedule reports an existing assessment. Check the saved assessment before continuing.')}</p>
         <button className="btn" type="button" disabled={busy} onClick={recover}>
-          Check saved assessment
+          {t('Check saved assessment')}
         </button>
       </div>
     )
   return (
     <form className="form interview-form" ref={form} onSubmit={submit} noValidate aria-busy={busy}>
       <p>
-        Submit once. A submitted assessment cannot be changed. The server decides whether it accepts it. Scores and a
-        recommendation are optional.
+        {t(
+          'Submit once. A submitted assessment cannot be changed. The server decides whether it accepts it. Scores and a recommendation are optional.',
+        )}
       </p>
       {error && (
         <p className="alert" role="alert">
-          {error.message}
+          {t(error.message)}
         </p>
       )}
       {needsReconcile && (
         <div role="alert">
-          <p>Check whether an assessment was saved before submitting again. Your draft is retained.</p>
+          <p>{t('Check whether an assessment was saved before submitting again. Your draft is retained.')}</p>
           <button className="btn" type="button" disabled={busy} onClick={recover}>
-            Check saved assessment
+            {t('Check saved assessment')}
           </button>
         </div>
       )}
       <div className="field">
-        <label htmlFor="assessment-comment">Written assessment (required)</label>
+        <label htmlFor="assessment-comment">{t('Written assessment (required)')}</label>
         <textarea
           id="assessment-comment"
           required
@@ -358,10 +368,10 @@ function AssessmentForm({ interview, path, initial }) {
         {fieldError('comment')}
       </div>
       <fieldset disabled={busy}>
-        <legend>Optional scores (1–5)</legend>
+        <legend>{t('Optional scores (1–5)')}</legend>
         {SCORE_METRICS.map((metric) => (
           <div className="field" key={metric}>
-            <label htmlFor={`assessment-${metric}`}>{metric[0].toUpperCase() + metric.slice(1)}</label>
+            <label htmlFor={`assessment-${metric}`}>{t(METRIC_LABELS[metric])}</label>
             <input
               id={`assessment-${metric}`}
               type="number"
@@ -382,7 +392,7 @@ function AssessmentForm({ interview, path, initial }) {
         )}
       </fieldset>
       <div className="field">
-        <label htmlFor="assessment-recommendation">Recommendation (optional)</label>
+        <label htmlFor="assessment-recommendation">{t('Recommendation (optional)')}</label>
         <SelectControl
           id="assessment-recommendation"
           value={values.recommendation}
@@ -390,14 +400,14 @@ function AssessmentForm({ interview, path, initial }) {
           onChange={(event) => change('recommendation', event.target.value)}
           {...fieldProps('recommendation')}
         >
-          <option value="">No recommendation</option>
-          <option value="pass">Pass</option>
-          <option value="fail">Fail</option>
+          <option value="">{t('No recommendation')}</option>
+          <option value="pass">{t('Pass')}</option>
+          <option value="fail">{t('Fail')}</option>
         </SelectControl>
         {fieldError('recommendation')}
       </div>
       <button className="btn btn-primary btn-success" type="submit" disabled={busy || needsReconcile}>
-        {busy ? 'Checking assessment…' : 'Submit Assessment'}
+        {busy ? t('Checking assessment…') : t('Submit Assessment')}
       </button>
     </form>
   )
